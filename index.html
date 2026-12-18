@@ -2345,6 +2345,12 @@
     .clip-bc.fold .clip-bc-ext { overflow-wrap: anywhere; }
   }
   .clip-bc:not(.fold) .day-session-row-head { margin-bottom: 2px; }
+  /* 넓은 배치의 한 줄 머리(제목 줄 없는 머리 — 외부인 방송 등)는 글 줄을 세로 가운데의 확인 단추(.cu)와 같은 높이에 — 최소 높이 54가 남긴 칸을 위아래로 나눈다(없으면 글이 위 여백에 붙어 단추보다 7px 위).
+     두 줄 머리는 내용이 최소 높이보다 커서 그대로. 좁은 칸(620 이하)은 단추가 위 끝에 서는 배치라 뺀다 — 620.01 = 위 좁은 칸 규칙의 바로 바깥(칸 폭은 소수일 수 있다) */
+  @container clipcol (min-width: 620.01px) {
+    .clip-bc:not(.fold) > .day-session { display: flex; flex-direction: column; justify-content: center; }
+    .clip-bc:not(.fold) .day-session-row-head:only-child { margin-bottom: 0; }
+  }
   .clip-bc .day-session-title { margin-bottom: 0; overflow-wrap: anywhere; }
   .clip-bc-name { font-size: 13px; font-weight: 700; white-space: nowrap; }
   .clip-bc-n, .clip-np { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
@@ -4525,7 +4531,7 @@
 </main>
 
 <script>
-const BUILD = '2026-12-18l';
+const BUILD = '2026-12-18m';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).

@@ -126,7 +126,7 @@
     --btn-a-border-hover: 0.7;
     --btn-default-rgb: 96,165,250;          /* 기본 파랑 */
     --btn-default-text: #93c5fd;
-    --btn-ink-dark: #070a14;                /* 라이트 모드 보조바 버튼(제 색 꽉 채움 — D6 B 나) 위 글자·그림: 채움색 위 흰 글자 대비가 3.5 이상이면 흰색(--btn-ink-light), 아니면 이 짙은 쪽(btnInk — 기본). 두 모드 같은 값(어두운 화면은 제 색 글자라 읽지 않는다) */
+    --btn-ink-dark: #070a14;                /* 라이트 모드 보조바 버튼(제 색 꽉 채움 — D6 B 나) 위 글자·그림: 채움색 위 흰 글자 대비가 3.5 이상이면 흰색(--btn-ink-light), 아니면 이 짙은 쪽(btnInk — 기본). 멤버 이름 칩 위 글자도 이 둘(memberGlow). 두 모드 같은 값(어두운 화면은 제 색 글자라 읽지 않는다) */
     --btn-ink-light: #FFFFFF;
     --amber: #fbbf24;                       /* 알림 종 켬·알림 안내 창 */
     --amber-rgb: 251,191,36;
@@ -258,12 +258,11 @@
      여기서 바꾸는 것은 구조용 무채색과 민트 전경(--accent) 하나다 — 바탕 #EBEEF4 · 카드 #FFFFFF · 줄 #E0E5EE · 테두리 #C8CFDD(2026-11-15 '(다2)') · 글자 4계층 #0F172A/#334155/#475569/#5A6679, 가림막·구분선·hover 겹·스크롤바·그래프 격자,
      무채색 역할의 글자(--kv-hl 가장 진한 글자 · --name-fallback 멤버 아닌 이름 · --graph-bar-text 막대 안 숫자 · --link-site 브랜드 없는 링크 그림).
      사이트 고유 색은 어두운 화면 값 그대로 둔다(2026-09-25 Crenop '멤버 기본 색처럼 사이트 내에서 고유의 색을 가지고 있던 것들은 유지하면서 N2 같은 효과로 구분감'):
-     멤버 색·민트 겹 색·생방송 빨강·활동 종류·모드 배지·앰버·좋아요·플레이리스트·칭호 명패·종류 그림·통계 그림·그래프·요일·대결·경고·브랜드와 링크·시트 버튼 색·메달.
-     민트만 예외(2026-09-26 Crenop D6 S '나' — 번짐을 깔아도 원래 민트 글자는 흰 바탕에서 안 읽혔다): 글자·그림·선·테두리는 번짐 없이 한 톤 낮춘 민트(--accent 아래 값),
+     멤버 색·민트 겹 색·생방송 빨강·활동 종류·모드 배지·앰버·좋아요·플레이리스트·칭호 명패·종류 그림·통계 그림·그래프·요일·대결·경고·브랜드와 링크·시트 버튼 색·금·동 메달.
+     멤버 이름은 그 원색을 글자 밑에 칩으로 깐다(2026-12-19 — 아래 '라이트 모드 전용 규칙'). 예외는 둘: 흰 카드에 묻히는 종류 그림 넷과 은(이 표 끝의 진한 값) ·
+     민트(2026-09-26 Crenop D6 S '나' — 번짐을 깔아도 원래 민트 글자는 흰 바탕에서 안 읽혔다): 글자·그림·선·테두리는 번짐 없이 한 톤 낮춘 민트(--accent 아래 값),
      원래 민트는 굵은 막대(--accent-solid)와 선택 표시 바탕(50% 겹 --sel-mint)으로만 — 아래 '라이트 모드 전용 규칙'.
-     구분감은 아래 '라이트 모드 전용 규칙'의 N3(그 색과 같은 색상의 아주 진한 색 세 겹 번짐 — 이 표 끝의 --이름-glow) — 고유 색으로 칠한 글자·그림·선·점·얇은 테두리(2px 이하)의 색이
-     천양(#43EAF6)만큼 옅거나 더 옅을 때만(상대 휘도 ≥ 천양). 옅은 바탕 칠(겹 색)엔 효과 없음.
-     새 토큰: 고유 색이면 여기 넣지 않는다(그 색의 상대 휘도가 천양 이상이면 번짐 색 --이름-glow만 이 표 끝에 같은 식으로 더하고 N3 목록에). 구조용 무채색이면 여기에 밝은 값. */
+     새 토큰: 고유 색이면 여기 넣지 않는다(그 색의 상대 휘도가 천양 #43EAF6 이상이라 흰 카드에 묻히면 같은 색상의 진한 값을 이 표 끝에). 구조용 무채색이면 여기에 밝은 값. */
   :root[data-theme="light"] {
     --bg: #EBEEF4;                   /* 바탕 · 조작부 · 테두리는 2026-11-15 한 단계 어둡게(Crenop 디자인 컨셉 '(다2)' — 흰 칸이 바탕에서 뜨게. 종전 F2F4F8 · E7EBF2 · CDD4E0, 칸 흰색은 그대로) */
     --focus-ring: #070a14;           /* 키보드 포커스 선 — 원래 민트 선은 흰·회색·채운 버튼 어디서나 대비 1.13~2.25였다(2026-09-26 Crenop D7 F '나'). 흰·회색·기둥 16.5 이상 · 민트 채움 16.0 · 빨강 시트 버튼 4.94 ·
@@ -312,16 +311,13 @@
     --glass-sat: 1.3;
     --accent: #00C2B1;               /* 민트 전경(글자·그림·선·얇은 테두리 — 2026-09-26 Crenop D6 S '나'): 번짐 대신 원래 민트 색상 그대로 밝기만 낮춘 값 = 프로필 관련 링크 버튼(--quick-link-light)과 같은 값
                                         (흰 카드 대비 2.25). 선택 표시는 원래 민트 50% 바탕 + 보통 글자(--sel-mint — D9), 굵은 막대는 원래 민트(--accent-solid) */
-    /* N3 번짐 색(2026-09-25 Crenop '대비를 위해 적용하기로 한 효과가 N3면 나머지도 전부 N3') — 천양만큼 옅은 고유 색마다 하나. 그 색과 같은 색상, OKLCH 밝기 0.35,
-       채도 max(C, 0.05)(채도가 사실상 0인 흰색·회색은 0)·sRGB 색역 안 — 멤버 번짐(LIGHT_GLOW)·시트 색(n3Shade)과 같은 식(스위트가 다시 계산해 대조).
-       글자·테두리 = 이 색 세 겹(1·2·3px), 그림 = ensureGlowDefs가 만드는 #n3-이름 필터(같은 색 — N3_TOKENS). 민트는 2026-09-26부터 번짐 없음(위 --accent).
-       밝기·채도·폭은 2026-09-26 Crenop D7 G '나'로 N다 하나(종전 N3 = 밝기 0.40·채도 max(C, 0.09)·2·4px 두 겹 — D6에서 나나문·은만 먼저 N다로 옮겼더니 한 줄 안에서 번짐 모양이
-       둘로 갈렸다. N다는 윤곽이 또렷하고(대비 약 1.3배) 폭이 좁아 덜 뭉개진다) */
-    --tag-white-glow: #3A3A3A;       /* 흰색 종류 그림(--tag-white — 축구·옵치 몸통·VRC·모캡·풀트·GTA·로블록스) — 체비 번짐과 같은 값 */
-    --tag-mc-head-glow: #00453E;     /* 마크 다이아(--tag-mc-head) — 곡괭이 그림 전체(나무 자루 포함)에 */
-    --tag-wow-glow: #3F3D00;         /* 와우 노랑(--tag-wow) */
-    --tag-starcraft-glow: #2A3B54;   /* 스타크래프트 하늘(--tag-starcraft) */
-    --medal-silver-glow: #273C54;    /* 명전 2위 값·통계 은 트로피(--medal-silver — 휘도 0.657로 천양보다 조금 어둡지만 Crenop 결정으로 번짐) */
+    --chip-edge: rgba(79,92,118,0.36);   /* 체비 이름 칩(흰색)의 테두리 — 흰 카드 위에서 칩이 보이게 */
+    /* 멤버가 아닌 고유 색 가운데 흰 카드에 묻히는 다섯 — 같은 색상의 진한 값(2026-12-19 — 종전 원래 색 + 번짐 세 겹을 대신한다) */
+    --tag-white: #636363;            /* 흰색 종류 그림 — 축구·옵치 몸통·VRC·모캡·풀트·GTA·로블록스 */
+    --tag-mc-head: #007368;          /* 마크 다이아(곡괭이 날 — 나무 자루는 원래 색) */
+    --tag-wow: #6A6700;              /* 와우 노랑 */
+    --tag-starcraft: #52647E;        /* 스타크래프트 하늘 */
+    --medal-silver: #5B646F;         /* 은 — 명전 2위 값·통계 은 트로피(금·동은 원래 색 그대로: 2026-09-25 Crenop '명전의 경우 금/동은 효과 빼줘') */
   }
   @media (prefers-contrast: more) { :root[data-theme="light"] { --muted: #475569; } }   /* 고대비: 4차 글자를 3차와 같은 진하기로(흰 카드 7.6) */
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1527,8 +1523,7 @@
   /* 종류 칸 그림은 svg 창에서 자르지 않는다(2026-12-18n — Crenop '천타버스 SVG 하단은 원형이 아니라 직선으로 보이네'): 그림 상자의 크기 · 자리가 소수 px(kindIconBox — 배율 1에서 천타 26.9 × 20.8, 위 4.6)라
      그림은 화면 점에 맞춘 자리에 그려져 상자 가장자리를 1px 안팎 넘고, svg의 기본 overflow: hidden은 넘은 줄을 잘랐다(배율 1에서 천타 · 스팀 · 왁타 · 유튜브 · 롤 · 생방송 · 케미 종류.
      잘리는 그림이 배율마다 달라 상자 값을 정수로 맞추는 길은 쓰지 않았다. viewBox는 잉크 테두리라 창 밖에 다른 그림은 없다).
-     상자는 칸 안쪽 위아래로 1px 이상 떨어져 있어(높이 ≤ 칸 − 2) 칸의 overflow: hidden은 그림을 자르지 않는다 — light의 흰 그림 번짐 필터(#n3-tag-white)만 상자 밖으로 번져
-     필터가 걸린 그림 가운데 위아래 여백이 가장 좁은 모캡(2.2px)에서 테두리 줄의 몇 점(값 차이 3 — 배율 1은 1점, 1.5는 4점)이 잘린다(보이지 않는 차이라 둔다) */
+     상자는 칸 안쪽 위아래로 1px 이상 떨어져 있어(높이 ≤ 칸 − 2) 칸의 overflow: hidden은 그림을 자르지 않는다 */
   :is(.filter-type .filter-icon svg, .stats-kind-btn > svg) { overflow: visible; }
   /* 종류 칸 그림 = 그 종류의 활동 색(최근 활동 줄과 같은 색) */
   .filter-type[data-type="soop"] .filter-icon { color: var(--ev-start); }
@@ -1677,6 +1672,7 @@
   }
   .chat-bundle-row:hover .cbr-msg { color: var(--accent); }
   .cbr-name { font-weight: 700; flex-shrink: 0; }
+  .cbr-same:not(.cbr-lead) { opacity: 0; }   /* 같은 사람이 이어 말한 줄의 이름 — 화면에서만 감춘다: 자리는 남아 본문 시작점이 맞고, 화면 읽기는 줄마다 누구 말인지 읽는다(visibility: hidden은 읽기에서도 빠진다). 화면에서 처음 보이는 줄(.cbr-lead)은 다시 보인다(syncChatLead) */
   .cbr-msg { color: var(--text3); min-width: 0; overflow-wrap: anywhere; }
   /* 아이콘+텍스트 뱃지: align-items가 center면 baseline 참여 아이템이 없어 박스 하단이 기준선으로 합성 →
      행(baseline 정렬)에서 텍스트가 디센더만큼 위로 뜸. baseline+아이콘만 center로 채팅 행과 기준선 일치 */
@@ -2153,7 +2149,7 @@
     flex-shrink: 0;
     min-width: 36px;
   }
-  /* 컨텐츠·현수막·케미 모달(manualLinkSections 공용) 게시글·링크 줄의 멤버 이름(2026-09-27 D11 Q2 '나') — 멤버 색 = 인물, 이름 = 읽는 글 13px. 자리는 시각 칸(.day-item-time)과 같은 폭 */
+  /* 컨텐츠·현수막·케미 모달(manualLinkSections 공용) 게시글·링크 줄의 멤버 이름(2026-09-27 D11 Q2 '나') — 멤버 색 = 인물, 이름 = 읽는 글 13px. 자리는 시각 칸(.day-item-time)과 같은 폭(두 글자 이름도 — 색·칩은 안쪽 글자에) */
   .day-item-who { font-size: 13px; font-weight: 700; flex-shrink: 0; min-width: 36px; white-space: nowrap; }
   .day-item-title {
     flex: 1;
@@ -4008,29 +4004,34 @@
   .graph-modal-panel .sg-chart:active { cursor: grabbing; }
   .graph-modal-panel .sg-nav { flex-shrink: 0; }
   .graph-modal-panel .sg-nav:disabled { color: var(--border); cursor: not-allowed; }
-  /* ── 라이트 모드 전용 규칙(2026-09-24h · 2026-09-25c · 2026-09-26 D6) — 토큰만으로 안 되는 것. 어두운 화면에는 하나도 걸리지 않는다(전부 :root[data-theme="light"] 아래) ──
-     멤버 번짐(LIGHT_GLOW): 흰 카드 대비 2 미만 아홉 명(천양·마다옴·나나문·임하밍·카푸·김웰로·체비·플리·달타) — N3, 같은 색상의 아주 진한 색(Crenop 6차 '중'. 천양은 2026-09-25 어두운 잉크 N2였다가 같은 날 N3로).
-     멤버 색을 칠하는 인라인 style 끝에 memberGlow(색)이 --mg(번짐 색)·--mgf(그림용 SVG 필터 주소)를 붙인다 — 다른 멤버·멤버 아닌 이름엔 아무것도 안 붙는다.
-     글자 = text-shadow 세 겹(1·2·3px — 안쪽 글자에 상속). 사진 테두리·점·최애 강조 = 같은 세 겹 box-shadow. 그림 = SVG 필터(ensureGlowDefs — 흐림 0.5·1·1.5 = 1·2·3px 번짐과 같은 가우스).
-     번짐 폭은 2026-09-25 Crenop D4 N '나'로 3·6 → 2·4px(넓으면 글자가 흐려 보여 가독성이 떨어진다), 2026-09-26 Crenop D7 G '나'로 1·2·3px 세 겹(N다 — 색도 더 진하게, 라이트 표
-     번짐 색 주석). 모든 번짐(멤버·N3·은·시트 색·로고·그래프)이 같은 폭·같은 색 식이다.
-     선 그래프는 그리는 함수가 제 SVG 안에 같은 필터를 둔다(drawGraphChart). 보조바 버튼(최애·기념일)은 제 색으로 꽉 채워 번짐이 없다(아래 '보조바 버튼'). */
-  :root[data-theme="light"] [style*="--mg:"] { text-shadow: 0 0 1px var(--mg), 0 0 2px var(--mg), 0 0 3px var(--mg); }
-  :root[data-theme="light"] .profile-member-avatar[style*="--mg:"], :root[data-theme="light"] .sg-dot[style*="--mg:"] { box-shadow: 0 0 1px var(--mg), 0 0 2px var(--mg), 0 0 3px var(--mg); }
-  :root[data-theme="light"] .chem-chat-ico[style*="--mgf:"] { filter: var(--mgf); }   /* 말풍선 그림 — text-shadow는 SVG 도형에 안 먹는다(2026-09-25 검토) */
+  /* ── 라이트 모드 전용 규칙(2026-09-24h · 2026-09-25c · 2026-09-26 D6 · 2026-12-19) — 토큰만으로 안 되는 것. 어두운 화면에는 하나도 걸리지 않는다(전부 :root[data-theme="light"] 아래) ──
+     멤버 이름 = 원색 칩(2026-12-19 Crenop — 종전 '원색 글자 + 같은 색상의 진한 번짐 세 겹'을 대신한다): 멤버 색으로 채우고 글자는 먹색, 문모모·캬앙·모카·빙밍은 흰색, 테두리는 체비만(MEMBERS의 chipWhite · chipEdge).
+     이름을 멤버 색으로 칠하는 인라인 style 끝에 memberGlow(색)이 --nc(칩 색)·--nt(흰 글자)·--ne(테두리)를 붙인다 — 멤버가 아닌 이름엔 아무것도 안 붙는다. !important는 그 인라인 color를 이기려고.
+     폭은 둘이다. 좁게(좌우 2px, 기본) = 다른 글과 한 줄에 섞이는 이름: 바깥 여백 −2px라 글자 자리는 어두운 화면과 같다. 넓게(좌우 5px) = 이름이 한 줄·한 칸을 혼자 차지하는 이름표 자리(아래 목록).
+     새 이름 자리를 만들면 memberGlow만 붙이면 좁은 칩이 되고, 이름표 자리면 목록에 더한다. −2px가 잘리는 말줄임 상자 안이면 상자를 왼쪽으로 2px 넓힌다(아래 .lrq-l1 · .hc-state처럼).
+     가는 것(사진 테두리·점·말풍선·그래프 선)은 칩이 될 수 없어 멤버마다 진한 색(MEMBERS의 line — memberLine이 --nl로). 보조바 버튼(최애·기념일)은 제 색으로 꽉 채운다(아래 '보조바 버튼').
+     번짐이 남은 곳은 최애·기념일 도착 강조(.fav-flash)와 생일 로고(#bdglow)뿐이다(옅은 멤버 LIGHT_GLOW 아홉 명). */
+  :root[data-theme="light"] [style*="--nc:"] { background: var(--nc); color: var(--nt, var(--btn-ink-dark)) !important; width: fit-content; max-width: calc(100% + 4px); padding-left: 2px; padding-right: 2px; margin-left: -2px; margin-right: -2px; }
+  :root[data-theme="light"] [style*="--ne:"] { box-shadow: inset 0 0 0 1px var(--ne); }
+  :root[data-theme="light"] :where(.card-name:not(.clip-item .card-name), .cal-day-head strong, .clip-bc-name, .music-member-id > span, .links-m-name, .links-th-name, .chem-member-name, .hall-v-name, .profile-member-nm, .sg-dot + span)[style*="--nc:"] { max-width: 100%; padding-left: 5px; padding-right: 5px; margin-left: 0; margin-right: 0; }
+  :root[data-theme="light"] :where(.links-th-name, .chem-member-name, .hall-v-name)[style*="--nc:"] { margin-left: auto; margin-right: auto; }   /* 사진 아래 가운데 맞춤 */
+  /* 괄호·가운뎃점과 붙은 이름('(X 방송)' · 채팅 묶음 머리의 'X·Y' · 대결 결과)은 2px를 실제로 잡는다 — −2px면 칠이 괄호·점을 덮는다. 묶음 머리는 대신 이름들을 담은 칸이 −2px라 꺾인 줄까지 글자 자리가 맞는다 */
+  :root[data-theme="light"] :is(.event-target, .battle-result, .cb-name) > [style*="--nc:"] { margin-left: 0; margin-right: 0; }
+  :root[data-theme="light"] .event-member:has(> .cb-name) { margin-left: -2px; margin-right: -2px; }
+  @container timeline (min-width: 440.01px) { :root[data-theme="light"] .event-member:is([style*="--nc:"], :has(> .cb-name)) { margin-right: 4px; } }   /* 이름 뒤 6px에서 칩 2px를 뺀 값 — 좁은 배치(440 이하)는 격자 칸이라 띄우지 않는다 */
+  :root[data-theme="light"] .cbr-name[style*="--nc:"] { line-height: 16px; }   /* 채팅 줄(줄 높이 1.45)의 칩도 묶음 머리 칩과 같은 높이로 — 기준선은 그대로 */
+  /* 좁은 클립 창의 방송 머리는 이름 칸이 첫 줄 높이 30px을 잡는다(위 clipcol 620) — 칩은 글자 높이만 칠하고 나머지는 바깥 여백으로(7.5 + 15 + 7.5) */
+  @container clipcol (max-width: 620px) { :root[data-theme="light"] .clip-bc:not(.fold) .clip-bc-name[style*="--nc:"] { min-height: 0; margin-top: 7.5px; margin-bottom: 7.5px; } }
+  /* 말줄임 상자의 맨 앞에 이름이 오는 줄 — 칩의 왼쪽 2px가 잘리지 않게 상자를 그만큼 넓힌다(글자 자리는 그대로). .lrq-l2는 아래 hover 규칙 곁 */
+  :root[data-theme="light"] :is(.lrq-l1, .lrq-l2, .hc-slot, .header-center-line.hc-state) { margin-left: -2px; padding-left: 2px; }
+  :root[data-theme="light"] :is(.hc-slot, .header-center-line.hc-state) { max-width: calc(100% + 2px); }   /* 넓힌 2px만큼 — 100%면 글 끝이 2px 잘린다 */
+  /* 최근 활동 세부 줄('X 댓글 · …')은 시간 칸 꼬리를 비키는 흐름이라 상자 대신 잘림 여유를 준다(말줄임은 그대로). min-width: 0 — clip은 스크롤 상자가 아니라서 칸의 최소 폭이 글자 폭으로 돌아가 줄어들지 않는다.
+     지원하지 않는 브라우저는 칩 왼쪽 2px만 잘린다 */
+  @supports (overflow-clip-margin: 4px) { :root[data-theme="light"] .event-detail:not(.ev-wrap) { overflow: clip; overflow-clip-margin: 4px; min-width: 0; } }
+  :root[data-theme="light"] .profile-member-avatar[style*="--nl:"] { border-color: var(--nl) !important; }
+  :root[data-theme="light"] .sg-dot[style*="--nl:"] { background: var(--nl) !important; }
+  :root[data-theme="light"] .chem-chat-ico[style*="--nl:"] { color: var(--nl) !important; }
   :root[data-theme="light"] .fav-flash[style*="--fav-glow"] { box-shadow: 0 0 1px var(--fav-glow), 0 0 2px var(--fav-glow), 0 0 3px var(--fav-glow); }
-  /* ── N3(2026-09-25 — Crenop '대비를 위해 적용하기로 한 효과가 N3면 나머지도 전부 N3'. 25c~e의 N2 = 어두운 잉크 #070a14를 대신한다) — 사이트 고유 색(원래 값 그대로)으로 칠한 전경의 구분감:
-     그 색과 같은 색상의 아주 진한 색(라이트 표 끝의 --이름-glow — 멤버 번짐과 같은 식) 세 겹 번짐(1·2·3px, 멤버 번짐과 같은 모양).
-     대상 = 글자·그림·선·점·얇은 테두리(2px 이하)이면서, 색이 천양(#43EAF6 — 흰 카드 대비 1.46)만큼 옅거나 더 옅은 것(WCAG 상대 휘도 ≥ 천양 0.667 — 2026-09-25 Crenop
-     '천양 기준으로 … 남발하지 않았으면'. 25c~d의 '밝은 바탕 대비 3 미만'은 숲 초록·활동 종류·요일·모드 배지까지 번져 철회). 지금 대상 색(번짐 색):
-     흰색 종류 그림(--tag-white-glow) · 와우 노랑 · 스타크래프트 하늘 · 마크 다이아 · 시트 색 중 그만큼 옅은 것(JS n3Glow가 같은 식으로 — 시트 기본 흰색은 #484848). 칭호 명패는 번짐 대신 제 색 꽉 채움(titleBadgeHtml). 정전 위원회 해·달은 2026-10-28 F90부터 --ev-yellow(휘도 0.579)라 대상 밖 — 같은 노랑인 금 트로피도 번짐 없이(2026-11-27 Crenop 목업 M1 '가').
-     민트는 2026-09-26부터 대상이 아니다(아래 '민트' — 번짐 대신 채움과 한 톤 낮춘 민트). 보조바 버튼도 아니다(제 색 꽉 채움 — 아래 '보조바 버튼').
-     예외: 명전·통계 은(#cbd5e1, 휘도 0.657)은 Crenop 결정으로 번짐(--medal-silver-glow, 아래).
-     옅은 바탕 칠(겹 색)·굵은 막대(안 읽음 4px)는 효과 없음. 멤버 색은 위 멤버 번짐이 맡고(여기 없음), 명전 금·동은 효과 없음(아래).
-     글자 = text-shadow(안쪽 글자에 상속 — 회색 자식은 따로 끈다), 그림 = SVG 필터 #n3-이름(ensureGlowDefs — 번짐 색마다 하나), 테두리·점 = 바깥 box-shadow(제 그림자가 있는 상태는 합쳐 적는다).
-     색이 둘인 그림(곡괭이 = 다이아 + 나무 자루 · 옵치 = 흰 몸통 + 주황 고리)은 옅은 쪽 색의 번짐 하나로 그림 전체를 두른다.
-     JS가 인라인으로 칠하는 고유 색(통계·명전 그림)은 토큰 이름으로 고르고, 시트가 주는 색은 n3Glow가 붙인 --n3(번짐 색)·--n3f(필터 주소)로.
-     새 고유 색 전경을 만들면: 그 색의 상대 휘도가 천양 이상이면 번짐 색 토큰(같은 식)과 그 색의 목록에 넣고, 아니면 넣지 않는다(verify_lightmode_20260924h 9절이 토큰 표와 두 방향으로 대조). */
   /* 민트(2026-09-26 Crenop D6 S '나' — 25g~26의 '원래 민트 + N3 번짐'은 번짐을 깔아도 가독성이 떨어졌다): 번짐 없음, 두 가지로만 칠한다.
      ① 선택 표시(고른 탭·기간·종류·정렬·순위 버튼 · 켠 종류 칸 · 켠 스위치 · 고른 사진 칸) = 원래 민트 50% 바탕(--sel-mint) + 보통 글자(--text), 테두리는 끈 상태 그대로
         (없던 칸은 없음 — 위 탭 밑줄도 없다 · 회색이던 종류 칸·정렬·순위 버튼·스위치는 회색 --border). 2026-09-27 Crenop D9 'Q1다 Q3다' — 종전(D6 S 나) 원래 민트 꽉 채움 + 짙은 글자는
@@ -4056,24 +4057,10 @@
   :root[data-theme="light"] .spinner { border-top-color: var(--accent-solid); }
   :root[data-theme="light"] .chem-track-title::before { background: var(--accent-solid); }
   :root[data-theme="light"] .nav-item.has-new::after { background: var(--ev-unread); box-shadow: 0 1px 3px var(--dot-shadow); }
-  /* 필터(그림)는 같은 그림에 두 번 걸리지 않게 고른다 — 걸린 요소 안의 요소에 또 걸면 번짐이 두 겹(더 크고 진하다). 달력 칩(chipHtml)은 합성 그림 .cd-full 안에 아이콘 svg가
-     한 번 더 들어 있어 'svg' 후손으로 고르면 아이콘만 두 겹이었다 → 칩은 번짐 없음(칩 색은 모두 천양보다 어둡다). 통계 은 트로피는 인라인 색 규칙([style*="color:var(--medal-silver)"] svg) 하나가 맡는다(2026-09-25 검토) */
-  /* 종류 그림(.cal-tag) — 흰색 · 마크 다이아 · 와우 노랑 · 스타크래프트 하늘(민트인 천타버스 그림은 번짐 없이 한 톤 낮춘 민트 — 위 '민트') */
-  :root[data-theme="light"] .cal-tag[data-tag="soccer"] svg, :root[data-theme="light"] .cal-tag[data-tag="overwatch"] svg, :root[data-theme="light"] .cal-tag[data-tag="vrchat"] svg, :root[data-theme="light"] .cal-tag[data-tag="mocap"] svg, :root[data-theme="light"] .cal-tag[data-tag="fulltrack"] svg, :root[data-theme="light"] .cal-tag[data-tag="gta"] svg, :root[data-theme="light"] .cal-tag[data-tag="roblox"] svg { filter: url(#n3-tag-white); }
-  :root[data-theme="light"] .cal-tag[data-tag="minecraft"] svg { filter: url(#n3-tag-mc-head); }
-  :root[data-theme="light"] .cal-tag[data-tag="wow"] svg { filter: url(#n3-tag-wow); }
-  :root[data-theme="light"] .cal-tag[data-tag="starcraft"] svg { filter: url(#n3-tag-starcraft); }
-  /* 시트 색(시트 모달 머리): n3Glow가 번짐 색(--n3)과 그 색의 필터 주소(--n3f)를 인라인으로 준다 — 천양만큼 옅을 때만.
-     보조바 시트 버튼(E열)은 2026-09-26부터 제 색 꽉 채움이라 번짐이 없다(아래 '보조바 버튼') */
-  :root[data-theme="light"] .lr-panel[style*="--n3:"] .lr-head { text-shadow: 0 0 1px var(--n3), 0 0 2px var(--n3), 0 0 3px var(--n3); }
-  :root[data-theme="light"] .lr-panel[style*="--n3:"] .lr-head .lr-close { text-shadow: none; }
-  :root[data-theme="light"] .lr-panel[style*="--n3f:"] .lr-head svg { filter: var(--n3f); }
-  /* 명전·통계 순위(2026-09-25 Crenop '명전의 경우 금/동은 효과 빼줘'): 금(1위 값·1위 사진 테두리·금 트로피)·동(3위 값·동 트로피)은 원래 색 그대로 효과 없음, 은(2위 값·은 트로피)은 원래 색 + 은 번짐
-     (은 트로피는 인라인 색 규칙 [style*="color:var(--medal-silver)"] svg 한 겹 — 담는 span에 또 걸면 두 겹). 은 번짐도 다른 번짐과 같은 세 겹 1·2·3px, 트로피 필터는 #n3-medal-silver */
-  :root[data-theme="light"] .hall-row.m2 .hall-r-val, :root[data-theme="light"] [style*="color:var(--medal-silver)"], :root[data-theme="light"] [style*="color: var(--medal-silver)"] { text-shadow: 0 0 1px var(--medal-silver-glow), 0 0 2px var(--medal-silver-glow), 0 0 3px var(--medal-silver-glow); }
-  :root[data-theme="light"] [style*="color:var(--medal-silver)"] svg, :root[data-theme="light"] [style*="color: var(--medal-silver)"] svg { filter: url(#n3-medal-silver); }
-  /* 그래프: 쌓은 막대 안 숫자는 칸 밝기에 맞춘 글자색(JS)이라 바탕색 윤곽이 필요 없다. 선 그래프 값 글자도 번짐 멤버(LIGHT_GLOW 아홉 명)는 윤곽 대신 번짐(.pg) */
-  :root[data-theme="light"] .g-blabel, :root[data-theme="light"] .g-vlabel.pg { stroke: none; }
+  /* 그래프: 쌓은 막대 안 숫자는 칸 밝기에 맞춘 글자색(JS)이라 바탕색 윤곽이 필요 없다. 선 그래프는 선·표식만 멤버 색(가는 것 — drawGraphChart)이고 값 글자는 본문 색(윤곽은 어두운 화면과 같은 규칙 — 유리 창 바탕이 --bg에 가까워 흰 윤곽은 흰 테로 보인다), 창 머리 글자도 본문 색(멤버 색은 이름 칩과 점이 말한다) */
+  :root[data-theme="light"] .g-blabel { stroke: none; }
+  :root[data-theme="light"] .g-vlabel { fill: var(--text); }
+  :root[data-theme="light"] .graph-modal-panel .lr-head { color: var(--text); }
   /* 시간대 격자 칸(heatCell): 라이트 모드는 민트 색상의 밝기 단계(--hl, HEAT_LIGHT) — 투명도 단계는 흰 바탕에서 뭉개졌다(가장 옅은 칸이 빈 칸보다 밝음, 2026-09-25 검토) */
   :root[data-theme="light"] .toh-grid > div { background: var(--hl); }
   /* 방송 모드 배지(19+·구독+·비번·저작권·기타 — 생방송·다시보기 썸네일 .badge-mode, 최근 활동 방송 시작·종료 줄 .event-mode-tag, 방송 행 .day-session-mode):
@@ -4089,9 +4076,9 @@
   :root[data-theme="light"] #profileGoLinks { border-color: var(--quick-link-light); color: var(--quick-link-light); background: var(--quick-link-light-bg); }
   :root[data-theme="light"] #profileGoLinks:hover { background: var(--quick-link-light-bg-hover); }
   /* 보조바 버튼(2026-09-26 Crenop D6 B '나' — 시트 버튼·일정·기념일·최애·화면 모드, 같은 골격(.page-title-link)을 쓰는 음악 플레이리스트·최애 고르기 발 버튼도):
-     제 색(--btn-rgb)으로 꽉 채우고 테두리도 같은 색, 글자·그림은 그 색 위 흰 글자 대비가 3.5 이상이면 흰 --btn-ink-light, 아니면 짙은 --btn-ink-dark(btnInk가 인라인 --btn-ink로 주고, 없으면 짙은 쪽), 번짐 없음.
+     제 색(--btn-rgb)으로 꽉 채우고 테두리도 같은 색, 글자·그림은 그 색 위 흰 글자 대비가 3.5 이상이면 흰 --btn-ink-light, 아니면 짙은 --btn-ink-dark(btnInk가 인라인 --btn-ink로 주고, 없으면 짙은 쪽).
      옅은 겹 바탕(12%) + 제 색 글자는 흰 띠 위에서 일정(원래 민트) 1.19·최애(옅은 멤버) 1.32~1.63이었다 → 채우면 일정 16.0, 빨강 시트 버튼 4.0~4.9.
-     글자·그림 색에 !important: 시트·멤버 색은 인라인 style(버튼 color · 글자 span의 toneForText)이라 규칙이 이기려면 필요하다. 그림 필터도 !important — 일정 버튼 안 종류 그림(.cal-tag)의 N3 규칙이 더 구체적이다.
+     글자·그림 색에 !important: 시트·멤버 색은 인라인 style(버튼 color · 글자 span의 toneForText)이라 규칙이 이기려면 필요하다.
      색이 둘인 종류 그림(마크 곡괭이·옵치)은 조각 색까지 글자색으로. hover는 테두리를 글자색으로(바탕은 이미 꽉 차 진하게 할 수 없다 — 신호 규칙 ①처럼 테두리만 바뀐다).
      가장자리(2026-09-26 Crenop D7 W '나'): 천양만큼 옅거나 더 옅은 채움(흰색·일정 민트·옅은 멤버 등)은 흰 띠 위에서 경계가 사라져 테두리만 회색(--border — 흰 카드 테두리와 같은 색,
      btnInk가 인라인 --btn-edge로 준다. 일정 버튼은 토큰 색이라 아래 한 줄). 빨강 채움의 흰 글자·그림(유튜브 그림이 평소 로고 모양 — D7 Y '나')도 btnInk 한 곳이 정한다 */
@@ -4104,7 +4091,6 @@
   :root[data-theme="light"] .nav-notify-bell { border-color: var(--border); }
   :root[data-theme="light"] .nav-notify-bell.on { background: rgb(var(--btn-rgb)); border-color: rgb(var(--btn-rgb)); color: var(--btn-ink-dark); }
   :root[data-theme="light"] .nav-notify-bell.on:hover { border-color: var(--btn-ink-dark); }
-  :root[data-theme="light"] :is(.page-title-link, .celebration-box) svg { filter: none !important; }
   :root[data-theme="light"] :is(.page-title-link, .celebration-box) svg :is(.mc-handle, .mc-head, .ow-top, .ow-body) { fill: currentColor; }
   /* hover(2026-09-26 Crenop D7 H '나' — '범위는 클릭 범위 전체 말고 쓸데없는 빈 공간은 빼고'): 신호 규칙 ②(테두리 없는 글자·그림은 hover = 민트 글자)는 라이트 모드에서
      글자를 한 톤 낮춘 민트(#00C2B1)로 바꿔 쉴 때보다 옅게 만들었다(흰 바탕 2.25, 회색 버튼 1.88 — 쉴 때 4.86~17.85). 라이트 모드만: 글자·그림은 쉴 때 색 그대로 두고 옅은 민트 바탕(--hover-mint)을 깐다.
@@ -4114,7 +4100,7 @@
      케미 줄(.chem-nrow)은 줄 어디에 올려도 이름에만 깐다. .hl(다른 탭에서 이름을 눌러 왔을 때 잠깐 켜지는 표시)은 hover와 한 규칙이라 같이.
      쉴 때 색을 적는 이유: 어두운 화면의 hover 규칙(색만 민트)이 그대로 있어 라이트 모드에서 그 색을 되돌려야 한다. 관련 링크 그림은 브랜드 색이 인라인이라 되돌릴 값이 없어 어두운 화면 규칙을 어두운 화면으로 한정했다 */
   :root[data-theme="light"] a.lrg-head-txt:hover { color: inherit; background: var(--hover-mint); }
-  :root[data-theme="light"] .lrq-l2 { width: fit-content; max-width: 100%; }
+  :root[data-theme="light"] .lrq-l2 { width: fit-content; max-width: calc(100% + 2px); }   /* + 2 = 왼쪽으로 넓힌 칩 자리 */
   :root[data-theme="light"] .lrq-link:hover .lrq-l2 { color: var(--text3); background: var(--hover-mint); }
   :root[data-theme="light"] .event a.event-link:hover .event-detail, :root[data-theme="light"] .chat-bundle-row:hover .cbr-msg { color: var(--text3); }
   :root[data-theme="light"] a.sch-item-title:hover { color: var(--text); }
@@ -4134,15 +4120,6 @@
   :root[data-theme="light"] :is(.chem-nrow.has-link:hover, .chem-nrow.hl) :is(.chem-nicon, .chem-name-link), :root[data-theme="light"] :is(.chem-name-part.has-link:hover, .chem-name-part.hl) .chem-name-link { color: var(--muted); }
   :root[data-theme="light"] :is(.chem-nrow.has-link:hover, .chem-nrow.hl) .chem-ndesc { color: var(--text); }
   :root[data-theme="light"] .cb-rail:hover, :root[data-theme="light"] .cb-rail:hover .cb-ra { color: var(--text3); background-image: linear-gradient(var(--hover-mint), var(--hover-mint)); }   /* 채팅 묶음 접기 띠 — 화살표 칸도 같은 겹칠이라 띠와 한 색 */
-  /* 번짐 잘림(2026-09-26 D6 P — 버그 고침): 말줄임(…) 글자 상자는 overflow: hidden이라 제 글자·그림의 번짐(4px)까지 상자 모양으로 잘랐다 — 케미·생방송 이름의 멤버 번짐,
-     카드 제목 앞 종류 그림의 N3, 최근 활동 세부 줄 앞 멤버 이름. overflow: clip + 잘림 여유 4px면 말줄임은 그대로이고 번짐만 상자 밖으로 보인다.
-     min-width: 0 — clip은 스크롤 상자가 아니라서 flex·grid 칸의 최소 폭이 글자 폭으로 돌아가 줄어들지 않게 된다. 지원하지 않는 브라우저는 종전 모습(잘림) 그대로.
-     같은 날 민트 번짐이 없어져(S 나) PC 오른쪽 기둥 가장자리·영상 줄·일정 버튼 글자의 잘림은 번짐 자체가 사라졌고, 보조바 시트 버튼 글자는 꽉 채움(B 나)이라 번짐이 없다 —
-     라이트 360·900·1280 × 12탭 탐지에서 남은 잘림은 이 상자들뿐이었다. 번짐을 두르는 글자·그림이 든 새 말줄임 상자를 만들면 여기에 더한다 */
-  @supports (overflow-clip-margin: 4px) {
-    :root[data-theme="light"] :is(.chem-member-name, .card-name, .event-detail:not(.ev-wrap), .content-card-title) { overflow: clip; overflow-clip-margin: 4px; min-width: 0; }
-  }
-  .g-vlabel.g-vhalo { stroke: var(--surface); fill: var(--surface); }   /* 번짐 멤버 값 글자 밑에 깔아 선을 가리는 사본(drawGraphChart — 번짐 묶음 밖이라 윤곽은 안 번진다). 라이트 모드에서만 그린다 */
   /* 차트가 뷰포트 높이를 넘지 않게(세로 스크롤 방지). meet라 비율 유지하며 축소 */
   .graph-modal-panel .graph-svg { max-height: calc(90vh - 100px); }
   /* 동작 줄이기(위 'prefers-reduced-motion' 묶음과 같은 대비)에서 서랍·조작부가 미끄러지고 태블릿 기둥을 접을 때 본문이 옆으로 밀리던 것도 끈다(2026-11-04 점검 N18 —
@@ -4537,7 +4514,7 @@
 </main>
 
 <script>
-const BUILD = '2026-12-18n';
+const BUILD = '2026-12-19a';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -4594,11 +4571,9 @@ const LS_THEME = 'chuntaverse_theme';
 const THEME_META = { dark: '#070a14', light: '#FFFFFF' };   // 주소창 색 — 어두운 값은 종전 그대로, 밝은 값은 상단 띠(--surface). 머리 스크립트와 같게
 function isLightTheme() { return document.documentElement.getAttribute('data-theme') === 'light'; }
 function savedTheme() { const t = lsGet(LS_THEME, ''); return t === 'light' || t === 'dark' ? t : ''; }
-// 라이트 모드에서 번짐을 두르는 멤버: 멤버 id → 번짐 색. 옅은 여섯 명(Crenop 6차 — 흰 카드 대비 1.5 미만)과 천양(흰 카드 1.46 — 2026-09-25 Crenop '천양도 라이트모드에서 있는게 낫다')은
-// 번짐 색 = 멤버 색상 그대로 OKLCH 밝기 0.35, 채도 max(C, 0.05)(채도가 사실상 0인 체비 흰색은 0)·색역 안 — n3Shade·라이트 표의 --이름-glow와 같은 식(N다 — 2026-09-26 Crenop D7 G '나',
-// 종전 N3 밝기 0.40·채도 max(C, 0.09). 나나문처럼 색이 거의 없는 옅은 색은 N3 번짐도 회색이 되어 글자 윤곽이 녹았다).
-// 천양은 2026-09-25 어두운 잉크(N2)였다가 '나머지도 전부 N3'(Crenop)로 바꿨다. 플리(1.53)·달타(1.64)는 2026-09-28 더했다(D16 Crenop '넣는걸로' — 읽히긴 해도 천양 1.46과
-// 거의 같은 옅음이고, 다음 빙밍 2.35와 간격이 커 '흰 카드 대비 2 미만 = 번짐' 한 줄이 된다). 빙밍(2.35)·캬앙·모카·문모모는 효과 없음.
+// 흰 카드 대비 2 미만인 옅은 멤버 아홉 명(다음 빙밍 2.35와 간격이 크다): 멤버 id → 번짐 색 = 멤버 색상 그대로 OKLCH 밝기 0.35, 채도 max(C, 0.05)(채도가 사실상 0인 체비 흰색은 0)·색역 안
+// (2026-09-26 Crenop D7 G '나'). 라이트 모드에서 번짐이 남은 곳은 둘 — 생일 로고(#bdglow)와 최애·기념일 도착 강조(--fav-glow). 멤버 이름의 번짐은 2026-12-19에 원색 칩이 대신했다(memberGlow).
+// 창 머리(headTone)는 이 표로 옅은 색인지만 본다.
 const LIGHT_GLOW = { '243000': '#004348', madaomm: '#4C3700', nanamoon777: '#363754', imha22: '#4A2E51', kappuchan: '#552F1B', wellro314: '#294400', chebi2: '#3A3A3A', plincess: '#123D5F', dalta20: '#4C3600' };
 // 시간대 분포·주중/주말 막대(통계 그래프 모달)의 라이트 모드 칸 색 — 투명도 단계는 흰 바탕에서 옅은 멤버의 네 칸이 한 색으로 뭉개져(1.06~1.11),
 // 같은 색상의 밝기 네 단계로 바꾼다(OKLCH 밝기 .86/.72/.58/.44 · 채도 max(C, .09) — 옅음 → 진함, 이웃 칸 대비 최소 1.609 — 천양 첫 두 칸). 칸 번호는 TIME_GRAPHS의 lv.
@@ -4628,44 +4603,33 @@ function heatCell(v) {   // v = 0~1(3시간 칸의 분 ÷ 180)
   const x = v * 10, i = Math.min(9, Math.floor(x));
   return `<div style="--ha:${(0.14 + 0.68 * v).toFixed(3)};--hl:${tintOver(HEAT_LIGHT[i + 1], x - i, HEAT_LIGHT[i])}"></div>`;
 }
-let paleByColor = null;   // 멤버 색(대문자 hex) → { glow, en } — MEMBERS가 선언된 뒤 첫 호출에서 만든다
-function paleOf(color) {
-  if (!paleByColor) { paleByColor = {}; MEMBERS.forEach(m => { if (LIGHT_GLOW[m.id]) paleByColor[m.color.toUpperCase()] = { glow: LIGHT_GLOW[m.id], en: m.en }; }); }
-  return paleByColor[String(color || '').toUpperCase()] || null;
+let memberByColor = null;   // 멤버 색(대문자 hex) → 멤버 — MEMBERS가 선언된 뒤 첫 호출에서 만든다
+function memberOfColor(color) {
+  if (!memberByColor) memberByColor = Object.fromEntries(MEMBERS.map(m => [m.color.toUpperCase(), m]));
+  return memberByColor[String(color || '').toUpperCase()] || null;
 }
-// 멤버 색을 칠하는 인라인 style 끝에 붙인다: 번짐 멤버(LIGHT_GLOW)의 색이면 ';--mg:번짐색;--mgf:url(#mglow-영문)', 아니면 ''.
+function paleOf(color) { const m = memberOfColor(color); return m && LIGHT_GLOW[m.id] ? { glow: LIGHT_GLOW[m.id] } : null; }
+// 멤버 이름을 멤버 색으로 칠하는 인라인 style 끝에 붙인다: ';--nc:칩 색' + 흰 글씨 멤버면 ';--nt:글자색' + 체비면 ';--ne:테두리 색'(MEMBERS의 chipWhite · chipEdge). 멤버 색이 아니면 ''.
 // 규칙은 CSS '라이트 모드 전용 규칙'에만 있어 어두운 화면에선 아무 일도 안 한다 — 그래서 테마를 바꿔도 다시 그릴 필요가 없다.
-function memberGlow(color) { const p = paleOf(color); return p ? `;--mg:${p.glow};--mgf:url(#mglow-${p.en})` : ''; }
-// WCAG 2.x 상대 휘도(N3 판정 — n3Glow)·대비(막대 안 숫자)
+// (이름의 Glow는 2026-12-19까지 번짐 색을 붙이던 때의 것 — 부르는 곳이 많아 이름은 두었다)
+function memberGlow(color) { const m = memberOfColor(color); return m ? `;--nc:${m.color}${m.chipWhite ? ';--nt:var(--btn-ink-light)' : ''}${m.chipEdge ? ';--ne:var(--chip-edge)' : ''}` : ''; }
+// 글자가 아닌 가는 것(사진 테두리 · 점 · 말풍선)에는 칩 대신 이것을: ';--nl:가는 것 색'(MEMBERS의 line). 선 그래프는 그리는 함수가 line을 바로 쓴다(drawGraphChart)
+function memberLine(color) { const m = memberOfColor(color); return m ? `;--nl:${m.line}` : ''; }
+// WCAG 2.x 상대 휘도(옅은 색 판정 — headTone · btnInk)·대비(막대 안 숫자)
 function relLum(hex) { const h = hex.replace('#', ''); const c = [0, 2, 4].map(i => { const v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
 function contrastRatio(a, b) { const x = relLum(a), y = relLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
 // 시트가 주는 색(상단바 E열)을 글자에 쓸 때: 어두운 화면은 밝혀서(lightenForText), 라이트 모드는 시트에 적힌 그대로
-// (2026-09-25 Crenop '시트 버튼색도 고유의 색인 경우가 많으니 자동 조절되면 안될듯' — 25b의 자동 어둡게는 뺐다). 천양만큼 옅으면 n3Glow가 번짐 표시를 붙인다(시트 모달 머리).
+// (2026-09-25 Crenop '시트 버튼색도 고유의 색인 경우가 많으니 자동 조절되면 안될듯' — 25b의 자동 어둡게는 뺐다). 창 머리 글자는 headTone이 정한다.
 function toneForText(hex) { return isLightTheme() ? hex : lightenForText(hex); }
-// N3 번짐 색 — 같은 색상, OKLCH 밝기 0.35, 채도 max(C, 0.05)(C < 0.002 — 흰색·순수 회색 — 은 0)·sRGB 색역 안(넘으면 채도를 줄인다). 2026-09-26 Crenop D7 G '나'(N다, 종전 0.40·max(C, 0.09)).
-// LIGHT_GLOW·라이트 표의 --이름-glow와 같은 식(Björn Ottosson OKLab). 시트 색처럼 미리 모르는 색을 그릴 때 계산한다(n3Glow).
-function n3Shade(hex) {
-  const lin = [0, 2, 4].map(i => { const v = parseInt(hex.replace('#', '').substr(i, 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
-  const [l, m, s] = [[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566], [0.0883024619, 0.2817188376, 0.6299787005]].map(r => Math.cbrt(r[0] * lin[0] + r[1] * lin[1] + r[2] * lin[2]));
-  const A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s, h = Math.atan2(B, A), L = 0.35;
-  const rgb = C => { const a = C * Math.cos(h), b = C * Math.sin(h), p = Math.pow(L + 0.3963377774 * a + 0.2158037573 * b, 3), q = Math.pow(L - 0.1055613458 * a - 0.0638541728 * b, 3), r = Math.pow(L - 0.0894841775 * a - 1.2914855480 * b, 3);
-    return [4.0767416621 * p - 3.3077115913 * q + 0.2309699292 * r, -1.2684380046 * p + 2.6097574011 * q - 0.3413193965 * r, -0.0041960863 * p - 0.7034186147 * q + 1.7076147010 * r]; };
-  let lo = 0, hi = 0.4;
-  for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (rgb(mid).every(v => v >= -1e-6 && v <= 1 + 1e-6)) lo = mid; else hi = mid; }   // 이 색상·밝기의 색역 안 최대 채도
-  const C0 = Math.hypot(A, B);
-  return '#' + rgb(Math.min(C0 < 0.002 ? 0 : Math.max(C0, 0.05), lo)).map(v => { v = Math.max(0, Math.min(1, v)); v = v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055; return Math.round(v * 255).toString(16).padStart(2, '0'); }).join('').toUpperCase();
-}
-// 라이트 모드에서 색 hex가 천양(#43EAF6)만큼 옅거나 더 옅으면(상대 휘도 ≥ 천양 — CSS N3 목록과 같은 기준, 2026-09-25 Crenop '천양 기준') 그 색의 N3 번짐 { c: 번짐 색, f: 필터 주소 },
-// 아니면 null. 바탕과 무관한 색 하나의 기준이다(25c~d는 제 바탕 대비 3 미만). 시트가 주는 색(시트 모달 머리)에 쓴다 —
-// 보조바 시트 버튼(상단바 E열)은 2026-09-26부터 제 색 꽉 채움이라 번짐이 없다(btnInk). 규칙은 CSS '라이트 모드 전용 규칙'.
-// 시트 모달은 열린 채로는 전환 버튼을 못 누른다 — 모드를 바꿔도 다시 그릴 곳이 없다.
-function n3Glow(hex) { if (!isLightTheme() || !(relLum(hex) >= relLum('#43EAF6'))) return null; const c = n3Shade(hex); return { c, f: glowFilterUrl(c) }; }
+// 창 머리 글자·그림 색(--rk-c): 라이트 모드에서 흰 판에 묻히는 옅은 색 — 옅은 멤버 아홉 명의 색이거나 상대 휘도가 천양(#43EAF6) 이상 — 은 본문 색(2026-12-19, 종전 원래 색 + 번짐), 그 밖은 toneForText.
+// 창 테두리(--rk-rgb)는 원래 색 그대로라 창의 고유 색은 남는다. 창은 열린 채로는 전환 버튼을 못 누른다 — 모드를 바꿔도 다시 그릴 곳이 없다.
+function headTone(hex) { return isLightTheme() && (paleOf(hex) || relLum(hex) >= relLum('#43EAF6')) ? 'var(--text)' : toneForText(hex); }
 // 보조바 버튼(제 색 꽉 채움 — 라이트 모드, 2026-09-26 Crenop D6 B '나')의 글자·그림 색과 가장자리를 채움색 hex 하나로 정해 인라인 표시로 돌려준다.
 // 색만으로 정해져 모드와 무관하다(규칙이 라이트 모드에만 있어 어두운 화면에선 아무 일도 안 한다 — 모드를 바꿔도 다시 그릴 필요가 없다).
 //  글자·그림: 흰 글자 대비가 3.5 이상이면 흰색(';--btn-ink:var(--btn-ink-light)'), 아니면 짙은 쪽(CSS 기본). 2026-09-26 Crenop D7 Y '나' — 유튜브 빨강 버튼을 흰 글자·그림으로
 //    (짙은 쪽이면 유튜브 그림이 짙은 네모에 빨간 세모로 뒤집혔다). 종전 '흰 쪽 대비가 더 클 때만'(흰 4.45 이상)을 넓힌 값 3.5는 빨강 채움 셋 — 유튜브 시트 버튼 #FF0000 4.00 ·
 //    캬앙 3.92 · 플레이리스트 3.51 — 이 모두 흰 글자가 되는 선이다. 지금 사이트 색 중 이 셋 밖에는 바뀌는 것이 없다.
-//  가장자리: 채움이 천양(#43EAF6)만큼 옅거나 더 옅으면(상대 휘도 ≥ 천양 — N3 기준과 같다) 테두리를 회색으로(';--btn-edge:var(--border)'). 2026-09-26 Crenop D7 W '나' —
+//  가장자리: 채움이 천양(#43EAF6)만큼 옅거나 더 옅으면(상대 휘도 ≥ 천양 — headTone과 같은 기준) 테두리를 회색으로(';--btn-edge:var(--border)'). 2026-09-26 Crenop D7 W '나' —
 //    흰 띠 위 흰·옅은 채움은 버튼 경계가 사라졌다(체비 1.00). 일정 버튼(원래 민트)은 CSS가 같은 값을 준다(.sch-btn), 크루 기념일 상자·플레이리스트는 그릴 때 토큰 값으로 부른다.
 function btnInk(hex) {
   return (contrastRatio(cssVar('--btn-ink-light'), hex) >= 3.5 ? ';--btn-ink:var(--btn-ink-light)' : '')
@@ -4673,21 +4637,16 @@ function btnInk(hex) {
 }
 // 색 hex를 불투명 바탕 bg 위에 a만큼 겹친 색(버튼 바탕 = 제 색 12% — --btn-a-bg)
 function tintOver(hex, a, bg) { const p = h => [0, 2, 4].map(i => parseInt(h.replace('#', '').substr(i, 2), 16)); const x = p(hex), y = p(bg); return '#' + x.map((v, i) => Math.round(v * a + y[i] * (1 - a)).toString(16).padStart(2, '0')).join(''); }
-// 번짐 필터 정의 — 라이트 모드에 처음 들어갈 때 한 번(어두운 화면만 보는 방문자에겐 만들지 않는다). 흐림 표준편차 0.5·1·1.5 = text-shadow 1·2·3px(반경/2)과 같은 가우스.
-//  #mglow-<영문>   번짐 멤버(LIGHT_GLOW)의 그림(케미 말풍선): 그림 모양(알파) 그대로 번짐 색 세 겹 — 글자의 text-shadow와 같은 모양
-//  #n3-<이름>      N3 — 고유 색 그림(아이콘·종류 그림·통계 은 트로피): 라이트 표의 --<이름>-glow 색 세 겹(N3_TOKENS).
-//  #n3-<색>      시트 색(n3Glow가 그릴 때 번짐 색마다 한 번 더한다 — glowFilterUrl)
-//  #bdglow-<영문>  생일 로고 라이트 판(-L): 회색 글자(#5B5B5B)는 빼고 밝은 부분(멤버 색 · 체비의 흰 별과 이름)만 — 휘도 0.4~0.45 문턱으로 가른 뒤 같은 세 겹.
+// 생일 로고의 번짐 필터 정의 — 라이트 모드에 처음 들어갈 때 한 번(어두운 화면만 보는 방문자에겐 만들지 않는다).
+//  #bdglow-<영문>  생일 로고 라이트 판(-L): 회색 글자(#5B5B5B)는 빼고 밝은 부분(멤버 색 · 체비의 흰 별과 이름)만 — 휘도 0.4~0.45 문턱으로 가른 뒤 번짐 색(LIGHT_GLOW) 세 겹.
 //                  번짐을 로고 파일에 구우면 사방 80px 투명 여백이 필요했다(2026-09-24 Crenop '네온효과를 코드에서 주면 여백 문제를 해결'). CSS 필터는 그림 상자 밖으로
 //                  칠하므로 원래 크기 파일을 그대로 쓴다. 영역은 로고 높이의 위아래 50%(32px 로고 → 16px, 번짐은 약 4px까지).
 const GLOW_SD = [1.5, 1, 0.5];   // 번짐 겹마다 흐림 표준편차(넓은 겹부터) — 1·2·3px 세 겹(N다 — 2026-09-26 Crenop D7 G '나', 종전 2·4px 두 겹)
-function glowPrims(color, src = 'SourceAlpha', sd = GLOW_SD) {
+function glowPrims(color, src) {
   return `<feFlood flood-color="${color}" result="c"/><feComposite in="c" in2="${src}" operator="in" result="s"/>`
-    + sd.map((v, i) => `<feGaussianBlur in="s" stdDeviation="${v}" result="b${i}"/>`).join('')
-    + `<feMerge>${sd.map((v, i) => `<feMergeNode in="b${i}"/>`).join('')}<feMergeNode in="SourceGraphic"/></feMerge>`;
+    + GLOW_SD.map((v, i) => `<feGaussianBlur in="s" stdDeviation="${v}" result="b${i}"/>`).join('')
+    + `<feMerge>${GLOW_SD.map((v, i) => `<feMergeNode in="b${i}"/>`).join('')}<feMergeNode in="SourceGraphic"/></feMerge>`;
 }
-function glowFilter(id, body, box) { return `<filter id="${id}" ${box || 'x="-100%" y="-100%" width="300%" height="300%"'} color-interpolation-filters="sRGB">${body}</filter>`; }
-const N3_TOKENS = ['tag-white', 'tag-mc-head', 'tag-wow', 'tag-starcraft', 'medal-silver'];   // 라이트 표의 --이름-glow = CSS가 부르는 #n3-이름 필터 — 토큰을 더하면 여기도(민트는 2026-09-26부터 번짐 없음)
 let glowDefsMade = false;
 function ensureGlowDefs() {
   if (glowDefsMade) return;
@@ -4695,20 +4654,13 @@ function ensureGlowDefs() {
   const pale = '<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4.252 14.304 1.444 0 -8" result="lum"/>'
     + '<feComposite in="lum" in2="SourceAlpha" operator="in" result="pale"/>';   // 알파 = 20 × 휘도 − 8(0~1로 잘림) × 원래 알파
   let d = '';
-  MEMBERS.forEach(m => { const g = LIGHT_GLOW[m.id]; if (g) d += glowFilter('mglow-' + m.en, glowPrims(g)) + glowFilter('bdglow-' + m.en, pale + glowPrims(g, 'pale'), 'x="-10%" y="-50%" width="120%" height="200%"'); });
-  N3_TOKENS.forEach(t => { d += glowFilter('n3-' + t, glowPrims(cssVar('--' + t + '-glow'))); });   // 라이트 모드에서만 불리므로 라이트 표 값이 읽힌다
+  MEMBERS.forEach(m => { const g = LIGHT_GLOW[m.id]; if (g) d += `<filter id="bdglow-${m.en}" x="-10%" y="-50%" width="120%" height="200%" color-interpolation-filters="sRGB">${pale}${glowPrims(g, 'pale')}</filter>`; });
   document.body.insertAdjacentHTML('beforeend', `<svg id="glowDefs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${d}</defs></svg>`);
-}
-// 미리 모르는 번짐 색(시트 색)의 필터 — 없으면 한 번 만들어 #glowDefs에 더하고 주소를 돌려준다(같은 색은 한 개를 같이 쓴다)
-function glowFilterUrl(c) {
-  const id = 'n3-' + c.slice(1);
-  if (!document.getElementById(id)) { ensureGlowDefs(); document.querySelector('#glowDefs defs').insertAdjacentHTML('beforeend', glowFilter(id, glowPrims(c))); }
-  return `url(#${id})`;
 }
 // 로고: 기본은 Title-D(어두운 판)·Title-L(밝은 판), 생일은 birthday/NAME-D.webp·NAME-L.webp(Crenop이 만들어 올린 단색 판 — -L은 흰 글자만 회색 #5B5B5B, 번짐은 이 페이지가 그린다).
 // Crenop 규칙: -L·-D가 붙은 그림은 모드별 짝, 안 붙은 그림은 모드와 무관. 생일 날짜는 MEMBER_BIRTHDAYS(KST). 시트 title 행(applyTitleOverride) —
 // 주소가 -D/-L.webp로 끝나면 지금 모드의 짝으로 바꿔 쓰고(못 받으면 적힌 주소로), 표시가 없으면 적힌 그대로. 모드별 판을 못 받으면 한 번 원래 파일로(마크업 onerror).
-// 번짐 멤버(LIGHT_GLOW 아홉 명, N3)의 생일 로고는 라이트 모드에서 #bdglow 번짐.
+// 옅은 멤버(LIGHT_GLOW 아홉 명)의 생일 로고는 라이트 모드에서 #bdglow 번짐.
 // 보여 줄 로고가 둘 이상이면 번갈아 보인다(2026-11-04 점검 N05 — Crenop '보여줘야할게 두개 이상이면 번갈아가면서 보여주면 안되나? … 그러면 상단바 tilte도 두개를 동시에 올려둘수있고'):
 //   차례 = 그날 자동 로고(AUTO_LOGOS) → 그날 생일 로고 → 기간 안의 시트 title 행(위 행부터) — 2026-11-07 Crenop '차례는 자동 로고, 생일, 시트줄이지'(11-04 N05는 시트 행이 먼저였다).
 //   셋 다 없을 때만 기본 로고. 그 전(2026-09-24h '명시적 지시 우선')엔 시트 행 하나가 생일 로고를 이겼다.
@@ -5262,7 +5214,7 @@ window.addEventListener('popstate', onOvHistPop);
 
 // ══ 멤버 추가/탈퇴 체크리스트 — 한 명 변동 시 아래 전부 확인 (체비·플리 추가 때 전면 작업이었던 지점들) ══
 // [index.html]
-//  ① MEMBERS: id · name · img(members/NN.webp) · color(캐릭터 아트 실측, 대비보다 아트 충실도 우선)
+//  ① MEMBERS: id · name · img(members/NN.webp) · color(캐릭터 아트 실측, 대비보다 아트 충실도 우선) · line · chipWhite · chipEdge(밝은 화면의 이름 칩과 가는 것 — MEMBERS 위 주석)
 //  ② 시트 '관련 링크' 탭에 행 추가(2026-09-19 이관 — 코드 아님): 멤버·줄·라벨·주소·순서(·OGQ 플랫폼)
 //  ③ 시트 '멤버정보' 탭에 행 추가: 이름·engName·fanName·age·height·mbti·group·firstStream(H: 실제 첫 방송일)·soopDate(I: 숲 기준 — 따로 있는 멤버만)·vote(J)·election2026(K: 2026 반장선거)·title(L: 직함 — 반장/부반장 명찰) (코드 아님 — 2026-07 시트 이관, 2026-08-10 I열 삽입, 2026-08-24 L열 추가)
 //  ④ MEMBER_BIRTHDAYS: month·day·display·file(birthday/NAME.webp) — 단일 소스(로고 교체·프로필·기념일 공용). 로고는 file의 -D·-L 짝을 쓰고 file은 못 받을 때의 대체
@@ -5282,20 +5234,22 @@ window.addEventListener('popstate', onOvHistPop);
 // 이름이라 서버에 그 파일이 있어야 한다 — 값이 같아도 역할이 달라 일부러 묶지 않았다(en만 바꾸면 이미지가 깨짐).
 // face = 기둥 멤버 칸에 보일 얼굴 자리(2026-12-02b 납작 기둥): 버튼 사진(100×88)에서 [미간과 코의 가운데 x, 눈높이 y] — 10배로 키운 눈금 그림에서 읽은 값(Crenop '미간, 코 가 정중앙에 오도록').
 //   버튼 사진을 바꾸거나 멤버를 더하면 이 값도 다시 잰다(없으면 사진 한가운데가 보인다). 사진 크기가 100×88이 아니어도 칸은 100×88로 놓는다
+// line = 밝은 화면에서 가는 것(프로필 사진 테두리 · 그래프 선과 표식 · 창 머리 점 · 케미 말풍선)에 쓰는 색 — 원색이 흰 카드에 묻히지 않으면 원색 그대로(2026-12-19 Crenop).
+// chipWhite = 밝은 화면의 이름 칩(memberGlow) 위 글자가 흰색(없으면 먹색) · chipEdge = 칩에 얇은 테두리(칩 색이 흰 카드와 같은 체비만). 어두운 화면은 셋 다 읽지 않는다.
 const MEMBERS = [
-  { id: '243000',      en: 'chunyang', name: '천양',   img: 'members/01.webp?v=3', color: '#43EAF6', face: [50, 38] },
-  { id: 'madaomm',     en: 'madaomm',  name: '마다옴', img: 'members/02.webp?v=5', color: '#FFDE9B', face: [50, 52] },
-  { id: 'nanamoon777', en: 'nanamoon', name: '나나문', img: 'members/03.webp?v=5', color: '#DBDCE5', face: [50, 42] },
-  { id: 'imha22',      en: 'imhaming', name: '임하밍', img: 'members/04.webp?v=6', color: '#F5D3FE', face: [50.5, 41.5] },
-  { id: 'doormomo',    en: 'moonmomo', name: '문모모', img: 'members/05.webp?v=3', color: '#8D4BD6', face: [49, 38] },
-  { id: 'kappuchan',   en: 'kappu',    name: '카푸',   img: 'members/07.webp?v=3', color: '#FFCFB7', face: [48.5, 43] },
-  { id: 'kyaang123',   en: 'kyaang',   name: '캬앙',   img: 'members/08.webp?v=3', color: '#EA4335', face: [50, 43] },
-  { id: 'wellro314',   en: 'wellro',   name: '김웰로', img: 'members/09.webp?v=3', color: '#BFEF90', face: [49, 43.5] },
-  { id: 'mocamu2',     en: 'moca',     name: '모카',   img: 'members/10.webp?v=3', color: '#366CD8', face: [50, 51.5] },
-  { id: 'dalta20',     en: 'dalta',    name: '달타',   img: 'members/11.webp?v=3', color: '#F8C24F', face: [49.5, 47.5] },
-  { id: 'chebi2',      en: 'chebi',    name: '체비',   img: 'members/13.webp?v=6', color: '#FFFFFF', face: [50, 50] },
-  { id: 'plincess',    en: 'pli',      name: '플리',   img: 'members/14.webp?v=3', color: '#A8D6FF', face: [50.5, 48] },
-  { id: 'tleod1818',   en: 'vingming', name: '빙밍',   img: 'members/15.webp?v=5', color: '#30BBBA', face: [50.5, 50] },   // 2026-08-02 합류 · 색 2026-08-02 변경(구 #269695 — 어두움)
+  { id: '243000',      en: 'chunyang', name: '천양',   img: 'members/01.webp?v=3', color: '#43EAF6', face: [50, 38], line: '#00A1B7' },
+  { id: 'madaomm',     en: 'madaomm',  name: '마다옴', img: 'members/02.webp?v=5', color: '#FFDE9B', face: [50, 52], line: '#A0914B' },
+  { id: 'nanamoon777', en: 'nanamoon', name: '나나문', img: 'members/03.webp?v=5', color: '#DBDCE5', face: [50, 42], line: '#8B8D9E' },
+  { id: 'imha22',      en: 'imhaming', name: '임하밍', img: 'members/04.webp?v=6', color: '#F5D3FE', face: [50.5, 41.5], line: '#B479B1' },
+  { id: 'doormomo',    en: 'moonmomo', name: '문모모', img: 'members/05.webp?v=3', color: '#8D4BD6', face: [49, 38], line: '#8D4BD6', chipWhite: true },
+  { id: 'kappuchan',   en: 'kappu',    name: '카푸',   img: 'members/07.webp?v=3', color: '#FFCFB7', face: [48.5, 43], line: '#CC7251' },
+  { id: 'kyaang123',   en: 'kyaang',   name: '캬앙',   img: 'members/08.webp?v=3', color: '#EA4335', face: [50, 43], line: '#EA4335', chipWhite: true },
+  { id: 'wellro314',   en: 'wellro',   name: '김웰로', img: 'members/09.webp?v=3', color: '#BFEF90', face: [49, 43.5], line: '#709C3F' },
+  { id: 'mocamu2',     en: 'moca',     name: '모카',   img: 'members/10.webp?v=3', color: '#366CD8', face: [50, 51.5], line: '#366CD8', chipWhite: true },
+  { id: 'dalta20',     en: 'dalta',    name: '달타',   img: 'members/11.webp?v=3', color: '#F8C24F', face: [49.5, 47.5], line: '#B77300' },
+  { id: 'chebi2',      en: 'chebi',    name: '체비',   img: 'members/13.webp?v=6', color: '#FFFFFF', face: [50, 50], line: '#5B5B5B', chipEdge: true },
+  { id: 'plincess',    en: 'pli',      name: '플리',   img: 'members/14.webp?v=3', color: '#A8D6FF', face: [50.5, 48], line: '#5595CB' },
+  { id: 'tleod1818',   en: 'vingming', name: '빙밍',   img: 'members/15.webp?v=5', color: '#30BBBA', face: [50.5, 50], line: '#009488', chipWhite: true },   // 2026-08-02 합류 · 색 2026-08-02 변경(구 #269695 — 어두움)
 ];
 // 기둥 멤버 격자의 칸 차례(2026-11-28 Crenop '맨윗줄은 천타/천양 2명만 들어오게 하고 버튼 크기도 폭에 맞춰 1.5배 나머지 12명은 2번째줄부터 3명씩 하면 5줄 고정되고
 //   각각 없는 경우는 빠지고' → '정사각말고 직사각으로 해야지, 천양 왼쪽 천타오른쪽으로'): 윗줄 [천양 | 천타버스](넓은 칸 — CSS .mgrid) · 둘째 줄부터 나머지 멤버를
@@ -5686,7 +5640,7 @@ function titleBadgesHtml(titleCell, imgCell) {
   return titles.map((t, i) => titleBadgeHtml(t, imgs[i] || '')).join('');
 }
 // 칭호 자리(CSS '칭호 자리' 곁 주석): 넓은 머리 카드의 정보 칸 폭을 재서 이름과 칭호가 한 줄에 다 들어가면 이름 옆, 아니면 이름 아래(.pt-below).
-// 폭은 명패 그림의 width(그린 크기 그대로)와 이름 글자 폭으로 잰다. 좁은 카드(≤393)는 CSS가 늘 이름 아래에 둬서 이 판정이 화면을 바꾸지 않는다.
+// 폭은 명패 그림의 width(그린 크기 그대로)와 이름 폭으로 잰다. 좁은 카드(≤393)는 CSS가 늘 이름 아래에 둬서 이 판정이 화면을 바꾸지 않는다.
 // 그린 뒤(renderProfileMember)와 프로필 본문 폭이 바뀔 때(#profileBody 관찰자) 다시 잰다.
 function fitProfileTitles() {
   const hd = document.querySelector('#profileBody .profile-member-header');
@@ -5694,8 +5648,7 @@ function fitProfileTitles() {
   if (!tt) return;
   const have = hd.querySelector('.profile-member-info').getBoundingClientRect().width + 0.5;   // 0.5 = 소수 폭 반올림 여유
   if (have < 1) return;   // 안 보이는 탭(폭 0)에선 재지 않는다
-  const rg = document.createRange(); rg.selectNodeContents(hd.querySelector('.profile-member-name').firstChild);   // 이름 글자(명패 앞 글자 마디)
-  const need = [...tt.querySelectorAll('.profile-member-title svg')].reduce((a, s) => a + 10 + (parseFloat(s.getAttribute('width')) || 0), rg.getBoundingClientRect().width);   // 10 = 명패 왼쪽 여백
+  const need = [...tt.querySelectorAll('.profile-member-title svg')].reduce((a, s) => a + 10 + (parseFloat(s.getAttribute('width')) || 0), hd.querySelector('.profile-member-nm').getBoundingClientRect().width);   // 이름 폭(라이트 모드는 칩까지) + 10 = 명패 왼쪽 여백
   hd.classList.toggle('pt-below', need > have);
 }
 // 칭호 이미지 모달 — 사이트 공통 패널, 제목 자리에 칭호, 본문에 이미지 한 장(원본 비율, 패널 폭에 맞춤)
@@ -6431,7 +6384,7 @@ function celebFlash(mark, color, tries = 0) {   // color = 그 기념일의 고�
   if (row.scrollIntoView) row.scrollIntoView({ block: 'center' });
   document.querySelectorAll('.celeb-flash').forEach(celebFlashOff);
   void row.offsetWidth;   // 연타 시 강조 재시작(케미와 같은 수법)
-  const glow = paleOf(color);   // 라이트 모드의 번짐 멤버(LIGHT_GLOW) — 최애 도착 표시(applyFavMark)와 같은 규칙
+  const glow = paleOf(color);   // 옅은 멤버(LIGHT_GLOW)면 라이트 모드에서 번짐 — 최애 도착 표시(applyFavMark)와 같은 규칙
   row.style.setProperty('--fav-color', color || 'var(--accent)');
   if (glow) row.style.setProperty('--fav-glow', glow.glow);
   row.classList.add('celeb-flash', 'fav-flash');
@@ -6551,8 +6504,7 @@ async function openSheetModal(gid) {
   const btn = topbarLinks.find(b => b.gid === gid) || null;
   // 버튼 색을 테두리·헤더에 물린다(순위 모달과 같은 훅 --rk-c/--rk-rgb). 원복은 다음 modalPanel 호출이 통째로 한다.
   const hex = btn && (btn.hex || cssVar('--sheet-btn'));
-  const g3 = btn && n3Glow(hex);
-  const panel = modalPanel('tbm-modal', btn ? Object.assign({ '--rk-c': toneForText(hex), '--rk-rgb': hexToRgb(hex) }, g3 ? { '--n3': g3.c, '--n3f': g3.f } : {}) : null);   // --n3·--n3f = 머리 글자·그림 N3(라이트 모드, 시트 색이 천양만큼 옅을 때만)
+  const panel = modalPanel('tbm-modal', btn ? { '--rk-c': headTone(hex), '--rk-rgb': hexToRgb(hex) } : null);
   const label = btn ? (btn.l1 || btn.mb) : '';
   head.innerHTML = `<span>${(btn && SVG_ICONS[btn.icon]) || SVG_ICONS.link}${escapeHtml(label)}</span>`
     + `<button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;
@@ -7005,8 +6957,9 @@ function renderLikeReqBody() {
       const key = likeReqKey(e);
       const m = findMember(e.member_id);
       const cm = e.comment_member_id ? findMember(e.comment_member_id) : null;
-      // 누구 댓글인지는 늘 이름으로(최근 활동 줄과 같다). 29f의 '같은 멤버면 이름 빼기'는 되돌림 — 2026-09-29 Crenop C2: 대부분 본인 댓글이지만 남의 댓글 요청도 있어, 생략으로는 그 구분이 안 된다
-      const l2 = [cm ? `<span style="color:${cm.color}${memberGlow(cm.color)}">${escapeHtml(cm.name)}</span> 댓글` : '', e.title ? escapeHtml(e.title) : ''].filter(Boolean).join(' · ');
+      // 누구 댓글인지는 늘 적는다(최근 활동 줄과 같다) — 요청한 멤버의 댓글이면 '본인 댓글', 남의 댓글이면 그 이름(2026-12-19 Crenop). 빼지는 않는다 — 2026-09-29 Crenop C2: 대부분 본인 댓글이지만
+      // 남의 댓글 요청도 있어, 생략으로는 그 구분이 안 된다
+      const l2 = [cm ? `${cm.id === e.member_id ? '본인' : `<span style="color:${cm.color}${memberGlow(cm.color)}">${escapeHtml(cm.name)}</span>`} 댓글` : '', e.title ? escapeHtml(e.title) : ''].filter(Boolean).join(' · ');
       const cls = 'lrq-row' + (likeReqNewSet.has(key) ? ' unread' : '') + (checked.has(key) ? ' checked' : '');
       return `<div class="${cls}" data-lrkey="${escapeHtml(key)}">`
         + `<a class="lrq-link" href="${escapeHtml(withTextFragment(e.url, e.title))}" target="_blank" rel="noopener">${likeReqNewSet.has(key) ? '<span class="sr-only sr-unread">안 읽음</span>' : ''}`   // 화면 읽기용 '안 읽음'(setRowUnread와 같다)
@@ -7047,14 +7000,12 @@ function modalPanel(cls, vars) {
 // 모달의 고유 색(2026-09-29 D25 Crenop 'Q1 고유 색이 있으면 그걸 주고 없으면 민트 · Q2 가') — 머리 글자(--rk-c)·테두리(--rk-rgb 40%)를 그 모달이 다루는 것의 사이트 색으로.
 //   고유 색 = 달력 종류(생방송 = 다시보기 숲 파랑·유튜브 빨강·게시글 초록·카페 초록) · 다시보기 선택·같은 장면(숲 파랑 — 구획 그림과 같은 색) · 칭호 그림(명패 색) ·
 //   최애 설정(최애 버튼 색) · 그래프(멤버 색) · 시트 버튼 모달(버튼 색). 없으면(케미·링크 고르기·모아보기·일정) CSS 기본 민트. modalPanel 뒤에 부른다(modalPanel이 style을 비운다).
-//   글자는 어두운 화면에서 밝혀 쓰고(toneForText), 라이트 모드에서 옅은 색은 번짐(멤버 색은 memberGlow와 같은 번짐, 그 밖은 n3Glow)
+//   글자는 어두운 화면에서 밝혀 쓰고, 라이트 모드에서 옅은 색이면 본문 색(headTone)
 function modalTone(hex) {
   const panel = document.querySelector('#lrOverlay .lr-panel');
   if (!panel || !/^#[0-9a-f]{6}$/i.test(hex || '')) return;
-  const p = paleOf(hex), g3 = p ? { c: p.glow, f: `url(#mglow-${p.en})` } : n3Glow(hex);
-  panel.style.setProperty('--rk-c', toneForText(hex));
+  panel.style.setProperty('--rk-c', headTone(hex));
   panel.style.setProperty('--rk-rgb', hexToRgb(hex));
-  if (g3) { panel.style.setProperty('--n3', g3.c); panel.style.setProperty('--n3f', g3.f); }
 }
 // 타일 줄의 열 수(2026-10-31 Crenop 'ㄱ' — '사진때문에 쓸데없이 넓잖아 항목별 컨텐츠수에 최적화' · '컨텐츠 3개분량의 폭만 쓰면 되잖아'): 구획(.ds-vods)마다 줄 수를 더해
 //   가장 적은 열 수 가운데 가장 좁은 것 — 들어가는 만큼 채우던 종전보다 높아지지 않고 폭만 준다(사진 6·유튜브 2·다시보기 2 = 5열 5+1 → 3열 3+3, 창 1092 → 668).
@@ -7601,7 +7552,7 @@ function applyFavMark(root) {
     // 가로 표(관련 링크 PC)의 열은 칸마다 두르면 상자가 칸 수만큼 보인다(2026-09-04 Crenop) — 머리 칸부터 표 끝까지 하나의 큰 상자(덧그림)로 두른다(세로 배치의 멤버 상자와 같은 모양)
     const th = targets[0].tagName === 'TH' ? targets[0] : null;
     const marks = th ? [favColumnOverlay(th)] : targets;
-    const glow = paleOf(color);   // 라이트 모드의 번짐 멤버(LIGHT_GLOW 아홉 명, N3): 강조 테두리 둘레에 번짐(CSS .fav-flash[style*="--fav-glow"])
+    const glow = paleOf(color);   // 옅은 멤버(LIGHT_GLOW 아홉 명)면 라이트 모드에서 강조 테두리 둘레에 번짐(CSS .fav-flash[style*="--fav-glow"])
     marks.forEach(t => { t.style.setProperty('--fav-color', color); if (glow) t.style.setProperty('--fav-glow', glow.glow); t.classList.remove('fav-flash'); void t.offsetWidth; t.classList.add('fav-flash'); });   // 연타 시 강조 재시작(케미와 같은 수법)
     setTimeout(() => marks.forEach(t => { t.classList.remove('fav-flash'); t.style.removeProperty('--fav-color'); t.style.removeProperty('--fav-glow'); if (t.classList.contains('fav-col')) t.remove(); }), 1400);
   }, 0);
@@ -9280,7 +9231,7 @@ function manualLinkSections(links) {   // 구획별 HTML(머리 포함, 비면 '
     if (id) nth.youtube++; else if (!postNo) nth.link++;   // 이 칸이 들어갈 구획의 순번을 센다(제목이 있는 칸도 자리는 차지한다)
     const ytThumb = id ? `https://i.ytimg.com/vi/${id}/mqdefault.jpg` : '';   // 따로 뺀 까닭: 템플릿 안 템플릿에 '//'가 있으면 부팅 순서 검사(verify_boot_order)의 주석 판별이 뒤를 통째로 지운다
     if (id) groups.youtube.push(`<div class="cal-vod">${mediaTileHtml({ href: u, thumb: ytThumb, member: whoM, title: label })}</div>`);
-    else groups[postNo ? 'post' : 'link'].push(`<a class="day-item" href="${escapeHtml(u)}" target="_blank" rel="noopener"><span class="day-kind-icon ${postNo ? 'post' : 'link'}">${SVG_ICONS[postNo ? 'board' : 'link']}</span>${whoM ? `<span class="day-item-who" style="color: ${whoM.color}${memberGlow(whoM.color)}">${escapeHtml(whoM.name)}</span>` : ''}<span class="day-item-title">${escapeHtml(label)}</span></a>`);
+    else groups[postNo ? 'post' : 'link'].push(`<a class="day-item" href="${escapeHtml(u)}" target="_blank" rel="noopener"><span class="day-kind-icon ${postNo ? 'post' : 'link'}">${SVG_ICONS[postNo ? 'board' : 'link']}</span>${whoM ? `<span class="day-item-who"><span style="color: ${whoM.color}${memberGlow(whoM.color)}">${escapeHtml(whoM.name)}</span></span>` : ''}<span class="day-item-title">${escapeHtml(label)}</span></a>`);
   });
   const SEC = { photo: ['photo', '사진'], youtube: ['youtube', '유튜브'], post: ['board', '게시글'], link: ['link', '링크'], vod: ['soop', '다시보기'], clip: ['soop', '클립'] };   // clip = 다시보기 아닌 숲 영상 전부(클립·캐치·업로드)
   // 게시글·링크는 영상이 아니라 썸네일 틀이 뜻이 없다(2026-09-08 Crenop) — 지난 활동의 글 행(.day-item: 종류 그림 + 제목, 행 전체가 링크)으로. 영상(유튜브·다시보기)만 타일
@@ -11227,7 +11178,9 @@ function renderEvent(e, allEvents) {
   if (['chat', 'chat_emoticon', 'donation', 'sanction', 'mission_gift'].includes(e.type) && e.channel_name) {
     const channelMember = MEMBERS.find(m => m.id === e.channel_id);
     const channelColor = channelMember ? channelMember.color : 'var(--text2)';
-    targetTag = `<span class="event-target">(<span style="color: ${channelColor}${memberGlow(channelColor)}">${escapeHtml(e.channel_name)}</span> 방송)</span>`;
+    // 본인 방송에 친 것은 같은 이름을 두 번 적지 않는다 — '본인'은 괄호 글과 같은 색(2026-12-19 Crenop)
+    const ch = channelMember && channelMember.id === e.member_id ? '본인' : `<span style="color: ${channelColor}${memberGlow(channelColor)}">${escapeHtml(e.channel_name)}</span>`;
+    targetTag = `<span class="event-target">(${ch} 방송)</span>`;
   }
   let detail = '';
   if (e.type === 'start') {
@@ -11259,7 +11212,7 @@ function renderEvent(e, allEvents) {
     //   (좋아요 요청 모달은 2026-08-10부터 renderEvent를 쓰지 않는다 — 전용 렌더 renderLikeReqBody가 같은 정보를 행 2줄째로 표시)
     // comment_member_id가 없으면(외부인 댓글·이 기능 이전 항목) 앞 조각만 빠지고 제목은 그대로 나온다 — 무회귀.
     const cm = e.comment_member_id ? findMember(e.comment_member_id) : null;
-    const who = cm ? `<span style="color: ${cm.color}${memberGlow(cm.color)}">${escapeHtml(cm.name)}</span> 댓글 · ` : '';
+    const who = cm ? `${cm.id === e.member_id ? '본인' : `<span style="color: ${cm.color}${memberGlow(cm.color)}">${escapeHtml(cm.name)}</span>`} 댓글 · ` : '';   // 요청한 멤버의 댓글이면 '본인 댓글'(2026-12-19 Crenop)
     detail = `<div class="event-detail"><span class="hv">${who}${escapeHtml(e.title)}</span></div>`;
   } else if ((e.type === 'post' || e.type === 'youtube' || e.type === 'cafe_post') && e.title) {
     detail = `<div class="event-detail"><span class="hv">${escapeHtml(e.title)}</span></div>`;
@@ -11410,6 +11363,7 @@ function renderChatBundle(items, allEvents) {
   const channelMember = MEMBERS.find(m => m.id === first.channel_id);
   const channelColor = channelMember ? channelMember.color : 'var(--text2)';
   const senderIds = [...new Set(items.map(i => i.member_id))];
+  const own = channelMember && senderIds.length === 1 && senderIds[0] === channelMember.id;   // 혼자 본인 방송에 말한 묶음 — '(본인 방송)'(2026-12-19 Crenop). 둘 이상이거나 남의 방송이면 누구 방송인지 적는다
   // 이름마다 뒤의 '·'까지 한 덩어리(.cb-name) — 좁은 배치에서 이름 목록이 꺾일 때 '·'로 시작하는 줄이 생기지 않게(2026-09-24). '·'는 색 칸 밖이라 PC 모양은 그대로
   const senderHtml = senderIds.map((id, k) => {
     const m = findMember(id);
@@ -11424,9 +11378,10 @@ function renderChatBundle(items, allEvents) {
   // 줄 = 내용만(한 명) / 이름 + 내용(여럿)(2026-09-24 Crenop): 시각은 오른쪽 시간 칸(첫 ~ 끝)이 말하고, 한 명이면 누구 말인지 머리 줄이 말한다.
   //   종전엔 줄마다 [시각 이름 내용] — 한 명이 여러 줄 말하면 같은 이름·비슷한 시각이 줄마다 되풀이됐다. 줄마다의 다시보기 지점 연결은 그대로
   const multi = senderIds.length > 1;
-  const rows = items.map(i => {
+  const rows = items.map((i, k) => {
     const m = findMember(i.member_id);
-    const who = multi ? `<span class="cbr-name" style="color: ${m ? m.color + memberGlow(m.color) : 'var(--name-fallback)'}">${escapeHtml(i.member_name || '')}</span>` : '';
+    const same = k > 0 && items[k - 1].member_id === i.member_id;   // 이어 말한 줄 — 이름은 자리만 남긴다(.cbr-same, 2026-12-19 Crenop '이어말하면 첫줄만')
+    const who = multi ? `<span class="cbr-name${same ? ' cbr-same' : ''}" style="color: ${m ? m.color + memberGlow(m.color) : 'var(--name-fallback)'}">${escapeHtml(i.member_name || '')}</span>` : '';
     let msg, rowUrl = liveUrl;   // 개별 채팅과 동일 동선: 행 전체가 방송으로 이동, 메시지가 http 링크로 시작하면 그 링크로
     if (i.type === 'donation') msg = `<span class="cbr-don">${SVG_ICONS.starBalloon}${i.kind === 'ad' ? '애드벌룬' : '별풍선'} ${Number(i.amount) || ''}개</span>`;
     else if (i.type === 'sanction') msg = i.kind === 'kick'
@@ -11459,7 +11414,7 @@ function renderChatBundle(items, allEvents) {
       <div>
         <span class="event-member">${senderHtml}</span>
         <span class="ev-what"><span class="event-action"><span class="event-action-label">채팅</span>${el ? ` <span class="event-elapsed">${SVG_ICONS.clockTime} ${el}</span>` : ''}</span></span>
-        <span class="event-target ev-where">(<a class="cbr-chan" href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener" style="color: ${channelColor}${memberGlow(channelColor)}">${escapeHtml(first.channel_name || '')}</a> 방송)</span>
+        <span class="event-target ev-where">(<a class="cbr-chan" href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener" style="color: ${own ? 'inherit' : channelColor + memberGlow(channelColor)}">${own ? '본인' : escapeHtml(first.channel_name || '')}</a> 방송)</span>
       </div>
       <div class="chat-bundle-rows">${rows}</div>
     </div>
@@ -11473,6 +11428,22 @@ function renderChatBundle(items, allEvents) {
 
 // 채팅 묶음에 접기 띠(2026-09-29 Crenop D29 Q1 가 — 모든 묶음에(CHAT_FOLD_MIN 곁 주석), 기본 펼침, 띠 어디를 눌러도 접고 편다. 펴는 길은 띠 하나 — 2026-10-02o D44). renderChatBundle은 그대로 두고 그린 뒤에 붙인다(applyVodLinks와 같은 처리 — 줄의 읽음 열쇠 data-rk를 쓴다).
 //   띠 모양·화살표 규칙은 CSS .cb-rail 곁 주석. 접힌 묶음은 다시 그려도 접힌 채(chatFolded).
+// 이어 말한 줄은 첫 줄에만 이름이 보인다(.cbr-same) — 목록을 내려 묶음이 붙은 머리 줄에 걸치면, 그 아래 처음 보이는 줄에 이름을 다시 보인다
+function syncChatLead() {
+  const tl = document.getElementById('timeline'), bar = tl && tl.querySelector(':scope > .timeline-header');
+  if (!bar || !bar.offsetHeight) return;
+  const top = bar.getBoundingClientRect().bottom - 0.5, was = tl.querySelector('.cbr-lead');
+  let lead = null;
+  for (const b of tl.querySelectorAll('.event.chat-bundle')) {
+    const r = b.getBoundingClientRect();
+    if (r.top >= top || r.bottom <= top) continue;   // 머리 줄에 걸친 묶음 하나만
+    const row = [...b.querySelectorAll('.chat-bundle-row')].find(x => x.offsetHeight && x.getBoundingClientRect().top >= top);
+    lead = row && row.querySelector('.cbr-same');
+    break;
+  }
+  if (was !== lead) { if (was) was.classList.remove('cbr-lead'); if (lead) lead.classList.add('cbr-lead'); }
+}
+addEventListener('scroll', syncChatLead, { passive: true });
 function applyChatFold(tl) {
   tl.querySelectorAll(':scope > .event.chat-bundle[data-rk]').forEach(el => {
     const n = el.querySelectorAll('.chat-bundle-row').length;
@@ -11787,6 +11758,7 @@ function applyFilter() {
     if (t) t.focus({ preventScroll: true });
   }
   syncTlBar(tl);
+  syncChatLead();
   tl.querySelectorAll('.sort-toggle-sync').forEach(btn => {
     btn.addEventListener('click', () => { eventSortAsc = !eventSortAsc; applyFilter(); });   // 다시 누르면 역정렬
   });
@@ -12472,7 +12444,7 @@ function drawGraphChart(wrap, memberId, range, metric) {
   const id = memberId;
   const m = MEMBER_BY_ID[id];
   if (!m) { wrap.innerHTML = ''; return; }
-  const color = m.color;
+  const color = isLightTheme() ? m.line : m.color;   // 선·표식 — 라이트 모드는 멤버 표의 '가는 것' 색. 값 글자는 라이트 모드에서 본문 색(CSS .g-vlabel)
 
   const valueOf = (ym) => {
     const [y, mo] = ym.split('-').map(Number);
@@ -12546,18 +12518,12 @@ function drawGraphChart(wrap, memberId, range, metric) {
   const ly = l => l.below ? l.y + 8 + vfs : l.y - 11;
   const hit = (a, b) => a.x0 < b.x0 + b.w && b.x0 < a.x0 + a.w && Math.abs(ly(a) - ly(b)) < vfs + 2;
   for (let k = 1; k < lab.length; k++) if (hit(lab[k], lab[k - 1])) lab[k].below = !lab[k].below;
-  // 라이트 모드의 번짐 멤버(2026-09-24h 여섯 명 · 25 천양 · 28 플리·달타): 선·점·값 글자에 번짐(LIGHT_GLOW 색) — 값 글자는 바탕색 윤곽(.g-vlabel stroke) 대신 번짐(.pg). 필터 영역은 그림 전체(선이 평평해도 안 잘리게)
-  const pg = isLightTheme() && paleOf(color);
-  const gdef = pg ? `<defs><filter id="gglow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="${W + 40}" height="${H + 40}" color-interpolation-filters="sRGB">${glowPrims(pg.glow)}</filter></defs>` : '';
-  const gf = pg ? ' filter="url(#gglow)"' : '';
-  const vlabels = lab.map(l => `<text x="${l.x.toFixed(1)}" y="${ly(l).toFixed(1)}" text-anchor="${l.anchor}" class="g-vlabel${pg ? ' pg' : ''}" fill="${color}">${l.txt}</text>`).join('');
+  const vlabels = lab.map(l => `<text x="${l.x.toFixed(1)}" y="${ly(l).toFixed(1)}" text-anchor="${l.anchor}" class="g-vlabel" fill="${color}">${l.txt}</text>`).join('');
   const line = d ? `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : '';
 
-  // 번짐 멤버: 선·점과 값 글자를 따로 번지게 하고, 그 사이에 값 글자 사본(카드색 윤곽 .g-vhalo)을 깔아 선이 글자를 가로지르지 않게 한다(어두운 화면의 바탕색 윤곽과 같은 일 — 2026-09-25 검토)
-  const halo = pg ? lab.map(l => `<text x="${l.x.toFixed(1)}" y="${ly(l).toFixed(1)}" text-anchor="${l.anchor}" class="g-vlabel g-vhalo">${l.txt}</text>`).join('') : '';
   // 화면 읽기용 이름 — 그림을 한 덩어리(role=img)로 묶고 달마다 값을 차례로(2026-11-04 점검 N27: 값·눈금 글자가 따로따로 읽혀 어느 달의 값인지 몰랐다). 글은 코드의 상수·숫자뿐
   const aria = `${m.name} ${metric.label} — ${range.map((ym, i) => { const [y, mo] = ym.split('-').map(Number); return `${y}년 ${mo}월 ${pts[i] == null ? '자료 없음' : showVal(pts[i])}`; }).join(', ')}`;
-  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="graph-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${aria}">${gdef}${grid}${pg ? `<g${gf}>${line}${marks}</g>${halo}<g${gf}>${vlabels}</g>` : line + marks + vlabels}${xlab}</svg>`;
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="graph-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${aria}">${grid}${line}${marks}${vlabels}${xlab}</svg>`;
 }
 
 // 카드 지표 행·멤버탭 요약 항목 클릭 → 그 멤버 × 그 지표의 월별 추이 모달. 연 단위로 자르지 않음(2026-07-06 확정):
@@ -12614,7 +12580,7 @@ function openStatGraphModal(memberId, metricKey) {
     }
     btns[0].disabled = off0;
     btns[1].disabled = off1;
-    head.innerHTML = `<span><span class="sg-dot" style="background:${m.color}${memberGlow(m.color)}"></span><span>${m.name}</span><span>·</span><span class="stats-row-icon" style="color:${metric.icColor}">${iconSvg}</span><span>${metric.label}</span><span class="sg-per"><span>·</span><span>${range[0].replace('-', '.')} ~ ${range[range.length - 1].replace('-', '.')}</span></span></span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;
+    head.innerHTML = `<span><span class="sg-dot" style="background:${m.color}${memberLine(m.color)}"></span><span style="color:inherit${memberGlow(m.color)}">${m.name}</span><span>·</span><span class="stats-row-icon" style="color:${metric.icColor}">${iconSvg}</span><span>${metric.label}</span><span class="sg-per"><span>·</span><span>${range[0].replace('-', '.')} ~ ${range[range.length - 1].replace('-', '.')}</span></span></span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;
     labelModalTitle(document.querySelector('#lrOverlay .lr-panel'));   // 이 창은 띄운 뒤에 머리를 쓴다(clientWidth 측정 — 위 showModal 곁 주석)
   };
   const stillOpen = () => { const el = document.getElementById('lrOverlay'); return el && !el.hidden; };   // 오버레이 단일화(2026-08-31) — 지역 ov 대신 그 자리에서 조회
@@ -15090,8 +15056,8 @@ function renderChemistry() {
           <span class="chem-member-name" style="color:${p.m1.color}${memberGlow(p.m1.color)}">${escapeHtml(p.m1.name)}</span>
         </div>
         <div class="chem-arrows">
-          <div class="chem-arrow-row"><span class="chem-chat-ico" style="color:${p.m1.color}${memberGlow(p.m1.color)}">${SVG_ICONS.chatBubble}</span><span class="chem-count">${Number(p.c1) || 0}</span> →</div>
-          <div class="chem-arrow-row">← <span class="chem-count">${Number(p.c2) || 0}</span><span class="chem-chat-ico" style="color:${p.m2.color}${memberGlow(p.m2.color)}">${SVG_ICONS.chatBubble}</span></div>
+          <div class="chem-arrow-row"><span class="chem-chat-ico" style="color:${p.m1.color}${memberLine(p.m1.color)}">${SVG_ICONS.chatBubble}</span><span class="chem-count">${Number(p.c1) || 0}</span> →</div>
+          <div class="chem-arrow-row">← <span class="chem-count">${Number(p.c2) || 0}</span><span class="chem-chat-ico" style="color:${p.m2.color}${memberLine(p.m2.color)}">${SVG_ICONS.chatBubble}</span></div>
         </div>
         <div class="chem-member">
           <img src="${p.m2.img}" alt="">
@@ -16533,9 +16499,9 @@ function renderProfileMember(body, memberId) {
   const titlesHtml = titleBadgesHtml(info ? info.title : '', info ? info.titleImg : '');   // 자리는 fitProfileTitles가 잰다(그린 뒤 아래에서)
   const headerHtml = `
     <div class="profile-member-header">
-      <img class="profile-member-avatar" src="${m.img}" alt="" style="border-color:${m.color}${memberGlow(m.color)}">
+      <img class="profile-member-avatar" src="${m.img}" alt="" style="border-color:${m.color}${memberLine(m.color)}">
       <div class="profile-member-info">
-        <div class="profile-member-name" style="color:${m.color}${memberGlow(m.color)}">${escapeHtml(m.name)}${titlesHtml ? `<span class="profile-member-titles">${titlesHtml}</span>` : ''}</div>
+        <div class="profile-member-name"><span class="profile-member-nm" style="color:${m.color}${memberGlow(m.color)}">${escapeHtml(m.name)}</span>${titlesHtml ? `<span class="profile-member-titles">${titlesHtml}</span>` : ''}</div>
         ${info ? `<div class="profile-member-eng">${escapeHtml(info.engName)}</div>` : ''}
       </div>
       ${quickHtml ? `<div class="profile-member-quick">${quickHtml}</div>` : ''}

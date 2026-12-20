@@ -1251,13 +1251,12 @@
     /* 서랍이 움직이는 동안 중간 폭마다 줄바꿈하지 않고 카드가 마지막 자리로 바로 이동한다. */
     .main:has(#page-live.active) { transition: none; }
   }
-  .blackout-overlay { cursor: pointer; min-width: 0; width: 100%; }
-  /* 오른쪽 명단이 길어져도 타이머·다시보기는 보이는 본문을 기준으로 가운데에 둔다. 빈 곳은 닫기 영역에서 뺀다. */
+  .blackout-overlay { min-width: 0; width: 100%; }
+  /* 오른쪽 명단이 길어져도 타이머·다시보기는 보이는 본문을 기준으로 가운데에 둔다. */
   .live-side > .blackout-overlay {
     align-self: start; display: grid; align-items: center;
-    min-height: calc(100dvh - var(--head-h, 0px) - 40px); pointer-events: none;
+    min-height: calc(100dvh - var(--head-h, 0px) - 40px);
   }
-  .live-side .blackout-msg { pointer-events: auto; }
   .blackout-msg {
     text-align: center; color: var(--text); width: 100%;
   }
@@ -1280,7 +1279,14 @@
      높이 상한도, 안쪽 스크롤도 두지 않는다. 대신 한 줄에 놓는 장수를 화면에 맞춰 고른다(syncBlackoutVods).
      타일 폭 200px은 다시보기 모달과 같은 값이고, 하한 160px은 그 모달이 휴대폰에서 쓰는 반폭(calc(50% - 6px))이다 —
      200은 위 한계, 160은 읽히는 하한. 열 수와 폭은 JS가 px로 써넣는다(퍼센트는 fit-content 상자 안에서 폭을 못 정한다). */
-  .blackout-vods { font-weight: 400; font-size: 12px; text-shadow: none; }
+  .blackout-vods {
+    width: fit-content; max-width: 100%; margin: 0 auto;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--sh-box);
+    padding: 12px 14px 14px; font-weight: 400; font-size: 12px; text-shadow: none;
+  }
+  @media (max-width: 700px) {
+    .blackout-vods { padding: 8px 7px 7px; }   /* 테두리까지 8px로 타일 사이 틈과 같다. */
+  }
   .bv-sec { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--muted); margin-bottom: 8px; }
   .bv-sec svg { width: 14px; height: 14px; display: block; flex: none; color: var(--ev-start); }
   .bv-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 auto; }
@@ -4039,10 +4045,11 @@
     .drawer-scrim { display: none; }
   }
 
-  /* 휴대폰(700 이하) 좌우 여백 16 — 모든 탭(2026-09-29 Crenop Q5 가: 달력 360이 160 두 칸이 되려면 목록 폭 328 = 360 − 16×2. 달력만 줄이면 탭을 넘길 때 가장자리가 8px 어긋나 모두).
-     종전 24(생방송 1열 격자 규칙 곁 주석 '다른 탭과 같은 24'). 태블릿·PC는 그대로. 탭마다의 여백 규칙보다 뒤에 있어야 이긴다(같은 특이도 — §6) */
+  /* 휴대폰(700 이하) 기본 좌우 여백은 8px — 정전 상자를 넣어도 창 360에서 타일 160 두 칸을 유지한다(2026-12-20 Crenop).
+     달력 두 칸을 위해 24에서 16으로 줄였던 자리(2026-09-29). 탭별 여백 규칙보다 뒤에 있어야 이긴다. */
   @media (max-width: 700px) {
-    .recent-wrap, .links-wrap, .chem-wrap, .content-wrap, .cal-wrap, .banner-wrap, .stats-wrap, .profile-wrap, .like-wrap, .music-wrap, .grid { padding-left: 16px; padding-right: 16px; }
+    .recent-wrap, .links-wrap, .chem-wrap, .content-wrap, .cal-wrap, .banner-wrap, .stats-wrap, .profile-wrap, .like-wrap, .music-wrap, .grid { padding-left: 8px; padding-right: 8px; }
+    .recent-wrap { padding-left: 16px; padding-right: 16px; }   /* 접기 띠는 목록 왼쪽 바깥 14px 열에 서서 옆 여백 8px에서는 6px 잘린다. */
   }
   /* 기둥 편 태블릿(701~1150)만 컨텐츠·현수막 카드 최소 폭 260 — 900에서 두 칸(카드 263 = PC 1280 카드 282 수준, 2026-09-29 Crenop Q10 가). 한 칸이면 세로 포스터 한 장이 화면 두 개를 넘겼다.
      PC·휴대폰·기둥 접은 태블릿은 280 그대로 */
@@ -4607,7 +4614,7 @@
 </main>
 
 <script>
-const BUILD = '2026-12-20c';
+const BUILD = '2026-12-20d';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -5159,7 +5166,6 @@ window.addEventListener('popstate', onOvHistPop);
     const ov = document.getElementById('lrOverlay');
     if (ov && !ov.hidden) return;
     if (body.classList.contains('drawer-l') || body.classList.contains('drawer-r')) { closeAll(); return; }
-    if (currentPage === 'live' && window.dismissBlackout) dismissBlackout();   // 층이 없으면 Esc = 정전 타이머 닫기(누름과 같다 — 2026-10-28 점검). 서랍이 떠 있으면 서랍만 — 한 번에 한 층
   });
 
   // 탭을 고르면 좌측 서랍은 닫힌다. 벨은 탭 안에 있지만 탭 전환이 아니므로 제외.
@@ -5876,10 +5882,7 @@ document.addEventListener('mouseover', (e) => {
 const VALID_PAGES = ['profile', 'live', 'recent', 'calendar', 'chemistry', 'stats', 'hall', 'content', 'links', 'banner', 'music', 'like'];   // 2026-09-18: past 제거, thumbs→calendar, hall 독립 · 2026-09-26: clips · 2026-12-03: clips → 달력의 종류 '클립'(OLD_HASH_PAGE)
 
 let lastLiveUpdate = null;
-// 정전 타이머 상태 — 실물 로직은 아래 applyBlackout 블록. 선언만 여기 올린 이유는 TDZ다:
-// switchPage(initHash.page) 부팅 호출이 이 파일 중간에서 실행되는데, 그 안에서 blackoutDismissed를 건드린다.
-// 선언이 그 아래 있으면 첫 로드가 ReferenceError로 통째로 죽는다(이미지 프리로드 상수와 같은 사유).
-let blackoutDismissed = false;
+// 부팅 때 switchPage가 applyBlackout을 부르므로 정전 상태는 첫 탭을 열기 전에 선언한다.
 let lastLiveCount = null;   // 직전 폴링의 방송 중 인원 — 탭 재진입 때 재조회 없이 정전 판정에 재사용
 let blackoutStats = null;   // { n, min_ms, avg_ms, max_ms } — 완료된 정전 구간 통계(진행 중 제외). 월 통계(첫 달~현재, 13명)에서 계산(computeBlackoutStats)
 let blackoutStatsFor = '';  // 계산에 쓴 자료 표식(달 수·세션 수) — 같으면 다시 계산하지 않는다
@@ -7201,9 +7204,9 @@ function fitVodPickWidth(panel) {
     vodPickMO.observe(body, { childList: true, subtree: true });
   }
 }
-// 막 연 층 위로 떨어지는 둘째 누름을 버린다(2026-10-28 점검): 빠르게 두 번 누르면 둘째 누름이 막 뜬 창의 가림막(창이 바로 닫힘)·창 속 링크(숲 페이지가 새 탭으로)·
-//   걷힌 정전 덮개 뒤 카드에 떨어졌고, 둘째 누름의 낱말 선택이 창 머리 글자를 칠했다. 층을 연 뒤 LAYER_CLICK_GUARD_MS 안의 누름·누르기 시작을 잡는 단계에서 버린다 —
-//   500 = 윈도 기본 두 번 누르기 간격. 층 = 모달(showModal — 2단계·되돌아가기도)·서랍(setDrawer 여는 때 — ✕가 여는 단추와 같은 자리라 둘째 누름이 바로 닫았다)·정전 타이머 닫기
+// 막 연 층 위로 떨어지는 둘째 누름을 버린다(2026-10-28 점검): 빠르게 두 번 누르면 둘째 누름이 막 뜬 창의 가림막(창이 바로 닫힘)·창 속 링크(숲 페이지가 새 탭으로)에 떨어졌고,
+//   둘째 누름의 낱말 선택이 창 머리 글자를 칠했다. 층을 연 뒤 LAYER_CLICK_GUARD_MS 안의 누름·누르기 시작을 잡는 단계에서 버린다 —
+//   500 = 윈도 기본 두 번 누르기 간격. 층 = 모달(showModal — 2단계·되돌아가기도)·서랍(setDrawer 여는 때 — ✕가 여는 단추와 같은 자리라 둘째 누름이 바로 닫았다)
 const LAYER_CLICK_GUARD_MS = 500;
 let layerGuardUntil = 0;
 function guardLayerClicks() {
@@ -10613,9 +10616,7 @@ function switchPage(page, opts) {
     refreshUnreadIndicator();
   }
   if (page === 'live') {
-    // 생방송 탭에 다시 들어오면 정전 타이머를 되살린다(여전히 전원 오프라인일 때만).
-    // 직전 폴링 값(lastLiveCount)을 재사용하므로 재조회는 없다.
-    blackoutDismissed = false;
+    // 직전 폴링 값(lastLiveCount)으로 재조회 없이 정전 여부를 다시 판정한다.
     applyBlackout();
     fitLiveGrid();   // 다른 탭에서 받은 카드와 다시보기를 현재 본문 폭에 맞춘다
   }
@@ -13226,9 +13227,9 @@ function orderLiveMembers(infoMap) {
 function livePlacement(W, H, phone, n, left, extra) {
   // 양쪽 테두리·여백 30 + 사진 36 + 간격 10 + 기존 최소 폭에서의 제목 자리 146.
   const minWidth = 222;
-  const limit = phone ? (W + 32 <= 520 ? 1 : 2) : Math.min(5, Math.max(1, Math.floor((W + 15) / (minWidth + 15))));
+  const limit = phone ? (W + 16 <= 520 ? 1 : 2) : Math.min(5, Math.max(1, Math.floor((W + 15) / (minWidth + 15))));
   if (!n || phone) {
-    // 정전 창을 닫고 명단만 남은 넓은 화면에서는 기존 280px 이름표를 유지한다.
+    // 명단만 남은 넓은 화면에서는 기존 280px 이름표를 유지한다.
     const wideList = !phone && W >= 835 && W >= H * 1.25;
     const cols = Math.max(1, Math.min(n, limit));
     const width = Math.floor((W + 15) / cols - 15);
@@ -13272,7 +13273,7 @@ function fitLiveGrid() {
   if (!grid || !grid.clientWidth) return;
   const stage = grid.querySelector('.live-stage'), roster = grid.querySelector('.live-roster');
   const phone = innerWidth <= 700;
-  const W = grid.clientWidth - (phone ? 32 : 48);
+  const W = grid.clientWidth - (phone ? 16 : 48);
   const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 0;
   const H = document.documentElement.clientHeight - head - (phone ? 28 : 40);
   const n = stage.childElementCount, left = roster.childElementCount;
@@ -13519,8 +13520,6 @@ async function loadFeed() {
   if (lastServerDetect) detectLagMs = Math.max(0, askedAt - lastServerDetect.getTime());   // 값이 빠진 응답(워커 KV 읽기 실패)엔 직전 심장박동의 나이가 계속 는다(종전과 같다).
   // 0 아래로 내리지 않는다 — 잠들기 전 보낸 요청의 응답이 깨어난 뒤 심장박동을 싣고 늦게 오면 음수가 되어, 그 뒤 실패가 이어져도 경고가 (잠든 시간 + 5분) 늦게 떴다(2026-09-24e 점검)
   feedFailSince = null;
-  // 누가 켜면 정전 타이머 해제 상태도 푼다 — 그 방송이 끝나면 새 정전이라 다시 떠야 한다.
-  if (liveCount > 0) blackoutDismissed = false;
   lastLiveCount = liveCount;
   // ── 이벤트(구 loadEvents 본문) ──
   if (typeof data.refresh === 'number') {   // 수동 새로고침 요청(워커 applyFrontRefresh) — 처음 받은 값이 기준, 커지면 알림
@@ -13677,8 +13676,6 @@ async function loadStats() {
 // [기준 시각] 이벤트 목록의 가장 최근 '방송 종료'. 이미 화면이 들고 있는 데이터라 추가 조회가 없다.
 //   이벤트가 아직 안 왔거나(첫 로드) 목록에 종료가 하나도 없으면 아무것도 안 띄운다 — 카드는 평소대로.
 //   목록은 최근 1000건이라 전원이 며칠씩 안 켜면 종료 기록이 밀려날 수 있는데, 그때는 조용히 안 뜬다.
-// [해제] 정전 영역에서 링크·버튼 밖을 누르거나 Esc를 누르면 명단만 남는다. 생방송 탭에 다시 들어오면 되살아나고,
-//   누군가 켰다 다시 전원이 꺼져도 되살아난다(그때는 새로운 정전이므로).
 function lastEndTime() {
   let best = null;
   for (const e of allEvents) {
@@ -13830,7 +13827,7 @@ function applyBlackout() {
   if (!grid) return;
   const existing = document.getElementById('blackoutOverlay');
   const t = lastEndTime();
-  if (!(lastLiveCount === 0 && t !== null && !blackoutDismissed)) {
+  if (!(lastLiveCount === 0 && t !== null)) {
     if (existing) existing.remove();
     if (existing || lastLiveCount === 0) fitLiveGrid();
     return;
@@ -13847,25 +13844,13 @@ function applyBlackout() {
   ov.innerHTML = `<div class="blackout-msg"><div class="blackout-head"><span class="bh-lead">천타버스 정전된&nbsp;지</span>`
     + `<span class="blackout-time" id="blackoutTime">${formatBlackout(Date.now() - t)}</span>${sub}</div>${vods}</div>`;
   ov.querySelector('.blackout-msg').dataset.tail = sub + '||' + blackoutVodsSig;
-  ov.addEventListener('click', (e) => {
-    if (e.target.closest('a, button')) return;   // 타일(링크)·좌우 화살표(버튼)는 제 일만 하고 타이머는 그대로 둔다 — 화살표가 button이라 'a'만 보던 가드를 지나쳐 다음 타일을 보려다 타이머가 닫혔다(2026-09-20)
-    dismissBlackout();
-  });
   grid.insertBefore(ov, grid.querySelector('.live-roster'));
   fitLiveGrid();
-}
-// 정전 타이머 닫기 — 누름과 Esc(서랍·창이 없을 때)가 같이 쓴다.
-//   걷은 직후의 두 번째 누름이 재배치된 이름표로 넘어가지 않도록 막는다.
-function dismissBlackout() {
-  if (!document.getElementById('blackoutOverlay')) return;
-  blackoutDismissed = true;
-  guardLayerClicks();
-  applyBlackout();
 }
 // 다시보기 격자 자리잡기(2026-09-20 Crenop): 어제·오늘 것들 사이에는 먼저·나중이 없어서 '앞의 몇 개만'을 고를 근거가 없다 —
 //   그래서 전부 한 화면에 보이게 '한 줄에 몇 장'을 실측으로 고른다. 타일은 200px(다시보기 모달과 같은 크기)을 넘지 않고,
 //   160px(그 모달이 휴대폰에서 쓰는 반폭) 아래로도 안 내려간다. 200은 위 한계, 160은 읽히는 하한이다.
-// 폭은 이름표와 본문 여백을 제외한 다시보기 영역에서 잰다.
+// 폭은 이름표와 본문 여백, 상자의 좌우 테두리와 안쪽 여백을 제외한 다시보기 영역에서 잰다.
 //   (구 min(620px, 100vw-112px)는 900px 태블릿에서 상자를 본문 밖으로 114px 내보내고 페이지에 가로 스크롤 104px을 만들었다, 2026-09-20 실측)
 // 안 보이는 탭에서 재면 폭이 0이라 1열로 굳는다 — 0이면 아무것도 확정하지 않고 나간다(생방송 탭에 들어올 때 switchPage가 다시 부른다).
 const BV_TILE_MAX = 200, BV_TILE_MIN = 160, BV_TIGHT = 130;   // 130 미만이면 시간 배지를 숨겨 이름을 살린다(.bv-tight)
@@ -13904,7 +13889,7 @@ function syncBlackoutVods(ov, reserved = 0) {
   const n = grid ? grid.children.length : 0;
   if (!n || !host || !host.clientWidth) return;
   const gap = innerWidth <= 700 ? 8 : 12;
-  const maxW = Math.max(BV_TILE_MIN, Math.min(1472, host.clientWidth));
+  const maxW = Math.max(BV_TILE_MIN, Math.min(1472, host.clientWidth - (innerWidth <= 700 ? 16 : 30)));
   const headH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 90;
   const avail = innerHeight - headH - 48 - reserved;
   const apply = (c, limit = BV_TILE_MAX) => {

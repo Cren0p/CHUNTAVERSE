@@ -1236,7 +1236,7 @@
   .live-roster { gap: 6px; max-width: var(--roster-span); }
   .live-stage:empty, .live-roster:empty { display: none; }
   .live-stage .card { width: var(--live-w); }
-  .live-roster .card { width: var(--roster-w); }
+  .live-roster .card { width: var(--roster-w, 100%); }   /* 첫 폭을 재기 전에도 긴 활동 글이 이름표를 명단 밖으로 밀지 않게 한다. */
   .grid .live-moving { position: absolute; inset: 0 auto auto 0; pointer-events: none; transition: none; }
   .grid .card { flex: none; position: relative; }
   .grid .card-info { min-height: 65px; }
@@ -1297,9 +1297,9 @@
   .bv-grid.bv-tight .card-btime { display: none; }
   .bv-grid.bv-tight .card-name { font-size: 14px; }
 
-  /* 생방송 카드 = 마우스·누름을 받는 바깥 <a>(.card — 제자리) + 보이는 판(.card-lift — hover에 4px 올라온다).
+  /* 생방송 카드 = 마우스·누름을 받는 바깥 상자(.card — 제자리) + 보이는 판(.card-lift — hover에 4px 올라온다).
      2026-11-15 Crenop '(가)': 판이 곧 받는 상자이던 때는 아래 끝 4px에 마우스를 두면 올라간 상자에서 마우스가 빠져 내려오고, 내려오면 다시 올라가기를 되풀이했다(창 없는 Chrome 1.5초에 hover 29번).
-     올라간 판의 위 4px도 <a>의 자식이라 hover가 이어진다. 바깥 상자는 판을 자르지 않게 overflow 없이 두고, 판이 줄 높이를 채운다(flex) */
+     올라간 판의 위 4px도 바깥 상자의 자식이라 hover가 이어진다. 바깥 상자는 판을 자르지 않게 overflow 없이 두고, 판이 줄 높이를 채운다(flex) */
   .card {
     text-decoration: none; color: inherit;
     display: flex; flex-direction: column;
@@ -1318,6 +1318,21 @@
   .card.live > .card-lift { border-color: var(--accent); box-shadow: var(--sh-box), var(--sh-live); }
   .card.live:hover > .card-lift { border-color: var(--accent); box-shadow: var(--sh-lift), 0 8px 24px var(--card-glow); }
   @media (prefers-reduced-motion: reduce) { .card:hover > .card-lift { transform: none; } }   /* 동작 줄이기: 튀어오름만 끈다(테두리·그림자 신호는 유지). 같은 세기라 위 규칙보다 뒤에 있어야 이긴다 — 종전엔 앞쪽 동작 줄이기 묶음에 있어 꺼진 카드에서 졌다 */
+  /* 방송국 링크의 덮개 위에 별도 링크를 놓는다. 올림은 유지하고 강조선만 옮겨 경계에서 떨리지 않게 한다. */
+  .offline .card-lift { position: relative; overflow: visible; }
+  .card-go { color: inherit; text-decoration: none; }
+  .card-go::after { content: ''; position: absolute; inset: -1px; }
+  /* 판이 올라가도 제자리에 남는 카드 밑 4px까지 방송국 링크가 받는다. */
+  @media (prefers-reduced-motion: no-preference) {
+    .card.offline:hover .card-go::before { content: ''; position: absolute; inset: auto -1px -5px; height: 4px; }
+  }
+  .card-go:focus-visible { outline: none; }
+  .card-go:focus-visible::after { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  .last-act { position: relative; z-index: 1; display: flex; align-items: center; gap: 5px; min-width: 0; height: 24px; margin: -3px 0 -2px; padding: 0 7px; border: 1px solid transparent; color: var(--text3); font-size: 13px; line-height: 22px; text-decoration: none; }
+  .last-act:is(:hover, :focus) { border-color: var(--accent); outline: none; }
+  .last-act .event-icon, .last-act .event-icon svg { width: 14px; height: 14px; flex: none; }
+  .la-tx { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card:hover:has(.last-act:is(:hover, :focus)) > .card-lift { border-color: var(--border); box-shadow: var(--sh-lift); }
 
 
   .card.offline .card-name { color: var(--muted) !important; }
@@ -1575,8 +1590,8 @@
   .event.unread:hover { background: var(--unread-bg-hover); }
   /* 채팅 묶음 접기 띠(2026-09-29 Crenop D29 Q1 가 — 2줄부터 = 모든 묶음(CHAT_FOLD_MIN 곁 주석), applyChatFold가 붙임). 목록 상자 테두리 바로 바깥, 폭 14(2026-10-02h —
      휴대폰은 상자 바깥이 16뿐이라 14 + 테두리 1이 한계: 화면 끝에서 2px. 태블릿 24~34 · PC 68, 잰 값). left -15 = 폭 14 + 테두리 1.
-     두 겹 화살표는 보이는 띠의 위·아래 끝에 붙는다(sticky — 위 = 붙은 목록 머리 줄과 날짜 줄 바로 아래, 머리 줄 높이 --tl-bar-h는 syncTlBar가 잰다):
-     펼침 = 위 ⌄⌄·아래 ⌃⌃(접기) · 접힘 = 위 ⌃⌃·아래 ⌄⌄(펴기). 사이 세로선은 화살표 칸(띠 색 바탕, 바깥 4px까지)이 덮어 두 화살표 사이만 보인다
+     한 겹 화살표는 보이는 띠의 위·아래 끝에 붙는다(sticky — 위 = 붙은 목록 머리 줄과 날짜 줄 바로 아래, 머리 줄 높이 --tl-bar-h는 syncTlBar가 잰다):
+     펼침 = 위 ⌄·아래 ⌃(접기) · 접힘 = 위 ⌃·아래 ⌄(펴기). 사이 세로선은 화살표 칸(띠 색 바탕, 바깥 4px까지)이 덮어 두 화살표 사이만 보인다
      — 칸이 바깥 4px을 안 덮으면 화면 끝에 붙은 화살표 밖으로 선 끝이 삐져나왔다(목업 실측). 접힘 = 첫 1줄(CHAT_FOLD_SHOW), 그 줄 끝에 개수 표기(.cb-rest).
      hover = 사이트 규칙 그대로: 어두운 화면은 화살표·선 민트, 라이트는 색 그대로 + 띠 옅은 민트(D7 H — hover 블록). */
   .cb-rail { position: absolute; left: -15px; top: 0; bottom: 0; width: 14px; background: var(--rail-bg); color: var(--text3); cursor: pointer; z-index: 1; overflow: clip; }
@@ -1595,18 +1610,17 @@
   .cb-ra-b svg, .event.chat-bundle.folded .cb-ra-t svg { transform: rotate(180deg); }
   .event.chat-bundle.folded .cb-ra-b svg { transform: none; }
   .cb-rail:hover { color: var(--accent); }   /* 라이트는 hover 블록(D7 H)에서 글자 색 그대로 + 옅은 민트 바탕 */
-  /* 채팅 모두 접기 / 펴기(2026-12-20b Crenop '채팅 접기펴기 버튼의 위치가 사각박스 바깥쪽 테두리잖아 조작부 좌측에 그걸 붙이자'): 묶음마다의 띠와 같은 열 · 같은 꼴을 붙은 머리 줄의 왼쪽 곁에.
+  /* 채팅 모두 접기 / 펴기(2026-12-20b Crenop '채팅 접기펴기 버튼의 위치가 사각박스 바깥쪽 테두리잖아 조작부 좌측에 그걸 붙이자'): 묶음마다의 띠와 같은 열에 두 겹 화살표를 붙은 머리 줄의 왼쪽 곁에.
      폭 14는 누르는 자리 24보다 좁다 — 이 열에 들어가는 폭이 그만큼이고(휴대폰은 상자 바깥이 16) 묶음의 띠도 같은 폭이라 그대로 둔다. 화살표 방향도 띠와 같은 뜻(하나라도 펴져 있으면 안쪽 = 모두 접기, 모두 접혀 있으면 바깥쪽 = 모두 펴기) */
-  .tl-fold-all { position: absolute; left: -15px; top: 0; bottom: 0; width: 14px; padding: 0; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--rail-bg); color: var(--text3); cursor: pointer; }
+  .tl-fold-all { position: absolute; left: -15px; top: 0; bottom: 0; width: 14px; padding: 4px 0; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; background: var(--rail-bg); color: var(--text3); cursor: pointer; }
   .tl-fold-all[hidden] { display: none; }
   .tl-fold-all svg { width: 12px; height: 12px; flex: none; }
-  .tl-fold-all svg + svg, .tl-fold-all.all-folded svg:first-child { transform: rotate(180deg); }
-  .tl-fold-all.all-folded svg + svg { transform: none; }
+  .tl-fold-all .fa-l { flex: 1; width: 1px; background: currentColor; opacity: 0.5; }
+  .tl-fold-all svg:last-child, .tl-fold-all.all-folded svg:first-child { transform: rotate(180deg); }
+  .tl-fold-all.all-folded svg:last-child { transform: none; }
   .tl-fold-all:hover { color: var(--accent); }
   .event.chat-bundle.folded .chat-bundle-row:nth-of-type(n+2) { display: none; }   /* n+2 = CHAT_FOLD_SHOW 1과 짝 */
-  /* 접힌 묶음의 개수 표기(2026-10-02o D44 — Crenop '좁히고 나면 늘리는 방법이 두 가지라서 별로야. 펼쳤을 때 채팅 갯수는 마지막 채팅 옆에 별도로 표기하면 좁혀서 얻는 폭의 이득도 올라가'):
-     종전 [나머지 N줄 보기] 버튼(줄 하나 29px)을 없애고 펴는 길은 접기 띠 하나. 개수는 접혔을 때 마지막으로 보이는 채팅의 끝 글자 바로 뒤(메시지 칸 안 — 두 줄로 꺾여도 끝 글자 뒤, Q2 가)에
-     '+N' 상자로(Q1 가 — 글자만 두면 채팅 내용의 일부로 읽힌다). 누르는 것이 아니다(onRecentOpen이 줄 링크로 번지지 않게 막는다). D44 때 접힌 높이 실측(3줄 남기던 때): PC 145.5 → 113.5 · 휴대폰 167.5 → 138.5 */
+  /* 남은 채팅 끝에 숨긴 줄 수를 붙인다. 두 개수 표시는 눌러도 줄 링크를 따라가지 않고 묶음만 편다. */
   .cb-rest, .cb-more { display: none; padding: 0 6px; border: 1px solid var(--border); background: var(--cell); color: var(--muted); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; cursor: default; }
   .cb-rest { margin-left: 8px; }
   .event.chat-bundle.folded :is(.cb-rest, .cb-more) { display: inline-block; }
@@ -1647,12 +1661,12 @@
   .event a.event-link:hover .event-detail { color: var(--accent); }
   .event-avatar { width: 28px; height: 28px; object-fit: cover; flex-shrink: 0; }
   .event-body { flex: 1; min-width: 0; font-size: 14px; min-height: 38px; display: flex; flex-direction: column; justify-content: center; }
-  .event-member { font-weight: 700; margin-right: 6px; }
+  .event-member { font-weight: 700; }
   .event-elapsed { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 4px; }
   .event-elapsed svg { width: 12px; height: 12px; vertical-align: -1.5px; }   /* 시계 아이콘(구 ⏱) — 인라인 흐름 유지(밖 텍스트와 베이스라인 공유), 아이콘만 눈맞춤 오프셋 */
   .event-action { color: var(--muted); }
-  .event-target { color: var(--text2); margin-left: 4px; display: inline-block; text-wrap: balance; }   /* 괄호는 하나의 덩어리 — inline이면 앞 텍스트와 섞여 중간에서 끊기므로 inline-block으로 묶음. 한 줄에 안 들어가면 통째로 다음 줄로, 카페명처럼 길면 본문 폭 안에서 덩어리 내부 줄바꿈(좁은 모바일 가로 overflow 방지). 짧은 '(X 방송)'은 공간 되면 앞 조각과 같은 줄. balance(2026-08-09): 여러 줄로 꺾일 때 줄 길이를 반반씩 균등 분배 — "…모집합니다 / ~!!")"처럼 꼬리만 남는 고아 줄 방지. 줄 수는 안 늘어 카드 높이 불변, 미지원 브라우저는 기존 동작 그대로 */
-  /* 멤버명·액션라벨·경과시간은 짧으니 각각 한 줄 고정(조각 내부 중간이 안 끊김). */
+  .event-target { display: block; color: var(--text2); white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+  /* 이름과 방송 시간은 한 줄로 두고, 종류는 아래 두 배치에서 칸에 맞춰 꺾는다. */
   .event-member, .event-action-label, .event-elapsed { white-space: nowrap; }
   /* 날짜 줄(2026-12-20b Crenop '왼쪽 날짜' · '12px이 더 좋은듯?'): 하루(.tl-day)의 맨 위에 한 번, 그 하루를 지나는 동안 조작 줄 바로 아래에 붙어 따라오고 다음 날의 줄이 밀어 올린다.
      넓은 배치에서는 같은 요소가 왼쪽 바깥의 날짜 열이 되고 이 줄의 높이(--tl-date-h)는 0 — 붙은 자리를 셈하는 곳은 모두 이 값을 더한다(tlDateH). 상자 바깥의 접기 띠가 이 줄 옆으로 비치는 것은 띠가 스스로 가린다(.cb-rail::before) */
@@ -1678,31 +1692,35 @@
   }
   /* 다 보여 주는 세부 줄(2026-09-24 Crenop): 제목·카테고리·모드 변경과 채팅류 단건은 말줄임 없이 꺾는다 — 변경은 '구 → 새'의 새 값이 잘려 안 보였고,
      채팅 단건은 묶음 줄(.chat-bundle-row)이 꺾이는데 혼자 잘렸다. 변경의 새 값은 달력 하루 모달 변경 줄처럼 '→' 뒤에서 꺾는다(.chg-after).
-     줄 높이는 좁은 배치에서만 묶음 줄과 같게(아래 @container timeline) — 넓은 배치는 거의 한 줄이라 종전 줄 높이로 둬 한 줄 항목의 글 위치가 그대로다(1.45면 PC에서 머리 줄이 1.9px 떴다).
+     꺾이는 줄의 줄 높이는 묶음과 같다.
      나머지(방송 시작·종료 제목, 게시글·유튜브·카페 제목 등)는 한 줄 말줄임 그대로 */
   .event-detail.ev-wrap { white-space: normal; text-overflow: clip; overflow: visible; overflow-wrap: anywhere; }
   .ev-cafe-top { display: block; white-space: normal; font-size: 12px; line-height: 16px; color: var(--muted); }   /* 카페 이름 — 제목 위 작은 글(2026-12-19 Crenop, 종전 머리의 괄호). 길면 자르지 않고 꺾는다 */
+  .ev-cafe-top { word-break: keep-all; overflow-wrap: anywhere; }
   .event-detail .chg-after { display: inline-block; max-width: 100%; vertical-align: top; }
   .event-time {
     font-size: 12px; color: var(--muted);
     flex-shrink: 0; text-align: right; line-height: 1.4;
   }
-  .event-time-rel { display: block; }
-  /* 방송 시간 = 'N시간 전'과 같은 줄(2026-12-19 Crenop). 시계의 왼쪽 끝이 줄 오른쪽 끝에서 늘 --tl-el 안쪽 — '다른 요소와 상관없이 위치를 일정하게': 글 길이 · 시각 꼴 · 배치가 달라도 같은 자리라 줄(.event)에 대고 놓는다.
-     160 = 줄 여백 18 + 'N시간 전' 48.6 + 사이 10 + 시계와 '123시간 59분' 83.4. 높이는 제자리(시간 칸 첫 줄)를 따른다(top 없음).
-     'N시간 전' 칸 안에 넣지 않는다 — syncRelTimes가 그 글을 통째로 갈아 쓴다 */
-  .timeline { --tl-el: 160px; }
-  .event-time .event-elapsed { position: absolute; left: calc(100% - var(--tl-el)); margin-left: 0; font-size: 12px; }
+  /* 방송 시간은 첫 줄, 상대 시간과 시각은 그 아래. 접어도 시작 숫자는 같은 자리에 두고 물결표만 오른쪽 여백에 둔다. */
+  .event .event-time { display: grid; grid-template-columns: minmax(0, 1fr) 32.5px; column-gap: 8px; align-items: start; justify-items: end; font-variant-numeric: tabular-nums; min-width: 0; padding-left: 14px; }
+  .event-time::after { content: ''; grid-column: 1 / -1; grid-row: 4; width: 90px; height: 0; }
+  .event-time .event-elapsed { grid-column: 1 / -1; grid-row: 1; margin-left: 0; font-size: 12px; line-height: 16.8px; }
+  .event-time-rel { grid-column: 1; grid-row: 2; white-space: nowrap; }
+  .event-time-abs { grid-column: 2; grid-row: 2; width: 32.5px; }
+  .event:not(.folded) .ev-abs-tail { display: block; margin-left: -14px; }
+  .event.folded .ev-abs-e { display: none; }
+  .event-time:not(:has(.event-elapsed)) { min-height: var(--hh, 33.6px); align-content: center; }
+  /* 장소가 있는 줄은 이름 중심이 첫 16.8px 줄의 아래 끝이다. 시각 범위는 첫 숫자를 그 높이에 맞춘다. */
+  .event:has(.ev-where2) .event-time:not(:has(.event-elapsed)) { min-height: 33.6px; align-content: start; padding-top: 8.4px; }
+  .ev-amt { font-weight: 700; font-variant-numeric: tabular-nums; }
   .event-time .event-elapsed svg { vertical-align: -2.5px; }   /* 13 → 12px 글의 눈맞춤 */
-  .event-time:has(.event-elapsed) { min-width: calc(var(--tl-el) - 18px); }   /* 시각 글(124)보다 왼쪽에 서므로 내용 칸이 그 앞에서 멈추게 */
   .event-time-abs {
     display: block; font-size: 12px;
     color: var(--text2);   /* 구 muted + opacity 0.7 = 실효 대비 3.3:1(기준 4.5 미달) → 2차 색, 투명도 없음(2026-09-04 대비 점검) */
     white-space: nowrap;
   }
-  .ev-abs-d { display: none; }   /* 날짜는 하루에 한 번 날짜 줄 · 날짜 열(.tl-date)이 보인다 */
-  .event.ev-xday .ev-abs-d { display: block; }   /* 자정을 걸친 묶음만 날짜를 남긴다 — 시작한 날이 그 날짜와 다르다 */
-  /* 채팅 묶음: 같은 채널에서 CHAT_BUNDLE_GAP_MS(60초) 안쪽으로 이어진 대화를 한 아이템으로. 내부는 과거→최신, 클릭 없이 전체 노출 */
+  /* 같은 채널에서 CHAT_BUNDLE_GAP_MS(60초) 안에 이어진 대화는 과거부터 묶고, 접으면 첫 줄과 남은 개수를 보인다. */
   .chat-bundle-rows {
     margin-top: 6px;
     display: flex; flex-direction: column; gap: 3px;
@@ -1728,75 +1746,83 @@
   .cbr-chan { text-decoration: none; }
   .cbr-chan:hover { text-decoration: underline; }
   .event.chat-bundle { align-items: flex-start; }   /* 다행 묶음: center면 아이콘·아바타·시간이 세로 중앙에 떠 헤더와 분리돼 보임 */
-  .event.ev-multi { align-items: flex-start; }      /* 여러 줄로 꺾인 단건(.ev-wrap — 변경·채팅)도 묶음과 같이 위에 붙인다(2026-09-24). 한 줄이면 종전대로 가운데 — fitEventTimes가 줄 수를 재 붙인다 */
   .chat-bundle-avatars { display: flex; flex-shrink: 0; }   /* 한 명이 말한 묶음의 사진 */
-  /* 여럿이 말한 묶음(2026-12-20 Crenop '다로 확정, 가운뎃점은 뺀 대로'): 머리 줄에 [얼굴 20 이름] 짝을 늘어놓고, 길면 짝 사이에서 줄을 바꾼다. 따로 서는 얼굴 줄은 없다. 칸이 좁을 때와 아주 넓을 때는 아래 두 @container */
+  /* 여럿이 말한 묶음은 펼치면 줄마다 이름만, 접으면 첫 사람의 얼굴과 이름, 나머지 인원 수만 머리에 둔다. */
   .cb-face { width: 20px; height: 20px; object-fit: cover; flex-shrink: 0; }
   .event.cb-multi .cb-name { display: inline-flex; align-items: center; gap: 4px; line-height: 20px; }
-  .event.cb-multi .event-member { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-right: 0; min-width: 0; }
-  .event.cb-multi .event-body > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
-  @container timeline (min-width: 440.01px) {
-    .event.cb-multi .event-body > div:first-child { min-height: 28px; }
-    .event.cb-multi .event-member { display: contents; }   /* 짝과 '채팅 (X 방송)'이 한 흐름으로 꺾인다 */
-    .event.cb-multi :is(.cb-name, .cb-more) { margin-right: 4px; }
-    .event.cb-multi .ev-where { margin-left: 2px; }
-    .event.cb-multi .chat-bundle-rows { margin-left: 42px; }   /* 사진 칸(28 + 사이 14)이 없어도 채팅 글은 한 명 묶음과 같은 선에서 시작 */
-    .event.cb-multi.folded .chat-bundle-rows { margin-block: -2px -4px; }   /* 접으면 한 명 묶음의 접은 높이와 같게 — 머리 28은 그대로(펴고 접을 때 첫 짝이 제자리), 남은 한 줄만 8 올리고 아래 4를 줄인다 */
+  .cbr-who { display: contents; }
+  .event.cb-multi:not(.folded) .event-member, .event.cb-multi.folded .cbr-who { display: none; }
+  .event { --wa: 88px; --wb: 102px; }
+  .event .event-body { display: contents; }
+  .event .event-detail.ev-wrap { line-height: 1.45; }
+  .event:has(.ev-where2) .ev-what { line-height: 16.8px; }
+  .event:has(.ev-where2) .event-icon { height: 16.8px; }
+  .event.cb-multi .event-body > div:first-child { display: grid; grid-template-columns: calc(var(--wa) + 20px) minmax(0, 1fr); align-items: start; align-content: start; padding-left: 0; gap: 0; }
+  .event.cb-multi .event-body > div:first-child .ev-what { grid-area: 1 / 1; margin: 0; }
+  .event.cb-multi.folded .event-member { grid-area: 1 / 2; display: flex; flex-wrap: wrap; align-items: center; gap: 1px 10px; margin-top: 6.8px; min-width: 0; }
+  .event.cb-multi .cbr-name { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+  /* 목록 폭 640부터 종류 · 사람 · 내용 · 시간 순으로 한 줄. 날짜 열은 바깥 칸 폭으로 따로 정한다. */
+  @container timeline (min-width: 640px) {
+    .event { --ev-lay: cols; display: grid; grid-template-columns: 24px calc(var(--wa) + 20px) 38px calc(var(--wb) + 20px) minmax(0, 1fr) auto; gap: 0; align-items: start; }
+    .event .event-icon { grid-column: 1; grid-row: 1; height: 33.6px; }
+    .event .event-avatar { grid-column: 3; grid-row: 1; margin-top: 2.8px; }
+    .event .chat-bundle-avatars { grid-column: 3; grid-row: 1; }
+    .event .event-body > div:first-child { grid-column: 2 / 5; grid-row: 1; min-height: 33.6px; display: flex; flex-wrap: wrap; align-items: center; align-content: center; padding-left: calc(var(--wa) + 20px); padding-right: 20px; }
+    .event .ev-what { order: -1; flex: none; width: var(--wa); margin-left: calc(-1 * var(--wa) - 20px); margin-right: 58px; }
+    .event .event-action-label { white-space: normal; }
+    .event .event-time { grid-column: 6; grid-row: 1; }
+    .event .event-detail, .event .chat-bundle-rows { grid-column: 5; grid-row: 1; margin-top: var(--ev-lead, 0px); }
+    .event .event-body > div:first-child:has(.battle-result) { display: contents; }
+    .event .event-body > div:first-child:has(.battle-result) .ev-what { grid-column: 2; margin: 0; line-height: 33.6px; }
+    .event:has(.battle-result) :is(.event-icon, .event-avatar, .ev-what, .event-time) { grid-row: 1 / span 2; }
+    .event .battle-result { line-height: 18px; grid-column: 5; grid-row: 1; align-self: end; margin-bottom: 3px; }
+    .event:has(.battle-result) .event-detail { grid-row: 2; margin-top: 0; }
+    .event:not(:has(.event-detail)) .battle-result { grid-row: 1 / span 2; align-self: start; margin-top: 8px; }
+    .event:not(.cb-multi):has(.ev-where2) .event-member { align-self: flex-start; margin-top: 8.4px; }
+    .event.cb-multi:not(.folded) .chat-bundle-rows { grid-column: 3 / 6; }
+    .event.cb-multi:not(.folded) .chat-bundle-row { display: grid; grid-template-columns: 38px calc(var(--wb) + 20px) minmax(0, 1fr); gap: 0; }
+    .event.cb-multi:not(.folded) .cbr-name { grid-column: 2; justify-self: start; max-width: var(--wb); }
+    .event.cb-multi:not(.folded) .cbr-msg { grid-column: 3; }
+    .event.cb-multi.folded .cb-name { padding-left: 4px; gap: 14px; }
+    :root[data-theme="light"] .event.cb-multi.folded .cb-name { gap: 12px; }
   }
-  /* ── 최근 활동 좁은 폭 배치(2026-09-23 Crenop): 목록 칸(.timeline) 440px 이하 ──
-     넓을 때의 한 줄 [아이콘 | 사진 | 내용 | 시간]은 휴대폰에서 가운데 내용 칸이 눌렸다 — 360px에서 채팅 메시지 칸 약 14px, 한 글자씩 세로로 쌓인 곳 584.
-     좁으면 PC 배치를 유지할 까닭이 없다: 1줄 [종류 아이콘(바탕 없음) 활동 제목 ⏱ 방송 시간 (카페·컨텐츠 장소)] / 2줄 [사진 20 이름 (XXX 방송)] /
-     그 아래 내용(세부 줄·채팅 줄)을 폭 전체로, 시간은 오른쪽 두 줄 옆. 채팅 모아보기의 [아이콘+글](바탕 없음) 꼴을 1줄에 빌렸다.
-     기준 440은 실측: 537px 휴대폰(목록 479)은 넓은 배치가 더 짧고 눌림도 없어 그대로(좁은 배치면 +17%), 768px 태블릿(목록 410)·412·360은 좁은 배치.
-     글과 순서는 넓은 배치와 같다(.ev-what·.ev-where는 인라인 묶음일 뿐) — 1400px에서 머리줄 글이 종전과 글자 하나까지 같음을 확인.
-     시간 칸: [연도][월일][시각] 조각 사이에서만 꺾인다. 날짜가 남는 자정 묶음은 1줄이 꺾일 때만 시간 칸을 가장 좁혀(.ev-tight — fitEventTimes) 연도 뒤에서 꺾는다. */
-  @container timeline (max-width: 440px) {
-    /* 줄 = [1줄 제목][2줄 이름][남는 높이][내용]. 시간 칸이 머리 두 줄보다 길면(날짜를 꺾은 항목 등) 남는 높이는 셋째 줄(1fr)이 받는다 —
-       종전엔 1줄·2줄이 나눠 받아 항목마다 제목과 이름 사이가 벌어졌다(2026-09-23d). 빈 셋째 줄의 간격 3px만큼 내용의 윗여백을 줄였다 */
-    .event { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr auto; column-gap: 8px; row-gap: 3px; align-items: center; padding: 12px 14px 12px 11px; }   /* 왼쪽이 3 좁다 — 종류 그림이 얼굴(20)의 가운데에 서서 그만큼 안으로 들어가 보인다(2026-12-20b Crenop '모든 요소들도 같이 위치가 조정되면 좋겠어') */
-    .event .event-body { display: contents; }
-    /* 머리줄 = 1줄 [활동 제목] / 2줄 [이름 (XXX 방송)] — 바깥 줄(아이콘·사진)과 같은 높이에 서도록 subgrid */
-    .event .event-body > div:first-child { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-rows: subgrid; grid-template-columns: auto minmax(0, 1fr); align-items: center; min-width: 0; }
-    .event .event-icon { grid-column: 1; grid-row: 1; width: auto; height: 20px; justify-self: center; align-self: start; }   /* 제목이 두 줄로 꺾여도 아이콘은 첫 줄에 */
+  @container timeline (width < 640px) {
+    .event { display: grid; grid-template-columns: 20px calc(var(--wa) + 20px) 28px minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; gap: 3px 0; align-items: center; padding: 12px 14px 12px 11px; }
+    .event .event-icon { grid-column: 1; grid-row: 1; width: auto; height: 20px; justify-self: center; align-self: start; }
     .event .event-icon svg { width: 15px; height: 15px; }
-    .event .ev-what { grid-column: 1 / -1; grid-row: 1; line-height: 20px; min-width: 0; }
-    .event .event-avatar { grid-column: 1; grid-row: 2; width: 20px; height: 20px; justify-self: center; }
-    .event .event-member { grid-column: 1; grid-row: 2; margin-right: 0; }
-    .event .ev-where { grid-column: 2; grid-row: 2; min-width: 0; }   /* 이름 옆 한 칸(.event-target 왼쪽 여백 4px) */
-    .event .ev-what .event-target { margin-left: 0; }   /* 제목 뒤 장소(카페·컨텐츠)는 앞 빈칸이 띄움 — 다음 줄로 넘어가면 제목과 같은 선에서 시작(여백 4px이 들여쓰기로 보였다) */
-    .event .battle-result { grid-column: 1 / -1; grid-row: 2; }
-    .event .event-time { grid-column: 3; grid-row: 1 / span 3; align-self: start; }
-    .event .event-time { min-width: 0; }
-    /* 방송 시간은 시간 칸 왼쪽(종류 줄의 빈 자리)에 선다 — 시간 칸을 넓히지 않고, 종류 글이 시계 8px 앞에서 꺾인다(47 = 종류 글 왼쪽 39 + 8) */
-    .event:not(.chat-bundle):has(.event-elapsed) .ev-what { max-width: calc(100cqw - var(--tl-el) - 47px); }
-    .event:has(.event-elapsed) .event-action-label { white-space: normal; }
-    .event .event-time-abs { white-space: normal; }
-    .event .ev-abs-y, .event .ev-abs-md, .event .ev-abs-t, .event .event-time-rel { white-space: nowrap; }
-    .event.ev-tight { grid-template-columns: auto minmax(0, 1fr) min-content; }
-    .event .event-detail { grid-column: 1 / -1; grid-row: 4; margin-top: 0; }
-    .event .event-detail.ev-wrap { line-height: 1.45; }   /* 꺾이는 세부 줄 = 묶음 줄(.chat-bundle-row)과 같은 줄 높이 */
-    .event.chat-bundle { align-items: center; }
-    .event.chat-bundle .chat-bundle-avatars { grid-column: 1; grid-row: 2; }
-    .event.chat-bundle .chat-bundle-rows { grid-column: 1 / -1; grid-row: 4; margin-top: 1px; }
-    /* 여럿이 말한 묶음: 제목 아래에 짝들과 '(X 방송)'. 머리(제목·이름·장소)는 첫 칸부터 1~3줄을 한 흐름으로 두고, 제목만 아이콘 자리(첫 칸 20 + 간격 8)를 비운다. 장소는 안 들어가면 통째로 다음 줄 */
-    .event.cb-multi .event-icon { width: 20px; }   /* 첫 칸에 사진이 없어도 사진 폭(20) — 없으면 첫 칸이 아이콘 폭 15로 줄어 제목이 다른 항목보다 5px 왼쪽에 선다 */
-    .event.cb-multi .cb-name { gap: 8px; }   /* 얼굴과 이름 사이 = 한 명 줄의 칸 간격 */
-    .event.cb-multi .event-member { gap: 3px 12px; }
-    .event.cb-multi .event-body > div:first-child { grid-column: 1 / 3; grid-row: 1 / span 3; align-self: start; align-items: flex-start; row-gap: 3px; }
-    .event.cb-multi .ev-what { order: -1; flex: 0 0 100%; padding-left: 28px; }
-    .event.cb-multi .ev-where { margin-left: 0; white-space: nowrap; line-height: 20px; }
-    /* 시간 칸 꼬리(2026-09-24 Crenop): 시간 칸(상대 시각 + 날짜 꺾임)이 머리 줄보다 길면, 종전엔 그 꼬리만큼 이름 줄과 내용 사이가 비었다.
-       꼬리가 줄 높이를 늘리지 않게 아래 여백을 음수로 두고(--ev-tail), 내용 맨 앞에 꼬리만 한 오른쪽 띄움 칸(--ev-tw × --ev-float)을 둬
-       내용 첫 줄들이 꼬리를 비켜 흐르다 꼬리가 끝나면 폭 전체를 쓴다. 길이는 fitEventTimes가 항목마다 잰다(내용이 없는 항목은 재지 않음 — 꼬리가 카드 밑을 정한다). */
+    .event .event-avatar { width: 20px; height: 20px; }
+    .event .event-body > div:first-child { grid-column: 2 / 5; grid-row: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 0; padding-left: calc(var(--wa) + 20px); min-width: 0; }
+    .event .ev-what { order: -1; flex: none; width: calc(var(--wa) + 8px); margin-left: calc(-1 * var(--wa) - 20px); margin-right: 40px; padding-left: 8px; line-height: 20px; min-width: 0; }
+    .event .event-action-label { white-space: normal; }
+    .event:not(:has(.battle-result)) .event-body > div:first-child { flex-wrap: nowrap; }
+    .event .event-time { --hh: 21px; grid-column: 5; grid-row: 1 / span 2; align-self: start; }
+    .event .event-detail, .event.chat-bundle .chat-bundle-rows { grid-column: 1 / -1; grid-row: 3; margin-top: -3px; }
+    .event.cb-multi .event-body > div:first-child { min-height: 33.6px; }
+    .event.cb-multi .cb-name { gap: 8px; }
+    :root[data-theme="light"] .event.cb-multi .cb-name { gap: 6px; }
+    .event.cb-multi.folded .event-member { margin-bottom: -6px; }
+
+    /* 이름 칸 68을 확보하기 어려울 때만 종류 칸을 줄인다. */
+    .event { --wa: clamp(49px, 100cqw - 237px, 88px); }
+    /* 시간 꼬리는 걸친 글줄만 비킨다. 이름은 왼쪽에 띄우고 긴 이름이 다음 사람 줄까지 흐르지 않게 왼쪽만 비운다. */
+    .event.cb-multi:not(.folded) .cbr-who { display: block; float: left; width: 41px; }
+    .event.cb-multi:not(.folded) .cbr-msg { display: block; margin-left: 49px; }
+    .event.cb-multi:not(.folded) .chat-bundle-row::after { content: ''; display: block; clear: left; }
+    .event :is(.event-icon, .event-avatar), .event.chat-bundle .chat-bundle-avatars, .event .event-body > div:first-child { align-self: start; }
+    .event .event-avatar, .event.chat-bundle .chat-bundle-avatars { grid-column: 3; grid-row: 1; justify-self: start; }
+    .event:has(.ev-where2) .event-avatar { margin-top: 6.8px; }
+    .event:not(.cb-multi):has(.ev-where2) .event-body > div:first-child { align-items: flex-start; }
+    .event:not(.cb-multi):has(.ev-where2) .event-member { margin-top: 8.4px; }
+    .event .battle-result { flex: 0 0 calc(100% + var(--wa) + 40px); margin-left: calc(-1 * var(--wa) - 40px); }
+    /* 시간 칸이 머리보다 길면 내용의 첫 줄들만 꼬리를 비켜 흐른다. 길이는 fitEventTails에서 잰다. */
     .event .event-time { margin-bottom: calc(-1 * var(--ev-tail, 0px)); }
     .event .event-detail::before, .event.chat-bundle .chat-bundle-rows::before { content: ''; float: right; width: var(--ev-tw, 0px); height: var(--ev-float, 0px); }
-    .event.chat-bundle .chat-bundle-rows { display: block; }   /* 띄움 칸을 비켜 흐르려면 블록이어야 한다 — 줄마다 한 덩어리(flex)라 꼬리 옆 줄은 통째로 좁아진다 */
+    .event.chat-bundle .chat-bundle-rows { display: block; }
+    .event.chat-bundle .chat-bundle-row { display: block; }   /* flex는 시간 꼬리 옆에서 글 전체를 한 폭으로 묶는다 */
     .event.chat-bundle .chat-bundle-row + .chat-bundle-row { margin-top: 3px; }   /* 종전 세로 flex의 간격 3 */
     .tl-date { padding: 0 14px 0 11px; }
   }
-  /* ── 최근 활동 넓은 배치(2026-12-19 Crenop): 목록 자리(.tl-col) 1253px 이상 — 창으로는 1650쯤부터 ──
-     한 줄에 [종류 그림 | 사진 | 이름과 종류 216 | 내용 | 시간 142]. 날짜는 목록 상자 왼쪽 바깥 열에 하루 한 번 — 그 하루를 지나는 동안 조작 줄 아래에 붙어 따라온다.
-     1253 = 내용 칸이 종전 배치의 613보다 좁아지지 않는 폭(날짜 열 128 + 시간 칸 142 포함). 하루 = .tl-day, 날짜 = .tl-date */
+  /* 날짜는 목록 자리 1253px부터 왼쪽 바깥 열에 붙인다. */
   .tl-col { min-width: 0; container: tlcol / inline-size; }
   .tl-day { position: relative; }
   .tl-day + .tl-day { border-top: 1px solid var(--border); }   /* 날이 바뀌는 자리의 줄 사이 선 */
@@ -1805,21 +1831,6 @@
     .tl-date { display: block; height: auto; padding: 0; border: 0; background: none; position: absolute; left: calc(-1 * var(--tl-date-col) - 1px); top: 0; bottom: 0; width: calc(var(--tl-date-col) - 28px); }   /* 오른쪽 28 = 접기 띠 15 + 사이 13 */
     .tl-date > span { display: flex; flex-direction: column; justify-content: center; height: 61.6px; position: sticky; top: calc(var(--head-h, 0px) + 20px + var(--tl-bar-h, 0px)); }   /* 61.6 = 한 줄짜리 활동의 높이(여백 28 + 두 줄 33.6) — 첫 활동이 긴 묶음이어도 그 머리 두 줄의 가운데 */
     .tl-dm { font-size: 16px; }
-    .event { display: grid; grid-template-columns: 16px 28px 216px minmax(0, 1fr) calc(var(--tl-el) - 18px); column-gap: 14px; align-items: start; }
-    .event .event-body { display: contents; }
-    .event .event-icon { grid-column: 1; grid-row: 1; }
-    .event .event-avatar, .event .chat-bundle-avatars { grid-column: 2; grid-row: 1; }
-    .event .event-body > div:first-child { grid-column: 3; grid-row: 1; }
-    .event .event-member { display: block; }
-    .event .event-detail, .event .chat-bundle-rows, .event .battle-result { grid-column: 4; grid-row: 1; margin-top: var(--ev-lead, 0px); }   /* --ev-lead = 내용이 한 줄일 때만, 머리 첫 두 줄의 가운데로(2026-12-20b Crenop — fitEventTimes) */
-    .event .event-time { grid-column: 5; grid-row: 1; }
-    /* 여럿이 말한 묶음의 머리는 사진 칸까지 쓰고(2~3칸), 짝들 아래 줄에 '채팅 (X 방송)' */
-    .event.cb-multi .event-body > div:first-child { grid-column: 2 / 4; }
-    .event.cb-multi .event-member { display: flex; flex: 0 0 100%; }
-    .event.cb-multi .cb-name { margin-right: 0; }
-    .event.cb-multi .chat-bundle-rows { margin-left: 0; }
-    .event.cb-multi.folded .event-body > div:first-child { row-gap: 1px; margin-bottom: -6px; }   /* 접으면 한 명 묶음의 접은 높이와 같게 — 짝 20 아래에 '채팅 (X 방송)'이 붙어 두 줄이 33.6보다 길다 */
-    .event.cb-multi.folded .chat-bundle-rows { margin-block: var(--ev-lead, 0px) 0; }
   }
   .timeline-header {
     display: flex;
@@ -4103,16 +4114,8 @@
   :root[data-theme="light"] :where(.links-th-name, .chem-member-name, .hall-v-name)[style*="--nc:"] { margin-left: auto; margin-right: auto; }   /* 사진 아래 가운데 맞춤 */
   /* 괄호·얼굴과 붙은 이름('(X 방송)' · 채팅 묶음 머리 · 대결 결과)은 2px를 실제로 잡는다 — −2px면 칠이 괄호·얼굴 쪽으로 나간다. 묶음 머리는 대신 이름들을 담은 칸이 −2px라 꺾인 줄까지 글자 자리가 맞는다 */
   :root[data-theme="light"] :is(.event-target, .battle-result, .cb-name) > [style*="--nc:"] { margin-left: 0; margin-right: 0; }
-  :root[data-theme="light"] :where(.event:not(.cb-multi)) .event-member:has(> .cb-name) { margin-left: -2px; margin-right: -2px; }   /* 여럿 묶음(.cb-multi)은 뺀다 — 얼굴이 맨 앞이라 되돌릴 칩 2px가 없다. 아래 줄 높이 보정도 같다(짝 사이 틈은 4 · 좁은 배치 3) */
-  @container timeline (min-width: 440.01px) { :root[data-theme="light"] :where(.event:not(.cb-multi)) .event-member:is([style*="--nc:"], :has(> .cb-name)) { margin-right: 4px; } }   /* 이름 뒤 6px에서 칩 2px를 뺀 값 — 좁은 배치(440 이하)는 격자 칸이라 띄우지 않는다 */
-  /* 머리 줄이 꺾여 이름이 위아래로 놓여도 칩 사이에 틈이 보이게 — 줄 높이를 2 늘리고 바깥 여백 −1씩으로 되돌려, 한 줄짜리의 자리 · 높이는 그대로고 꺾인 줄만 2씩 벌어진다.
-     넓은 배치 = '(X 방송)'이나 대결 결과가 다음 줄로 내려간 머리(글줄 16 → 18 — 늘리는 것은 바탕 줄뿐, 조각까지 18이면 13px 글이 줄을 19로 만든다). 좁은 배치 = 대결 결과의 이름 줄(15 → 17). 채팅 묶음의 좁은 배치는 줄 높이 20이라 틈 4가 이미 있다 */
-  @container timeline (min-width: 440.01px) {
-    :root[data-theme="light"] :where(.event:not(.cb-multi)) .event-body > div:first-child:has(> :is(.event-target, .battle-result) > [style*="--nc:"]) { line-height: 18px; margin-block: -1px; }
-    :root[data-theme="light"] .event-body > div:first-child > * { line-height: normal; }
-  }
-  @container timeline (max-width: 440px) { :root[data-theme="light"] .battle-result:has(> [style*="--nc:"]) { line-height: 17px; margin-block: -1px; } }
-  @container tlcol (min-width: 1253px) { :root[data-theme="light"] .event:where(:not(.cb-multi)) .event-member { margin-bottom: 1px; } :root[data-theme="light"] .event:where(:not(.cb-multi)) .event-member:has(> .cb-name) { line-height: 18px; margin-block: -1px 0; } }   /* 최근 활동 넓은 배치 — 이름 칸이 제 줄(블록)이라 줄 높이와, 바로 아래 '(X 방송)' 칩과의 틈을 거기에 준다(줄 높이 61.6 안의 남는 1.6을 쓴다) */
+  :root[data-theme="light"] :where(.event:not(.cb-multi)) .event-member:has(> .cb-name) { margin-left: -2px; margin-right: -2px; }   /* 여럿 묶음(.cb-multi)은 뺀다 — 얼굴이 맨 앞이라 되돌릴 칩 2px가 없다. 접은 짝은 얼굴 뒤에서 이름 칸을 따로 맞춘다 */
+  @container timeline (width < 640px) { :root[data-theme="light"] .battle-result:has(> [style*="--nc:"]) { line-height: 17px; margin-block: -1px; } }
   :root[data-theme="light"] .cbr-name[style*="--nc:"] { line-height: 16px; }   /* 채팅 줄(줄 높이 1.45)의 칩도 묶음 머리 칩과 같은 높이로 — 기준선은 그대로 */
   /* 좁은 클립 창의 방송 머리는 이름 칸이 첫 줄 높이 30px을 잡는다(위 clipcol 620) — 칩은 글자 높이만 칠하고 나머지는 바깥 여백으로(7.5 + 15 + 7.5) */
   @container clipcol (max-width: 620px) { :root[data-theme="light"] .clip-bc:not(.fold) .clip-bc-name[style*="--nc:"] { min-height: 0; margin-top: 7.5px; margin-bottom: 7.5px; } }
@@ -4614,7 +4617,7 @@
 </main>
 
 <script>
-const BUILD = '2026-12-20d';
+const BUILD = '2026-12-20e';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -5522,6 +5525,7 @@ const SVG_ICONS = {
   chevronRight: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`,
   arrowLineDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="12 5 12 19"/><polyline points="5 12 12 19 19 12"/></svg>`,
   arrowLineUp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="12 19 12 5"/><polyline points="5 12 12 5 19 12"/></svg>`,
+  chevronDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
   chevronsDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>`,
   chevronsUp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>`,
   film: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6,3 6,21 20,12" fill="currentColor" stroke="currentColor"/></svg>`,
@@ -5838,7 +5842,7 @@ function openTitleImageModal(name, url) {
 // ── 말줄임 툴팁(2026-08-24) — 전수조사한 말줄임 클래스에서, 실제로 잘렸을 때만 hover 시 전체 텍스트를 네이티브 title로 ──
 // (종류 필터 버튼과 같은 문법. 잘림 판정: 가로 초과 = 1줄 ellipsis, 세로 +1px 초과 = 2줄 클램프 — +1은 라인하이트 반올림 오탐 방지.)
 // 안 잘린 요소는 title 제거(리사이즈로 풀린 경우 추종). 말줄임 클래스 신설 시 이 목록에 추가 — 누락은 dom 스위트가 CSS 대조로 잡는다.
-const ELLIPSIS_TIP_SEL = '.clip-bct, .clip-bc-who, .rk-name, .lrg-head-txt, .lrq-l1, .lrq-l2, .header-center-line, .card-name, .card-title, .event-member, .event-detail, .day-item-title, .day-item-cafe, .cal-txt-line, .chem-ndesc, .chem-member-name, .content-card-title, .vs-title, .sch-line-txt, .sch-line-shell, .tb-t-pc';
+const ELLIPSIS_TIP_SEL = '.clip-bct, .clip-bc-who, .rk-name, .lrg-head-txt, .lrq-l1, .lrq-l2, .header-center-line, .card-name, .card-title, .la-tx, .event-member, .event-detail, .day-item-title, .day-item-cafe, .cal-txt-line, .chem-ndesc, .chem-member-name, .content-card-title, .vs-title, .sch-line-txt, .sch-line-shell, .tb-t-pc';
 document.addEventListener('mouseover', (e) => {
   const el = e.target.closest ? e.target.closest(ELLIPSIS_TIP_SEL) : null;
   if (!el) return;
@@ -7717,7 +7721,7 @@ function applyFavMark(root) {
   const scope = root || document.getElementById('page-' + currentPage) || document;
   // 보이는 자리만(통계 탭은 종류마다 상자를 숨겨 두므로 숨은 상자의 카드가 먼저 잡히면 아무 일도 안 일어난다 — 2026-09-04 실사고).
   // 같은 멤버의 자리가 여럿이면(관련 링크 가로 표의 열 = 머리 칸 + 줄마다 칸) 전부 강조하고, 스크롤은 첫 자리로.
-  const targets = [...scope.querySelectorAll('[data-member]')].filter(el => el.dataset.member === fav && el.getClientRects().length > 0);
+  const targets = [...scope.querySelectorAll('[data-member]')].filter(el => el.dataset.member === fav && !el.classList.contains('last-act') && el.getClientRects().length > 0);
   if (!targets.length) return;
   setTimeout(() => {
     if (favUserMoved) return;
@@ -11058,16 +11062,14 @@ function monthGridCells(year, month1) {
   for (let dn = 1; dn <= daysInMonth(year, month1); dn++) cells.push({ key: ymdKey(year, month1, dn), label: String(dn), dow: (lead + dn - 1) % 7 });
   return cells;
 }
-function formatAbsTime(iso, tail = '') {   // tail = 시각 조각 뒤에 붙일 글(채팅 묶음 ' ~ 18:18') — 한 조각이라 중간에서 안 꺾인다
+function formatAbsTime(iso, tail = '') {
   if (!iso) return '';
   const d = new Date(iso);
   if (isNaN(d.getTime())) return '';
   const k = new Date(d.getTime() + 9 * 3600 * 1000);
   const hh = String(k.getUTCHours()).padStart(2, '0');
   const mi = String(k.getUTCMinutes()).padStart(2, '0');
-  // 날짜·시간 분리 span. 기본 1줄, 좁은 화면(≤480px)에서만 CSS로 2줄. 날짜는 [연도][월일] 두 조각(2026-09-23c) — 최근 활동 좁은 배치에서 1줄이 꺾일 항목만
-  //   '2026년 / 9월 23일'로 꺾는다(fitEventTimes). 글은 koDate와 같다
-  return `<span class="ev-abs-d"><span class="ev-abs-y">${k.getUTCFullYear()}년</span> <span class="ev-abs-md">${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일</span></span> <span class="ev-abs-t">${hh}:${mi}${tail}</span>`;
+  return `<span class="ev-abs-t">${hh}:${mi}${tail}</span>`;
 }
 function formatHHMM(iso) {
   if (!iso) return '';
@@ -11225,18 +11227,57 @@ function syncLiveBackdrop(img) {
   info.classList.toggle('has-live-shot', ready);
 }
 
+// 그 멤버의 가장 최근 활동 하나. 최근 활동 탭의 줄을 그대로 그려 그림 · 글 · 가는 곳을 꺼낸다
+function lastActEvent(id) {
+  let best = null, at = -Infinity;
+  for (const e of (allEvents || [])) {
+    if (e.member_id !== id || e.type === 'battle_notice') continue;
+    const t = new Date(e.time).getTime();
+    if (t > at) { at = t; best = e; }
+  }
+  return best;
+}
+function lastActEl(id, go) {
+  const e = lastActEvent(id), key = e && JSON.stringify(e);
+  if (go.lastActKey === key) return;
+  go.lastActKey = key;
+  const old = go.nextElementSibling;
+  function clear() {
+    if (!old) return;
+    if (document.activeElement === old) go.focus({ preventScroll: true });
+    old.remove();
+  }
+  if (!e) return clear();
+  const box = document.createElement('template');
+  box.innerHTML = renderEvent(e, allEvents);
+  const row = box.content, link = row.querySelector('a.event-link');
+  if (!link) return clear();
+  const hv = row.querySelector('.chg-after .hv') || row.querySelector('.event-detail .hv');
+  const what = row.querySelector('.event-action-label').textContent, text = (hv && hv.textContent.trim()) || what;
+  // 같은 링크에 그림과 글만 바꾸면 초점과 마우스 올림이 끊기지 않는다.
+  const a = old || document.createElement('a');
+  if (old) for (const k of ['member', 'broad', 'off']) delete a.dataset[k];
+  a.className = 'last-act';
+  a.href = link.getAttribute('href'); a.target = '_blank'; a.rel = 'noopener';
+  if (link.classList.contains('ev-vod')) { a.classList.add('ev-vod'); Object.assign(a.dataset, link.dataset); }
+  a.setAttribute('aria-label', what === text ? what : what + ' · ' + text);
+  const icon = row.querySelector('.event-icon');
+  a.innerHTML = `<span class="${icon.className}">${icon.innerHTML}</span><span class="la-tx">${escapeHtml(text)}</span>`;
+  if (!old) go.after(a);
+  if (a.isConnected && a.classList.contains('ev-vod')) applyVodLinks(go.parentElement);
+}
 function buildCard(m, info) {
-  const tag = 'a';   // 생방송=시청 페이지, 오프라인=방송국 페이지 — 둘 다 SOOP 새 탭 링크
+  const tag = info.live ? 'a' : 'div';
   const card = document.createElement(tag);
   const notice = vacationNotice(m, info);
   const vacSrc = notice && notice.img;
   card.className = 'card ' + (info.live ? 'live' : 'offline') + (vacSrc ? ' vacation' : '');
   card.dataset.member = info.id;
-  card.href = info.live
-    ? 'https://play.sooplive.co.kr/' + info.id           // 방송 중: 시청 페이지
-    : 'https://www.sooplive.com/station/' + info.id;     // 오프라인: 방송국(다시보기·게시판)
-  card.target = '_blank';
-  card.rel = 'noopener';
+  if (info.live) {
+    card.href = 'https://play.sooplive.co.kr/' + info.id           // 방송 중: 시청 페이지;
+    card.target = '_blank';
+    card.rel = 'noopener';
+  }
   const btime = formatBtime(info.btime);
   const mode = info.mode || (info.live ? 'normal' : null);
   const isNormalLive = info.live && mode === 'normal';
@@ -11273,6 +11314,16 @@ function buildCard(m, info) {
       ${tileTextHtml({ name: m.name, color: info.live ? m.color : '', time: info.live ? btime : null, note: notice && notice.text, title: titleText, titleCls: info.live ? 'is-live' : '' })}
     </div>
   </div>`;   // 보이는 판(.card-lift)만 hover에 올라온다 — .card 곁 주석
+  if (!info.live) {
+    const nm = card.querySelector('.card-name'), go = document.createElement('a');
+    go.className = 'card-name card-go';
+    go.textContent = nm.textContent;
+    go.href = 'https://www.sooplive.com/station/' + info.id;     // 오프라인: 방송국(다시보기·게시판)
+    go.target = '_blank';
+    go.rel = 'noopener';
+    nm.replaceWith(go);
+    if (!notice?.text) lastActEl(m.id, go);
+  }
   return card;
 }
 
@@ -11341,7 +11392,7 @@ function renderEvent(e, allEvents) {
     post: SVG_ICONS.board, comment_recommend: SVG_ICONS.thumbsup,
     youtube: SVG_ICONS.youtube, cafe_post: SVG_ICONS.coffee,
     chat: SVG_ICONS.chatBubble, chat_emoticon: SVG_ICONS.chatBubble,
-    donation: SVG_ICONS.starBalloon, mission_gift: SVG_ICONS.flame,
+    donation: SVG_ICONS.starBalloon, mission_gift: e.mission === 'battle' ? SVG_ICONS.swords : SVG_ICONS.flame,
   };
   const actionMap = {
     start: '방송 시작', end: '방송 종료',
@@ -11354,7 +11405,7 @@ function renderEvent(e, allEvents) {
   // 제재·미션은 kind/필드에 따라 라벨이 달라 정적 맵 대신 계산 — 문구는 "내용 (XX 방송)" 확정 문법
   let actionLabel = actionMap[e.type] || e.type;
   if (e.type === 'sanction') actionLabel = e.kind === 'kick' ? '강제퇴장' : `채팅금지 ${Number(e.seconds) || 0}초`;   // 숫자 칸은 Number()로 — 받은 그대로 마크업에 넣지 않는다(2026-11-04 점검 N10)
-  else if (e.type === 'mission_gift') actionLabel = `${e.mission === 'battle' ? '대결' : '도전'}미션 후원 ${Number(e.amount) || 0}개`;
+  else if (e.type === 'mission_gift') actionLabel = `${e.mission === 'battle' ? '대결' : '도전'}미션 후원`;
   const member = findMember(e.member_id);
   const avatarSrc = member ? member.img : '';
   const memberColor = member ? member.color : 'var(--name-fallback)';
@@ -11365,19 +11416,12 @@ function renderEvent(e, allEvents) {
       .join('');
   }
   let targetTag = '';
-  if (e.type === 'comment_recommend' && e.target_name) {
-    // 대상 글 제목을 여기(헤더)에 붙인다 — '어디에 다는 요청인지'가 한눈에 보인다.
-    //   못 가져온 글은 그냥 빠진다: 애청자 공개 게시판은 익명으로 제목을 못 읽는다(아래 [한계] 참조).
-    //   .event-target이 inline-block이라 제목이 길어도 덩어리 안에서 줄바꿈된다(모바일 가로 overflow 방지).
-    const at = e.post_title ? ` - "${escapeHtml(e.post_title)}"` : '';
-    targetTag = `<span class="event-target">(${escapeHtml(e.target_name)} 컨텐츠${at})</span>`;
-  }
   if (['chat', 'chat_emoticon', 'donation', 'sanction', 'mission_gift'].includes(e.type) && e.channel_name) {
     const channelMember = MEMBERS.find(m => m.id === e.channel_id);
     const channelColor = channelMember ? channelMember.color : 'var(--text2)';
     // 본인 방송에 친 것은 같은 이름을 두 번 적지 않는다 — '본인'은 괄호 글과 같은 색(2026-12-19 Crenop)
     const ch = channelMember && channelMember.id === e.member_id ? '본인' : `<span style="color: ${channelColor}${memberGlow(channelColor)}">${escapeHtml(e.channel_name)}</span>`;
-    targetTag = `<span class="event-target">(${ch} 방송)</span>`;
+    targetTag = `<span class="event-target ev-where2">(${ch} 방송)</span>`;
   }
   let detail = '';
   if (e.type === 'start') {
@@ -11403,14 +11447,15 @@ function renderEvent(e, allEvents) {
     detail = `<div class="event-detail"><span class="hv">${escapeHtml(e.before)}&nbsp;→ </span><span class="chg-after"><span class="hv">${escapeHtml(e.after)}</span></span></div>`;   // '→ ' 빈칸은 앞 상자의 같은 글 안(글이 '→' 뒤에서 갈리면 새 값이 1/64px 밀렸다)
   } else if (e.type === 'mode_change') {
     detail = `<div class="event-detail"><span class="hv">${escapeHtml(modeLabel(e.before))}&nbsp;→ </span><span class="chg-after"><span class="hv">${escapeHtml(modeLabel(e.after))}</span></span></div>`;
-  } else if (e.type === 'comment_recommend' && e.title) {
+  } else if (e.type === 'comment_recommend' && (e.title || e.target_name)) {
     // '누구 댓글 · 원본 숲 게시글 제목'. e.title은 링크를 담고 있던 멤버 글의 제목이다.
-    //   [이벤트 탭] 그 게시글 이벤트가 타임라인에 따로 있으므로 둘의 연결이 보인다.
+    //   [최근 활동] 그 게시글이 목록에 따로 있으므로 둘의 연결이 보인다.
     //   (좋아요 요청 모달은 2026-08-10부터 renderEvent를 쓰지 않는다 — 전용 렌더 renderLikeReqBody가 같은 정보를 행 2줄째로 표시)
     // comment_member_id가 없으면(외부인 댓글·이 기능 이전 항목) 앞 조각만 빠지고 제목은 그대로 나온다 — 무회귀.
     const cm = e.comment_member_id ? findMember(e.comment_member_id) : null;
     const who = cm ? `${cm.id === e.member_id ? '본인' : `<span style="color: ${cm.color}${memberGlow(cm.color)}">${escapeHtml(cm.name)}</span>`} 댓글 · ` : '';   // 요청한 멤버의 댓글이면 '본인 댓글'(2026-12-19 Crenop)
-    detail = `<div class="event-detail"><span class="hv">${who}${escapeHtml(e.title)}</span></div>`;
+    const target = e.target_name ? `<span class="ev-cafe-top ev-req-top">${escapeHtml(e.target_name)} 컨텐츠${e.post_title ? ` - "${escapeHtml(e.post_title)}"` : ''}</span>` : '';
+    detail = `<div class="event-detail">${target}<span class="hv">${who}${escapeHtml(e.title || '')}</span></div>`;
   } else if (e.type === 'cafe_post' && e.cafe_name) {   // 카페 이름은 제목 위 작은 글(CSS .ev-cafe-top). 제목이 빈 글은 이름만
     detail = `<div class="event-detail"><span class="ev-cafe-top">${cafeNameHtml(e)}</span>${e.title ? `<span class="hv">${escapeHtml(e.title)}</span>` : ''}</div>`;
   } else if ((e.type === 'post' || e.type === 'youtube' || e.type === 'cafe_post') && e.title) {
@@ -11420,9 +11465,9 @@ function renderEvent(e, allEvents) {
   } else if (e.type === 'chat_emoticon') {
     detail = `<div class="event-detail"><span class="hv">${chatEmoHtml(e)}</span></div>`;
   } else if (e.type === 'donation' && e.amount) {
-    detail = `<div class="event-detail"><span class="hv">${e.kind === 'ad' ? '애드벌룬' : '별풍선'} ${Number(e.amount) || 0}개</span></div>`;   // kind 'ad' = 애드벌룬(수집기 2026-10-19c부터)
-  } else if (e.type === 'mission_gift' && e.title) {
-    detail = `<div class="event-detail"><span class="hv">“${escapeHtml(e.title)}”</span></div>`;
+    detail = `<div class="event-detail"><span class="hv">${e.kind === 'ad' ? '애드벌룬' : '별풍선'} <span class="ev-amt">${Number(e.amount) || 0}개</span></span></div>`;   // kind 'ad' = 애드벌룬(수집기 2026-10-19c부터)
+  } else if (e.type === 'mission_gift') {
+    detail = `<div class="event-detail"><span class="hv"><span class="ev-amt">${Number(e.amount) || 0}개</span>${e.title ? ` “${escapeHtml(e.title)}”` : ''}</span></div>`;
   }
   // 말줄임 없이 꺾는 세부 줄(CSS .ev-wrap 곁 주석) — 변경 셋과 채팅 묶음에 들어가는 채팅류(단건일 때 여기로 온다)
   if (['title', 'category', 'mode_change', 'chat', 'chat_emoticon', 'donation', 'mission_gift'].includes(e.type)) detail = detail.replace('class="event-detail"', 'class="event-detail ev-wrap"');
@@ -11430,7 +11475,6 @@ function renderEvent(e, allEvents) {
     e = { ...e, url: `https://www.sooplive.com/station/${e.member_id}/vod` };
   }
   const eventTime = new Date(e.time).getTime() || 0;
-  const whereIsBroadcast = ['chat', 'chat_emoticon', 'donation', 'sanction', 'mission_gift'].includes(e.type);   // '(XXX 방송)' — 좁은 배치에서 이름 옆(2026-09-23c)
   const iconHtml = e.type === 'sanction' ? (e.kind === 'kick' ? SVG_ICONS.kickOut : SVG_ICONS.ban) : (iconMap[e.type] || '•');
   const inner = `
     <div class="event-icon ${e.type}">${iconHtml}</div>
@@ -11438,7 +11482,7 @@ function renderEvent(e, allEvents) {
     <div class="event-body">
       <div>
         <span class="event-member" style="color: ${memberColor}${memberGlow(memberColor)}">${escapeHtml(e.member_name)}</span>
-        <span class="ev-what"><span class="event-action"><span class="event-action-label">${actionLabel}</span></span>${targetTag && !whereIsBroadcast ? ' ' + targetTag : ''}</span>${targetTag && whereIsBroadcast ? ' ' + targetTag.replace('class="event-target"', 'class="event-target ev-where"') : ''}
+        <span class="ev-what"><span class="event-action"><span class="event-action-label">${actionLabel}</span></span>${targetTag}</span>
       </div>
       ${detail}
     </div>
@@ -11564,14 +11608,14 @@ function renderChatBundle(items, allEvents) {
   const senderIds = [...new Set(items.map(i => i.member_id))];
   const own = channelMember && senderIds.length === 1 && senderIds[0] === channelMember.id;   // 혼자 본인 방송에 말한 묶음 — '(본인 방송)'(2026-12-19 Crenop). 둘 이상이거나 남의 방송이면 누구 방송인지 적는다
   const multi = senderIds.length > 1;
-  // 여럿이면 이름마다 제 얼굴과 한 짝(.cb-name, 2026-12-20 Crenop). 사이에 점은 없다 — 짝이 저마다 한 칸(flex 항목)이라 복사한 글 · 화면 읽기에서도 이름이 붙지 않는다
+  // 접으면 첫 사람의 짝과 나머지 인원 수만 머리에 남긴다. 펼치면 말한 줄의 이름을 쓴다.
   const senderHtml = senderIds.map(id => {
     const m = findMember(id);
     const it = items.find(x => x.member_id === id);
     return `<span class="cb-name">${multi && m ? `<img class="cb-face" src="${m.img}" alt="">` : ''}<span style="color: ${m ? m.color + memberGlow(m.color) : 'var(--name-fallback)'}">${escapeHtml(it.member_name || '')}</span></span>`;
   }).join(' ');
   const el = getBroadcastElapsed(first, allEvents || []);
-  const absRange = formatAbsTime(first.time, formatHHMM(last.time) !== formatHHMM(first.time) ? ` ~ ${formatHHMM(last.time)}` : '');
+  const absRange = formatAbsTime(first.time, formatHHMM(last.time) !== formatHHMM(first.time) ? `<span class="ev-abs-tail"> ~<span class="ev-abs-e"> ${formatHHMM(last.time)}</span></span>` : '');
   const liveUrl = `https://play.sooplive.co.kr/${first.channel_id}`;
   const bundleSess = resolveEventSession(first, allEvents || []);   // v13: 묶음도 개별 채팅과 같은 규칙 — 종료 세션이면 행마다 그 시각의 VOD 지점으로
   const listUrl = bundleSess && bundleSess.ended ? `https://www.sooplive.com/station/${bundleSess.memberId}/vod` : null;
@@ -11580,13 +11624,13 @@ function renderChatBundle(items, allEvents) {
   const rows = items.map((i, k) => {
     const m = findMember(i.member_id);
     const same = k > 0 && items[k - 1].member_id === i.member_id;   // 이어 말한 줄 — 이름은 자리만 남긴다(.cbr-same, 2026-12-19 Crenop '이어말하면 첫줄만')
-    const who = multi ? `<span class="cbr-name${same ? ' cbr-same' : ''}" style="color: ${m ? m.color + memberGlow(m.color) : 'var(--name-fallback)'}">${escapeHtml(i.member_name || '')}</span>` : '';
+    const who = multi ? `<span class="cbr-who"><span class="cbr-name${same ? ' cbr-same' : ''}" style="color: ${m ? m.color + memberGlow(m.color) : 'var(--name-fallback)'}">${escapeHtml(i.member_name || '')}</span></span>` : '';
     let msg, rowUrl = liveUrl;   // 개별 채팅과 동일 동선: 행 전체가 방송으로 이동, 메시지가 http 링크로 시작하면 그 링크로
     if (i.type === 'donation') msg = `<span class="cbr-don">${SVG_ICONS.starBalloon}${i.kind === 'ad' ? '애드벌룬' : '별풍선'} ${Number(i.amount) || ''}개</span>`;
     else if (i.type === 'sanction') msg = i.kind === 'kick'
       ? `<span class="cbr-sanction">${SVG_ICONS.kickOut}강제퇴장</span>`
       : `<span class="cbr-sanction">${SVG_ICONS.ban}채팅금지 ${Number(i.seconds) || 0}초</span>`;
-    else if (i.type === 'mission_gift') msg = `<span class="cbr-mission">${SVG_ICONS.flame}${i.mission === 'battle' ? '대결' : '도전'}미션 후원 ${Number(i.amount) || 0}개</span>${i.title ? ` <span class="cbr-mtitle">“${escapeHtml(i.title)}”</span>` : ''}`;
+    else if (i.type === 'mission_gift') msg = `<span class="cbr-mission">${i.mission === 'battle' ? SVG_ICONS.swords : SVG_ICONS.flame}${i.mission === 'battle' ? '대결' : '도전'}미션 후원 ${Number(i.amount) || 0}개</span>${i.title ? ` <span class="cbr-mtitle">“${escapeHtml(i.title)}”</span>` : ''}`;
     else if (i.type === 'chat_emoticon') msg = chatEmoHtml(i);
     else {
       msg = escapeHtml(i.message || '');
@@ -11608,8 +11652,7 @@ function renderChatBundle(items, allEvents) {
     <div class="event-body">
       <div>
         <span class="event-member">${senderHtml}</span>
-        <span class="ev-what"><span class="event-action"><span class="event-action-label">채팅</span></span></span>
-        <span class="event-target ev-where">(<a class="cbr-chan" href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener" style="color: ${own ? 'inherit' : channelColor + memberGlow(channelColor)}">${own ? '본인' : escapeHtml(first.channel_name || '')}</a> 방송)</span>
+        <span class="ev-what"><span class="event-action"><span class="event-action-label">채팅</span></span><span class="event-target ev-where2">(<a class="cbr-chan" href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener" style="color: ${own ? 'inherit' : channelColor + memberGlow(channelColor)}">${own ? '본인' : escapeHtml(first.channel_name || '')}</a> 방송)</span></span>
       </div>
       <div class="chat-bundle-rows">${rows}</div>
     </div>
@@ -11621,7 +11664,7 @@ function renderChatBundle(items, allEvents) {
   return `<div class="event chat-bundle${multi ? ' cb-multi' : ''}" data-time="${new Date(last.time).getTime() || 0}">${inner}</div>`;
 }
 
-// 채팅 묶음에 접기 띠(2026-09-29 Crenop D29 Q1 가 — 모든 묶음에(CHAT_FOLD_MIN 곁 주석), 기본 펼침, 띠 어디를 눌러도 접고 편다. 펴는 길은 띠 하나 — 2026-10-02o D44). renderChatBundle은 그대로 두고 그린 뒤에 붙인다(applyVodLinks와 같은 처리 — 줄의 읽음 열쇠 data-rk를 쓴다).
+// 채팅 묶음에 접기 띠(2026-09-29 Crenop D29 Q1 가 — 모든 묶음에(CHAT_FOLD_MIN 곁 주석), 기본 펼침, 띠 어디를 눌러도 접고 편다. 접은 뒤에는 개수도 눌러 펼 수 있다). renderChatBundle은 그대로 두고 그린 뒤에 붙인다(applyVodLinks와 같은 처리 — 줄의 읽음 열쇠 data-rk를 쓴다).
 //   띠 모양·화살표 규칙은 CSS .cb-rail 곁 주석. 접힘은 다시 그려도 남는다(chatFoldAll 곁 주석).
 // 목록에 붙어 있는 것(조작 줄 + 날짜 줄)의 높이 — 날짜 줄은 넓은 배치에서 0(왼쪽 바깥의 날짜 열, CSS .tl-date 곁 주석)
 function tlDateH(tl) { return parseFloat(getComputedStyle(tl).getPropertyValue('--tl-date-h')) || 0; }
@@ -11650,7 +11693,7 @@ function applyChatFold(tl) {
     const folded = chatFoldAll !== chatFoldFlip.has(key);
     el.dataset.fold = key;
     el.classList.toggle('folded', folded);
-    el.insertAdjacentHTML('afterbegin', `<div class="cb-rail" role="button" tabindex="0" aria-expanded="${!folded}" aria-label="${chatFoldLabel(el, folded)}"><span class="cb-rw cb-rw-t"><span class="cb-ra cb-ra-t">${SVG_ICONS.chevronsDown}</span></span><span class="cb-rw cb-rw-b"><span class="cb-ra cb-ra-b">${SVG_ICONS.chevronsDown}</span></span></div>`);
+    el.insertAdjacentHTML('afterbegin', `<div class="cb-rail" role="button" tabindex="0" aria-expanded="${!folded}" aria-label="${chatFoldLabel(el, folded)}"><span class="cb-rw cb-rw-t"><span class="cb-ra cb-ra-t">${SVG_ICONS.chevronDown}</span></span><span class="cb-rw cb-rw-b"><span class="cb-ra cb-ra-b">${SVG_ICONS.chevronDown}</span></span></div>`);
     const last = el.querySelector(`.chat-bundle-row:nth-of-type(${CHAT_FOLD_SHOW}) .cbr-msg`);   // 접혔을 때 마지막으로 보이는 줄의 메시지 칸 — 그 끝에 개수 표기(.cb-rest 곁 주석, 접혔을 때만 보인다). 읽어 주는 이름은 띠가 갖는다('채팅 N줄 펴기')
     if (last) last.insertAdjacentHTML('beforeend', `<span class="cb-rest" aria-hidden="true">+${n - CHAT_FOLD_SHOW}</span>`);
     const who = el.querySelectorAll('.cb-name');   // 여럿이면 첫 사람 바로 뒤에 숨긴 사람 수 — 접혔을 때만 보이고, 읽어 주는 이름은 띠가 갖는다
@@ -11741,7 +11784,7 @@ function renderBattleItem(g) {
     <div class="event-body">
       <div>
         <span class="ev-what"><span class="event-action"><span class="event-action-label">대결미션 종료</span></span></span>
-        <span class="battle-result">— ${resultHtml}</span>
+        <span class="battle-result">${resultHtml}</span>
       </div>
       ${first.title ? `<div class="event-detail">“${escapeHtml(first.title)}”</div>` : ''}
     </div>
@@ -11844,26 +11887,23 @@ function updateTypeAllToggle() {
   el.textContent = filterState.types.size === ALL_TYPE_KEYS.length ? '모두 해제' : '모두 선택';
 }
 
-// 최근 활동 좁은 배치의 시간 칸(2026-09-23c): 1줄(활동 제목)이 두 줄로 꺾인 항목만 .ev-tight — 시간 칸을 가장 좁혀 '연도 / 월일'로 꺾고 1줄에 자리를 준다(날짜가 남는 자정 묶음에만 뜻이 있다).
-// 항목마다 판단하는 까닭: 전부 꺾으면 꺾을 필요 없는 항목까지 높아졌다(CSS 곁 주석). 넓은 배치(그리드 아님)면 표시만 지운다.
-// 읽기 한 번(1줄 높이)·쓰기 한 번(표시) — 1000항목도 배치 계산은 두 번. 폭이 바뀌면(기둥 여닫기 포함) 다시 잰다(아래 감시). evs = 다시 맞출 줄(묶음 하나를 접고 펼 때 그 줄만)
+// 넓을 때는 내용의 첫 줄을 머리에 맞추고, 좁을 때만 시간 칸 옆으로 내용을 흘린다. 날짜 열과는 독립이다.
 function fitEventTimes(tl, evs = tl ? [...tl.querySelectorAll('.event')] : []) {
   if (!tl || !tl.clientWidth) return;   // 안 보이는 탭(폭 0)에선 재지 않는다 — 탭에 들어오면 폭 감시가 다시 부른다
-  evs.forEach(e => e.classList.remove('ev-tight', 'ev-multi'));
   if (!evs.length) return;
-  const dateCol = !tlDateH(tl);   // 날짜 줄이 없으면(왼쪽 바깥의 날짜 열) 넓은 배치 — 그 배치도 그리드라 display만으로는 좁은 배치와 못 가른다
-  if (dateCol) {   // 내용이 한 줄이면(24 미만) 머리 첫 두 줄(33.6 — 시간 칸의 두 줄과 같은 높이)의 가운데에(CSS --ev-lead)
-    const lead = evs.map(e => { const c = e.querySelector('.event-detail, .chat-bundle-rows'), h = c ? c.getBoundingClientRect().height : 0; return h && h < 24 ? (33.6 - h) / 2 : 0; });
-    evs.forEach((e, i) => { if (lead[i]) e.style.setProperty('--ev-lead', lead[i] + 'px'); else e.style.removeProperty('--ev-lead'); });
-  }
-  if (getComputedStyle(evs[0]).display !== 'grid' || dateCol) {   // 넓은 배치: 두 줄 넘게 꺾인 단건 세부 줄만 위 붙임(.ev-multi — CSS 곁 주석)
-    evs.filter(e => { const d = e.querySelector('.event-detail.ev-wrap'); if (!d) return false; const lh = parseFloat(getComputedStyle(d).lineHeight) || 18; return d.getBoundingClientRect().height > lh * 1.5; })
-      .forEach(e => e.classList.add('ev-multi'));
+  if (getComputedStyle(evs[0]).getPropertyValue('--ev-lay').trim() === 'cols') {
+    const lead = evs.map(e => {
+      const c = e.querySelector('.event-detail, .chat-bundle-rows');
+      if (!c) return 0;
+      const h = c.getBoundingClientRect().height;
+      const lh = parseFloat(getComputedStyle(c.querySelector('.chat-bundle-row') || c).lineHeight) || 18.85;
+      return h < 24 || (c.querySelector('.ev-cafe-top') && h < 40) ? Math.max(0, (33.6 - h) / 2) : (33.6 - lh) / 2;
+    });
+    evs.forEach((e, i) => e.style.setProperty('--ev-lead', lead[i] + 'px'));
     evs.forEach(e => ['--ev-tail', '--ev-tw', '--ev-float', '--ev-lw'].forEach(k => e.style.removeProperty(k)));   // 좁은 배치에서 잰 꼬리 값은 넓어지면 지운다 — 남은 --ev-lw가 넓은 배치의 hover 바탕을 좁을 때 폭에서 잘랐다(2026-09-26 재검증)
     return;
   }
-  const need = evs.filter(e => { const w = e.querySelector('.ev-what'); if (!w) return false; const lh = parseFloat(getComputedStyle(w).lineHeight) || 20; return w.getBoundingClientRect().height > lh * 1.5; });
-  need.forEach(e => e.classList.add('ev-tight'));
+  evs.forEach(e => e.style.removeProperty('--ev-lead'));
   fitEventTails(evs);
 }
 // 시간 칸 꼬리(2026-09-24, CSS 곁 주석): 시간 칸이 머리(제목·이름·사진 줄)보다 아래로 나온 만큼을 --ev-tail로 줄 높이에서 빼고,
@@ -11971,7 +12011,7 @@ function applyFilter() {
   const markReadBtn = `<button class="timeline-scroll-btn mark-read-btn">${SVG_ICONS.checkAll}<span>모두 확인함</span></button>`;
   // 상단바 sticky(2026-08-09): 스크롤 내내 붙어 다니므로 모두 확인함·맨 위/아래·정렬을 여기 다 모은다.
   // 하단바는 완전 중복이 되어 폐지 — 맨 위로 버튼이 이리로 이사(맨 아래로 왼쪽).
-  const headerHtml = `<div class="timeline-header"><button class="tl-fold-all" type="button" hidden>${SVG_ICONS.chevronsDown}${SVG_ICONS.chevronsDown}</button><div class="timeline-bar-left">${markReadBtn}</div><div class="timeline-bar-right"><div class="tl-group"><div class="tl-pair"><button class="timeline-scroll-btn" id="scrollToTop" data-tip="맨 위로" aria-label="맨 위로">${scrollUpSvg}<span>맨 위로</span></button><button class="timeline-scroll-btn" id="scrollToBottom" data-tip="맨 아래로" aria-label="맨 아래로">${scrollDownSvg}<span>맨 아래로</span></button></div></div><div class="tl-group"><div class="tl-pair">${sortBtnHtml}</div></div></div></div>`;   // 묶음 단위 줄바꿈(2026-09-19, 통계 상단바와 같은 문법)
+  const headerHtml = `<div class="timeline-header"><button class="tl-fold-all" type="button" hidden>${SVG_ICONS.chevronsDown}<i class="fa-l"></i>${SVG_ICONS.chevronsDown}</button><div class="timeline-bar-left">${markReadBtn}</div><div class="timeline-bar-right"><div class="tl-group"><div class="tl-pair"><button class="timeline-scroll-btn" id="scrollToTop" data-tip="맨 위로" aria-label="맨 위로">${scrollUpSvg}<span>맨 위로</span></button><button class="timeline-scroll-btn" id="scrollToBottom" data-tip="맨 아래로" aria-label="맨 아래로">${scrollDownSvg}<span>맨 아래로</span></button></div></div><div class="tl-group"><div class="tl-pair">${sortBtnHtml}</div></div></div></div>`;   // 묶음 단위 줄바꿈(2026-09-19, 통계 상단바와 같은 문법)
   // 목록 안 초점은 다시 그린 뒤 같은 줄(열쇠 data-rk)의 같은 자리로 되돌린다(2026-11-14 검토 5번 — 새 활동 도착·시간순 단추마다 통째로 새로 써 초점이 문서 처음으로 떨어졌다.
   //   좋아요 목록 순위 단추와 같은 처방). 머리 줄 단추는 머리 줄 안의 차례로
   const tlFocusSel = 'a[href], button, [tabindex]';
@@ -11993,7 +12033,6 @@ function applyFilter() {
     tl.innerHTML = headerHtml + days.map(d => `<div class="tl-day"><div class="tl-date"><span><span class="tl-dy">${d.k.slice(0, 4)}년</span> <span class="tl-dm">${calDateHtml(d.k)}</span></span></div>${d.items.map(it => it.bundle ? renderChatBundle(it.bundle, allEvents) : it.battle ? renderBattleItem(it.battle) : renderEvent(it.ev, allEvents)).join('')}</div>`).join('');
     const evEls = tl.querySelectorAll('.event');   // 항목마다 줄 하나 — 그 줄이 담은 알림의 열쇠(누른 알림만 읽음, evReadKey 곁 주석)
     items.forEach((it, i) => { if (evEls[i]) evEls[i].dataset.rk = (it.bundle || it.battle || [it.ev]).map(evReadKey).join(' '); });
-    items.forEach((it, i) => { if (evEls[i] && it.bundle && isoToKstDateKey(it.bundle[0].time) !== dayOf(it)) evEls[i].classList.add('ev-xday'); });   // 자정을 걸친 묶음(CSS .ev-xday)
     applyChatFold(tl);
   }
   if (tlFocus && tlFocus.i >= 0) {
@@ -12016,16 +12055,7 @@ function applyFilter() {
   applyVodLinks(tl);
   fitEventTimes(tl);   // 좁은 배치의 시간 칸(2026-09-23c)
   if (evFitRO) { evFitRO.disconnect(); evFitW = Math.round(tl.clientWidth); evFitRO.observe(tl); }
-  if (!tl.dataset.vodClick) { tl.dataset.vodClick = '1'; tl.addEventListener('click', (ev) => {   // 한 번만(처리기는 누를 때 DOM·자료를 새로 읽는다) — 다시 그릴 때마다 붙여 폴링 몇 시간이면 클릭 한 번에 모달을 수백 번 그렸다(2026-09-27 점검)
-    const og = ev.target.closest('[data-ogq]');   // 채팅 이모티콘 '(이모티콘)' → 숲 OGQ 마켓(chatEmoHtml 곁 주석) — 줄 링크(방송) 대신
-    if (og && tl.contains(og)) { ev.preventDefault(); window.open(og.dataset.ogq, '_blank', 'noopener'); return; }
-    const a = ev.target.closest('a.ev-vodmulti, a.ev-vodnone');
-    if (!a || !tl.contains(a)) return;
-    ev.preventDefault();
-    // 고르는 순서는 applyVodLinks와 같게 — 세션 스냅샷 먼저, 없으면 최근 목록(2026-09-24: 종전엔 최근 목록만 봐서 스냅샷 4파트로 모달 표식이 붙은 방송이 3파트로 떴다)
-    const parts = a.classList.contains('ev-vodnone') ? [] : ((snapshotVodsForBroad(a.dataset.member, a.dataset.broad) ?? endVodResolve(a.dataset.member, a.dataset.broad)) || []);
-    openVodPickModal(parts, a.getAttribute('href'), MEMBER_BY_ID[a.dataset.member], broadDateKey(a.dataset.member, a.dataset.broad));   // 없음 확정 → "다시보기가 없습니다." 알림(목록 링크는 모달 안 보조)
-  }); }
+  bindVodClicks(tl);
   // 맨 위/아래 = 페이지 끝(2026-09-03 세션 70, Crenop 실사고): 종전 scrollIntoView는 목록 상자의 위·아랫변을 화면에 맞추는 것이라
   // 위쪽은 붙어 있는 머리(띠+보조바 ≈ --head-h) 아래로 들어가 가려지고, 아래쪽은 상자 밑 여백(20px)만큼 못 갔다. 목록은 어느 폭에서도
   // 창 자체가 스크롤하므로(안쪽 스크롤 상자 없음) 창 기준 0·문서 끝으로 간다. 즉시 점프(탭 전환 window.scrollTo(0, 0)와 같은 방식).
@@ -12473,6 +12503,7 @@ function ensureVodRecent(memberId) {
         vodRecent.data[memberId] = j.vods; vodRecent.at[memberId] = Date.now();
         const tl = document.getElementById('timeline');   // 이벤트 탭 타임라인(실 id) — v12 초판의 'eventsTimeline'은 죽은 참조였음(스위트 적발)
         if (tl) applyVodLinks(tl);   // 도착 → 보이는 링크 제자리 갱신(재렌더 없이)
+        { const app = document.getElementById('app'); if (app) applyVodLinks(app); }
       }
     })
     .catch(() => vodRecent.loading.delete(memberId));
@@ -12526,6 +12557,18 @@ function snapshotVodsForBroad(memberId, broadNo) {
     if (s) return sessionVods(s);
   }
   return null;
+}
+function bindVodClicks(tl) {
+  if (!tl.dataset.vodClick) { tl.dataset.vodClick = '1'; tl.addEventListener('click', (ev) => {   // 한 번만(처리기는 누를 때 DOM·자료를 새로 읽는다) — 다시 그릴 때마다 붙여 폴링 몇 시간이면 클릭 한 번에 모달을 수백 번 그렸다(2026-09-27 점검)
+    const og = ev.target.closest('[data-ogq]');   // 채팅 이모티콘 '(이모티콘)' → 숲 OGQ 마켓(chatEmoHtml 곁 주석) — 줄 링크(방송) 대신
+    if (og && tl.contains(og)) { ev.preventDefault(); window.open(og.dataset.ogq, '_blank', 'noopener'); return; }
+    const a = ev.target.closest('a.ev-vodmulti, a.ev-vodnone');
+    if (!a || !tl.contains(a)) return;
+    ev.preventDefault();
+    // 고르는 순서는 applyVodLinks와 같게 — 세션 스냅샷 먼저, 없으면 최근 목록(2026-09-24: 종전엔 최근 목록만 봐서 스냅샷 4파트로 모달 표식이 붙은 방송이 3파트로 떴다)
+    const parts = a.classList.contains('ev-vodnone') ? [] : ((snapshotVodsForBroad(a.dataset.member, a.dataset.broad) ?? endVodResolve(a.dataset.member, a.dataset.broad)) || []);
+    openVodPickModal(parts, a.getAttribute('href'), MEMBER_BY_ID[a.dataset.member], broadDateKey(a.dataset.member, a.dataset.broad));   // 없음 확정 → "다시보기가 없습니다." 알림(목록 링크는 모달 안 보조)
+  }); }
 }
 function applyVodLinks(tl) {
   tl.querySelectorAll('a.ev-vod').forEach(a => {
@@ -13389,7 +13432,7 @@ function moveLiveCards(saved, drawer) {
 // transform + 0.2s transition), 키보드 포커스가 body로 날아가고, 드래그한 텍스트 선택이 풀린다.
 // 이벤트 타임라인(applyFilter)이 이미 쓰던 '입력 지문이 같으면 다시 그리지 않는다'를 여기에도 적용한다.
 // 지문에 들어가지 않는 것: 방송 경과시간(매 폴링 증가)·꺼진 카드의 '… 전 종료'(2026-10-22)와 썸네일 주소의 분 단위 캐시 무효값 — 셋은 요소를
-// 새로 만들지 않고 값만 갈아 끼운다. 종료 순서나 휴방 안내가 바뀌면 다시 그린다.
+// 새로 만들지 않고 값만 갈아 끼운다. 최근 활동은 이름 옆 조각만 갱신한다. 종료 순서나 휴방 안내가 바뀌면 다시 그린다.
 let lastLiveSig = null;
 function liveGridSig(infoMap, sorted) {
   return sorted.map(m => {
@@ -13414,6 +13457,7 @@ function renderLiveGrid(infoMap, sorted) {
       const card = app.querySelector('.card[data-member="' + m.id + '"]');
       if (!card) continue;
       const info = infoMap[m.id] || {};
+      if (!info.live && !card.querySelector('.live-note')) lastActEl(m.id, card.querySelector('.card-go'));
       const bt = card.querySelector('.card-btime span');
       const txt = formatBtime(info.btime);
       if (bt && txt && bt.textContent !== txt) bt.textContent = txt;
@@ -13434,7 +13478,8 @@ function renderLiveGrid(infoMap, sorted) {
   }
   lastLiveSig = sig;
   const previous = liveCardPositions();
-  const focus = app.contains(document.activeElement) && document.activeElement.dataset.member;
+  const active = document.activeElement;
+  const focus = app.contains(active) && active.closest('.card')?.dataset.member;
   const grid = document.createElement('div');
   grid.className = 'grid';
   const stage = document.createElement('div'), roster = document.createElement('div');
@@ -13448,12 +13493,18 @@ function renderLiveGrid(infoMap, sorted) {
   app.replaceChildren(grid);
   if (stage.childElementCount) fitLiveGrid();
   else applyBlackout();
-  if (focus) grid.querySelector('.card[data-member="' + focus + '"]')?.focus({ preventScroll: true });
+  if (focus) {
+    const card = grid.querySelector('.card[data-member="' + focus + '"]');
+    const link = active.classList.contains('last-act') && card?.querySelector('.last-act');
+    (link || card?.querySelector('.card-go') || card)?.focus({ preventScroll: true });
+  }
   moveLiveCards(previous, false);
   if (firstGridDone) {
     const done = firstGridDone; firstGridDone = null;
     Promise.all([...grid.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }))).then(done);
   }
+  applyVodLinks(app);
+  bindVodClicks(app);
   applyFavMark(app);   // 최애 카드 표시(멤버색 외곽선 — 방송 중 민트 테두리와 구분) + 첫 진입 스크롤(세션 70)
 }
 
@@ -13596,6 +13647,7 @@ async function loadStatsMonth(yyyymm) {
     statsState.data[yyyymm] = monthData;
     statsState.failAt[yyyymm] = 0;   // 받았으면 백오프 해제
     { const tl = document.getElementById('timeline'); if (tl) applyVodLinks(tl); }   // 세션 스냅샷이 왔다 — 최근 목록(/vods)이 먼저 와서 '없음'으로 굳힌 다시보기 링크를 바로잡는다(2026-09-24: 첫 방문 4번 중 3번 문모모 방송 21줄이 '다시보기가 없습니다'로 남았다)
+    { const app = document.getElementById('app'); if (app) applyVodLinks(app); }
     syncDataVersion(data.dataVersion, yyyymm);   // 자료 판이 바뀌었으면 굳혀 둔 지난달을 버린다(방금 받은 이 달은 새 것이라 남김)
     // 미종료 세션(end 없음)이 하나라도 있으면 캐시 보류 — 자정 걸친 방송이 끝나기 전에 월이 바뀌어 이 달을 받으면
     // '진행 중' 상태로 영구 동결됨(그 사용자 화면에서 방송 시간 누락 + 명전 정전위원회 최대 48h 오염).

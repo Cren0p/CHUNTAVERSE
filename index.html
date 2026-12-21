@@ -51,6 +51,7 @@
     --live: #ff3b3b;
     --live-glow: rgba(255,59,59,0.25);
     --accent: #F9F9F9;
+    --accent-text: var(--accent-solid);   /* 2026-12-21 Crenop ‘양쪽 모두 민트색고정’ — 강조 글자 일곱 곳만 */
     /* 무채색 텍스트 4계층 — '덜 중요할수록 어둡게'. 새 화면은 이 표에서 골라 쓴다(색값 직접 기입 금지).
        1차 --text  : 제목·이름·수치 등 그 화면의 주된 값
        2차 --text2 : 본문에 딸린 강조 보조 — 괄호 안 대상, 소제목, 날짜
@@ -114,25 +115,17 @@
     --head-band: var(--surface2);           /* 흰 판 안 묶음 머리 줄의 띠(좋아요 요청 묶음 머리 · 순위 상자 머리 — 2026-12-10 Crenop (나-2)) — 어두운 화면은 --cell과 같은 한 단, 라이트 값은 아래 표 */
     --on-accent: #0A0A0A;
     --accent-solid: #61FFEC;                /* 명패 기본색과 밝은 화면의 로딩·케미 막대 */
-    /* 보조바 버튼(.page-title-link 비율표) — 버튼은 --btn-rgb(세 값)만 주고 바탕·테두리·호버 비율은 여기 */
+    /* 2026-12-21 제 색으로 테두리와 그림을 칠하고, 채움만 투명도를 낮춘다. */
     --btn-a-bg: 0.12;
-    --btn-a-border: 0.4;
     --btn-a-bg-hover: 0.22;
-    --btn-a-border-hover: 0.7;
     --btn-default-rgb: 96,165,250;          /* 기본 파랑 */
-    --btn-default-text: #93c5fd;
     --btn-ink-dark: #0A0A0A;
     --btn-ink-light: #FFFFFF;
     --amber: #fbbf24;                       /* 알림 종 켬·알림 안내 창 */
     --amber-rgb: 251,191,36;
-    --plain-btn: #FFFFFF;                   /* 보조바 오른쪽 단추의 무채(2026-11-07 Crenop '(가) 넷 다 흰색 — 최애는 정했을 때만 멤버 색') — 화면 모드·기기 동기화·안 정한 최애.
-                                               색이 빈 시트 단추(--sheet-btn)와 같은 흰색이라 둘은 같이 바꾼다. 회색(--muted)은 보조바에서 '알림 꺼짐'이라 쓰지 않는다 */
-    --plain-btn-rgb: 255,255,255;
-    --quiet-btn-rgb: 150,150,150;
+
     --like-rgb: 52,211,153;                 /* 좋아요 요청 버튼·체크(에메랄드) */
-    --like-text: #6ee7b7;
     --accent-rgb: 97,255,236;               /* 민트의 세 값 — 일정 버튼·결성 주년 상자 */
-    --playlist: #FF3D3D;                    /* 음악 탭 플레이리스트 버튼 */
     --playlist-rgb: 255,61,61;
     --sheet-btn: #FFFFFF;                   /* 상단바 시트 버튼 기본색(E열이 비었을 때 — JS가 cssVar로 읽는다) */
     /* 안 읽음 표시(최근 활동·좋아요 요청 행) */
@@ -247,6 +240,8 @@
                            라벨이 길어지거나 탭이 늘면 이 값·간격(.nav-list·.subbar-mid)·.nav-badge 자리·보조바 두 묶음의 자리 값을 함께 다시 잡을 것. */
     --nav-row-h: 40px;  /* 드로어 한 행 높이 — 탭과 부속이 같은 행에 서려면 두 쪽이 같은 값을 써야 한다 */
     --plate: #4A4A4A;
+    --choice-bw: 1px;
+    --choice-gap: var(--bg);
     --choice-bg: #F9F9F9;
     --choice-ink: #1C1C1C;
     --plate-edge: var(--plate);
@@ -254,8 +249,7 @@
     --plate-shadow: 0 1px 2px rgba(0,0,0,.6), 0 4px 14px rgba(0,0,0,.6);
     --live-edge: #61FFEC;
     --panel-rgb: 249,249,249;
-    --crew-off: 1;
-    --crew-on: .357;
+
     --strip: var(--surface);
     --blank: var(--surface2);
     --band: var(--surface2);
@@ -294,7 +288,7 @@
     --graph-grid: rgba(0,0,0,.1);
     --graph-empty: rgba(0,0,0,.05);
     --graph-bar-text: #000000;
-    --heat-empty: #E5E5E5;
+    --heat-empty: #F0F0F0;
     --sh-box: 0 1px 2px rgba(0,0,0,0.15), 0 8px 22px rgba(0,0,0,0.14);
     --sh-lift: 0 14px 30px rgba(0,0,0,0.25);
     --sh-live: 0 0 22px rgba(0,214,194,.19);
@@ -310,6 +304,11 @@
     --glass-panel: rgba(255,255,255,0.8);
     --glass-sat: 1.3;
     --accent: #3A3A3A;
+    --accent-text: #00E2C8;
+    --tl-sat: #076AE5;
+    --tl-sun: #E00B0B;
+    --tl-wide-sat: #065FCD;
+    --tl-wide-sun: #C90A0A;
 
     /* 흰 것을 흰 바탕에서 가르는 가는 선(2026-12-19 Crenop '체비를 나타내는 흰색에 구분이 필요한 부분은 모두 선을 그린다') — 색은 하나, 진하기는 둘: 넓은 면과 선은 옅게, 작은 그림은 진하게.
        체비 말풍선은 작은 그림이라 진한 쪽이다 — 옅게 바꾸려면 --bubble-edge를 var(--chip-edge)로 */
@@ -326,24 +325,22 @@
     --medal-silver: #99A3AE;
     --medal-bronze: #D27E2A;
     --dot-shadow: rgba(0,0,0,.5);
-    --quiet-btn-rgb: 140,140,140;
     --hover-tint: rgba(0,0,0,.08);
     --strip: #FFFFFF;
     --blank: #F0F0F0;
     --band: #F4F4F4;
-    --line-off: #7C7C7C;
+    --line-off: #BDBDBD;
     --plate: #FFFFFF;
     --unread-bg: rgba(97,255,236,0.24);
     --card-glow: rgba(0,200,180,.22);
-    --choice-bg: #5B5B5B;
+    --choice-bg: #1F1F1F;
     --choice-ink: #FFFFFF;
     --plate-edge: transparent;
     --plate-ink: var(--text);
     --plate-shadow: var(--sh-sel);
     --live-edge: #10CEBC;
     --panel-rgb: 97,255,236;
-    --crew-off: .357;
-    --crew-on: 1;
+
     --off-fill: rgba(255,255,255,.5);
     --off-hover: #FFFFFF;
   }
@@ -539,22 +536,20 @@
     color: var(--muted);         /* 무채색 = 알림 꺼짐 */
     cursor: pointer;
     transition: color 0.15s;
-    /* 상자(2026-09-03 Crenop): 같은 줄의 다른 버튼(.page-title-link)과 같은 옷 — 테두리는 앰버로 고정, 켬/끔은 종 색과 바탕색(무채↔앰버 반투명) */
     padding: 5px 8px;
-    --btn-rgb: var(--amber-rgb);   /* 앰버 — 테두리 비율(40%)은 다른 버튼과 공통 */
+    --btn-rgb: var(--amber-rgb);
     background: var(--cell);   /* 끔: 무채 바탕(Crenop 지정) */
-    border: 1px solid rgba(var(--btn-rgb), var(--btn-a-border));
+    border: 1px solid var(--border);
     font-size: 12px; line-height: 16px;   /* .page-title-link과 같은 글줄 → 상자 높이가 같다 */
-    /* 종 + '알림' 글자(2026-10-02 D35 Q1 '가' — Crenop '다른 버튼과 문법이 같아지네'): 글자는 종 색을 따른다(끔 무채·켬 앰버), 굵기는 같은 줄 버튼과 같은 600.
+    /* 종과 알림 글자 사이 간격은 5px.
        틈 5·옆 여백 8이라 버튼 60px — 종이 놓인 칸이 PC 58px(탭 한 칸)·휴대폰·태블릿 86px라 탭 칸 폭에 맞춘 값(같은 줄 버튼의 10·10이면 72px로 PC에서 방송 수 배지에 붙는다) */
     gap: 5px; font-weight: 600; white-space: nowrap;
   }
   .nav-notify-bell svg { width: 16px; height: 16px; display: block; overflow: visible; margin-top: -1px; }   /* 16px(구 20): 상자 안 다른 아이콘과 같은 크기. -1px: .page-title-link svg와 같은 되감기 */
   /* ON/OFF를 색(앰버↔무채)·모양(웨이브 선 유무)으로 구별 + 켤 때 1회 애니메이션 */
   .nav-notify-bell .ring-wave { opacity: 0; }                   /* OFF: 양옆 웨이브 선 숨김 (모양 단서) */
-  .nav-notify-bell.on { color: var(--amber); background: rgba(var(--btn-rgb), var(--btn-a-bg)); }   /* ON: 종·바탕 앰버(색 단서, 민트 아닌 별도색) */
+  .nav-notify-bell.on { color: var(--text); background: rgba(var(--btn-rgb), var(--btn-a-bg)); border-color: rgb(var(--btn-rgb)); }
   .nav-notify-bell.on .ring-wave { opacity: 1; }                /* ON 정지: 양옆 웨이브 선 정적 표시 (currentColor=앰버) */
-  .nav-notify-bell:not(.on):hover { color: var(--text); }
   /* 클릭으로 켤 때 1회만 (.ringing은 JS가 붙였다 뗌) — 상시 흔들리지 않음 */
   .nav-notify-bell.ringing svg { transform-origin: 50% 12%; animation: bell-ring 0.9s ease-in-out; }
   .nav-notify-bell.ringing .ring-wave { animation: ring-wave-flash 0.9s ease-out; }
@@ -679,7 +674,8 @@
      같은 날 2건+는 +N 없이 첫 건만(옛 두 줄 격자는 사이트의 한 줄 버튼 규칙에 어긋나 복원하지 않는다). 칸을 넘치면 제목만 말줄임. */
   .sch-line { min-width: 0; }
   .sch-line-txt, .sch-line-shell { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sch-line-when, .sch-line-mb { flex: none; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .sch-line-when, .sch-line-mb { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sch-line-when { color: var(--accent-text); }
   .sch-line-mb { display: none; }   /* 세로 배치 전용 D-day 칸 — 기념일의 PC 문구/약식 문구와 같은 갈아끼우기 문법 */
   /* 일정 버튼의 종류 그림(2026-09-04): 달력 칸의 태그 그림(.cal-tag — 태그별 고유색)을 그대로 쓰되, 버튼 안에서는 다른 버튼 아이콘과 같은 자리·크기(16px·-1px 되감기·gap 10) */
   .sch-btn .cal-tag { display: contents; }
@@ -750,12 +746,11 @@
     gap: 10px;   /* 내부 간격 일원화(2026-08-09 비교 확정): 좌경계~아이콘~텍스트~우경계 전부 10px. 바 레벨(경계·버튼 사이)은 12px 별도. 모바일은 세로 미니 별도 규칙 */
     padding: 5px 10px;   /* 위/아래 대칭(2026-09-02 실측 확정). 구 6/4(한글 1px 하향 보정, 2026-08-09)는 Crenop Windows 100% 스크린샷 실측에서
                             글자가 1px 아래로 치우쳐 철회 — 잉크 9행이 안쪽 25px에 위8/아래8이 되려면 밀지 않는 것이 맞다. 같은 스크린샷으로 아이콘도 잼(아래 svg) */
-    /* 버튼 색은 한 변수로(2026-09-04 세션 70 일괄화): --btn-rgb 하나에 바탕 12%·테두리 40%·호버 22%/70%. 변형(일정 민트·좋아요 에메랄드·시트 버튼·기념일·최애)은
-       색 변수와 글자색만 바꾼다 — 종전엔 변형마다 네 줄씩 같은 비율을 따로 적어 새 버튼을 만들 때마다 어긋났다 */
+
     --btn-rgb: var(--btn-default-rgb);   /* 기본 파랑 */
     background: rgba(var(--btn-rgb), var(--btn-a-bg));
-    border: 1px solid rgba(var(--btn-rgb), var(--btn-a-border));
-    color: var(--btn-default-text);
+    border: 1px solid rgb(var(--btn-rgb));
+    color: var(--text);
     text-decoration: none;
     font-size: 12px;   /* 11 → 12(2026-09-24, 글자 하한 — 사이트에 남은 마지막 11px 글자였다). 줄 높이 16px로 버튼 28px(정수 — 소수 높이는 100% 배율에서 글자가 1px 치우쳤다) */
     font-weight: 600;
@@ -763,14 +758,15 @@
     transition: background 0.15s, border-color 0.15s;
     flex-shrink: 0;
   }
-  .page-title-link:hover, .celebration-box:hover { background: rgba(var(--btn-rgb), var(--btn-a-bg-hover)); border-color: rgba(var(--btn-rgb), var(--btn-a-border-hover)); }
+  .page-title-link:hover, .celebration-box:hover, .nav-notify-bell.on:hover { background: rgba(var(--btn-rgb), var(--btn-a-bg-hover)); }
+  :is(.page-title-link, .celebration-box, .nav-notify-bell.on) svg { color: rgb(var(--btn-rgb)); }
+  .page-title-link .cal-tag svg :is(.mc-handle, .mc-head, .ow-top, .ow-body) { fill: currentColor; }
   /* margin-top -2px: 위 6/아래 4 비대칭 패딩(한글 텍스트 광학 보정)이 콘텐츠 중심을 테두리 중심보다 1px 내리는데,
      아이콘까지 딸려 내려가 위 여백이 2px 더 넓어진다 — 아이콘만 상쇄해 테두리 기준 정중앙(텍스트 보정은 유지). 모바일은 패딩 대칭이라 리셋 */
   .page-title-link svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: -1px; }   /* 아이콘 그림이 16px 상자 아래쪽에 치우쳐 있어(실측: 잉크 14행이 위 1.3/아래 0.7) 1px 되감음 — 구 -2px는 6/4 패딩 시절 값(2026-09-02 재실측) */
   /* 좋아요 요청 모아보기 버튼: page-title-link 골격에 comment_recommend 색(에메랄드, --ev-post 계열) 적용 */
   button.page-title-link.like-req-btn {
     --btn-rgb: var(--like-rgb);
-    color: var(--like-text);
     cursor: pointer;
     font-family: inherit;
     text-align: left;
@@ -786,12 +782,10 @@
      2026-08-31 표시화로 잠시 안 쓰이다 2026-09-02 목록 모달 버튼으로 복원 */
   button.page-title-link.sch-btn {
     --btn-rgb: var(--accent-rgb);
-    color: var(--accent);
     cursor: pointer;
     font-family: inherit;
     text-align: left;
   }
-  /* 시트 기반 상단바 버튼(구 cover2-btn 대체): 색은 E열 hex → 인라인 --btn-rgb·color(topbarLinksHtml). 비율은 .page-title-link 공통 */
   .lr-overlay {
     position: fixed; inset: 0; z-index: 1000;
     background: var(--overlay);
@@ -821,6 +815,7 @@
                            내용이 1px만 넘쳐도 스크롤했다(그날 그 창에서 컨텐츠 카드 90개 중 20개 — 6개는 1px. 이 값이면 3개). 칭호 그림 상한(.title-img-wrap img)이 이 값을 따른다 */
     display: flex; flex-direction: column;
   }
+  :root[data-theme="light"] .lr-panel:not([style*="--rk-rgb:"]) { border-color: var(--border); }
   .lr-panel:focus-visible, .lr-body:focus-visible { outline: none; }   /* 열 때 본문 상자(2026-10-28 — 종전 패널)로 옮긴 포커스에 테두리가 뜨지 않게 — 표시는 Tab으로 들어간 조작부(✕ 등)가 맡는다 */
   .lr-head {
     display: flex; align-items: center; justify-content: space-between;
@@ -843,12 +838,10 @@
   .fav-pick-foot { display: flex; justify-content: center; padding: 0 16px 16px; }
   .fav-pick-foot .page-title-link { cursor: pointer; font-family: inherit; }   /* 다른 button.page-title-link과 같은 초기화 — 빠져 있어 브라우저 기본 글꼴·화살표 커서였다(2026-10-02r) */
   button.page-title-link#favBtn, button.page-title-link#themeBtn, button.page-title-link#syncBtn { cursor: pointer; font-family: inherit; }   /* 다른 button.page-title-link과 같은 초기화(.rank-btn·.tbm-btn 규칙과 동일). 빠지면 브라우저 기본 글꼴로 그려져 버튼이 3.8px 넓다(D40 목업의 흠) */
-  /* 보조바 오른쪽 단추는 무채(2026-11-07 Crenop '그냥 4개 다 색을 빼는거 어때?' → 목업 '(가) 넷 다 흰색 — 최애는 정했을 때만 멤버 색'): 화면 모드·기기 동기화는 늘 흰색(넷 가운데 사용 가이드는 2026-12-03에 뺐다 — Crenop '조회수가 5더라고 아무도 안보나봐'),
-     최애는 안 정함 흰색·정함 그 멤버 색(syncFavBtn 인라인). 밝은 화면은 공통 규칙대로 흰 칸 + 짙은 그림, 테두리는 회색(흰 띠 위 옅은 채움 — 일정 단추와 같은 처리).
-     번복: D42(2026-10-02) 해 주황·달 보라·동기화 하늘 · 11-06d 사용 가이드 기본 파랑(정한 적 없이 둔 값 — 방송 시작·토요일 색과 겹쳤다).
-     D41(화면 모드·기기 동기화만 무채 — '여기만 무채색을 쓸 이유는 없다'로 폐기)과 달리 한 묶음(PC는 그림만)으로 무채다 */
-  #themeBtn, #syncBtn { --btn-rgb: var(--plain-btn-rgb); color: var(--plain-btn); }
-  :root[data-theme="light"] :is(#themeBtn, #syncBtn) { --btn-edge: var(--border); }
+  /* 2026-12-21 흰 띠 위의 흰 그림도 무채 단추로 표시한다. */
+  :is(#themeBtn, #syncBtn, #favBtn:not(.on), .sync-quiet), :root[data-theme="light"] .btn-white { background: var(--cell); border-color: var(--border); }
+  :is(#themeBtn, #syncBtn, #favBtn:not(.on), .sync-quiet) svg, :root[data-theme="light"] .btn-white svg { color: var(--text); }
+  :is(#themeBtn, #syncBtn, #favBtn:not(.on), .sync-quiet):hover, :root[data-theme="light"] .btn-white:hover { border-color: var(--accent); }
   /* 차례 [최애 | 화면 모드 | 기기 동기화](사용 가이드가 맨 앞에 있던 2026-11-06d ~ 12-03에도 이 셋의 차례·자리는 같았다).
      보조바 오른쪽 단추 셋 — PC는 그림만(Crenop '오래되었다보니 텍스트를 빼도 될때가 된것같고' · '글자 빼는건 PC만'): 폭 36 = 그림 잉크 13.3 + 양쪽 약 10(글자 있을 때의
      테두리~그림 10px와 같은 값) · 높이 28(같은 줄의 글자 단추와 같다) · 그림은 가운데. 이름은 마우스를 올리면 풍선(data-tip — 머리 줄 단추와 같은 처리), 화면 읽기는 aria-label.
@@ -878,12 +871,9 @@
   .sync-foot { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 0 16px 18px; }
   .sync-foot .page-title-link { cursor: pointer; font-family: inherit; }
   .sync-foot .page-title-link:disabled { opacity: 0.5; cursor: default; }
-  .sync-foot .page-title-link.sync-quiet { --btn-rgb: var(--quiet-btn-rgb); color: var(--muted); }   /* 끄기·취소 = 무채(토큰 --quiet-btn-rgb — 종전 세 값 글자 그대로였다. 밝은 화면은 아래 줄 — 2026-11-27 Crenop 목업 M3 '나') */
-  :root[data-theme="light"] .sync-foot .page-title-link.sync-quiet { --btn-rgb: var(--plain-btn-rgb); --btn-edge: var(--border); }   /* 밝은 화면 = 보조바 무채 단추와 같은 흰 칸 + 회색 테두리(종전 짙은 회색 채움) */
-  /* 창 아래 단추 = 창 테두리 색 — 일정 단추(.sch-btn)와 같은 꼴(2026-11-27 Crenop 목업 M2 '나' — 종전 기본 파랑은 방송 시작·토요일 색이었다). 최애를 정한 창(멤버 색)의 [최애 해제]는 그대로 */
-  .sync-foot .page-title-link:not(.sync-quiet), .fav-pick-foot .page-title-link.fav-none { --btn-rgb: var(--panel-rgb); color: var(--accent); }
-  :root[data-theme="light"] :is(.sync-foot .page-title-link:not(.sync-quiet), .fav-pick-foot .page-title-link.fav-none) { --btn-edge: var(--border); }   /* 원래 민트 채움 = 일정 단추와 같은 회색 가장자리 */
-  /* 최애 버튼 색 = 인라인 --btn-rgb·color(안 정함 = 무채 흰색, 정함 = 멤버 고유색 — 2026-11-07) — 비율은 .page-title-link 공통 */
+
+  .sync-foot .page-title-link:not(.sync-quiet), .fav-pick-foot .page-title-link.fav-none { --btn-rgb: var(--panel-rgb); }
+
   #favBtn svg { fill: currentColor; }
   /* 화면 모드 버튼의 해·달 — 한 칸에 겹쳐 넓은 쪽(해)이 폭, 좁은 달은 가운데. 그림마다 잉크 폭이 달라(해 14.97·달 13.33px) 하나만 두면 전환 때 줄이 1.6px 움직였다.
      양옆 −0.8125px: 칸이 차지하는 폭을 14.97 → 13.34(최애 별·옛 사용 가이드 물음표의 잉크 폭)로 — 버튼 폭이 옛 사용 가이드와 같은 100.06이라 PC 오른쪽 묶음이 1단계 자리 그대로,
@@ -1142,7 +1132,7 @@
     color: var(--muted); font-size: 12px; font-weight: 600;
   }
   .sch-item-dday {
-    font-size: 13px; color: var(--accent); font-weight: 700;
+    font-size: 13px; color: var(--accent-text); font-weight: 700;
     white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums;
     /* 폭 고정(2026-08-07): 'D-DAY'(5자)와 'D-1'(3자)의 폭이 18px쯤 달라 그만큼 앞의 아바타 줄이
        좌우로 밀렸다. 가장 넓은 'D-DAY' 기준으로 바닥을 깔고 오른쪽 정렬 — 'D-999'까지 여유 있게 들어간다. */
@@ -1180,8 +1170,9 @@
     flex-shrink: 0;
     text-decoration: none;
     cursor: pointer;
-    background: rgba(var(--btn-rgb), var(--btn-a-bg));   /* 색은 인라인 --btn-rgb(멤버색) — .page-title-link과 같은 비율표, 호버도 공통 규칙 */
-    border: 1px solid rgba(var(--btn-rgb), var(--btn-a-border));
+    color: var(--text);
+    background: rgba(var(--btn-rgb), var(--btn-a-bg));
+    border: 1px solid rgb(var(--btn-rgb));
     transition: background 0.15s, border-color 0.15s;
   }
   .celebration-box svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: -1px; }   /* .page-title-link svg와 동일 사유 */
@@ -1262,7 +1253,7 @@
   .grid .card-name-row { line-height: 19px; }
   .grid .offline .card-name { flex: none; }
   .grid .offline .card-title, .live-note { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
-  .live-note { min-width: 0; color: var(--accent); font-size: 13px; font-weight: 600; white-space: pre-wrap; text-wrap: pretty; }
+  .live-note { min-width: 0; color: var(--accent-text); font-size: 13px; font-weight: 600; white-space: pre-wrap; text-wrap: pretty; }
   @media (max-width: 700px) {
     .grid { min-height: 0; align-content: start; gap: 15px; padding-block: 14px; }
   }
@@ -1284,7 +1275,7 @@
      휴대폰은 '정전된 지 + 시간'까지만 한 줄이고 평균·최대는 둘째 줄로 내린다(.blackout-sub의 flex-basis 100%). */
   .blackout-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 12px; margin-bottom: 14px; line-height: 1.2; }
   .bh-lead { font-size: 17px; font-weight: 800; }
-  .blackout-time { font-size: 26px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }   /* 초가 흘러도 글자 폭이 안 흔들리게 */
+  .blackout-time { font-size: 26px; font-weight: 800; color: var(--accent-text); font-variant-numeric: tabular-nums; }   /* 초가 흘러도 글자 폭이 안 흔들리게 */
   .blackout-sub { font-size: 12px; font-weight: 600; color: var(--muted); }   /* 평균·최대 정전 시간(2026-09-08) — 최소는 교대(몇 초 틈)에 붙잡혀 뺐다 */
   @media (max-width: 700px) {
     .blackout-head { gap: 2px 8px; margin-bottom: 10px; }
@@ -1348,7 +1339,7 @@
   .card-go:focus-visible { outline: none; }
   .card-go:focus-visible::after { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
   .last-act { position: relative; z-index: 1; display: flex; align-items: center; gap: 5px; min-width: 0; height: 24px; margin: -3px 0 -2px; padding: 0 7px; border: 1px solid transparent; color: var(--text3); font-size: 13px; line-height: 22px; text-decoration: none; }
-  .last-act:is(:hover, :focus) { border-color: var(--accent); outline: none; }
+  .last-act:hover { border-color: var(--accent); }
   .last-act .event-icon, .last-act .event-icon svg { width: 14px; height: 14px; flex: none; }
   .la-tx { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .card:hover:has(.last-act:is(:hover, :focus)) > .card-lift { border-color: var(--border); box-shadow: var(--sh-lift); }
@@ -1535,7 +1526,7 @@
   /* 사진이 안쪽 선을 가리지 않도록 단추 위에 그린다. 누르는 자리와 그림 위치는 그대로 둔다. */
   :is(.filter-member, .cal-tab, .profile-tab):focus-visible { outline: none; z-index: 1; }
   :is(.filter-member, .cal-tab, .profile-tab):focus-visible::after {
-    content: ''; position: absolute; inset: -1px; pointer-events: none;
+    content: ''; position: absolute; z-index: 2; inset: -1px; pointer-events: none;
     outline: 2px solid var(--focus-ring); outline-offset: -3px;
   }
   /* 멤버 칸의 사진(2026-12-02b 납작 기둥 — Crenop '눈보다는 얼굴로 포커스' · '미간, 코 가 정중앙에 오도록'): 사진(100×88)을 1배 그대로 두고 미간 · 코의 가운데(--cx)가 칸 가운데,
@@ -2217,7 +2208,7 @@
   .toh-ylabel { position: absolute; right: 4px; font-size: 12px; line-height: 13px; color: var(--text2); }   /* 축 숫자 = 2차 */
   .toh-right { flex: 1; min-width: 0; }   /* v4: 스크롤 제거 — 열을 minmax(0,15px)로 두어 좁으면 셀이 줄어든다(스크롤바 억제) */
   .toh-grid { display: grid; gap: 0; }
-  .toh-grid > div { background: rgba(var(--heat-rgb), var(--ha)); }   /* 칸 진하기(heatCell): 어두운 화면 = 민트 투명도 --ha. 라이트 모드는 아래 라이트 규칙의 --hl. 빈 칸은 인라인 --heat-empty */
+  .toh-grid > div { background: rgba(var(--heat-rgb), var(--ha)); }
   .toh-xaxis { display: grid; gap: 0; margin-top: 3px; }
   .toh-xlabel { font-size: 12px; line-height: 13px; display: flex; justify-content: center; white-space: nowrap; }   /* 두 자리(20·26)가 세로로 쪼개지던 것 — 칸보다 넓어도 넘치게 두고 줄만 안 바꾼다. 넘칠 땐 양옆으로 고르게(flex 가운데 — text-align: center는 넘치는 줄을 왼쪽에 붙여 눈금이 칸 오른쪽으로 쏠렸다).
      월 화면의 토·일은 두 칸 합친 눈금 하나라(renderTimeOfDayHeatmap) 이웃이 7칸 떨어져 12px 하한을 지켜도 안 겹친다(2026-09-24, 종전 11px 예외). 크기·줄 간격 = 세로 눈금 */
@@ -2366,9 +2357,7 @@
   .clip-view-pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .clip-view-pair > .sort-toggle { min-width: 0; height: 34px; padding: 4px 8px; font-size: 13px; gap: 6px; justify-content: space-between; }
   .clip-view-label { position: relative; font-weight: 700; }
-  .clip-view-pair :is(.done, .empty) :is(.clip-view-label, .clip-view-n) { color: var(--muted); }
-  .clip-view-pair .active:is(.done, .empty) { border-color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
-  .clip-view-pair .active:is(.done, .empty) :is(.clip-view-label, .clip-view-n) { color: var(--text3); }
+  .clip-view-pair :is(.done, .empty):not(.active) :is(.clip-view-label, .clip-view-n) { color: var(--muted); }
   .clip-view-pair .done .clip-view-label::after { content: ''; position: absolute; height: 1px; inset: calc(50% - .5px) -2px auto; background: currentColor; }
   .clip-tools, .clip-finder { display: flex; align-items: center; min-width: 0; gap: 12px; }
   .clip-unseen-bar { flex: none; gap: 7px; }
@@ -3070,7 +3059,7 @@
   .cal-txt-line.eui .cal-sch-rest { display: inline-block; max-width: 100%; vertical-align: top; }
   .cal-sch-nw { white-space: nowrap; }   /* 일정 제목의 날짜 토막(calSchTitleHtml) — 그 사이에서는 줄이 안 갈린다 */
   .cal-sch-time { color: var(--text3); font-variant-numeric: tabular-nums; }
-  .cal-main .cd-chip.sched { color: var(--accent); }   /* 칸 오른쪽 위의 일정 표시(달력 그림 + 개수) — 화면 모드별 강조색 */
+  .cal-main .cd-chip.sched { color: var(--accent-text); }   /* 칸 오른쪽 위의 일정 표시(달력 그림 + 개수) — 화면 모드별 강조색 */
   .cal-kind-spacer { visibility: hidden; pointer-events: none; }
   /* 종류 그림과 케미 말풍선의 크기 --pic12 · 14 · 16 = 그 수에서 가장 가까운, 화면 점으로 나누어떨어지는 크기(fitPics — 배율 1.25의 14px는 14.4px = 18점). 배율 1 · 1.5 · 2 · 3에서는 수 그대로다 */
   .cal-tag { display: inline-block; margin-right: 3px; color: var(--text2); }
@@ -3286,7 +3275,7 @@
   .cc-rail input::-moz-range-track { background: var(--border); height: 4px; }
   .cc-rail input::-moz-range-thumb { border: 0; border-radius: 0; width: 9px; height: 18px; background: var(--accent); }
   .cc-rail output { white-space: nowrap; color: var(--text3); font-size: 14px; min-width: 65px; text-align: center; }
-  .cc-rail strong { color: var(--accent); }
+  .cc-rail strong { color: var(--accent-text); }
   @container cc-deck (max-width: 540px) {
     .cc-stage { mask-image: none; }
     .cc-roll .cc-step { display: none; }
@@ -3705,7 +3694,7 @@
     font-size: 14px; color: var(--text3);
     line-height: 1.5; padding: 4px 0;
   }
-  .crew-act-li .dot { color: var(--accent); flex: none; }
+  .crew-act-li .dot { color: var(--accent-text); flex: none; }
   .crew-act-li > span:not(.dot), .crew-act-li > .crew-act-link { min-width: 0; overflow-wrap: anywhere; }   /* 띄어쓰기 없는 긴 글은 칸 안에서 꺾는다(2026-11-04 점검 N26 — 페이지가 옆으로 600px 밀렸다). 한글 낱말을 통째로 넘기는 keep-all은 그대로 */
   .crew-act-li .d { color: var(--text2); font-weight: 700; }
   .crew-act-li .tag { color: var(--muted); font-size: 12px; white-space: nowrap; }   /* 기간·D+ 표시는 한 덩어리(2026-09-23d) */
@@ -4141,7 +4130,7 @@
      이름을 멤버 색으로 칠하는 인라인 style 끝에 memberGlow(색)이 --nc(칩 색)·--nt(흰 글자)·--ne(테두리)를 붙인다 — 멤버가 아닌 이름엔 아무것도 안 붙는다. !important는 그 인라인 color를 이기려고.
      폭은 둘이다. 좁게(좌우 2px, 기본) = 다른 글과 한 줄에 섞이는 이름: 바깥 여백 −2px라 글자 자리는 어두운 화면과 같다. 넓게(좌우 5px) = 이름이 한 줄·한 칸을 혼자 차지하는 이름표 자리(아래 목록).
      새 이름 자리를 만들면 memberGlow만 붙이면 좁은 칩이 되고, 이름표 자리면 목록에 더한다. −2px가 잘리는 말줄임 상자 안이면 상자를 왼쪽으로 2px 넓힌다(아래 .lrq-l1 · .hc-state처럼).
-     가는 것(사진 테두리·말풍선·그래프 선)은 칩이 될 수 없어 원색 그대로, 번짐 없이 — 흰색인 체비만 흰색 둘레에 가는 선을 두른다(memberLine이 --nl로 표시). 보조바 버튼(최애·기념일)은 제 색으로 꽉 채운다(아래 '보조바 버튼').
+     가는 것(사진 테두리·말풍선·그래프 선)은 칩이 될 수 없어 원색 그대로, 번짐 없이 — 흰색인 체비만 흰색 둘레에 가는 선을 두른다(memberLine이 --nl로 표시). 최애·기념일은 그림과 테두리에 제 색을 쓰고 글자는 본문색이다.
      번짐이 남은 곳은 최애·기념일 도착 강조(.fav-flash)와 생일 로고(#bdglow)뿐이다(옅은 멤버 LIGHT_GLOW 아홉 명). */
   :root[data-theme="light"] [style*="--nc:"] { background: var(--nc); color: var(--nt, var(--btn-ink-dark)) !important; width: fit-content; max-width: calc(100% + 4px); padding-left: 2px; padding-right: 2px; margin-left: -2px; margin-right: -2px; }
   :root[data-theme="light"] [style*="--ne:"] { box-shadow: inset 0 0 0 1px var(--ne); }
@@ -4162,7 +4151,7 @@
   /* 종류 그림의 테두리(2026-12-19 Crenop '사이트에서 번짐을 뺐으니 여기도 번짐 없이 테두리 … 마크의 다이아몬드부분, 와우, 스타도 테두리 없으면 구분감이 부족함') — 흰 바탕에 묻히는 밝은 그림 아홉에
      같은 필터 하나(ensureGlowDefs의 #edge-pic — 밝은 부분만 두르므로 마크의 나무 자루에는 선이 없다). 새 종류 그림이 흰색이거나 이만큼 옅으면 이 목록과
      스크립트의 EDGE_TAGS에 더한다(수십 개씩 놓이는 자리에서는 bakeEdges가 이 필터 대신 미리 구운 테두리를 깐다).
-     보조바 단추 안의 그림은 글자색 한 가지라 걸지 않는다 */
+     보조바 단추 안의 그림은 단추의 고유색 한 가지라 걸지 않는다 */
   :root[data-theme="light"] .cal-tag:is([data-tag="soccer"], [data-tag="vrchat"], [data-tag="mocap"], [data-tag="fulltrack"], [data-tag="gta"], [data-tag="roblox"], [data-tag="minecraft"], [data-tag="wow"], [data-tag="starcraft"]):not(:is(.page-title-link, .celebration-box) *) svg { filter: url(#edge-pic); }
   :root[data-theme="light"] .tbm-modal .lr-head:has(.lr-chip) svg { filter: url(#edge-pic); }   /* 흰 시트 단추(색을 안 적은 단추)의 창 — 글씨는 흰 상자, 앞 그림은 흰 그림 + 테두리(2026-12-19 Crenop) */
   :root[data-theme="light"] .fav-flash[style*="--fav-glow"] { box-shadow: 0 0 1px var(--fav-glow), 0 0 2px var(--fav-glow), 0 0 3px var(--fav-glow); }
@@ -4170,10 +4159,14 @@
   /* 밝은 화면의 빈칸과 묶음 머리. 날짜가 왼쪽 열로 빠지면 띠를 거둔다. */
   :root[data-theme="light"] :is(.links-table td, .links-m-block, .clip-win-list, .cal-day-sec, .lr-panel .lr-body, .content-card-img) { background: var(--blank); }
   :root[data-theme="light"] :is(.timeline > .timeline-header, .tl-date, .stats-sessions .timeline-header, .clip-win .timeline-header) { background: var(--band);  }
-  @container tlcol (min-width: 1253px) { :root[data-theme="light"] .timeline .tl-date { background: none; } }
+  /* 2026-12-21 날짜 띠와 바닥 각각에서 주말 글자가 대비 4.5를 넘도록 한다. */
+  :root[data-theme="light"] .timeline .tl-date { --day-sat: var(--tl-sat); --day-sun: var(--tl-sun); }
+  @container tlcol (min-width: 1253px) {
+    :root[data-theme="light"] .timeline .tl-date { background: none; --day-sat: var(--tl-wide-sat); --day-sun: var(--tl-wide-sun); }
+  }
   :root[data-theme="light"] .content-card-info { background: var(--surface); }
   @media (max-width: 1150px) {
-    :root[data-theme="light"] :is(.sidebar, .side-pick, .filter-panel, .chem-filter-panel, .like-side) { background: var(--pill-panel); }
+    :root[data-theme="light"] :is(.sidebar, .side-pick, .filter-panel, .chem-filter-panel, .like-side) { --choice-gap: var(--pill-panel); background: var(--pill-panel); }
   }
   /* 7열 달력(격자 폼, 창 약 1336px부터)의 날짜 칸은 흰 판(.calendar) 안이라 흰 칸 + 선(D10 '흰 판 안 칸' 문법) — 선이 없으면 빈 날이 숫자만 떠 있었다(2026-09-27 점검). 흐름 폼은 바탕 위 흰 카드라 선 없음 */
   :root[data-theme="light"] .cal-grid-form .calendar-day { border-color: var(--border); }
@@ -4189,8 +4182,7 @@
   :root[data-theme="light"] .g-edge { display: inline; color: rgb(var(--edge-rgb)); opacity: var(--chip-edge-a); }
   :root[data-theme="light"] .g-edge path { stroke: currentColor; stroke-width: 4.5px; }
   :root[data-theme="light"] .g-edge rect { fill: currentColor; stroke: currentColor; stroke-width: 2px; }
-  /* 시간대 격자 칸(heatCell): 라이트 모드는 민트 색상의 밝기 단계(--hl, HEAT_LIGHT) — 투명도 단계는 흰 바탕에서 뭉개졌다(가장 옅은 칸이 빈 칸보다 밝음, 2026-09-25 검토) */
-  :root[data-theme="light"] .toh-grid > div { background: var(--hl); }
+
   /* 방송 모드 배지(19+·구독+·비번·저작권·기타 — 생방송·다시보기 썸네일 .badge-mode, 최근 활동 방송 시작·종료 줄 .event-mode-tag, 방송 행 .day-session-mode):
      속을 제 색으로 채우고 글자를 짙게(--mode-ink) — 칭호 명패(titleBadgeHtml)와 같은 규칙(2026-09-26 Crenop D5 B '나' — 라이트 모드만, 어두운 화면은 테두리 + 제 색 글자 그대로).
      테두리만이면 흰 카드 대비 1.48~2.77, 회색 줄(--surface2) 위 비번 1.24였다 — 채우면 글자 7.16(19+) 이상. 테두리(rect stroke)는 제 색 그대로라 모양·크기 불변 */
@@ -4202,22 +4194,7 @@
   /* 프로필의 관련 링크 단추는 별도 색을 쓴다. */
   :root[data-theme="light"] #profileGoLinks { border-color: var(--quick-link-light); color: var(--quick-link-light); background: var(--quick-link-light-bg); }
   :root[data-theme="light"] #profileGoLinks:hover { background: var(--quick-link-light-bg-hover); }
-  /* 보조바 버튼(2026-09-26 Crenop D6 B '나' — 시트 버튼·일정·기념일·최애·화면 모드, 같은 골격(.page-title-link)을 쓰는 음악 플레이리스트·최애 고르기 발 버튼도):
-     제 색(--btn-rgb)으로 꽉 채우고 테두리도 같은 색, 글자·그림은 그 색 위 흰 글자 대비가 3.5 이상이면 흰 --btn-ink-light, 아니면 짙은 --btn-ink-dark(btnInk가 인라인 --btn-ink로 주고, 없으면 짙은 쪽).
-     글자·그림 색에 !important: 시트·멤버 색은 인라인 style(버튼 color · 글자 span의 toneForText)이라 규칙이 이기려면 필요하다.
-     색이 둘인 종류 그림(마크 곡괭이·옵치)은 조각 색까지 글자색으로. hover는 테두리를 글자색으로(바탕은 이미 꽉 차 진하게 할 수 없다 — 신호 규칙 ①처럼 테두리만 바뀐다).
-     가장자리(2026-09-26 Crenop D7 W '나'): 천양만큼 옅거나 더 옅은 채움(흰색·일정 민트·옅은 멤버 등)은 흰 띠 위에서 경계가 사라져 테두리만 회색(--border — 흰 카드 테두리와 같은 색,
-     btnInk가 인라인 --btn-edge로 준다. 일정 버튼은 토큰 색이라 아래 한 줄). 빨강 채움의 흰 글자·그림(유튜브 그림이 평소 로고 모양 — D7 Y '나')도 btnInk 한 곳이 정한다 */
-  :root[data-theme="light"] :is(.page-title-link, .celebration-box) { background: rgb(var(--btn-rgb)); border-color: var(--btn-edge, rgb(var(--btn-rgb))); }
-  :root[data-theme="light"] button.page-title-link.sch-btn { --btn-edge: var(--border); }   /* 일정 = 원래 민트 채움(옅은 채움) */
-  :root[data-theme="light"] :is(.page-title-link, .celebration-box):hover { border-color: var(--btn-ink, var(--btn-ink-dark)); }
-  :root[data-theme="light"] :is(.page-title-link, .celebration-box), :root[data-theme="light"] :is(.page-title-link, .celebration-box) * { color: var(--btn-ink, var(--btn-ink-dark)) !important; }
-  /* 알림 종(2026-10-02 Crenop '알림버튼 디자인이 라이트 모드의 문법을 따르지 않고 있어' — '알림' 글자가 붙으며 드러남): 옅은 겹 바탕 + 앰버 글자는 흰 띠 위에서 대비 1.5라 읽히지 않는다.
-     켬 = 위 버튼들과 같은 규칙(제 색 채움 + 짙은 글자·그림, hover는 테두리만 글자색). 끔 = 흰 칸 + 무채 글자 그대로, 테두리만 회색(앰버 40%는 흰 띠 위에서 사라진다 — 위 '가장자리' 규칙) */
-  :root[data-theme="light"] .nav-notify-bell { border-color: var(--border); }
-  :root[data-theme="light"] .nav-notify-bell.on { background: rgb(var(--btn-rgb)); border-color: rgb(var(--btn-rgb)); color: var(--btn-ink-dark); }
-  :root[data-theme="light"] .nav-notify-bell.on:hover { border-color: var(--btn-ink-dark); }
-  :root[data-theme="light"] :is(.page-title-link, .celebration-box) svg :is(.mc-handle, .mc-head, .ow-top, .ow-body) { fill: currentColor; }
+
   /* hover(2026-09-26 Crenop D7 H) — 밝은 화면의 글은 올려도 색을 유지하고 글자 둘레만 어둡게 칠한다.
      바탕 범위 = 글자 둘레 — 최근 활동 세부 줄·채팅 줄·일정 제목·케미 이름은 글을 감싼 인라인 상자(.hv)에 칠해 여러 줄이면 줄마다 글자 둘레만(블록에 칠하면 꺾인 글이 폭 전체 네모가 되고,
      좁은 최근 활동은 시간 칸 꼬리를 비키는 보이지 않는 칸(::before float)까지 칠했다). 좋아요 요청 둘째 줄(한 줄 말줄임 블록)은 평소 상자를 글자 폭으로(fit-content, 넘치면 전폭) —
@@ -4268,20 +4245,58 @@
     .profile-crew-intro, .profile-crew-activities, .profile-member-header, .profile-info-section, .like-main, .like-rank) { box-shadow: var(--sh-box); }
   :where(.timeline-scroll-btn, .sort-toggle, .filter-toggle-all, .cal-tab, .stats-period-btn, .stats-kind-btn, .filter-member, .filter-type,
     .profile-tab, .lrg-rank-btn, .clip-more-btn, .drawer-btn, .drawer-close, .nav-notify-bell, .page-title-link, .celebration-box, .link-btn, .links-th-avatar, .links-m-avatar) { box-shadow: var(--sh-ctl); }   /* 링크 표의 얼굴(.links-th-avatar · .links-m-avatar): 2026-12-10 Crenop '버튼처럼 초상화 사각형에도 그림자' → '가로 ㄱㄱ' — 테두리는 두고 같은 줄의 단추와 같은 그림자 / .link-btn: 2026-12-10 —11-15에 빠져 라이트에서 단추와 뒷 상자가 같은 흰색으로 붙어 보였다(Crenop '구분감이 적네') */
-  /* 하나 고르기와 여러 칸 켜기. 선 색만 바꿔 칸 안팎의 크기를 유지한다. */
+  /* 하나 고르기(2026-12-21 Crenop ‘틈을주니 더 민트가 잘 읽히네’). 테두리 자리부터 3px, 그다음 1px은 바탕을 비운다. */
   :root :is(.nav-item.active, .cal-tab.active, .stats-period-btn.active, .stats-kind-btn.active, .sort-toggle.active, .profile-tab.active, .lrg-rank-btn.on) {
-    background: var(--choice-bg); border-color: var(--choice-bg); color: var(--choice-ink); box-shadow: var(--sh-sel); --focus-ring: var(--choice-ink);
+    --choice-dir: to right;
+    background: linear-gradient(var(--choice-dir), var(--accent-solid) 3px, transparent 3px 4px, var(--choice-bg) 4px) border-box;
+    border-color: transparent; color: var(--choice-ink); box-shadow: var(--sh-sel); --focus-ring: var(--choice-ink);
   }
-  /* 밝은 화면의 선택된 사진에는 공용 검은 선이 흰 선보다 잘 보인다. */
-  :root[data-theme="light"] :is(.cal-tab.active, .profile-tab.active) { --focus-ring: inherit; }
-  :root :is(.sort-toggle.active, .stats-period-btn.active) .clip-view-n { color: var(--choice-ink); }
+  :root :is(.sort-toggle.active, .lrg-rank-btn.on) { --choice-dir: to top; }
+  @media (min-width: 1151px) { :root .nav-item.active { --choice-dir: to top; background-repeat: no-repeat; background-position: bottom; } }
+  /* 얼굴 위에는 안쪽에 보이는 만큼만 덧그린다. 1.5px 테두리는 배율 1에서 1화소, 1.5에서 2화소다. 초점 선(::after)은 이 위에 남는다. */
+  :is(.cal-tab, .profile-tab).active::before {
+    content: ''; position: absolute; pointer-events: none; z-index: 1; left: 0; top: 0; bottom: 0;
+    width: calc(4px - var(--choice-bw));
+    background: linear-gradient(to right, var(--accent-solid) calc(3px - var(--choice-bw)), var(--choice-gap) calc(3px - var(--choice-bw)));
+  }
+  @media (min-resolution: 1.5dppx) { :root { --choice-bw: 1.333333px; } }
+  @media (max-width: 1150px) { .side-pick { --choice-gap: var(--surface); } }
+  .lr-panel { --choice-gap: var(--surface); }
+  :root[data-theme="light"] .lr-panel { --choice-gap: var(--blank); }
+  /* 2026-12-21 고른 칸의 선은 띠 3px·틈 1px 다음부터 면 안에 그린다.
+     사진·종류는 그림을 자르는 경계 안에 선 네 변이 모두 들어와야 한다. */
+  :is(.nav-item.active, .stats-period-btn.active, .stats-kind-btn.active, .sort-toggle.active, .lrg-rank-btn.on):focus-visible { outline: none; }
+  .nav-item.active:focus-visible::before,
+  :is(.stats-period-btn.active, .stats-kind-btn.active, .sort-toggle.active, .lrg-rank-btn.on):focus-visible::after {
+    content: ''; position: absolute; z-index: 2; pointer-events: none;
+    outline: 2px solid var(--focus-ring);
+  }
+  :is(.cal-tab, .profile-tab, .stats-kind-btn).active:focus-visible::after {
+    inset: 0; left: calc(4px - var(--choice-bw)); outline-offset: -2px;
+  }
+  .nav-item.active:focus-visible::before { inset: 6px; outline-offset: 3px; }
+  @media (max-width: 1150px) { .nav-item.active:focus-visible::before { inset: 1px 1px -2px 4px; outline-offset: -2px; } }
+  /* 기간·정렬은 단추를 띄우면 그림자가 이웃을 덮는다. 초점 선만 단추의 바깥 경계를 따라간다. */
+  :is(.stats-period-btn, .sort-toggle).active:focus-visible { anchor-name: --choice-focus; }
+  :is(.stats-period-btn, .sort-toggle).active:focus-visible::after {
+    position-anchor: --choice-focus; inset: anchor(inside); margin: 1px 1px 4px; outline-offset: -2px;
+  }
+  .stats-period-btn.active:focus-visible::after { margin: 1px 1px 1px 4px; }
+  :where(.lrg-rank-btn.on:focus-visible) { position: relative; }
+  .lrg-rank-btn.on:focus-visible::after { inset: 3px 3px 6px; outline-offset: 1px; }
+  /* 앵커를 모르는 브라우저에서도 초점 선은 단추 안에 남긴다. */
+  @supports not (inset: anchor(inside)) {
+    :is(.stats-period-btn, .sort-toggle).active:focus-visible { position: relative; }
+    .stats-period-btn.active:focus-visible::after { inset: 0; left: calc(4px - var(--choice-bw)); margin: 0; }
+    .sort-toggle.active:focus-visible::after { inset: 3px 3px 6px; margin: 0; outline-offset: 1px; }
+  }
+  :root :is(.sort-toggle.active, .stats-period-btn.active) :is(.clip-view-label, .clip-view-n) { color: var(--choice-ink); }
   :root :is(.filter-member.on, .filter-type.on, .notify-switch.on) {
     background: var(--plate); border-color: var(--plate-edge); color: var(--plate-ink); box-shadow: var(--plate-shadow);
   }
   :root .nav-item.active { box-shadow: none; }
   @media (max-width: 1150px) { :root[data-theme="light"] .nav-item.active { box-shadow: var(--sh-sel); } }
-  :root :is(.cal-tab[data-member="crew"], .cal-tab[data-member="all"], .profile-tab-crew) img { filter: brightness(0) invert(var(--crew-off)); }
-  :root :is(.cal-tab[data-member="crew"], .cal-tab[data-member="all"], .profile-tab-crew).active img { filter: brightness(0) invert(var(--crew-on)); }
+
   :root[data-theme="light"] :is(.cal-tab, .filter-member, .filter-type, .profile-tab, .stats-period-btn, .stats-kind-btn, .sort-toggle:not(.sort-toggle-sync), .lrg-rank-btn, .filter-toggle-all, .per-yr > .stats-month-btn):not(.active, .on):not(:disabled) {
     background: var(--off-fill); border-color: var(--line-off); box-shadow: none;
   }
@@ -4661,7 +4676,7 @@
 </main>
 
 <script>
-const BUILD = '2026-12-21a';
+const BUILD = '2026-12-21b';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -4712,7 +4727,7 @@ const MEMBER_BIRTHDAYS = {
 // ══ 화면 모드(라이트 모드, 2026-09-24h) ══════════════════════════════════════════════
 // 기본은 기기 설정(prefers-color-scheme). 보조바의 전환 버튼(#themeBtn — 사용 가이드 링크 자리, 2026-09-24 Crenop)으로 바꾸면 그 선택을 이 브라우저에 기억한다(LS_THEME).
 // 첫 그림 전 적용은 <head>의 작은 스크립트가 하고, 여기는 그 뒤: 로고·버튼 글자·번짐 필터 정의(applyTheme), 전환 때 색을 구워 그린 곳만 다시 그리기(rerenderForTheme).
-// 색은 거의 전부 CSS 토큰(:root[data-theme="light"])이라 속성만 바꾸면 따라온다. JS가 실값을 굽는 곳 — 명패(cssVar)·시트 색 글자(toneForText — 보조바)·
+// 색은 거의 전부 CSS 토큰(:root[data-theme="light"])이라 속성만 바꾸면 따라온다. JS가 실값을 굽는 곳 — 명패(cssVar)·
 // 그래프 모달(열린 채로는 버튼을 못 누른다) — 을 새로 만들면 rerenderForTheme에 넣는다.
 const LS_THEME = 'chuntaverse_theme';
 const THEME_META = { dark: '#0A0A0A', light: '#FFFFFF' };   // 주소창은 var()를 받지 않는다.
@@ -4739,15 +4754,10 @@ const LIGHT_STEPS = {
   'plincess':    ['#A9D7FF', '#74ABDA', '#4A7FAC', '#205681'],
   'tleod1818':   ['#68E8E7', '#2FBAB9', '#008C8C', '#005F5F'],
 };
-// 통계 시간대 격자(월·연간) 칸의 라이트 모드 색 — 막대(LIGHT_STEPS)와 같은 문법: 투명도 대신 같은 색상(민트 --heat-rgb)의 밝기 11단(0.1마다, 사이는 이웃 둘을 섞음).
-// 값이 작으면 옅은 민트(OKLCH 밝기 .94·채도 .11) → 0.1에서 원래 민트(#61FFEC) → 값이 클수록 진한 민트(1이면 밝기 .50) — 많이 켤수록 진하다(2026-09-25 Crenop D4 C '다').
-// 원래 민트~.50 사이는 눈에 보이는 색 차이(OKLab)가 고르게 9칸으로 나눴다. 25d~l의 '값이 클수록 원래 민트에 가깝게'(결정표 6)는 흰 바탕에서 꽉 찬 칸이 가장 옅어 이것으로 바꿨다.
-// 어두운 화면은 종전 그대로(민트 투명도 .14~.82). 칸은 두 값을 다 싣고 CSS가 모드대로 고른다 — 전환 때 다시 그리지 않는다.
-const HEAT_LIGHT = ['#A6FFF2', '#61FFEC', '#4DEFDD', '#39E1CF', '#17D2C0', '#00C2B1', '#00B2A2', '#00A293', '#009185', '#008277', '#007369'];
+// 2026-12-21 시간대 격자는 두 화면 모두 같은 민트 투명도(.14~.82). 빈 칸은 별색.
 function heatCell(v) {   // v = 0~1(3시간 칸의 분 ÷ 180)
   if (v <= 0) return '<div style="background:var(--heat-empty);"></div>';
-  const x = v * 10, i = Math.min(9, Math.floor(x));
-  return `<div style="--ha:${(0.14 + 0.68 * v).toFixed(3)};--hl:${tintOver(HEAT_LIGHT[i + 1], x - i, HEAT_LIGHT[i])}"></div>`;
+  return `<div style="--ha:${(0.14 + 0.68 * v).toFixed(3)}"></div>`;
 }
 let memberByColor = null;   // 멤버 색(대문자 hex) → 멤버 — MEMBERS가 선언된 뒤 첫 호출에서 만든다
 function memberOfColor(color) {
@@ -4761,11 +4771,10 @@ function paleOf(color) { const m = memberOfColor(color); return m && LIGHT_GLOW[
 function memberGlow(color) { const m = memberOfColor(color); return m ? `;--nc:${m.color}${m.chipWhite ? ';--nt:var(--btn-ink-light)' : ''}${m.chipEdge ? ';--ne:var(--chip-edge)' : ''}` : ''; }
 // 글자가 아닌 가는 것(사진 테두리 · 말풍선)은 원색 그대로 칠하고, 흰색인 체비(chipEdge)만 이것이 ';--nl:선 색'을 붙여 CSS가 흰색 둘레에 선을 두른다. 선 그래프는 그리는 함수가 같은 꼴을 밑에 깐다(drawGraphChart의 edge)
 function memberLine(color) { const m = memberOfColor(color); return m && m.chipEdge ? ';--nl:var(--chip-edge)' : ''; }
-// WCAG 2.x 상대 휘도(옅은 색 판정 — btnInk)·대비(막대 안 숫자 · 창 제목 색 headTone)
+// WCAG 2.x 상대 휘도·대비(막대 안 숫자 · 창 제목 색 headTone)
 function relLum(hex) { const h = hex.replace('#', ''); const c = [0, 2, 4].map(i => { const v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
 function contrastRatio(a, b) { const x = relLum(a), y = relLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
-// 시트가 주는 색(상단바 E열)을 글자에 쓸 때: 어두운 화면은 밝혀서(lightenForText), 라이트 모드는 시트에 적힌 그대로
-// (2026-09-25 Crenop '시트 버튼색도 고유의 색인 경우가 많으니 자동 조절되면 안될듯' — 25b의 자동 어둡게는 뺐다). 보조바 단추 이야기다 — 그 단추가 여는 창의 제목은 headTone이 정한다.
+// 멤버 색 창의 제목은 어두운 화면에서만 밝힌다.
 function toneForText(hex) { return isLightTheme() ? hex : lightenForText(hex); }
 // 멤버 색이 아닌 창 제목의 글자·그림 색(--rk-c). 라이트 모드에서 창 머리 유리 바탕(--head-glass)과의 대비가 HEAD_FLOOR보다 낮은 색만 같은 색상으로 HEAD_CONTRAST까지 어둡게 한다
 //   (2026-12-19 Crenop '그냥 색을 적당히 조정해서 대비감을 챙기면 되는거 아닌가' — 멤버 색은 고유색이라 조정하지 않는다: 그래프 창은 이름 칩, 최애 창 제목은 본문 색). 시트에는 무슨 색이든 올 수 있어 표가 아니라 식이다.
@@ -4793,19 +4802,7 @@ function headTone(hex) {
   return at(most(L => contrastRatio(at(L), bg) >= HEAD_CONTRAST, L0));
 }
 function isWhite(hex) { return /^#ffffff$/i.test(hex || ''); }
-// 보조바 버튼(제 색 꽉 채움 — 라이트 모드, 2026-09-26 Crenop D6 B '나')의 글자·그림 색과 가장자리를 채움색 hex 하나로 정해 인라인 표시로 돌려준다.
-// 색만으로 정해져 모드와 무관하다(규칙이 라이트 모드에만 있어 어두운 화면에선 아무 일도 안 한다 — 모드를 바꿔도 다시 그릴 필요가 없다).
-//  글자·그림: 흰 글자 대비가 3.5 이상이면 흰색(';--btn-ink:var(--btn-ink-light)'), 아니면 짙은 쪽(CSS 기본). 2026-09-26 Crenop D7 Y '나' — 유튜브 빨강 버튼을 흰 글자·그림으로
-//    (짙은 쪽이면 유튜브 그림이 짙은 네모에 빨간 세모로 뒤집혔다). 종전 '흰 쪽 대비가 더 클 때만'(흰 4.45 이상)을 넓힌 값 3.5는 빨강 채움 셋 — 유튜브 시트 버튼 #FF0000 4.00 ·
-//    캬앙 3.92 · 플레이리스트 3.51 — 이 모두 흰 글자가 되는 선이다. 지금 사이트 색 중 이 셋 밖에는 바뀌는 것이 없다.
-//  가장자리: 채움이 천양(#43EAF6)만큼 옅거나 더 옅으면(상대 휘도 ≥ 천양) 테두리를 회색으로(';--btn-edge:var(--border)'). 2026-09-26 Crenop D7 W '나' —
-//    흰 띠 위 흰·옅은 채움은 버튼 경계가 사라졌다(체비 1.00). 일정 버튼(원래 민트)은 CSS가 같은 값을 준다(.sch-btn), 크루 기념일 상자·플레이리스트는 그릴 때 토큰 값으로 부른다.
-function btnInk(hex) {
-  return (contrastRatio(cssVar('--btn-ink-light'), hex) >= 3.5 ? ';--btn-ink:var(--btn-ink-light)' : '')
-    + (relLum(hex) >= relLum('#43EAF6') ? ';--btn-edge:var(--border)' : '');
-}
-// 색 hex를 불투명 바탕 bg 위에 a만큼 겹친 색(버튼 바탕 = 제 색 12% — --btn-a-bg)
-function tintOver(hex, a, bg) { const p = h => [0, 2, 4].map(i => parseInt(h.replace('#', '').substr(i, 2), 16)); const x = p(hex), y = p(bg); return '#' + x.map((v, i) => Math.round(v * a + y[i] * (1 - a)).toString(16).padStart(2, '0')).join(''); }
+
 // 필터 정의(생일 로고의 번짐 · 그림 테두리) — 라이트 모드에 처음 들어갈 때 한 번(어두운 화면만 보는 방문자에겐 만들지 않는다).
 //  #bdglow-<영문>  생일 로고 라이트 판(-L): 회색 글자(#5B5B5B)는 빼고 밝은 부분(멤버 색 · 체비의 흰 별과 이름)만 — 휘도 0.4~0.45 문턱으로 가른 뒤 번짐 색(LIGHT_GLOW) 세 겹.
 //                  번짐을 로고 파일에 구우면 사방 80px 투명 여백이 필요했다(2026-09-24 Crenop '네온효과를 코드에서 주면 여백 문제를 해결'). CSS 필터는 그림 상자 밖으로
@@ -4969,7 +4966,6 @@ function applyTheme(t, save) {
   syncLogo();
 }
 function rerenderForTheme() {
-  updatePageTitle();   // 보조바: 시트 버튼 글자색(toneForText — 어두운 화면만 밝힘. 라이트 모드는 채움 위 잉크가 규칙으로 이긴다)
   if (currentPage === 'profile') rethemeProfile();
 }
 // 프로필은 본문을 다시 쓰지 않고 모드로 달라지는 두 곳만 바꾼다 — 명패(cssVar로 구운 그라데이션)·크루 소개 로고(crewLogoSrc).
@@ -6530,9 +6526,9 @@ const CELEB_SVG = {
   broadcast: SVG_ICONS.soop,
 };
 
-function celebBox(svg, pcText, mbName, mbType, hexColor, hash, mark, rgb = hexToRgb(hexColor)) {   // mark = 눌러 간 프로필에서 강조할 줄(celebFlash — birthday·firstStream·soopDate·crew)   // 크루 상자는 글자와 면을 따로 지정(hexColor 'var(--accent)' · rgb 'var(--accent-rgb)' — 라이트 모드 채움은 원래 민트라 btnInk에 그 값을)
+function celebBox(svg, pcText, mbName, mbType, hexColor, hash, mark, rgb = hexToRgb(hexColor)) {   // mark = 눌러 간 프로필에서 강조할 줄(celebFlash — birthday·firstStream·soopDate·crew)
   // 아이콘 PC·모바일 공통. PC: 전체 문구 / 모바일: "이름 종류" 한 줄(C안 — 높이는 다른 버튼과 동일, 폭만 가변)
-  return `<a class="celebration-box" href="#${hash}" data-celeb="${mark}" style="--btn-rgb:${rgb};color:${hexColor}${btnInk(/^#/.test(hexColor) ? hexColor : cssVar('--accent-solid'))}">${svg}<span class="tb-t-pc">${pcText}</span><span class="tb-t-mb">${mbName} ${mbType}</span></a>`;
+  return `<a class="celebration-box${isWhite(hexColor) ? ' btn-white' : ''}" href="#${hash}" data-celeb="${mark}" style="--btn-rgb:${rgb}">${svg}<span class="tb-t-pc">${pcText}</span><span class="tb-t-mb">${mbName} ${mbType}</span></a>`;
 }
 
 function getTodayCelebrations() {
@@ -6552,7 +6548,7 @@ function getTodayCelebrations() {
   }
 
   if (cm === 11 && cd === 30 && cy > 2025) {
-    results.push(celebBox(CELEB_SVG.chuntaverse, `천타버스 결성 ${cy - 2025}주년을 축하합니다!`, '천타버스', `${cy - 2025}주년!`, 'var(--accent)', 'profile:crew', 'crew', 'var(--accent-rgb)'));
+    results.push(celebBox(CELEB_SVG.chuntaverse, `천타버스 결성 ${cy - 2025}주년을 축하합니다!`, '천타버스', `${cy - 2025}주년!`, '', 'profile:crew', 'crew', 'var(--accent-rgb)'));
   }
   // N00일 기념은 폐지(2026-08-11): 경과일(시작일=0) 기준이라 시작일을 1일차로 세는 실제 기념 방식과 하루 어긋난다.
   // 기준을 바꾸면 프로필의 (D+N일) 표기와 어긋나므로, 해석이 갈리지 않는 연 단위(주년)만 남긴다.
@@ -6670,13 +6666,13 @@ function topbarLinksHtml(side) {
   return topbarLinks.filter(b => (b.side || 'left') === side).map(b => {
     const pc = escapeHtml(b.l1);   // 라벨 한 줄(2026-09-02 E열 삭제) — 두 줄짜리 버튼은 사이트 어디에도 없다
     const hex = b.hex || cssVar('--sheet-btn');
-    const tx = toneForText(hex);   // 아이콘은 지정색 원본, 글자만 보정 — 순위 버튼과 동일 규칙(2026-08-04 일괄 적용). 라이트 모드는 글자도 시트 색 그대로
-    const inner = `${SVG_ICONS[b.icon] || SVG_ICONS.link}<span class="tb-t-pc" style="color:${tx}">${pc}</span><span class="tb-t-mb" style="color:${tx}">${escapeHtml(b.mb)}</span>`;
-    const style = `--btn-rgb:${hexToRgb(hex)};color:${hex}${btnInk(hex)}`;   // 버튼 색 공통 변수(2026-09-04). 라이트 모드는 제 색 꽉 채움 + 흰 글자 대비 3.5 이상이면 흰색, 아니면 짙은 쪽(btnInk — 2026-09-26, 종전 N3 번짐)
+    const white = isWhite(hex) ? ' btn-white' : '';
+    const inner = `${SVG_ICONS[b.icon] || SVG_ICONS.link}<span class="tb-t-pc">${pc}</span><span class="tb-t-mb">${escapeHtml(b.mb)}</span>`;
+    const style = `--btn-rgb:${hexToRgb(hex)}`;
     const sideAttr = side === 'left' ? ' data-side="left"' : '';   // 시트 왼쪽 버튼 표시 — 말줄임이면 오른쪽 묶음으로 옮겼다 되돌리는 열쇠(syncLeadSheet)
     return b.gid
-      ? `<button class="page-title-link tb-sheet-btn tbm-btn" type="button" onclick="openSheetModal('${escapeHtml(b.gid)}')" style="${style}"${sideAttr}>${inner}</button>`
-      : `<a class="page-title-link tb-sheet-btn" href="${escapeHtml(b.url)}" target="_blank" rel="noopener" style="${style}"${sideAttr}>${inner}</a>`;
+      ? `<button class="page-title-link tb-sheet-btn${white} tbm-btn" type="button" onclick="openSheetModal('${escapeHtml(b.gid)}')" style="${style}"${sideAttr}>${inner}</button>`
+      : `<a class="page-title-link tb-sheet-btn${white}" href="${escapeHtml(b.url)}" target="_blank" rel="noopener" style="${style}"${sideAttr}>${inner}</a>`;
   }).join('');
 }
 
@@ -7793,9 +7789,8 @@ function favColumnOverlay(th) {
 function syncFavBtn() {
   const b = document.getElementById('favBtn'); if (!b) return;
   const m = MEMBER_BY_ID[favMemberId()];
-  // 안 정함 = 무채 흰색(오른쪽 단추 넷과 같은 --plain-btn — 2026-11-07 Crenop '최애는 지정시에만 멤버 고유색', 종전 노랑 'Crenop 지정 노란색'). 정함 = 멤버 고유색.
-  // 알고 둔 것: 체비(고유색 흰색)는 정해도 안 정한 것과 같은 색이다 — 목업에서 보고 고른 안(이름은 풍선·서랍 글자에 있다)
-  b.style.cssText = m ? `--btn-rgb:${hexToRgb(m.color)};color:${m.color}${btnInk(m.color)}` : `--btn-rgb:var(--plain-btn-rgb);color:var(--plain-btn)${btnInk(cssVar('--plain-btn'))}`;   // 라이트 모드 = 제 색 꽉 채움 + 흰 글자 대비 3.5 이상이면 흰색, 아니면 짙은 쪽(btnInk — 번짐 없음, 2026-09-26)
+  b.style.cssText = m ? `--btn-rgb:${hexToRgb(m.color)}` : '';
+  b.classList.toggle('btn-white', !!m && isWhite(m.color));
   // 폭 고정(Crenop 지정): 글자가 '최애 설정'↔'최애 김웰로'로 바뀌어도 버튼 폭이 안 변하게, 가능한 글자 전부를 같은 칸에 겹쳐(보이지 않게) 두어 가장 넓은 것이 폭을 정한다
   const cands = ['최애 설정'].concat(MEMBERS.map(x => '최애 ' + x.name));
   b.innerHTML = `${SVG_ICONS.fan}<span class="fav-lbl">${cands.map(t => `<span class="fav-lbl-w" aria-hidden="true">${escapeHtml(t)}</span>`).join('')}<span class="fav-lbl-t">${m ? '최애 ' + escapeHtml(m.name) : '최애 설정'}</span></span>`;
@@ -8643,7 +8638,7 @@ function renderMusic() {
   // 우상단 붙박이 버튼 — 곡이 없어도 남는다(자료가 아니라 이 탭이 늘 가진 링크다).
   // 첫 이름 행(맨 위 묶음의 제목 줄) 오른쪽 끝에 같은 행으로 선다(2026-09-02 Crenop 지정 — 종전엔 이름 위 별도 줄).
   const btn = `<a class="page-title-link tb-sheet-btn music-playlist" href="${DISCO_PLAYLIST_URL}" target="_blank" rel="noopener"`
-    + ` style="--btn-rgb:var(--playlist-rgb);color:var(--playlist)${btnInk(cssVar('--playlist'))}">${SVG_ICONS.youtube}<span>천타버스 플레이리스트</span></a>`;   // 라이트 모드 채움 위 흰 글자·그림(btnInk — 유튜브 버튼과 같게)
+    + ` style="--btn-rgb:var(--playlist-rgb)">${SVG_ICONS.youtube}<span>천타버스 플레이리스트</span></a>`;
   let placed = false;
   const html = targets.filter(t => t.id === musicState.member).map(t => {
     const strips = renderVideoStrips(t.name, t.img, 1200);

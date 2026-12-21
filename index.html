@@ -2724,7 +2724,7 @@
   /* === 케미 탭 === */
   .chem-wrap {
     padding: 20px 24px;
-    max-width: 1444px; width: 100%; margin: 0 auto;   /* 1444: 다른 기둥 탭과 같은 값(2026-09-03 Crenop — 종전엔 1444 뒤에 1400이 또 적혀 1400이 이기고 있었다) */
+    max-width: 1842px; width: 100%; margin: 0 auto;
     flex: 1;
     display: grid; grid-template-columns: 1fr 280px;
     gap: 20px; align-items: start;
@@ -2888,9 +2888,9 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));   /* minmax(0, …) — 1fr의 최소가 내용 폭이라 긴 케미명 카드가 그 열을 넓혀 아래 묶음과 칸 경계가 어긋났다(2026-10-28 점검, 768 4인 묶음 237.8 대 229.1). 열 수가 바뀌는 아래 셋도 같게 */
     gap: 12px;
   }
-  /* 열수는 콘텐츠 칸 실제 폭 기준(컨테이너 쿼리) — 필터 사이드바(280px) 제외분에 맞춰 줄어듦. 콘텐츠 최대폭이
-     ~1050px(1400-280-gap)라 4열은 가장 넓을 때만. (구: 뷰포트 @media 1100/800/500 — 사이드바 폭을 무시해
-     .chem-grid의 컨테이너 쿼리와 기준이 갈렸음. 2026-08-09 전 섹션 통일하며 컨테이너 쿼리로 일원화) */
+  /* 본문 1000px까지는 최대 3열이다. 4열의 기준 폭은 (1000 − 12 × 3) ÷ 4 = 241px.
+     이 폭을 유지하려면 5열에 241 × 5 + 12 × 4 = 1253px이 필요하다. */
+  @container chem-col (min-width: 1253px) { .chem-group-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   @container (max-width: 1000px) { .chem-group-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @container (max-width: 700px) { .chem-group-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @container (max-width: 480px) { .chem-group-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -4701,7 +4701,7 @@
 </main>
 
 <script>
-const BUILD = '2026-12-21e';
+const BUILD = '2026-12-21f';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -15426,8 +15426,7 @@ function renderChemistry() {
     return `<div class="chem-card"><div class="chem-head">${nameRowHtml(g.entries) || ''}</div><div class="chem-body"><div class="chem-group-members ${memCls}">${membersHtml}</div></div></div>`;
   };
 
-  // 섹션 조립(2026-08-09 통일): secBlock = 라벨 + 카드 묶음(.chem-group-grid)을 한 상자에 — 라벨 sticky가 붙을 구간.
-  // sec = 카드 없는 우산 라벨('일부 포함') 전용 — 붙을 구간이 없어 sticky 실질 미발동(구분선 역할만).
+  // secBlock은 제목과 카드 묶음, sec는 ‘일부 포함’ 제목만 그린다.
   const sec = (label, firstNoBorder, isTrack) =>
     `<div class="chem-group-section"${firstNoBorder ? ' style="margin-top:0;padding-top:0;border-top:none"' : ''}><div class="chem-group-title${isTrack ? ' chem-track-title' : ''}">${label}</div></div>`;
   const secBlock = (label, cardsHtml, firstNoBorder, isTrack) =>

@@ -759,8 +759,8 @@
     flex-shrink: 0;
   }
   .page-title-link:hover, .celebration-box:hover, .nav-notify-bell.on:hover { background: rgba(var(--btn-rgb), var(--btn-a-bg-hover)); }
-  :is(.page-title-link, .celebration-box, .nav-notify-bell.on) svg { color: rgb(var(--btn-rgb)); }
-  .page-title-link .cal-tag svg :is(.mc-handle, .mc-head, .ow-top, .ow-body) { fill: currentColor; }
+  /* 일정 종류는 달력과 같은 색을 물려받는다. 종류가 없을 때의 달력 그림은 단추색을 쓴다. */
+  :is(.page-title-link, .celebration-box, .nav-notify-bell.on) svg:not(:where(.sch-btn .cal-tag *)) { color: rgb(var(--btn-rgb)); }
   /* margin-top -2px: 위 6/아래 4 비대칭 패딩(한글 텍스트 광학 보정)이 콘텐츠 중심을 테두리 중심보다 1px 내리는데,
      아이콘까지 딸려 내려가 위 여백이 2px 더 넓어진다 — 아이콘만 상쇄해 테두리 기준 정중앙(텍스트 보정은 유지). 모바일은 패딩 대칭이라 리셋 */
   .page-title-link svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: -1px; }   /* 아이콘 그림이 16px 상자 아래쪽에 치우쳐 있어(실측: 잉크 14행이 위 1.3/아래 0.7) 1px 되감음 — 구 -2px는 6/4 패딩 시절 값(2026-09-02 재실측) */
@@ -1839,6 +1839,17 @@
     .event.chat-bundle .chat-bundle-row + .chat-bundle-row { margin-top: 3px; }   /* 종전 세로 flex의 간격 3 */
     .tl-date { padding: 0 14px 0 11px; }
   }
+  /* 채팅은 방송 위치까지 한 줄로 읽는다. 후원·제재는 긴 종류 이름 아래에 둔다. */
+  @container timeline (min-width: 315px) {
+    .event:has(.event-icon:is(.chat,.chat_emoticon)) .ev-what:has(.ev-where2) {
+      display: flex; align-items: center; gap: 3px; height: 33.6px; white-space: nowrap;
+    }
+    .event:has(.ev-where2) .event-icon:is(.chat,.chat_emoticon) { height: 33.6px; }
+    .event:has(.event-icon:is(.chat,.chat_emoticon)) :is(.event-action-label,.ev-where2) { white-space: nowrap; }
+  }
+  @container timeline (315px <= width < 640px) {
+    .event { --wa: 96px; }   /* 세 글자 방송명과 접힌 묶음의 얼굴 사이에도 틈을 남긴다. */
+  }
   /* 날짜는 목록 자리 1253px부터 왼쪽 바깥 열에 붙인다. */
   .tl-col { min-width: 0; container: tlcol / inline-size; }
   .tl-day { position: relative; }
@@ -2498,6 +2509,22 @@
   .ds-clipn[hidden] { display: none; }
   .ds-clipn:hover { border-color: var(--accent); }
   .ds-wrap.has-clipn > .day-session > .day-session-row-head { padding-right: 80px; }
+  /* 통계에서만 변경 내역을 오른쪽으로 옮긴다. 클립 단추는 원래 자리다. */
+  #page-stats .stats-main { container-name: stats; }
+  @container stats (min-width: 1100px) {
+    .stats-sessions .day-session:has(.day-session-changes) {
+      display: grid; grid-template-columns: 500px minmax(0, 1fr);
+      grid-template-rows: auto 1fr; gap: 3px 18px; align-content: start;
+    }
+    .stats-sessions .day-session:has(.day-session-changes) > .day-session-row-head {
+      grid-area: 1 / 1; align-self: start; padding-right: 0;
+    }
+    .stats-sessions .day-session-title { grid-area: 2 / 1; align-self: start; overflow-wrap: anywhere; }
+    .stats-sessions .day-session-changes {
+      grid-area: 1 / 2 / 3 / 3; min-width: 0; margin: 0; padding: 1px 88px 0 16px;
+      border: 0; border-left: 1px solid var(--border);
+    }
+  }
   /* 날짜·방송의 확인 단추는 같은 창 너비에서 글자·체크 간격과 좌우 여백이 함께 바뀐다. */
   .clip-more-btn { display: inline-flex; align-items: center; height: 34px; padding: 5px 14px; line-height: 16px; flex: none; background: var(--cell); border: 1px solid var(--border); color: var(--text); cursor: pointer; font-size: 13px; font-weight: 700; font-family: inherit; white-space: nowrap; transition: border-color 0.15s; }
   .clip-more-btn:hover { border-color: var(--accent); }
@@ -3315,11 +3342,9 @@
 
   /* 명전 기간(통산·상/하반기)은 이 기둥으로 옮겨왔다 — 본문 sticky 바에 있던 시절의 규칙은 그 자리에서 죽었다 */
 
-  #page-hall .stats-wrap { max-width: 1842px; }   /* 명전은 카드가 짝(2개씩) 개념이라 4열이 들어가는 옛 폭(2026-09-18 Crenop) */
   .stats-wrap {
     padding: 20px 24px;
-    max-width: 1444px; width: 100%; margin: 0 auto;   /* 1444(프로필과 같은 값, 2026-09-18): 13명 카드표·격자가 없어져 1842가 필요 없다. (구: 1842 — 본문 1450에서 명전 4열·지표 5열(5+5+3)·시간대 3열. 1444에선 명전 3열·지표 4열(13인이 4+4+4+1)이었다.
-                                                        본문 그리드는 전부 1fr로 채우므로 달력의 '고정폭 격자 옆 빈 공간' 문제는 여기선 생기지 않는다 */
+    max-width: 1842px; width: 100%; margin: 0 auto;
     flex: 1;
     /* 좌 = 본문 / 우 = 고르는 기둥. 종전 세로 flex 선언이 뒤에 남아 이 grid를 덮고 있었다(2026-09-01 실사고 —
        같은 규칙 안에서 뒤 선언이 이긴다. 한 속성을 두 번 쓰지 말 것) */
@@ -3453,7 +3478,7 @@
      본문이 왼쪽으로 쏠려 보인다(프로필 탭에서 특히 반복 지적됨). */
   .profile-wrap {
     padding: 20px 24px;
-    max-width: 1444px; width: 100%; margin: 0 auto;
+    max-width: 1842px; width: 100%; margin: 0 auto;
     flex: 1;
     display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start;
   }
@@ -3513,19 +3538,12 @@
     position: relative;
   }
 
-  /* 2026-09-18 Crenop: 좌 소개 | 우 활동(좁은 기둥) 2단을 폐지 — 위 소개(로고 왼쪽·글 오른쪽 가로 배치) / 아래 활동 4구획 2열 격자(연혁·정기 | 비정기·대전). 구획마다 폭이 두 배가 되어 긴 줄이 안 접힌다. */
+  /* 소개 옆에서도 활동 두 열을 유지할 수 있는 본문 폭부터 좌우로 나눈다. */
+  #profileBody { container-name: profile; }
   .profile-crew {
     display: flex; flex-direction: column; gap: 16px;
     align-items: stretch;
   }
-  /* 우측 활동/연혁 패널이 좁아져 가독성 무너지기 전에 세로 스택 — 콘텐츠 900px 밑(활동 패널 ~340px 밑)에서 전환(뷰포트 아닌 실제 폭 기준) */
-
-  /* 비율 1.6:1 (2026-08-07, 구 2.4:1) — 근거는 우측이 필요한 폭이다.
-     연혁의 현재 최장 줄이 327px인데 구 비율에선 안쪽 폭이 330px으로 여유가 3px뿐이었고,
-     반대로 좌측은 소개문 최장 줄 604px에 842px을 쓰고 있었다(238px을 못 씀).
-     1.6:1이면 우측 446px(여유 35%)·좌측 732px(여유 128px)로 양쪽이 다 맞는다.
-     ※ 구 max-width:720px(소개문)은 제거했다 — 소개문은 세 줄이 <br>로 고정돼 최장 604px이라
-       720이든 800이든 접히지 않았다. 실효 상한은 604px이고 문구는 이 파일에서만 바뀐다. */
   .profile-crew-intro {
     min-width: 0;
     background: var(--surface);
@@ -3534,13 +3552,6 @@
     text-align: center;
     display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 32px;   /* 로고 왼쪽 · 소개글 오른쪽(2026-09-18) */
   }
-  /* 로고가 남는 세로 공간을 먹는다(2026-08-07).
-     [배경] 두 패널은 stretch라 높이가 같은데, 우측 연혁은 계속 늘고 좌측은 고정이다.
-       구 방식(max-width 380 고정)은 늘어난 높이를 전부 위아래 여백으로 흘려보내, 연혁이 길어질수록
-       좌측이 비어 보였다. flex-basis를 0으로 두면 로고 상자가 '남는 높이'만 받고,
-       object-fit: contain이 가로세로비를 지킨 채 그 높이에 맞춰 로고를 키운다.
-     [지금 크기] 좌우 자연 높이가 거의 같은 현재는 남는 높이 ≈ 기존 로고 높이라 보이는 크기가 사실상 그대로다.
-     [상한] 560px — 연혁이 아주 길어져도 로고가 무한정 커지지 않게 하는 천장. */
   .profile-crew-intro-img {
     flex: none;
     object-fit: contain;
@@ -3549,11 +3560,6 @@
     margin: 0;
     display: block;
   }
-  /* 세로 스택 구간의 로고 복구(2026-08-10) — 반드시 위 base 규칙 '뒤'에 와야 한다(둘 다 클래스 1개라 뒤에 온 쪽이 이김).
-     [증상] 모바일에서 로고가 안 보이고 설명문 위 여백만 남음.
-     [원인] 세로 스택에선 높이를 맞출 상대 패널이 없어 좌측 높이가 내용 기준으로 정해진다 → 위 flex:1 1 0(기본 높이 0,
-       남는 높이만 받기)이 받을 여유가 구조적으로 0 → 로고 높이 0(min-height:0이 최소 크기 보호까지 해제).
-     [수정] 이 구간만 basis를 auto로 되돌려 원본 비율대로 표시. 폭 규칙(width:100%·max-width:560px)은 그대로 상속. */
   @container (max-width: 700px) {   /* 좁으면 로고 위·글 아래 */
     /* 좌우 여백 32 → 16, 로고 60 → 80%(2026-09-24 Crenop '로고가 작고 소개글이 상자 경계에 붙는다'): 360px에서 안쪽 폭 236이라 한 덩어리(최대 306)가 테두리 밖으로 2px 나갔고 로고는 142px였다 */
     .profile-crew-intro { flex-direction: column; gap: 20px; padding: 24px 16px; }
@@ -3587,7 +3593,7 @@
     letter-spacing: 0; margin: 16px 0 10px;   /* 아래 여백 7→10: 글자가 커진 만큼 제목-목록 간격 재조정 */
   }
   .crew-act-sub:first-child { margin-top: 0; }
-  /* 프로필 하단 영상 스트립. 폭(max-width)은 인라인으로 호출부가 준다 — 크루 1300 / 멤버 1000으로 위 블록과 좌우를 맞춘다. */
+  /* 영상 줄도 소개와 같은 폭을 쓴다. */
   .video-strip-section { margin: 20px auto 0; }
   /* 컨텐츠 신청 — 좌: 요청 목록 / 우: 컨텐츠 버튼 + 그 컨텐츠의 순위.
      좌우를 반씩 나눈다 — 둘 다 읽는 내용이라 한쪽을 좁은 기둥으로 밀 이유가 없다. */
@@ -3624,22 +3630,30 @@
   }
 
   /* 디스코그래피 — 멤버별 묶음. 스트립 자체는 프로필에서 쓰던 것을 그대로 쓴다(문법 통일) */
-  /* 좌 = 본문(줄 상한 1200) / 우 = 기둥 280(2026-09-06 기둥 신설 — 썸네일·지난 활동과 같은 두 열 문법). 1548 = 1200 + 왼쪽 슬롯 44 + 간격 20 + 기둥 280 + 좌우 패딩 48 */
-  .music-wrap { padding: 20px 24px; max-width: 1548px; width: 100%; margin: 0 auto; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; }
+  .music-main { container: music / inline-size; }
+  .music-wrap { padding: 20px 24px; max-width: 1842px; width: 100%; margin: 0 auto; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; }
   @media (max-width: 1150px) { .music-wrap { grid-template-columns: 1fr; } }
   /* 플레이리스트 버튼(2026-09-02): 종전 상단바 시트 버튼으로 제공하던 것을 음악 탭 우상단 붙박이로 옮겼다.
      생김새는 시트 버튼(.tb-sheet-btn) 그대로 — 자리만 바뀌었지 같은 것이라 옷을 갈아입힐 이유가 없다. */
-  .music-head { display: flex; justify-content: flex-end; max-width: 1200px; margin: 0 auto 16px; }   /* 곡이 하나도 없을 때만 쓰는 홀로 선 버튼 자리(폭·가운데정렬은 멤버 이름과 같은 값) */
+  .music-head { display: flex; justify-content: flex-end; margin: 0 auto 16px; }   /* 곡이 하나도 없을 때만 쓰는 홀로 선 버튼 자리(폭·가운데정렬은 멤버 이름과 같은 값) */
   .music-member-name .music-playlist { margin-left: auto; }   /* 첫 이름 행의 오른쪽 끝 — 이름 줄과 같은 행(2026-09-02 Crenop 지정) */
   .music-member + .music-member { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
   .music-member-name {
     display: flex; align-items: center; gap: 10px;
     font-size: 16px; font-weight: 700; color: var(--text);
-    margin: 0 auto; max-width: 1200px;
+    margin: 0 auto;
   }
   .music-member-name img { width: 32px; height: 32px; object-fit: cover; flex: none; }
   .music-member-id { display: inline-flex; align-items: center; gap: 10px; padding: 2px 8px 2px 2px; margin: -2px -8px -2px -2px; }   /* 최애 도착 강조가 이름(사진+글자)만 감싸게 — 이름줄 전체는 폭이 넓어 어색했다(2026-09-04 Crenop) */
   .music-member .video-strip-section { margin-top: 12px; }
+  @container music (min-width: 1370px) {
+    .video-strip-section { display: grid; grid-template-columns: 158px minmax(0, 1fr); align-items: start; column-gap: 28px; }
+    .video-strip-section > .crew-act-sub {
+      font-size: 15px; line-height: 1.5; margin-top: 0; padding: 8px 0;
+      border-top: 1px solid var(--border); word-break: keep-all;
+    }
+    .vs-row { min-width: 0; }
+  }
   /* 화살표를 absolute로 띄워 스트립 폭 바깥에 세운다 — flex 형제로 두면 등장/퇴장할 때마다
      스크롤 영역 폭이 변해 타일이 흔들린다. 이제 .vs-scroll은 항상 온전한 폭을 쓴다. */
   .vs-row { position: relative; }
@@ -3862,6 +3876,17 @@
     column-gap: 24px;
   }
   @container (max-width: 560px) { .profile-info-grid { grid-template-columns: 1fr; column-gap: 0; } }   /* 정보컬럼(.profile-member-main) 폭 기준 — 좁아지면 1열로 떨어져 긴 값(다른 소속 등)이 전체 폭 사용해 2열 반칸 넘침 방지. 560(2026-09-24, 종전 500): 날짜 값 '2021년 7월 3일 (D+1909일)'이 반칸에 한 줄로 들어가려면 약 260px — 900px 태블릿 반칸 238~246에서 '(D+…)'만 홀로 꺾였다(전 탭 점검) */
+  @container profile (min-width: 1370px) {
+    .profile-crew { display: grid; grid-template-columns: 380px minmax(0, 1fr); }
+    .profile-crew-intro { flex-direction: column; gap: 24px; padding: 24px 20px; }
+    .profile-crew-intro-img { width: 195px; max-width: 100%; }
+    .profile-crew-intro p { line-height: 1.65; text-wrap: balance; }
+    .profile-crew-activities { padding: 20px; }
+    .crew-act-body { gap: 20px 24px; }
+    .profile-member { grid-template-columns: 335px minmax(0, 1fr); }
+    .profile-info-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .profile-member-photo img { object-position: 50% 25%; }
+  }
   .profile-info-row {
     display: flex;
     justify-content: space-between;
@@ -4151,8 +4176,8 @@
   /* 종류 그림의 테두리(2026-12-19 Crenop '사이트에서 번짐을 뺐으니 여기도 번짐 없이 테두리 … 마크의 다이아몬드부분, 와우, 스타도 테두리 없으면 구분감이 부족함') — 흰 바탕에 묻히는 밝은 그림 아홉에
      같은 필터 하나(ensureGlowDefs의 #edge-pic — 밝은 부분만 두르므로 마크의 나무 자루에는 선이 없다). 새 종류 그림이 흰색이거나 이만큼 옅으면 이 목록과
      스크립트의 EDGE_TAGS에 더한다(수십 개씩 놓이는 자리에서는 bakeEdges가 이 필터 대신 미리 구운 테두리를 깐다).
-     보조바 단추 안의 그림은 단추의 고유색 한 가지라 걸지 않는다 */
-  :root[data-theme="light"] .cal-tag:is([data-tag="soccer"], [data-tag="vrchat"], [data-tag="mocap"], [data-tag="fulltrack"], [data-tag="gta"], [data-tag="roblox"], [data-tag="minecraft"], [data-tag="wow"], [data-tag="starcraft"]):not(:is(.page-title-link, .celebration-box) *) svg { filter: url(#edge-pic); }
+     일정 단추에도 적용하되, 목록에 구운 선이 있으면 그 규칙이 이기도록 :where로 우선순위를 유지한다. */
+  :root[data-theme="light"] .cal-tag:is([data-tag="soccer"], [data-tag="vrchat"], [data-tag="mocap"], [data-tag="fulltrack"], [data-tag="gta"], [data-tag="roblox"], [data-tag="minecraft"], [data-tag="wow"], [data-tag="starcraft"]):not(:is(.page-title-link:where(:not(.sch-btn)), .celebration-box) *) svg { filter: url(#edge-pic); }
   :root[data-theme="light"] .tbm-modal .lr-head:has(.lr-chip) svg { filter: url(#edge-pic); }   /* 흰 시트 단추(색을 안 적은 단추)의 창 — 글씨는 흰 상자, 앞 그림은 흰 그림 + 테두리(2026-12-19 Crenop) */
   :root[data-theme="light"] .fav-flash[style*="--fav-glow"] { box-shadow: 0 0 1px var(--fav-glow), 0 0 2px var(--fav-glow), 0 0 3px var(--fav-glow); }
   /* 키보드 초점선은 --focus-ring을 쓴다. */
@@ -4251,7 +4276,7 @@
     background: linear-gradient(var(--choice-dir), var(--accent-solid) 3px, transparent 3px 4px, var(--choice-bg) 4px) border-box;
     border-color: transparent; color: var(--choice-ink); box-shadow: var(--sh-sel); --focus-ring: var(--choice-ink);
   }
-  :root :is(.sort-toggle.active, .lrg-rank-btn.on) { --choice-dir: to top; }
+  :root :is(.sort-toggle.active, .lrg-rank-btn.on, .cc-view .stats-period-btn.active) { --choice-dir: to top; }
   @media (min-width: 1151px) { :root .nav-item.active { --choice-dir: to top; background-repeat: no-repeat; background-position: bottom; } }
   /* 얼굴 위에는 안쪽에 보이는 만큼만 덧그린다. 1.5px 테두리는 배율 1에서 1화소, 1.5에서 2화소다. 초점 선(::after)은 이 위에 남는다. */
   :is(.cal-tab, .profile-tab).active::before {
@@ -4281,14 +4306,14 @@
   :is(.stats-period-btn, .sort-toggle).active:focus-visible::after {
     position-anchor: --choice-focus; inset: anchor(inside); margin: 1px 1px 4px; outline-offset: -2px;
   }
-  .stats-period-btn.active:focus-visible::after { margin: 1px 1px 1px 4px; }
+  .stats-period-btn.active:not([data-cc-view]):focus-visible::after { margin: 1px 1px 1px 4px; }
   :where(.lrg-rank-btn.on:focus-visible) { position: relative; }
   .lrg-rank-btn.on:focus-visible::after { inset: 3px 3px 6px; outline-offset: 1px; }
   /* 앵커를 모르는 브라우저에서도 초점 선은 단추 안에 남긴다. */
   @supports not (inset: anchor(inside)) {
     :is(.stats-period-btn, .sort-toggle).active:focus-visible { position: relative; }
-    .stats-period-btn.active:focus-visible::after { inset: 0; left: calc(4px - var(--choice-bw)); margin: 0; }
-    .sort-toggle.active:focus-visible::after { inset: 3px 3px 6px; margin: 0; outline-offset: 1px; }
+    .stats-period-btn.active:not([data-cc-view]):focus-visible::after { inset: 0; left: calc(4px - var(--choice-bw)); margin: 0; }
+    :is(.sort-toggle, [data-cc-view]).active:focus-visible::after { inset: 3px 3px 6px; margin: 0; outline-offset: 1px; }
   }
   :root :is(.sort-toggle.active, .stats-period-btn.active) :is(.clip-view-label, .clip-view-n) { color: var(--choice-ink); }
   :root :is(.filter-member.on, .filter-type.on, .notify-switch.on) {
@@ -4676,7 +4701,7 @@
 </main>
 
 <script>
-const BUILD = '2026-12-21b';
+const BUILD = '2026-12-21e';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -8641,7 +8666,7 @@ function renderMusic() {
     + ` style="--btn-rgb:var(--playlist-rgb)">${SVG_ICONS.youtube}<span>천타버스 플레이리스트</span></a>`;
   let placed = false;
   const html = targets.filter(t => t.id === musicState.member).map(t => {
-    const strips = renderVideoStrips(t.name, t.img, 1200);
+    const strips = renderVideoStrips(t.name, t.img);
     if (!strips) return '';
     const color = t.color ? ` style="color:${t.color}${memberGlow(t.color)}"` : '';
     const tail = placed ? '' : btn; placed = true;
@@ -10656,6 +10681,13 @@ function switchPage(page, opts) {
   if (page === 'recent') {
     stopTitleFlash();
     refreshUnreadIndicator();
+    // 다른 탭에서 갱신된 목록은 폭이 0이라 정렬을 건너뛴다. 첫 화면은 너비 변경 대기 시간 없이 맞춘다.
+    const tl = document.getElementById('timeline');
+    if (tl && tl.clientWidth && tl.clientWidth !== evFitW) {
+      evFitW = tl.clientWidth;
+      fitEventTimes(tl);
+      syncTlBar(tl);
+    }
   }
   if (page === 'live') {
     // 직전 폴링 값(lastLiveCount)으로 재조회 없이 정전 여부를 다시 판정한다.
@@ -11927,7 +11959,7 @@ function updateTypeAllToggle() {
 
 // 넓을 때는 내용의 첫 줄을 머리에 맞추고, 좁을 때만 시간 칸 옆으로 내용을 흘린다. 날짜 열과는 독립이다.
 function fitEventTimes(tl, evs = tl ? [...tl.querySelectorAll('.event')] : []) {
-  if (!tl || !tl.clientWidth) return;   // 안 보이는 탭(폭 0)에선 재지 않는다 — 탭에 들어오면 폭 감시가 다시 부른다
+  if (!tl || !tl.clientWidth) return;   // 안 보이는 탭(폭 0)에선 재지 않는다 — 탭이 열릴 때 switchPage가 다시 부른다
   if (!evs.length) return;
   if (getComputedStyle(evs[0]).getPropertyValue('--ev-lay').trim() === 'cols') {
     const lead = evs.map(e => {
@@ -16638,14 +16670,12 @@ function crewTagHtml(tag) {
   return ` <span class="tag">${escapeHtml(tag)}</span>`;
 }
 
-// ★ 프로필 하단 영상 스트립. 크루탭·멤버탭이 같은 함수를 쓴다 — 한 곳만 고치면 14개 하위탭이 같이 바뀐다.
-// target: '천타버스' 또는 멤버 이름(시트에 사람이 적는 값이라 id가 아니라 이름으로 맞춘다).
-// 폭은 호출부가 정한다(크루 1300 / 멤버 1000) — 위 블록과 좌우가 어긋나면 안 되므로.
-function renderVideoStrips(target, fallbackImg, maxWidth) {
-  return videoStripsHtml(profileVideos.filter(v => v.target === target), fallbackImg, maxWidth);
+// 음악 탭 시트에서 대상 이름으로 묶는다. 영상 줄의 폭은 각 탭의 본문이 정한다.
+function renderVideoStrips(target, fallbackImg) {
+  return videoStripsHtml(profileVideos.filter(v => v.target === target), fallbackImg);
 }
 // 줄 그리기 본체(2026-09-04 분리): 음악 탭(멤버별 시트 행)과 크루 핫클립(전용 시트)이 같은 타일·화살표·묶기를 쓴다
-function videoStripsHtml(rows, fallbackImg, maxWidth) {
+function videoStripsHtml(rows, fallbackImg) {
   if (rows.length === 0) return '';   // 행이 없으면 섹션 자체가 안 나온다
   // 연속된 같은 목록제목을 한 덩어리로 — crewActs의 섹션 묶기와 같은 규칙(시트 관리 감각을 맞춘다)
   const groups = [];
@@ -16665,7 +16695,7 @@ function videoStripsHtml(rows, fallbackImg, maxWidth) {
     return `<a class="vs-tile" href="${escapeHtml(v.url)}" target="_blank" rel="noopener"><div class="vs-thumb">${thumb}</div><div class="vs-title">${escapeHtml(v.title)}</div></a>`;
   }).join('');
   return groups.map(g => `
-    <div class="video-strip-section" style="max-width:${maxWidth}px">
+    <div class="video-strip-section">
       <div class="crew-act-sub" role="heading" aria-level="2">${escapeHtml(g.section)}</div>
       <div class="vs-row">
         <button class="vs-arrow vs-prev" type="button" aria-label="${escapeHtml(g.section)} 이전" hidden>${SVG_ICONS.chevronLeft}</button>
@@ -16734,11 +16764,11 @@ function renderProfileCrew(body) {
         <div class="crew-act-body">${actsGrid}</div>
       </div>
     </div>
-    ${videoStripsHtml(crewStripItems(), 'Favicon.webp' + SITE_IMG_V, 1300)}
+    ${videoStripsHtml(crewStripItems(), 'Favicon.webp' + SITE_IMG_V)}
   `;
   fitCrewIntro();   // 소개글 첫째·셋째 줄 같이 접기(2026-09-19)
   fitCrewDates();   // 날짜 줄 두 줄 전환(2026-09-24)
-  bindVideoStrips(body);   // 크루 핫클립 줄의 좌우 화살표(2026-09-04 복구 — 폭 1300은 옛 크루 스트립과 같은 값, 위 블록과 좌우를 맞춘다)
+  bindVideoStrips(body);
   body.querySelectorAll('.crew-act-link').forEach(btn => btn.addEventListener('click', () => openContentCollect(btn.dataset.key)));
 }
 

@@ -3142,8 +3142,7 @@
   .cal-tag[data-tag="gta"] { color: var(--tag-white); }                   /* GTA 글자 — 하양. 로고의 테두리는 14px에서 못 살리므로 몸통만(Crenop 지정) */
   .cal-tag[data-tag="soop"] { color: var(--brand-soop); }                  /* SOOP 파랑 — 프로필 숲 버튼(quick-soop)과 같은 값 */
   .cal-tag[data-tag="wak"] { color: var(--tag-wak); }
-  .cal-tag[data-tag="chuntaverse"] { color: var(--accent); }
-  .filter-type .cal-tag[data-tag="chuntaverse"] { color: var(--accent-solid); }
+  .cal-tag[data-tag="chuntaverse"] { color: var(--accent-solid); }   /* 로고 민트. --accent는 2026-12-21b부터 무채색이라 쓰지 않는다 */
   .cal-tag[data-tag="music"] { color: var(--ev-yellow); }
   .cal-cell.has:hover { border-color: var(--accent); }
   a.cal-cell { text-decoration: none; color: inherit; }   /* 1개인 날 = 그 영상으로 직행하는 링크 — 버튼(2개 이상, 모달)·상자(없음)와 같은 모양 */
@@ -3663,7 +3662,7 @@
     .media-show .cc-deck { height:338px; }
     .media-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   }
-  /* 왼쪽 종류 칸 194 = 제일 긴 종류 이름(달타 '한 겨울밤의 VRC 화본 콘서트' 163)이 한 줄에 드는 폭, 남는 폭은 곡 목록에(2026-12-22 Crenop). 종류와 곡 목록 모두 공통 스크롤바를 쓴다. */
+  /* 왼쪽 종류 칸 200 = 제일 긴 종류 이름(달타 '한 겨울밤의 VRC 화본 콘서트' — 단추 189)과 민트 선 자리(왼쪽 4 · 오른쪽 2)가 한 줄에 드는 폭(2026-12-22 Crenop). 화면이 좁아도 줄이지 않는다 — 줄이면 그 이름만 두 줄이 된다. 종류와 곡 목록 모두 공통 스크롤바를 쓴다. */
   .music-main .media-shelf { margin:0; }
   .music-main .media-tools { min-width:0; margin-bottom:12px; }
   .music-main .media-tools .cc-view { min-width:0; flex-wrap:nowrap; overflow:auto; overscroll-behavior-x:contain; gap:6px; padding:2px 2px 8px 4px; margin:0 0 -6px -2px; }   /* 왼쪽 4 · 아래 8 = 고른 칸의 민트 선(4)과 가로로 밀 때 뜨는 스크롤 막대(4)가 겹치지 않고 설 자리. 더한 만큼 당겨 단추 자리는 그대로 */
@@ -3673,7 +3672,7 @@
     .music-main .media-pair { grid-template-columns:minmax(0,1fr) 192px; }
   }
   @container music (min-width:836px) {
-    .music-main .media-shelf { display:grid; grid-template-columns:clamp(150px,17cqw,194px) minmax(0,1fr) clamp(204px,21cqw,300px); gap:16px; align-items:start; }
+    .music-main .media-shelf { display:grid; grid-template-columns:200px minmax(0,1fr) clamp(204px,21cqw,300px); gap:16px; align-items:start; }
     .music-main .media-pair { display:contents; }
     .music-main .media-grid { grid-column:2 / -1; }
     .music-main .media-tools { margin:0; }
@@ -3732,22 +3731,29 @@
   .crew-key strong { margin-right:auto; font-size:18px; }
   .crew-key span { display:flex; align-items:center; gap:4px; }
   .crew-key svg, .crew-event > span:first-child svg { display:block; width:24px; height:24px; color:var(--text); }
-  .crew-event { position:relative; display:grid; grid-template-columns:24px 144px minmax(0,1fr); gap:14px; align-items:start; justify-items:start; line-height:24px; min-height:48px; font-size:16px; font-weight:700; overflow-wrap:anywhere; }
-  .crew-event .d { font-size:14px; color:var(--text2); font-weight:400; }
+  /* 그림 옆은 내용, 날짜는 선 반대편(2026-12-22k Crenop '날짜만 선반대로') — 'VS 상대'로 이어 읽힌다. 반대편이 없는 좁은 폭은 날짜가 아랫줄 */
+  .crew-event { position:relative; display:grid; grid-template-columns:24px minmax(0,1fr); gap:0 10px; align-items:start; justify-items:start; line-height:24px; padding-bottom:14px; font-size:16px; font-weight:700; overflow-wrap:anywhere; }
+  .crew-event > :first-child { grid-area:1/1; }
+  .crew-event > :last-child { grid-area:1/2; }
+  .crew-event .d { grid-area:2/2; font-size:14px; color:var(--text2); font-weight:400; }
   .crew-event:not(:last-child)::before { content:''; position:absolute; left:11px; top:25px; bottom:1px; border-left:2px solid var(--border); }
   .crew-event .crew-act-link { min-width:0; }
+  .crew-vs b + b, .crew-vs small { margin-left:4px; }
+  .crew-vs small { font-size:14px; font-weight:400; color:var(--text2); }
   @container profile (min-width:810px) {
-    .crew-event { grid-template-columns:minmax(0,1fr) 112px 24px 112px minmax(0,1fr); min-height:52px; padding-bottom:12px; }
+    .crew-event { grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr); gap:0 14px; min-height:52px; padding-bottom:12px; }
     .crew-event:not(:last-child)::before { left:calc(50% - 1px); }
-    .crew-event > :first-child { grid-area:1/3; }
-    .crew-event[data-kind=star] .d { grid-area:1/2; justify-self:end; }
+    .crew-event > :first-child { grid-area:1/2; }
     .crew-event[data-kind=star] > :last-child { grid-area:1/1; justify-self:end; text-align:right; }
-    .crew-event[data-kind=vs] .d { grid-area:1/4; }
-    .crew-event[data-kind=vs] > :last-child { grid-area:1/5; }
+    .crew-event[data-kind=star] .d { grid-area:1/3; }
+    .crew-event[data-kind=vs] > :last-child { grid-area:1/3; }
+    .crew-event[data-kind=vs] .d { grid-area:1/1; justify-self:end; }
+    /* 상대 · 결과 · 종목을 세로로 맞춘다. 176 = 크루 셋('로이세끼, 조적단, 진드기'), 46 = '준우승' */
+    .crew-vs { display:grid; grid-template-columns:176px 46px minmax(0,auto); column-gap:12px; }
+    .crew-vs b + b, .crew-vs small { margin-left:0; }
   }
   @container profile (max-width:620px) {
-    .crew-event { grid-template-columns:24px minmax(0,1fr); gap:2px 10px; padding-bottom:14px; }
-    .crew-event > :last-child { grid-column:2; font-size:14px; }
+    .crew-event > :last-child { font-size:14px; }
     .crew-key { gap:4px; font-size:13px; }
     .crew-key strong { font-size:16px; }
   }
@@ -4639,7 +4645,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-22h';
+const BUILD = '2026-12-22k';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -8120,7 +8126,7 @@ try {
   for (const k of lsKeys()) if (k && /^chuntaverse_(content_cache|schedule_cache|memberinfo_cache|topbar_links|like_hide)(_v\d+)?$/.test(k) && !cur.has(k)) localStorage.removeItem(k);
 } catch (e) {}
 let contentData = [];
-let contentLoadState = '', contentCollectWait = null;   // 컨텐츠 시트 받기: '' 아직 · 'loading' · 'ok' · 'fail' — 모아보기 창의 빈 문구를 가른다(contentCollectWait = 받는 중 문구를 띄운 모아보기 검색어, 다 받으면 그 창을 다시 그린다 — 2026-10-28 점검)
+let contentLoadState = '', bannerLoadState = '', contentCollectWait = null;   // 컨텐츠 시트 받기: '' 아직 · 'loading' · 'ok' · 'fail' — 모아보기 창의 빈 문구를 가른다(contentCollectWait = 받는 중 문구를 띄운 모아보기 검색어, 다 받으면 그 창을 다시 그린다 — 2026-10-28 점검)
 let _contentRenderSig = null;   // 더티 플래그: 직전 렌더 데이터 시그니처(length|최신날짜). 같으면 탭 재진입 시 재구축 생략
 
 function isCurrentMonth(yyyymm) {
@@ -14941,15 +14947,20 @@ async function loadBanners() {
         try { bannerData = JSON.parse(cached); if (currentPage === 'banner') renderBanners(); } catch (e) {}
       }
     }
+    bannerLoadState = 'loading';
     const rows = parseCSV(await fetchSheetCsv(BANNER_SHEET_URL));
     sheetGot(LS_BANNER_CACHE, rows);
     bannerData = parseBannerRows(rows);
     bannerData.sort(cardNewFirst);   // 날짜 최신 먼저 · 같은 날은 그림 번호 큰 것 먼저(cardNewFirst)
     lsSet(LS_BANNER_CACHE, JSON.stringify(bannerData));
     lastBannerUpdate = new Date();
+    bannerLoadState = 'ok';
     if (currentPage === 'banner') renderBanners();
     if (currentPage === 'hall') renderHall();
+    contentCollectRedo();
   } catch (e) {
+    bannerLoadState = 'fail';
+    contentCollectRedo();
     sheetPulled.banner = false;   // 다음 진입을 재시도 기회로
     // 첫 방문(캐시·데이터 없음) + 시트 실패면 초기 스피너가 영구 고정 — 실패 메시지로 교체. 캐시 표시 중이면 그대로 둠
     if (bannerData.length === 0) {
@@ -15354,10 +15365,13 @@ function contentCollectMatches(key) {
   // 칭호에서 한 회를 지정한 경우만 파일명 전체로 찾는다. 사진 순서가 달라져도 같은 카드가 열린다.
   if (key?.photo) return contentAll().filter(c => (c.imgs || [c.url]).some(url =>
     String(url).split(/[?#]/)[0].split('/').pop() === key.photo + '.webp'));
-  const keys = String(key || '').split(/[\n|,]/).map(t => t.trim()).filter(Boolean);
-  if (!keys.length) return [];
-  return contentAll().filter(c => keys.some(k => (c.title || '').includes(k)));   // 사진 행만(2026-09-06 — 일정 행은 더 안 든다)
+  // 적은 글 전체가 제목에 있으면 그것만 — 쉼표가 든 제목을 나누면 '진드기' 같은 토막이 다른 대전까지 데려온다.
+  // 없으면 나눈 말마다 컨텐츠(사진 행만, 2026-09-06)에서, 거기 없으면 현수막에서 찾는다(2026-12-22 Crenop — 260213 크루대전은 현수막에만 있다).
+  const find = k => { const has = c => (c.title || '').includes(k), hit = contentAll().filter(has); return hit.length ? hit : bannerData.filter(has); };
+  const keys = contentCollectKeys(key), one = keys.length ? find(String(key).trim()) : [];
+  return one.length ? one : [...new Set(keys.flatMap(find))].sort(cardNewFirst);
 }
+function contentCollectKeys(key) { return String(key || '').split(/[\n|,]/).map(t => t.trim()).filter(Boolean); }
 // 받는 중 문구를 띄운 모아보기가 아직 떠 있으면 다시 그린다(받기가 끝난 뒤 — 성공이면 카드, 실패면 실패 문구)
 function contentCollectRedo() {
   const k = contentCollectWait; contentCollectWait = null;
@@ -15370,7 +15384,11 @@ function openContentCollect(key) {
   const head = document.getElementById('lrHead');
   const body = document.getElementById('lrBody');
   if (!ov || !head || !body) return;
-  const items = contentCollectMatches(key).slice().reverse();
+  // 컨텐츠에 없는 말이 있으면 현수막까지 받아 본 뒤에 보인다. 다 받으면(실패 포함) loadContent·loadBanners가 이 창을 다시 그린다
+  const wait = contentData.length === 0 && contentLoadState !== 'fail' && contentLoadState !== 'ok';
+  const inContent = k => contentAll().some(c => (c.title || '').includes(k));
+  const waitBanner = !wait && !key?.photo && !/^(ok|fail)$/.test(bannerLoadState) && !inContent(String(key || '').trim()) && contentCollectKeys(key).some(k => !inContent(k));
+  const items = wait || waitBanner ? [] : contentCollectMatches(key).slice().reverse();
   modalPanel(items.length === 1 ? 'cc-modal cc-one' : 'cc-modal');   // 폭 740(한 건이면 한 칸 377 — .cc-one) — 원복은 다음 modalPanel 호출이 통째로 한다
   const label = key?.photo ? '컨텐츠' : String(key).split(/[\n|,]/)[0].trim();
   // 한 건이면 머리글은 그 컨텐츠 제목만(2026-10-02 D36 Q1 '나' — 크루 연혁·대전 전적 줄처럼 한 건짜리 검색어: '… 모아보기 · 총 1회'는 맞지 않는다)
@@ -15378,12 +15396,12 @@ function openContentCollect(key) {
   head.innerHTML = `<span>${escapeHtml(title)}</span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;
   // 빈 문구는 코드가 실제로 한 일에 맞게(2026-10-28 점검 — 종전 '불러오는 중이거나 불러오지 못했습니다' 한 문장): 받는 중이면 진행 문구(다 받으면 이 창을 다시 그린다) · 실패 · 받았는데 0건.
   //   컨텐츠 시트를 아직 안 받은 화면(프로필에서 바로 연 때)이면 여기서 받기를 시작한다
-  const wait = contentData.length === 0 && contentLoadState !== 'fail' && contentLoadState !== 'ok';
   if (wait) { contentCollectWait = key; ensureContentSheet(); }
+  else if (waitBanner) { contentCollectWait = key; ensureBannerSheet(); }
   body.innerHTML = items.length
     ? `<div class="cc-collect-grid">${items.map(c => contentCardHtml(c, true)).join('')}</div>`
-    : wait ? '<div class="cc-collect-empty" data-wait="1"><span class="spinner-s"></span>컨텐츠 불러오는 중...</div>'
-    : contentData.length === 0 && contentLoadState === 'fail' ? '<div class="cc-collect-empty">컨텐츠를 불러오지 못했습니다.</div>'
+    : wait || waitBanner ? '<div class="cc-collect-empty" data-wait="1"><span class="spinner-s"></span>컨텐츠 불러오는 중...</div>'
+    : (contentData.length === 0 && contentLoadState === 'fail') || (!key?.photo && bannerLoadState === 'fail') ? '<div class="cc-collect-empty">컨텐츠를 불러오지 못했습니다.</div>'
     : '<div class="cc-collect-empty">아직 모인 컨텐츠가 없습니다.</div>';
   orderCardImages(body);
   bindLinkPicks(body, () => openContentCollect(key));   // 링크 둘 이상인 카드 → 고르기 모달(컨텐츠 탭과 같은 배선) — 닫으면 이 목록으로 복귀(2026-09-14)
@@ -16975,10 +16993,14 @@ function crewHistoryHtml(events) {
   const legend = (kind, title) => `<span>${SVG_ICONS[kind]} ${title}</span>`;
   const rows = events.sort((a,b) => a.date.localeCompare(b.date, 'ko', { numeric:true })).map(a => {
     const vs = a.section.includes('대전');
-    const label = escapeHtml(vs ? a.text.replace(/^vs\.?\s+/i, '') : a.text) + crewTagHtml(a.tag);
-    const text = a.key
-      ? `<button class="crew-act-link" type="button" data-key="${escapeHtml(a.key)}"><span>${label}<span class="lk">&nbsp;${SVG_ICONS.link}</span></span></button>`
-      : `<span>${label}</span>`;
+    const t = vs ? a.text.replace(/^vs\.?\s+/i, '') : a.text;
+    // 대전은 시트의 'vs 상대 결과 (종목)'을 셋으로 나눈다. 이 꼴이 아니면 글 그대로 보인다
+    const m = vs && t.match(/^(.+?)\s+(승리|패배|우승|준우승|무승부|\d+위)(?:\s*\((.+)\))?$/);
+    const end = crewTagHtml(a.tag) + (a.key ? `<span class="lk">&nbsp;${SVG_ICONS.link}</span>` : '');
+    const label = m
+      ? `<span class="crew-vs"><b>${escapeHtml(m[1])}</b> <b class="${{승리:'rk-in',우승:'rk-in',패배:'rk-out'}[m[2]] || ''}">${m[2]}</b> <small>${escapeHtml(m[3] || '')}${end}</small></span>`
+      : `<span>${escapeHtml(t)}${end}</span>`;
+    const text = a.key ? `<button class="crew-act-link" type="button" data-key="${escapeHtml(a.key)}">${label}</button>` : label;
     return `<div class="crew-event" data-kind="${vs ? 'vs' : 'star'}">
       <span role="img" aria-label="${vs ? '크루대전' : '주요 사건'}">${vs ? SVG_ICONS.crewVs : SVG_ICONS.crewStar}</span>
       <span class="d">${escapeHtml(a.date)}</span>${text}

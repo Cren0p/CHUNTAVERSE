@@ -238,8 +238,6 @@
                            라벨이 길어지거나 탭이 늘면 이 값·간격(.nav-list·.subbar-mid)·.nav-badge 자리·보조바 두 묶음의 자리 값을 함께 다시 잡을 것. */
     --nav-row-h: 40px;  /* 드로어 한 행 높이 — 탭과 부속이 같은 행에 서려면 두 쪽이 같은 값을 써야 한다 */
     --plate: #4A4A4A;
-    --choice-bw: 1px;
-    --choice-gap: var(--bg);
     --choice-bg: #F9F9F9;
     --choice-ink: #1C1C1C;
     --plate-edge: var(--plate);
@@ -887,43 +885,45 @@
   .fav-flash:not(:focus-visible) { outline: 1.5px solid var(--fav-color, var(--accent)); outline-offset: -1.5px; transition: outline-color 0.35s; }
   .fav-col { position: absolute; pointer-events: none; z-index: 3; }   /* 관련 링크 가로 표의 열 덧그림(favColumnOverlay) — 크기는 JS가 잰다. z-index 3: 머리 칸(.links-table th, sticky z-index 2)이 덧그림의 위·양옆을 덮던 것(2026-09-04 Crenop 적발) 위로 */
   /* 좋아요 순위 모달 — lr-panel 골격 재사용. 행은 grid로 열을 고정(flex는 값 길이에 따라 열이 흔들려 눈금이 안 맞음) */
-  .rk-ev { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .rk-ev { border-bottom: 1px solid var(--border); }
   .rk-ev:last-child { border-bottom: none; }
   /* 제목 + 컷라인 한 줄. 좁은 폭에서만 컷이 다음 줄로 접힘 */
   .rk-ev-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
   .rk-ev-title { font-size: 13px; font-weight: 700; color: var(--text); min-width: 0; overflow-wrap: anywhere; }   /* 띄어쓰기 없는 긴 제목은 칸 안에서 꺾는다(2026-11-04 점검 N26) */
   .rk-ev-sub { font-size: 12px; color: var(--muted); }
-  /* 얼굴과 이름을 묶고, 전형이 있는 대회는 표시 폭을 먼저 확보한다. */
+  /* 열 = 등수 · 이름 · (전형) · 좋아요 · (컷 차이). 등수가 맨 앞이고 줄마다 구분선(2026-12-22 Crenop ‘2다’), 폭은 고르게 나누고 전형만 글자 폭. */
   .rk-ev { container: ranking / inline-size; }
   .rk-row {
-    display: grid; grid-template-columns: minmax(0,1fr) 26px repeat(3,minmax(0,1fr));
-    align-items: center; justify-items: center; gap: 4px; padding: 3px 0; font-size: 13px;
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) 26px repeat(2,minmax(0,1fr));
+    align-items: center; justify-items: center; gap: 4px; padding: 7px 15px; font-size: 13px; border: 1px solid transparent; border-top-color: var(--border);
   }
   .rk-ev.no-group .rk-row { grid-template-columns: repeat(4,minmax(0,1fr)); }
-  .rk-ev.no-quota .rk-row { grid-template-columns: minmax(0,1fr) 26px repeat(2,minmax(0,1fr)); }
+  .rk-ev.no-quota .rk-row { grid-template-columns: repeat(2,minmax(0,1fr)) 26px minmax(0,1fr); }
   .rk-ev.no-group.no-quota .rk-row { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .rk-owner { display:flex; align-items:center; justify-content:center; gap:5px; max-width:100%; min-width:0; }
-  @container ranking (max-width:310px) {
+  :is(.rk-ev-head, .rk-cut-row) + .rk-row { border-top-color: transparent; }
+  /* 얼굴을 줄마다 같은 자리에 세운다(2026-12-22 Crenop) — 세 글자 이름(얼굴 28 + 틈 5 + 이름 약 37 = 70)이 칸 가운데에 오는 자리에서 왼쪽 정렬. 이름이 길면 앞 여백부터 줄인다 */
+  .rk-owner { display:flex; align-items:center; gap:5px; width:100%; min-width:0; }
+  .rk-owner::before { content:''; flex:0 1000 calc(50% - 35px); margin-right:-5px; }
+  @container ranking (max-width:342px) {
     .rk-row { column-gap:3px; }
     .rk-owner { gap:3px; }
+    .rk-owner::before { flex-basis:calc(50% - 31px); margin-right:-3px; }
     .rk-owner .rk-av { width:23px; height:23px; }
-    .rk-ev:not(.no-group,.no-quota) .rk-row { grid-template-columns:62px 22px repeat(3,minmax(0,1fr)); }
+    .rk-ev:not(.no-group,.no-quota) .rk-row { grid-template-columns:minmax(0,1fr) 62px 22px repeat(2,minmax(0,1fr)); }
   }
   .rk-av { width: 28px; height: 28px; object-fit: cover; }
   .rk-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .rk-name.rk-wide { line-height: 28px; text-align: center; }
+  .rk-name.rk-wide { line-height: 28px; }
   /* 댓글 바로가기: 행 전체가 링크. 호버 표시는 글씨색이 아니라 강조 테두리(2026-08-05 Crenop) —
      이름색은 멤버 정체성이라 호버가 갈아치우지 않는다. 외부링크 아이콘도 넣지 않는다(열 폭 고정 → 이름 칸이 잘림).
      [2026-08-05 재수정] 처음엔 box-shadow + border-radius:4px로 그렸는데 사이트에서 유일한 둥근 모서리였고,
      그림자 spread는 모서리가 뭉툭하고 번져 보인다. 사이트의 다른 테두리 40곳과 같은 border 1px solid로 통일한다.
-     레이아웃 밀림은 '항상 투명 테두리 + padding으로 상쇄'로 막는다(호버 때 새로 생기는 두께가 없다):
-       세로 border 1 + padding 2 = div 행의 padding 3  · 가로 border 1 + padding 5 = margin 상쇄값 6
-     → 링크 행과 일반 행의 칸 위치·행 높이가 완전히 같고, 테두리만 좌우로 6px 넉넉하게 둘린다.
+     레이아웃 밀림은 모든 줄이 늘 테두리 1px(위는 구분선, 나머지는 투명)을 갖게 해 막는다.
      color:inherit이 필요한 이유 — .rk-like/.rk-gap은 지정색이 없어 a의 기본 링크색을 물려받는다. */
-  a.rk-row { text-decoration: none; color: inherit; border: 1px solid transparent; padding: 2px 5px; margin: 0 -6px; }
+  a.rk-row { text-decoration: none; color: inherit; }
   a.rk-row:hover { border-color: var(--accent); }
   /* 팀 병합(2026-08-20): 이어지는 팀 행은 위 간격을 붙여 한 덩어리로 — 행 사이 구분감 제거. 숫자 칸은 렌더러가 비운다 */
-  .rk-row.rk-teamcont { padding-top: 0; margin-top: -1px; }
+  .rk-row.rk-teamcont { padding-top: 0; border-top-color: transparent; }
   .rk-grp { color: var(--muted); font-size: 12px; }
   .rk-rank, .rk-like, .rk-gap { font-variant-numeric: tabular-nums; text-align:center; white-space:nowrap; }
   /* 순위·컷은 고정 의미색 — '안정권이냐 탈락권이냐'가 한눈에 보여야 한다. */
@@ -939,11 +939,9 @@
   /* 컷 경계 행 — 좋아요 내림차순 목록에서 그 전형의 컷 값이 놓일 자리에 끼워 넣는다.
      전형마다 컷이 다르므로 경계선 하나로는 표현할 수 없다(남자 1,424 / 여자 2,239) → 전형별로 각자의 자리에 한 줄씩.
      높이·글씨 크기는 멤버 행과 동일하게 맞춘다(2026-08-04 지적) — 눈금이 어긋나면 표로 안 읽힌다. */
-  .rk-cut-row { min-height: 34px; color:var(--rk-cut); border-block:1px dashed var(--rk-cut-line); }
-  .rk-cut-row .rk-grp { grid-column:2; }
-  .rk-cut-row .rk-rank { grid-column:3; }
+  .rk-cut-row { min-height: 34px; padding-block: 0; color:var(--rk-cut); border-block:1px dashed var(--rk-cut-line); }
+  .rk-cut-row .rk-grp { grid-column:3; }
   .rk-cut-row .rk-like { grid-column:4; }
-  .rk-ev.no-group .rk-cut-row .rk-rank { grid-column:2; }
   .rk-ev.no-group .rk-cut-row .rk-like { grid-column:3; }
   /* 색은 등수에만. 멤버 행도 색이 들어가는 곳은 등수·컷차이 두 군데뿐이고, 전형은 회색·좋아요는 흰색이다.
      컷값을 흰색으로 두면 위아래 좋아요 숫자와 같은 축이 되어 바로 비교된다(이 행의 본래 목적).
@@ -951,7 +949,7 @@
   .rk-cut-row .rk-rank { color: var(--rk-cut); }
   .rk-in { color: var(--rk-in); }
   .rk-out { color: var(--rk-out); }
-  .rk-note { font-size: 13px; color: var(--muted); padding: 4px 0 0; }
+  .rk-note { font-size: 13px; color: var(--muted); padding: 8px 16px; border-top: 1px solid var(--border); }
   /* 순위 버튼: 색은 시트 G열 hex(tb-sheet-btn과 동일 방식). button은 기본 가운데정렬이라 text-align 명시 필요 */
   button.page-title-link.rank-btn, button.page-title-link.tbm-btn { cursor: pointer; font-family: inherit; text-align: left; }
   /* 상단바 시트 모달 — lr-panel 골격 재사용. 한 행 = 항목 하나를 세로로 쌓는다(사진·링크·안내문이 한 모달에 섞인다).
@@ -3175,6 +3173,7 @@
     /* 여기선 순위가 그 글 묶음 머리 바로 아래라, 머리와 같은 글인 순위 칸 제목(likeRankTitleOf)은 빼고 'N위 컷 기준'만 둔다(2026-09-28 Crenop '나').
        정원이 없는 글은 남는 게 없어 머리 줄째 뺀다 */
     .like-rank-slot .rk-ev-title { display: none; }
+    .like-rank-slot .rk-ev-head { margin: 0; padding: 10px 16px 6px; }
     .like-rank-slot .rk-ev-head:not(:has(.rk-ev-sub)) { display: none; }
   }
 
@@ -3626,8 +3625,8 @@
   .lrg-head { display: flex; align-items: center; gap: 8px; }
   .like-rank { background: var(--surface); border: 1px solid var(--border); min-width: 0; }
   /* PC 두 칸의 순위 상자 제목도 왼쪽 요청 상자의 묶음 머리(.lrg-head)와 같은 띠 — 최소 높이 47·칸 바탕·밑줄·글 왼쪽 19(2026-10-28 점검 F96 Crenop '추천대로': 같은 제목이 띠 없이 9.5px 낮고 10px 안쪽이었다).
-     띠는 순위 묶음 여백(12·16)을 음수 바깥 여백으로 걷어 상자 테두리까지 */
-  .like-rank:not(.like-rank-slot) .rk-ev > .rk-ev-head { margin: -12px -16px 8px; min-height: 47px; align-items: center; padding: 0 16px 0 18px; background: var(--head-band); border-bottom: 1px solid var(--border); }
+     띠는 상자 테두리까지 */
+  .like-rank:not(.like-rank-slot) .rk-ev > .rk-ev-head { margin: 0; min-height: 47px; align-items: center; padding: 0 16px 0 18px; background: var(--head-band); border-bottom: 1px solid var(--border); }
   .like-rank:not(.like-rank-slot) .rk-ev > .rk-ev-head > .rk-ev-title { line-height: 17px; color: var(--text2); }   /* 순위 칸은 글쓴이와 제목을 한 문구로 유지 */
   @container like-pg (max-width: 1085px) {
     /* 순위·버튼은 조작부라 위로 — 요청 목록이 길어 아래에 두면 스크롤로 내려가야 닿는다.
@@ -3653,10 +3652,10 @@
   .media-show a.content-card:hover,.media-show a.content-card:focus-visible,.media-show .cc-hit:hover,.media-list button:hover { outline:2px solid var(--accent-solid); outline-offset:-2px; }
   .media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr)); gap:18px 10px; }
   .vs-tile { width:100%; max-width:245px; justify-self:center; min-width:0; text-decoration:none; color:inherit; }
-  .media-list { display:flex; flex-direction:column; overflow:auto; max-height:clamp(390px,42cqw,630px); }
+  .media-list { display:flex; flex-direction:column; overflow:auto; padding-left:4px; max-height:clamp(390px,42cqw,630px); }
   .media-list button { display:grid; grid-template-columns:46px minmax(0,1fr); flex:none; gap:8px; align-items:center; padding:0 9px; height:52px; background:none; border:0; border-bottom:1px solid var(--border); font:inherit; font-size:13px; line-height:18px; text-align:left; color:var(--text); cursor:pointer; overflow-wrap:anywhere; text-wrap:pretty; }
   .media-list span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }   /* 한 줄이든 두 줄이든 같은 높이(2026-12-22 Crenop). 잘린 제목은 누르면 가운데에 전문이 나온다 */
-  .media-list button.active { background:var(--bg); box-shadow:inset 4px 0 var(--accent-solid); font-weight:750; }
+  .media-list button.active { background:var(--bg); font-weight:750; }
   .media-list img { width:100%; aspect-ratio:16/9; object-fit:cover; }
   @container shelf (max-width:540px) {
     .media-tools .cc-view { width:100%; gap:4px; }
@@ -3667,7 +3666,7 @@
   /* 왼쪽 종류 칸 194 = 제일 긴 종류 이름(달타 '한 겨울밤의 VRC 화본 콘서트' 163)이 한 줄에 드는 폭, 남는 폭은 곡 목록에(2026-12-22 Crenop). 종류와 곡 목록 모두 공통 스크롤바를 쓴다. */
   .music-main .media-shelf { margin:0; }
   .music-main .media-tools { min-width:0; margin-bottom:12px; }
-  .music-main .media-tools .cc-view { min-width:0; flex-wrap:nowrap; overflow:auto; overscroll-behavior-x:contain; gap:6px; padding:2px; }
+  .music-main .media-tools .cc-view { min-width:0; flex-wrap:nowrap; overflow:auto; overscroll-behavior-x:contain; gap:6px; padding:2px 2px 8px 4px; margin:0 0 -6px -2px; }   /* 왼쪽 4 · 아래 8 = 고른 칸의 민트 선(4)과 가로로 밀 때 뜨는 스크롤 막대(4)가 겹치지 않고 설 자리. 더한 만큼 당겨 단추 자리는 그대로 */
   .music-main .media-tools .stats-period-btn { flex:none; height:auto; min-height:36px; padding:7px 12px; line-height:1.35; }
   .music-main .media-pair { min-width:0; align-items:start; }
   @container music (min-width:621px) {
@@ -3680,8 +3679,7 @@
     .music-main .media-tools { margin:0; }
     .music-main .media-tools .cc-view { width:100%; flex-direction:column; max-height:clamp(390px,42cqw,630px); }
     .music-main .media-tools .stats-period-btn { min-height:42px; justify-content:flex-start; text-align:left; }
-    :root .music-main .media-tools .cc-view .stats-period-btn.active { --choice-dir:to right; }
-    :root .music-main .media-tools .cc-view .stats-period-btn.active:focus-visible::after { margin:1px 1px 1px 4px; }
+    :root .music-main .media-tools .cc-view .stats-period-btn.active { --choice-side:0 0 0 1 / 0 0 0 3px / 0 0 0 4px; }
   }
   @container music (max-width:620px) {
     .music-main .media-list { max-height:280px; }
@@ -3929,7 +3927,7 @@
     .sidebar {
       position: fixed; top: var(--strip-h, 44px); left: 0; bottom: 0;
       width: 280px; max-width: 300px;
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; row-gap: 10px; column-gap: 2px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; row-gap: 10px; column-gap: 6px;
       padding: 2px 8px;
       background: var(--bg); border-bottom: none;   /* 바탕도 본문과 같다 — 본문과 이어져 보이게 세로 구분선을 두지 않는다(2026-12-22 Crenop) */
       overflow-y: auto; overscroll-behavior: contain;   /* contain 없으면 끝까지 민 뒤 뒤 본문이 따라 움직인다 */
@@ -4074,7 +4072,7 @@
     .drawer-dock .drawer-btn > svg { flex:none; }
     .dock-lbl { min-width:0; max-height:36px; margin:0 -3px; padding:0 3px; overflow:hidden; text-align:center; text-wrap:balance; }   /* 좌우 3 = 밝은 화면 이름 칩이 글자 밖으로 나온 몫(2) — 없으면 칩 양옆이 잘린다. 같은 만큼 당겨 자리는 그대로 */
     .dock-lbl > span { display:inline-block; }
-    .drawer-dock .drawer-btn[aria-expanded="true"] { --focus-ring:var(--choice-ink); background:var(--choice-bg); color:var(--choice-ink); box-shadow:inset 0 -4px var(--accent-solid); }
+    .drawer-dock .drawer-btn[aria-expanded="true"] { --focus-ring:var(--choice-ink); background:var(--choice-bg); color:var(--choice-ink); }
     .drawer-dock .drawer-btn[hidden] { display:none !important; }
     .drawer-dock #drawerBtnR { flex-direction:row-reverse; }
   }
@@ -4143,7 +4141,7 @@
   }
   :root[data-theme="light"] .content-card-info { background: var(--surface); }
   @media (max-width: 1150px) {
-    :root[data-theme="light"] :is(.sidebar, .side-pick, .filter-panel, .chem-filter-panel, .like-side) { --choice-gap: var(--pill-panel); background: var(--pill-panel); }
+    :root[data-theme="light"] :is(.sidebar, .side-pick, .filter-panel, .chem-filter-panel, .like-side) { background: var(--pill-panel); }
   }
   /* 7열 달력(격자 폼, 창 약 1336px부터)의 날짜 칸은 흰 판(.calendar) 안이라 흰 칸 + 선(D10 '흰 판 안 칸' 문법) — 선이 없으면 빈 날이 숫자만 떠 있었다(2026-09-27 점검). 흐름 폼은 바탕 위 흰 카드라 선 없음 */
   :root[data-theme="light"] .cal-grid-form .calendar-day { border-color: var(--border); }
@@ -4222,24 +4220,19 @@
     .profile-crew-intro, .profile-crew-activities, .crew-history, .chem-map, .profile-member, .like-main, .like-rank) { box-shadow: var(--sh-box); }
   :where(.timeline-scroll-btn, .sort-toggle, .filter-toggle-all, .cal-tab, .stats-period-btn, .stats-kind-btn, .filter-member, .filter-type,
     .profile-tab, .lrg-rank-btn, .clip-more-btn, .drawer-btn, .drawer-close, .nav-notify-bell, .page-title-link, .celebration-box, .link-btn, .links-th-avatar, .links-m-avatar) { box-shadow: var(--sh-ctl); }   /* 링크 표의 얼굴(.links-th-avatar · .links-m-avatar): 2026-12-10 Crenop '버튼처럼 초상화 사각형에도 그림자' → '가로 ㄱㄱ' — 테두리는 두고 같은 줄의 단추와 같은 그림자 / .link-btn: 2026-12-10 —11-15에 빠져 라이트에서 단추와 뒷 상자가 같은 흰색으로 붙어 보였다(Crenop '구분감이 적네') */
-  /* 하나 고르기(2026-12-21 Crenop ‘틈을주니 더 민트가 잘 읽히네’). 테두리 자리부터 3px, 그다음 1px은 바탕을 비운다. */
+  /* 하나 고르기(2026-12-21 Crenop ‘틈을주니 더 민트가 잘 읽히네’). 민트 선 3px은 칸 바깥에 1px 띄워 긋는다(2026-12-22 Crenop ‘1나’ — 안쪽에 두면 글 · 그림과 선 사이가 1~3px뿐이던 칸이 답답했다).
+     칸 사이가 6px이면 이웃까지 2px이 남는다. 넘치는 것을 자르는 칸 안에 두면 그쪽에 여백 4px이 필요하다(음악 종류 · 목록). */
+  :root :is(.nav-item.active, .cal-tab.active, .stats-period-btn.active, .stats-kind-btn.active, .sort-toggle.active, .profile-tab.active, .lrg-rank-btn.on, .media-list .active, .drawer-btn[aria-expanded="true"]) {
+    border-image: linear-gradient(var(--accent-solid) 0 0) var(--choice-side, 0 0 0 1 / 0 0 0 3px / 0 0 0 4px);
+  }
   :root :is(.nav-item.active, .cal-tab.active, .stats-period-btn.active, .stats-kind-btn.active, .sort-toggle.active, .profile-tab.active, .lrg-rank-btn.on) {
-    --choice-dir: to right;
-    background: linear-gradient(var(--choice-dir), var(--accent-solid) 3px, transparent 3px 4px, var(--choice-bg) 4px) border-box;
+    background: var(--choice-bg) border-box;
     border-color: transparent; color: var(--choice-ink); box-shadow: var(--sh-sel); --focus-ring: var(--choice-ink);
   }
-  :root :is(.sort-toggle.active, .lrg-rank-btn.on, .cc-view .stats-period-btn.active) { --choice-dir: to top; }
-  @media (min-width: 1151px) { :root .nav-item.active { --choice-dir: to top; background-repeat: no-repeat; background-position: bottom; } }
-  /* 얼굴 위에는 안쪽에 보이는 만큼만 덧그린다. 1.5px 테두리는 배율 1에서 1화소, 1.5에서 2화소다. 초점 선(::after)은 이 위에 남는다. */
-  :is(.cal-tab, .profile-tab).active::before {
-    content: ''; position: absolute; pointer-events: none; z-index: 1; left: 0; top: 0; bottom: 0;
-    width: calc(4px - var(--choice-bw));
-    background: linear-gradient(to right, var(--accent-solid) calc(3px - var(--choice-bw)), var(--choice-gap) calc(3px - var(--choice-bw)));
-  }
-  @media (min-resolution: 1.5dppx) { :root { --choice-bw: 1.333333px; } }
-  .lr-panel { --choice-gap: var(--surface); }
-  :root[data-theme="light"] .lr-panel { --choice-gap: var(--blank); }
-  /* 2026-12-21 고른 칸의 선은 띠 3px·틈 1px 다음부터 면 안에 그린다.
+  :root :is(.sort-toggle.active, .lrg-rank-btn.on, .cc-view .stats-period-btn.active, .drawer-btn[aria-expanded="true"]) { --choice-side: 0 0 1 0 / 0 0 3px 0 / 0 0 4px 0; }
+  /* PC 상단 탭만 안쪽에 둔다 — 4px 아래에 보조바의 알림 단추가 있고, 이름과 선 사이가 넓다 */
+  @media (min-width: 1151px) { :root .nav-item.active { border-image: none; background: linear-gradient(to top, var(--accent-solid) 3px, transparent 3px 4px, var(--choice-bg) 4px) bottom no-repeat border-box; } }
+  /* 2026-12-21 고른 칸의 선은 면 안에 그린다.
      사진·종류는 그림을 자르는 경계 안에 선 네 변이 모두 들어와야 한다. */
   :is(.nav-item.active, .stats-period-btn.active, .stats-kind-btn.active, .sort-toggle.active, .lrg-rank-btn.on):focus-visible { outline: none; }
   .nav-item.active:focus-visible::before,
@@ -4248,23 +4241,21 @@
     outline: 2px solid var(--focus-ring);
   }
   :is(.cal-tab, .profile-tab, .stats-kind-btn).active:focus-visible::after {
-    inset: 0; left: calc(4px - var(--choice-bw)); outline-offset: -2px;
+    inset: 0; outline-offset: -2px;
   }
   .nav-item.active:focus-visible::before { inset: 6px; outline-offset: 3px; }
-  @media (max-width: 1150px) { .nav-item.active:focus-visible::before { inset: 1px 1px -2px 4px; outline-offset: -2px; } }
+  @media (max-width: 1150px) { .nav-item.active:focus-visible::before { inset: 1px 1px -2px; outline-offset: -2px; } }
   /* 기간·정렬은 단추를 띄우면 그림자가 이웃을 덮는다. 초점 선만 단추의 바깥 경계를 따라간다. */
   :is(.stats-period-btn, .sort-toggle).active:focus-visible { anchor-name: --choice-focus; }
   :is(.stats-period-btn, .sort-toggle).active:focus-visible::after {
-    position-anchor: --choice-focus; inset: anchor(inside); margin: 1px 1px 4px; outline-offset: -2px;
+    position-anchor: --choice-focus; inset: anchor(inside); margin: 1px; outline-offset: -2px;
   }
-  .stats-period-btn.active:not(.cc-view *):focus-visible::after { margin: 1px 1px 1px 4px; }
   :where(.lrg-rank-btn.on:focus-visible) { position: relative; }
-  .lrg-rank-btn.on:focus-visible::after { inset: 3px 3px 6px; outline-offset: 1px; }
+  .lrg-rank-btn.on:focus-visible::after { inset: 0; outline-offset: -2px; }
   /* 앵커를 모르는 브라우저에서도 초점 선은 단추 안에 남긴다. */
   @supports not (inset: anchor(inside)) {
     :is(.stats-period-btn, .sort-toggle).active:focus-visible { position: relative; }
-    .stats-period-btn.active:not(.cc-view *):focus-visible::after { inset: 0; left: calc(4px - var(--choice-bw)); margin: 0; }
-    :is(.sort-toggle, .cc-view .stats-period-btn).active:focus-visible::after { inset: 3px 3px 6px; margin: 0; outline-offset: 1px; }
+    :is(.stats-period-btn, .sort-toggle).active:focus-visible::after { inset: 0; margin: 0; }
   }
   :root :is(.sort-toggle.active, .stats-period-btn.active) :is(.clip-view-label, .clip-view-n) { color: var(--choice-ink); }
   :root :is(.filter-member.on, .filter-type.on, .notify-switch.on) {
@@ -4648,7 +4639,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-22g';
+const BUILD = '2026-12-22h';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -7559,12 +7550,12 @@ function renderRankEvent(ev) {
       // 멤버 행과 같은 클래스를 써서 열이 자동으로 맞는다. '컷'이라는 단어는 넣지 않는다 —
       // 상단에 "33위 컷 기준"이 있고 색·경계선이 이미 그 뜻이라, 넣으면 등수 칸의 좌우 정렬만 깨진다.
       return `<div class="rk-row rk-cut-row">`
-        + (grouped && m.group ? `<span class="rk-grp">${escapeHtml(m.group)}</span>` : '')
         + `<span class="rk-rank">${ev.quota ? ev.quota + '위' : '컷'}</span>`
+        + (grouped && m.group ? `<span class="rk-grp">${escapeHtml(m.group)}</span>` : '')
         + `<span class="rk-like">${m.cut}</span></div>`;
     }
     const mem = findMember(m.member_id);
-    const av = mem ? `<img class="rk-av" src="${mem.img}" alt="">` : '';   // 사진 없는 줄(비멤버 대표 — 시트 G열 팀 신청)은 이름이 사진 칸까지(.rk-wide, 2026-09-29 Crenop D29 C5 가 — 오른쪽 붙임, 줄 높이는 사진과 같은 28). 줄 전체가 그 댓글 링크라 잘린 이름은 숲에서 전문 · 그림은 alt="" — 이름 글(rk-name)이 같은 링크 안에 있다(N32와 같은 까닭 — 2026-11-04 고친 판 화면 읽기에서 '문모모 문모모 7위')
+    const av = mem ? `<img class="rk-av" src="${mem.img}" alt="">` : '';   // 사진 없는 줄(비멤버 대표 — 시트 G열 팀 신청)은 이름이 사진 칸까지(.rk-wide, 2026-09-29 Crenop D29 C5 가 — 얼굴과 같은 세로선에서 시작, 줄 높이는 사진과 같은 28). 줄 전체가 그 댓글 링크라 잘린 이름은 숲에서 전문 · 그림은 alt="" — 이름 글(rk-name)이 같은 링크 안에 있다(N32와 같은 까닭 — 2026-11-04 고친 판 화면 읽기에서 '문모모 문모모 7위')
     const nm = `<span class="rk-name${mem ? '' : ' rk-wide'}" style="color:${mem ? mem.color + memberGlow(mem.color) : 'var(--name-fallback)'}">${escapeHtml(m.name)}</span>`;
     // [상태 분기 제거 · 2026-08-07] '시트 이름 확인 필요'·'댓글 미확인' 두 줄이 있던 자리.
     //   워커가 시트 구 F열(참여멤버)이 아니라 실제 댓글에서 멤버를 찾게 바뀌어(computeLikeRanking) 두 상태가 발생하지 않는다
@@ -7582,12 +7573,11 @@ function renderRankEvent(ev) {
     const teamCont = !!m.url && !!prevM && !prevM._cut && prevM.url === m.url;
     const owner = `<span class="rk-owner">${av}${nm}</span>`;
     const inner = teamCont
-      ? owner
+      ? `<span class="rk-rank"></span>` + owner
         + (grouped ? `<span class="rk-grp"></span>` : '')
-        + `<span class="rk-rank"></span><span class="rk-like"></span>${ev.quota ? '<span class="rk-gap"></span>' : ''}`
-      : owner
+        + `<span class="rk-like"></span>${ev.quota ? '<span class="rk-gap"></span>' : ''}`
+      : `<span class="rk-rank">${m.rank}위</span>` + owner
         + (grouped ? `<span class="rk-grp">${m.group ? escapeHtml(m.group) : ''}</span>` : '')
-        + `<span class="rk-rank">${m.rank}위</span>`
         + `<span class="rk-like">${m.like}</span>`
         + (ev.quota ? `<span class="rk-gap">${gap}</span>` : '');   // 정원 없으면 열째 뺀다(.no-quota)
     const rowCls = `rk-row${zone}${teamCont ? ' rk-teamcont' : ''}`;

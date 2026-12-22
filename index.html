@@ -227,7 +227,6 @@
     --sh-panel: 0 30px 80px rgba(0,0,0,0.75), 0 4px 14px rgba(0,0,0,0.5);   /* 창(.lr-panel) */
     --glass-bar: rgba(22,22,22,.62);
     --glass-head: rgba(22,22,22,.7);
-    --glass-drawer: rgba(22,22,22,.7);
     --glass-panel: rgba(22,22,22,.78);
     --glass-sat: 1.7;                       /* 유리 뒤 색을 살리는 정도 — 밝은 화면은 글자가 어두워 낮게 */
 
@@ -298,7 +297,6 @@
     --sh-panel: 0 30px 80px rgba(0,0,0,0.37), 0 4px 14px rgba(0,0,0,0.21);
     --glass-bar: var(--strip);
     --glass-head: rgba(255,255,255,0.76);
-    --glass-drawer: var(--pill-panel);
     --glass-panel: rgba(255,255,255,0.8);
     --glass-sat: 1.3;
     --accent: #3A3A3A;
@@ -572,7 +570,7 @@
   @media (prefers-reduced-motion: reduce) {
     .nav-notify-bell.ringing svg, .nav-notify-bell.ringing .ring-wave { animation: none; }
     .nav-live-badge.on .nav-live-dot { animation: none; }        /* 생방송 표시 점 깜빡임 */
-    .cal-bar i { animation: none; margin: 0 auto; }               /* 달력 진행 띠 — 흐르지 않고 가운데에 선다 */
+    .cal-bar::before, .spinner::before, .spinner-s::before { animation: none !important; margin: 0 auto; }   /* 진행 띠 — 흐르지 않고 가운데에 선다 */
   }
   .notify-switch {
     position: relative;
@@ -1422,16 +1420,15 @@
   .card.live .has-live-shot .card-title { color: var(--text2); }
 
   .loading { text-align: center; padding: 80px 20px; color: var(--muted); font-size: 13px; flex: 1; }   /* 탭 전체를 대신하는 문구(불러오는 중 · 빈 문구 · 실패)는 한 꼴 — 위 80 · 13px(.timeline-empty · .chem-empty도, 2026-12-10 Crenop '가로 ㄱㄱ' — 종전 글자 크기를 안 줘 16px였다) */
-  .spinner {
-    width: 36px; height: 36px;
-    border: 3px solid var(--border);
-    border-top-color: var(--accent);
-    animation: spin 0.8s linear infinite;
-    margin: 0 auto 16px;
-  }
   @keyframes spin { to { transform: rotate(360deg); } }
-  /* 로딩 표시는 자리 크기로 꼴을 정한다(2026-12-05 Crenop '추천대로 할게'): 넓은 빈 곳 = .loading + 큰 .spinner · 작은 빈 상자와 한 줄 자리 = 글 앞에 작은 .spinner-s ·
-     내용이 그려진 달력 = 머리 줄 아래 진행 띠(.cal-bar). 글은 어디서나 '○○ 불러오는 중...'으로 이름을 붙인다. 작은 스피너는 큰 것을 줄인 꼴(색 · 속도 같음) */
+  /* 받는 중 표시는 어느 탭 · 어느 창이든 민트 진행 띠 하나(2026-12-22 Crenop '일괄되게' — 달력에만 있던 띠를 넓혔다. 종전 2026-12-05: 넓은 빈 곳은 도는 네모):
+     탭 = 머리 줄 아래(.spinner · .cal-bar), 창 = 창 머리 아래. 글은 '○○ 불러오는 중...'으로 이름을 붙인다. 화면 한 칸만 기다리는 자리(일정 단추 · 영상 제목 · 카드 속 한 줄)는 글 앞에 작은 .spinner-s */
+  .cal-bar, .spinner, :is(.lr-msg, .vod-pick-empty, .cc-collect-empty) > .spinner-s { display: block; position: fixed; left: 0; right: 0; top: calc(var(--head-h, 0px) - 2px); width: auto; height: 3px; margin: 0; border: 0; z-index: 7; background: var(--border); overflow: hidden; pointer-events: none; animation: none; }
+  .cal-bar:not(.on) { display: none; }
+  .cal-bar::before, .spinner::before, :is(.lr-msg, .vod-pick-empty, .cc-collect-empty) > .spinner-s::before { content: ''; display: block; width: 34%; height: 100%; background: var(--accent-solid); animation: cal-bar-slide 1.2s ease-in-out infinite; }
+  .lr-body { position: relative; }
+  .lr-body .spinner, .lr-body :is(.lr-msg, .vod-pick-empty, .cc-collect-empty) > .spinner-s { position: absolute; top: 0; }
+  @keyframes cal-bar-slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
   .spinner-s { display: inline-block; flex: none; width: 12px; height: 12px; border: 2px solid var(--border); border-top-color: var(--accent); animation: spin 0.8s linear infinite; vertical-align: -2px; margin-right: 7px; }
   .sch-btn .spinner-s { margin: 0 2px; }   /* 일정 단추 — 달력 그림(16px) 자리에 선다: 12 + 양옆 2. 간격은 단추의 gap이 준다 */
 
@@ -1575,6 +1572,11 @@
     padding: 14px 18px;
     transition: background 0.15s;
     position: relative;
+  }
+  /* 화면 밖 줄은 브라우저가 스타일·배치 계산을 건너뛴다. 줄이 400개를 넘어 탭·서랍·필터를 누를 때마다 전체를 다시 계산하느라 늦었다.
+     접기 띠(.cb-rail)가 줄 밖 15px에 서므로 잘리는 경계를 16px 넓힌다. 이 여유를 모르는 브라우저는 띠가 잘려 쓰지 않는다. */
+  @supports (content-visibility: auto) and (overflow-clip-margin: 16px) {
+    .event { content-visibility: auto; contain-intrinsic-size: auto 80px; overflow-clip-margin: 16px; }
   }
   .event:hover { background: var(--row-hover); }
   .event + .event { border-top: 1px solid var(--border); }
@@ -3035,10 +3037,6 @@
   .cal-list-form .cal-loading.cal-fail { position: static; margin-bottom: 8px; }   /* 타일 흐름 꼴의 실패 문구는 타일 위 한 줄(2026-11-04 점검 N01·N15 — 첫 타일 오른쪽 위에 얹혀 일정 타일 글자를 가렸다). 띄움 8 = 타일 사이 */
   /* 달력 진행 띠 — 내용이 그려진 채 더 받는 중일 때 머리 줄(상단바 + 보조바) 아래 가장자리에 3px 줄이 흐른다. 달력을 가리지도 막지도 않고 자리도 차지하지 않는다.
      #page-calendar 안에 있어 다른 탭에서는 같이 숨는다. 켜고 끄는 곳은 renderCalendarTab 하나. z-index 7 = 상단바(6) 위 · 서랍(30 · 40) 아래 */
-  .cal-bar { display: none; position: fixed; left: 0; right: 0; top: calc(var(--head-h, 0px) - 2px); height: 3px; z-index: 7; background: var(--border); overflow: hidden; pointer-events: none; }
-  .cal-bar.on { display: block; }
-  .cal-bar i { display: block; width: 34%; height: 100%; background: var(--accent); animation: cal-bar-slide 1.2s ease-in-out infinite; }
-  @keyframes cal-bar-slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
   /* 폼 전환 — 두 폼을 다 그려 두고 CSS가 하나만 보인다. 기본 = 타일 흐름(좁은 폭), PC 넓은 폭 = 7열 달력. */
   .cal-grid-form { display: none; max-width: 1450px; }   /* 200px 칸 ×7 + 간격 24 + .calendar 패딩 24 + 테두리 2(옛 폼 상한과 같은 값) — 본문이 더 넓어도 칸은 200에서 멈춘다 */
   .cal-list-form { display: block; }
@@ -3586,7 +3584,7 @@
   .profile-crew-intro-img { width:90%; max-width:285px; aspect-ratio: 1164 / 964; object-fit:contain; justify-self:center; }
   .crew-photo { display:block; width:100%; height:auto; aspect-ratio:1428 / 338; object-fit:contain; }
   .crew-portrait { position:relative; }
-  .crew-portrait button { display:block; position:absolute; top:20%; bottom:6%; padding:0; border:0; background:transparent; cursor:pointer; }
+  .crew-portrait button { display:block; position:absolute; bottom:6%; padding:0; border:0; background:transparent; cursor:pointer; }
   .crew-portrait button span { position:absolute; visibility:hidden; bottom:100%; left:50%; transform:translateX(-50%); white-space:nowrap; background:var(--accent-solid); color:var(--on-accent); font:700 14px/20px Pretendard,sans-serif; padding:0 4px; }
   .crew-portrait button:is(:hover,:focus-visible) span { visibility:visible; }
   @container profile (max-width:530px) {
@@ -3626,13 +3624,11 @@
 
   .lrg-rank-btn svg { width: 14px; height: 14px; display: block; }
   .lrg-head { display: flex; align-items: center; gap: 8px; }
-  .like-rank { background: var(--surface); border: 1px solid var(--border); padding: 12px; min-width: 0; }
+  .like-rank { background: var(--surface); border: 1px solid var(--border); min-width: 0; }
   /* PC 두 칸의 순위 상자 제목도 왼쪽 요청 상자의 묶음 머리(.lrg-head)와 같은 띠 — 최소 높이 47·칸 바탕·밑줄·글 왼쪽 19(2026-10-28 점검 F96 Crenop '추천대로': 같은 제목이 띠 없이 9.5px 낮고 10px 안쪽이었다).
-     띠는 상자 안쪽 여백(12)과 순위 묶음 여백(12·16)을 음수 바깥 여백으로 걷어 상자 테두리까지 */
-  .like-rank:not(.like-rank-slot) .rk-ev > .rk-ev-head { margin: -12px -28px 8px; min-height: 47px; align-items: center; padding: 0 16px 0 18px; background: var(--head-band); border-bottom: 1px solid var(--border); }
-  .like-rank:not(.like-rank-slot) .rk-ev:first-child > .rk-ev-head { margin-top: -24px; }
+     띠는 순위 묶음 여백(12·16)을 음수 바깥 여백으로 걷어 상자 테두리까지 */
+  .like-rank:not(.like-rank-slot) .rk-ev > .rk-ev-head { margin: -12px -16px 8px; min-height: 47px; align-items: center; padding: 0 16px 0 18px; background: var(--head-band); border-bottom: 1px solid var(--border); }
   .like-rank:not(.like-rank-slot) .rk-ev > .rk-ev-head > .rk-ev-title { line-height: 17px; color: var(--text2); }   /* 순위 칸은 글쓴이와 제목을 한 문구로 유지 */
-  .like-rank > .lr-msg { padding: 16px 4px; }   /* 상자 안쪽 12 + 16·4 = 왼쪽 목록 상자의 빈 문구(28·16)와 같은 자리 — 두 빈 상자의 높이·글자 줄이 맞는다(2026-09-24, 종전 72 대 96px) */
   @container like-pg (max-width: 1085px) {
     /* 순위·버튼은 조작부라 위로 — 요청 목록이 길어 아래에 두면 스크롤로 내려가야 닿는다.
        필터가 아니므로 우측 서랍으로 보내지 않는다(서랍은 걸러내기 전용). */
@@ -3653,13 +3649,13 @@
   .media-show,.media-list { min-width:0; }
   .media-show .cc-deck { height:clamp(390px,42cqw,630px); }
   .media-show .cc-caption { min-height:72px; }
-  .media-show .cc-caption .content-card-title { font-size:clamp(16px,1.7cqw,24px); }
   .media-show .content-card-img img { object-fit:contain; }
   .media-show a.content-card:hover,.media-show a.content-card:focus-visible,.media-show .cc-hit:hover,.media-list button:hover { outline:2px solid var(--accent-solid); outline-offset:-2px; }
   .media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr)); gap:18px 10px; }
   .vs-tile { width:100%; max-width:245px; justify-self:center; min-width:0; text-decoration:none; color:inherit; }
   .media-list { display:flex; flex-direction:column; overflow:auto; max-height:clamp(390px,42cqw,630px); }
-  .media-list button { display:grid; grid-template-columns:46px minmax(0,1fr); flex:none; gap:8px; align-items:center; padding:9px; min-height:50px; background:none; border:0; border-bottom:1px solid var(--border); font:inherit; font-size:14px; line-height:1.4; text-align:left; color:var(--text); cursor:pointer; overflow-wrap:anywhere; text-wrap:pretty; }
+  .media-list button { display:grid; grid-template-columns:46px minmax(0,1fr); flex:none; gap:8px; align-items:center; padding:0 9px; height:52px; background:none; border:0; border-bottom:1px solid var(--border); font:inherit; font-size:13px; line-height:18px; text-align:left; color:var(--text); cursor:pointer; overflow-wrap:anywhere; text-wrap:pretty; }
+  .media-list span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }   /* 한 줄이든 두 줄이든 같은 높이(2026-12-22 Crenop). 잘린 제목은 누르면 가운데에 전문이 나온다 */
   .media-list button.active { background:var(--bg); box-shadow:inset 4px 0 var(--accent-solid); font-weight:750; }
   .media-list img { width:100%; aspect-ratio:16/9; object-fit:cover; }
   @container shelf (max-width:540px) {
@@ -3668,8 +3664,8 @@
     .media-show .cc-deck { height:338px; }
     .media-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   }
-  /* 음악은 양옆에 같은 폭을 준다. 종류와 곡 목록 모두 공통 스크롤바를 쓴다. */
-  .music-main .media-shelf { margin:0; --wing:clamp(172px,17cqw,226px); }
+  /* 왼쪽 종류 칸 194 = 제일 긴 종류 이름(달타 '한 겨울밤의 VRC 화본 콘서트' 163)이 한 줄에 드는 폭, 남는 폭은 곡 목록에(2026-12-22 Crenop). 종류와 곡 목록 모두 공통 스크롤바를 쓴다. */
+  .music-main .media-shelf { margin:0; }
   .music-main .media-tools { min-width:0; margin-bottom:12px; }
   .music-main .media-tools .cc-view { min-width:0; flex-wrap:nowrap; overflow:auto; overscroll-behavior-x:contain; gap:6px; padding:2px; }
   .music-main .media-tools .stats-period-btn { flex:none; height:auto; min-height:36px; padding:7px 12px; line-height:1.35; }
@@ -3678,13 +3674,14 @@
     .music-main .media-pair { grid-template-columns:minmax(0,1fr) 192px; }
   }
   @container music (min-width:836px) {
-    .music-main .media-shelf { display:grid; grid-template-columns:var(--wing) minmax(0,1fr) var(--wing); gap:16px; align-items:start; }
+    .music-main .media-shelf { display:grid; grid-template-columns:clamp(150px,17cqw,194px) minmax(0,1fr) clamp(204px,21cqw,300px); gap:16px; align-items:start; }
     .music-main .media-pair { display:contents; }
     .music-main .media-grid { grid-column:2 / -1; }
     .music-main .media-tools { margin:0; }
     .music-main .media-tools .cc-view { width:100%; flex-direction:column; max-height:clamp(390px,42cqw,630px); }
     .music-main .media-tools .stats-period-btn { min-height:42px; justify-content:flex-start; text-align:left; }
     :root .music-main .media-tools .cc-view .stats-period-btn.active { --choice-dir:to right; }
+    :root .music-main .media-tools .cc-view .stats-period-btn.active:focus-visible::after { margin:1px 1px 1px 4px; }
   }
   @container music (max-width:620px) {
     .music-main .media-list { max-height:280px; }
@@ -3934,7 +3931,7 @@
       width: 280px; max-width: 300px;
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; row-gap: 10px; column-gap: 2px;
       padding: 2px 8px;
-      background: var(--surface); border-right: 1px solid var(--border); border-bottom: none;
+      background: var(--bg); border-bottom: none;   /* 바탕도 본문과 같다 — 본문과 이어져 보이게 세로 구분선을 두지 않는다(2026-12-22 Crenop) */
       overflow-y: auto; overscroll-behavior: contain;   /* contain 없으면 끝까지 민 뒤 뒤 본문이 따라 움직인다 */
       z-index: 40;
     }
@@ -4005,7 +4002,7 @@
     .side-pick, .filter-panel, .chem-filter-panel {
       position: fixed; top: var(--strip-h, 44px); right: 0; bottom: 0;
       width: 300px; max-width: 88vw; padding: 16px 12px 16px 16px;   /* 조작부 폭은 버튼 격자가 정한 값 — 좁히면 칸이 뭉개진다(2026-09-01 되돌림) */
-      background: var(--surface); border-left: 1px solid var(--border);
+      background: var(--bg);
       transform: translateX(100%);
       transition: transform 0.22s ease;
       overflow-y: auto; overscroll-behavior: contain;
@@ -4055,7 +4052,7 @@
   @media (min-width: 701px) and (max-width: 1150px) { body:not(.side-off) .content-grid, body.drawer-r .content-grid { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); } }   /* 조작부를 연 때(drawer-r — 기둥이 물러나 side-off가 붙지만 본문 폭은 기둥 편 때와 같다)도 — 2026-10-28 점검: 900에서 조작부를 열면 한 칸이 됐다 */
   /* 모바일: 같은 기둥이 화면 밖으로 나가 ☰로 여는 서랍이 된다 */
   @media (max-width: 700px) {
-    :root { --dock-h:calc(51px + env(safe-area-inset-bottom, 0px)); scroll-padding-bottom:var(--dock-h); }
+    :root { --dock-h:calc(61px + env(safe-area-inset-bottom, 0px)); scroll-padding-bottom:var(--dock-h); }
     body { --shift:0px; }
     .drawer-track { display:flex; flex-direction:column; flex:1; overflow-x:clip; }
     body::after { content:''; flex:none; height:var(--dock-h); }
@@ -4071,10 +4068,14 @@
     .drawer-scrim { top:var(--strip-h,44px); bottom:var(--dock-h); }
     body.drawer-r .drawer-close-r { display:none; }
     .drawer-dock { position:fixed; bottom:0; left:0; right:0; z-index:45; height:var(--dock-h); display:flex; align-items:start; padding:6px 8px; gap:6px; border-top:1px solid var(--border); background:var(--surface); }
-    .drawer-dock .drawer-btn { display:inline-flex; flex:1; height:38px; gap:12px; font:inherit; font-size:15px; font-weight:650; color:var(--text); }
-    .drawer-dock .drawer-btn[aria-expanded="true"] { background:var(--choice-bg); color:var(--choice-ink); box-shadow:inset 0 -4px var(--accent-solid); }
+    /* 왼쪽 = 지금 탭 이름, 오른쪽 = 고른 것(2026-12-22 Crenop '버튼의 기능말고 선택 상태'). 폭을 나눠 두어 오른쪽이 없는 탭에서는 그 자리를 비운다. 높이 48 = 손가락으로 누르는 자리 권장값. 글자 13 · 여백 4 = 가장 긴 '천타버스 · 생방송 · 26년 12월'이 360에서 한 줄 */
+    .drawer-dock .drawer-btn { display:inline-flex; flex:1; min-width:0; height:48px; padding:0 4px; gap:7px; font:inherit; font-size:13px; line-height:18px; font-weight:650; color:var(--text); }
+    .drawer-dock #drawerBtnL { flex:0 0 calc(40% - 3px); }
+    .drawer-dock .drawer-btn > svg { flex:none; }
+    .dock-lbl { min-width:0; max-height:36px; margin:0 -3px; padding:0 3px; overflow:hidden; text-align:center; text-wrap:balance; }   /* 좌우 3 = 밝은 화면 이름 칩이 글자 밖으로 나온 몫(2) — 없으면 칩 양옆이 잘린다. 같은 만큼 당겨 자리는 그대로 */
+    .dock-lbl > span { display:inline-block; }
+    .drawer-dock .drawer-btn[aria-expanded="true"] { --focus-ring:var(--choice-ink); background:var(--choice-bg); color:var(--choice-ink); box-shadow:inset 0 -4px var(--accent-solid); }
     .drawer-dock .drawer-btn[hidden] { display:none !important; }
-    .drawer-dock .drawer-btn[aria-expanded="false"]::after { content:attr(data-label); }
     .drawer-dock #drawerBtnR { flex-direction:row-reverse; }
   }
   /* 차트(SVG) — 그래프 모달에서 사용 */
@@ -4148,7 +4149,6 @@
   :root[data-theme="light"] .cal-grid-form .calendar-day { border-color: var(--border); }
   :root[data-theme="light"] .cal-grid-form .calendar-day:not(div):hover { border-color: var(--accent); }
 
-  :root[data-theme="light"] .spinner { border-top-color: var(--accent-solid); }
   :root[data-theme="light"] .chem-track-title::before { background: var(--accent-solid); }
   :root[data-theme="light"] .nav-item.has-new::after { background: var(--ev-unread); box-shadow: 0 1px 3px var(--dot-shadow); }
   /* 그래프: 쌓은 막대 안 숫자는 칸 밝기에 맞춘 글자색(JS)이라 바탕색 윤곽이 필요 없다. 선 그래프는 선·표식만 멤버 색(가는 것 — drawGraphChart)이고 값 글자는 본문 색(윤곽은 어두운 화면과 같은 규칙 — 유리 창 바탕이 --bg에 가까워 흰 윤곽은 흰 테로 보인다).
@@ -4237,7 +4237,6 @@
     background: linear-gradient(to right, var(--accent-solid) calc(3px - var(--choice-bw)), var(--choice-gap) calc(3px - var(--choice-bw)));
   }
   @media (min-resolution: 1.5dppx) { :root { --choice-bw: 1.333333px; } }
-  @media (max-width: 1150px) { .side-pick { --choice-gap: var(--surface); } }
   .lr-panel { --choice-gap: var(--surface); }
   :root[data-theme="light"] .lr-panel { --choice-gap: var(--blank); }
   /* 2026-12-21 고른 칸의 선은 띠 3px·틈 1px 다음부터 면 안에 그린다.
@@ -4258,14 +4257,14 @@
   :is(.stats-period-btn, .sort-toggle).active:focus-visible::after {
     position-anchor: --choice-focus; inset: anchor(inside); margin: 1px 1px 4px; outline-offset: -2px;
   }
-  .stats-period-btn.active:not([data-cc-view]):focus-visible::after { margin: 1px 1px 1px 4px; }
+  .stats-period-btn.active:not(.cc-view *):focus-visible::after { margin: 1px 1px 1px 4px; }
   :where(.lrg-rank-btn.on:focus-visible) { position: relative; }
   .lrg-rank-btn.on:focus-visible::after { inset: 3px 3px 6px; outline-offset: 1px; }
   /* 앵커를 모르는 브라우저에서도 초점 선은 단추 안에 남긴다. */
   @supports not (inset: anchor(inside)) {
     :is(.stats-period-btn, .sort-toggle).active:focus-visible { position: relative; }
-    .stats-period-btn.active:not([data-cc-view]):focus-visible::after { inset: 0; left: calc(4px - var(--choice-bw)); margin: 0; }
-    :is(.sort-toggle, [data-cc-view]).active:focus-visible::after { inset: 3px 3px 6px; margin: 0; outline-offset: 1px; }
+    .stats-period-btn.active:not(.cc-view *):focus-visible::after { inset: 0; left: calc(4px - var(--choice-bw)); margin: 0; }
+    :is(.sort-toggle, .cc-view .stats-period-btn).active:focus-visible::after { inset: 3px 3px 6px; margin: 0; outline-offset: 1px; }
   }
   :root :is(.sort-toggle.active, .stats-period-btn.active) :is(.clip-view-label, .clip-view-n) { color: var(--choice-ink); }
   :root :is(.filter-member.on, .filter-type.on, .notify-switch.on) {
@@ -4307,9 +4306,6 @@
        제목 · 시각은 또렷이 비쳐 머리 줄의 단추 글자와 겹쳐 읽혔다 — 창의 흐림을 끄면 다 흐려졌다) */
     .clip-win .timeline-header { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
   :root[data-theme="light"] :is(.timeline > .timeline-header, .tl-date, .stats-sessions .timeline-header, .clip-win .timeline-header) { -webkit-backdrop-filter: none; backdrop-filter: none; }
-    @media (max-width: 700px) {
-      .sidebar, .side-pick, .filter-panel, .chem-filter-panel { background: var(--glass-drawer); -webkit-backdrop-filter: blur(24px) saturate(var(--glass-sat)); backdrop-filter: blur(24px) saturate(var(--glass-sat)); }
-    }
   }
   /* 화면 읽기 프로그램에만 읽히는 글(2026-11-04 점검 N27 — 안 읽은 줄의 '안 읽음'). 보이는 화면과 배치는 그대로 */
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -4340,7 +4336,7 @@
 </defs></svg>
 
 <header class="topbar">
-  <button class="drawer-btn" id="drawerBtnL" type="button" data-label="탭" aria-label="메뉴 열기" aria-expanded="false"></button>
+  <button class="drawer-btn" id="drawerBtnL" type="button" aria-label="메뉴 열기" aria-expanded="false"></button>
   <div class="topbar-logo"><img id="siteLogoImg" alt="CHUNTAVERSE" onerror="if (this.dataset.fb && this.getAttribute('src') !== this.dataset.fb) { this.src = this.dataset.fb; this.style.filter = ''; }"><script>
     // 첫 로고는 머리 스크립트가 정한 모드의 판(2026-09-25b) — 마크업에 src를 두면 예비 로더가 라이트 모드에서도 흰 글자 Title-D를 먼저 받아 그려,
     // 느린 망에서 상단 띠에 별만 보이는 몇 초가 있었다(2026-09-25 검토: 빈 캐시·느린 3G 약 6초). 생일·시트 title 행은 부팅 끝의 syncLogo가 바꾼다
@@ -4544,7 +4540,7 @@
   <!-- 달력 탭(2026-09-18, 구 썸네일 — 지난 활동 탭을 흡수): 한 멤버의 한 달을 날짜로. 종류(생방송·유튜브·게시글·카페) 하나를 골라 칸을 채우고,
        칸 상단 칩은 그날 있는 종류 전부(고른 종류만 개수). 날짜를 누르면 고른 종류의 그날 항목만(1개 직행·2개 이상 모달). -->
   <div class="page" id="page-calendar">
-    <div class="cal-bar" id="calBar" aria-hidden="true"><i></i></div>
+    <div class="cal-bar" id="calBar" aria-hidden="true"></div>
     <div class="cal-wrap">
       <div class="cal-main" id="calendarBody">
         <div class="loading"><div class="spinner"></div><div>달력 불러오는 중...</div></div>
@@ -4652,7 +4648,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-22f';
+const BUILD = '2026-12-22g';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -5093,10 +5089,12 @@ window.addEventListener('popstate', onOvHistPop);
   function setDrawer(side, on) {
     const wasOpen = body.classList.contains('drawer-l') || body.classList.contains('drawer-r');   // 뒤로 가기 칸(ovHistPush 곁 주석) — 서랍 층이 뜨고 지는 순간만
     const wasSide = body.classList.contains('drawer-' + side);
+    const W = innerWidth;   // 상태를 바꾼 뒤에 읽으면 읽을 때마다 화면 전체를 다시 계산한다 — 먼저 한 번 읽어 넘긴다
     const ae = document.activeElement, lost = !ae || ae === body;
+    if (on && !wasSide) guardLayerClicks();   // 두 번 누르면 둘째 누름이 같은 자리의 ✕에 떨어져 바로 닫혔다(guardLayerClicks 곁 주석). 서랍 상태를 바꾸기 전에 불러야 본문 전체를 두 번 계산하지 않는다
     const focusIn = wasSide && !on && drawerRoots(side).some(r => r && (r.contains(ae) || (lost && r.contains(lastFocusEl))));
     // 여는 것은 명시적 행동이라 반대쪽을 접는다. 닫을 때는 아무것도 되돌리지 않는다(닫기는 닫기만).
-    if (side === 'r' && on && innerWidth > 700 && innerWidth <= 1150) body.classList.add('side-off');
+    if (side === 'r' && on && W > 700 && W <= 1150) body.classList.add('side-off');
     // 지정한 쪽만 건드린다. 종전엔 부를 때마다 양쪽을 다시 칠해서, 조작부 버튼 동기화가 부르는
     // setDrawer('r', false) 한 번에 열려 있던 좌측 서랍까지 닫혔다(모바일에서 스크롤로 주소창이
     // 접힐 때 resize가 나 '아무 것도 안 했는데' 닫히던 실사고 — 2026-09-02).
@@ -5105,13 +5103,12 @@ window.addEventListener('popstate', onOvHistPop);
     if (on) body.classList.remove(side === 'l' ? 'drawer-r' : 'drawer-l');
     if (btnL) btnL.setAttribute('aria-expanded', String(body.classList.contains('drawer-l')));
     if (btnR) btnR.setAttribute('aria-expanded', String(body.classList.contains('drawer-r')));
-    if (window.syncBtnL) window.syncBtnL();
-    syncInert();
+    if (window.syncBtnL) window.syncBtnL(W);
+    syncInert(W);
     const isOpen = body.classList.contains('drawer-l') || body.classList.contains('drawer-r');
     if (!wasOpen && isOpen) ovHistPush(); else if (wasOpen && !isOpen) ovHistDrop();
     if (on && !wasSide) {
-      guardLayerClicks();   // 두 번 누르면 둘째 누름이 같은 자리의 ✕에 떨어져 바로 닫혔다(guardLayerClicks 곁 주석)
-      if (innerWidth <= 700) (side === 'l' ? btnL : btnR).focus({ preventScroll:true });
+      if (W <= 700) (side === 'l' ? btnL : btnR).focus({ preventScroll:true });
     } else if (focusIn) {
       // 연 단추가 보이면 그리로(모달의 modalReturnFocus와 같다). PC(1151~)는 단추가 없고 그 층이 늘 보인다 — 기둥은 고른 탭, 조작부는 첫 조작부로
       const b = side === 'l' ? btnL : btnR;
@@ -5126,16 +5123,16 @@ window.addEventListener('popstate', onOvHistPop);
   //   막기는 맨 위 층 하나로 여기서만 정한다(창을 여닫는 showModal·closeModal도 이것을 부른다). 창과 서랍이 막은 것을 따로 들고 있으면 서랍이 먼저 막은 것에 숨은 창이
   //   들어 있어, 서랍 속 단추(사용 가이드·최애·기기 동기화·일정·알림 종)로 연 창이 통째로 막혀 ✕도 가림막도 듣지 않았다(2026-11-08 Crenop 신고, 11-04a~11-08b)
   let layerInerted = [];
-  function syncInert() {
-    const mob = innerWidth <= 1150, side = document.getElementById('sidebar');
-    if (side) side.inert = mob && (innerWidth <= 700 ? !body.classList.contains('drawer-l') : body.classList.contains('side-off'));
+  function syncInert(W = innerWidth) {
+    const mob = W <= 1150, side = document.getElementById('sidebar');
+    if (side) side.inert = mob && (W <= 700 ? !body.classList.contains('drawer-l') : body.classList.contains('side-off'));
     const rShut = mob && !body.classList.contains('drawer-r');
     document.querySelectorAll('.side-pick, .filter-panel, .chem-filter-panel').forEach(p => { p.inert = rShut; });
     layerInerted.forEach(el => { el.inert = false; }); layerInerted = [];
     const ov = document.getElementById('lrOverlay');
     if (ov && !ov.hidden) layerInerted = layerIsolate([ov]);
-    else if (innerWidth <= 700 && body.classList.contains('drawer-l')) layerInerted = layerIsolate(drawerRoots('l').concat(scrim));
-    else if (innerWidth <= 700 && body.classList.contains('drawer-r')) layerInerted = layerIsolate(drawerRoots('r').concat(scrim));
+    else if (W <= 700 && body.classList.contains('drawer-l')) layerInerted = layerIsolate(drawerRoots('l').concat(scrim));
+    else if (W <= 700 && body.classList.contains('drawer-r')) layerInerted = layerIsolate(drawerRoots('r').concat(scrim));
   }
   window.syncInert = syncInert;
   function closeAll() { setDrawer('l', false); setDrawer('r', false); }
@@ -5143,17 +5140,20 @@ window.addEventListener('popstate', onOvHistPop);
 
   // 태블릿에서는 좌측 버튼이 '기둥 접기/펴기'다 — 우측 조작부와 같은 대칭을 만든다.
   // 스마트폰에서는 종전대로 서랍 여닫기.
-  function tabletPinned() { return innerWidth > 700 && innerWidth <= 1150; }
-  function syncBtnL() {
+  function tabletPinned(W = innerWidth) { return W > 700 && W <= 1150; }
+  function syncBtnL(W = innerWidth) {
     if (!btnL) return;
-    const closed = tabletPinned() ? body.classList.contains('side-off')
+    const closed = tabletPinned(W) ? body.classList.contains('side-off')
                                   : !body.classList.contains('drawer-l');
     // 아이콘 표는 이 블록보다 아래에서 만들어진다(const라 그 전엔 접근 자체가 예외 — 부팅이 통째로 멈춘다).
     // 그래서 여기서는 실패를 삼키고, 표가 준비된 뒤 아이콘 주입 블록이 한 번 더 부른다.
-    try { btnL.innerHTML = closed ? SVG_ICONS.menu : SVG_ICONS.close; } catch (e) {}
-    try { if (btnR) btnR.innerHTML = innerWidth <= 700 && body.classList.contains('drawer-r') ? SVG_ICONS.close : SVG_ICONS.checkbox; } catch (e) {}
-    btnL.setAttribute('aria-label', (innerWidth <= 700 ? '탭' : '메뉴') + (closed ? ' 열기' : ' 닫기'));
-    if (btnR) btnR.setAttribute('aria-label', (innerWidth <= 700 ? btnR.dataset.label || '조작부' : '조작부') + (body.classList.contains('drawer-r') ? ' 닫기' : ' 열기'));
+    const phone = W <= 700, openR = body.classList.contains('drawer-r');
+    const page = ((document.querySelector('.page.active') || {}).id || '').replace('page-', '');
+    const lbl = f => phone ? `<span class="dock-lbl">${f(page)}</span>` : '';
+    try { btnL.innerHTML = closed ? SVG_ICONS.menu + lbl(navTabName) : SVG_ICONS.close; } catch (e) {}
+    try { if (btnR) btnR.innerHTML = phone && openR ? SVG_ICONS.close : SVG_ICONS.checkbox + lbl(dockPickHtml); } catch (e) {}
+    btnL.setAttribute('aria-label', (W <= 700 ? '탭' : '메뉴') + (closed ? ' 열기' : ' 닫기'));
+    if (btnR) btnR.setAttribute('aria-label', '조작부' + (openR ? ' 닫기' : ' 열기'));
     btnL.setAttribute('aria-expanded', String(!closed));
   }
   window.syncBtnL = syncBtnL;
@@ -5203,8 +5203,6 @@ window.addEventListener('popstate', onOvHistPop);
     if (!btnR) return;
     const panel = document.querySelector('.page.active .filter-panel:not(:empty), .page.active .chem-filter-panel, .page.active .side-pick');   // :not(:empty) — 컨텐츠·현수막 기둥은 자료가 와야 채워진다(첫 방문·시트 실패 땐 빈 서랍이 열렸다)
     btnR.hidden = innerWidth <= 700 && !panel;
-    btnR.dataset.label = panel?.matches('.filter-panel,.chem-filter-panel') ? '필터' : panel?.querySelector('.cal-tab,.profile-tab') ? '멤버' : '조작부';
-    btnR.setAttribute('aria-label', (innerWidth <= 700 ? btnR.dataset.label : '조작부') + (body.classList.contains('drawer-r') ? ' 닫기' : ' 열기'));
     btnR.style.visibility = panel ? '' : 'hidden';
     syncInert();
     // 여는 버튼이 없으면 서랍 상태도 반드시 내린다 — 안 그러면 겹쳐 뜨는 ✕만 화면에 남는다(실사고)
@@ -8678,18 +8676,40 @@ function hcFilterSel(pg) {
 }
 // 지금 탭의 [그림 이름](2026-10-28 점검 F07 Crenop '나' — 휴대폰은 탭 줄이 왼쪽 서랍 안이라 지금 보는 탭이 화면에 없었다. 컨텐츠·현수막은 첫 화면이 같은 큰 그림 카드다).
 //   휴대폰(700 이하)에서만 보인다(CSS .pick-tab — 태블릿·PC는 탭 줄이 있다). 그림·이름은 탭 줄 단추에서 가져온다(한 곳에서만 정한다)
+function navTabName(page) {
+  const lb = [...document.querySelectorAll(`.nav-item[data-page="${page}"] span`)].find(x => !x.children.length);   // 자식 없는 첫 토막 = 탭 이름(그림 칸은 SVG를 품고, 최근 활동의 안 읽음 배지는 이름 뒤)
+  return escapeHtml(lb ? lb.textContent.trim() : '');
+}
 function pickTabHtml(page, sep) {
   const b = document.querySelector(`.nav-item[data-page="${page}"]`);
   if (!b) return '';
-  const ico = b.querySelector('.nav-icon'), lb = [...b.querySelectorAll('span')].find(x => !x.children.length);   // 자식 없는 첫 토막 = 탭 이름(그림 칸은 SVG를 품고, 최근 활동의 안 읽음 배지는 이름 뒤)
-  return `<span class="pick-tab">${ico ? ico.innerHTML : ''}<span>${escapeHtml(lb ? lb.textContent.trim() : '')}</span></span>${sep ? '<span class="pick-sep pick-tab-sep">·</span>' : ''}`;
+  const ico = b.querySelector('.nav-icon');
+  return `<span class="pick-tab">${ico ? ico.innerHTML : ''}<span>${navTabName(page)}</span></span>${sep ? '<span class="pick-sep pick-tab-sep">·</span>' : ''}`;
+}
+const pickPartHtml = p => p && p.color ? `<span style="color:${p.color}${memberGlow(p.color)}">${escapeHtml(p.name)}</span>` : `<span>${escapeHtml(p)}</span>`;
+// 휴대폰 하단 오른쪽 단추의 글 = 지금 고른 것(2026-12-22 Crenop). 통계 · 달력 · 명전과 걸러 보는 탭은 상단바와 같은 글, 프로필 · 음악은 기둥에서 고른 멤버. 거른 것이 없으면 '전체'
+function dockPickHtml(page) {
+  const pg = document.getElementById('page-' + page);
+  if (!pg) return '';
+  const on = pickSel[page] ? null : pg.querySelector('.side-pick :is(.cal-tab, .profile-tab).active');
+  const name = on && (on.title || on.getAttribute('aria-label') || (on.querySelector('img') || {}).alt || on.textContent.trim());
+  const parts = name ? [MEMBERS.find(m => m.name === name) || name] : pickSel[page] || hcFilterSel(pg);
+  return (parts.length ? parts : ['전체']).map((p, i, a) => `<span>${pickPartHtml(p)}${i < a.length - 1 ? '<span class="pick-sep">·</span>' : ''}</span>`).join('');
+}
+let dockKey = '';
+function dockSync() {   // 글이 바뀐 때만 단추를 다시 그린다
+  const pg = document.querySelector('.page.active');
+  if (!pg || innerWidth > 700 || !window.syncBtnL) return;
+  const page = pg.id.replace('page-', ''), key = page + '|' + dockPickHtml(page);
+  if (key !== dockKey) { dockKey = key; window.syncBtnL(); }
 }
 function hcStateRender() {
   const slot = document.querySelector('#headerCenter .hc-slot'), pg = document.querySelector('.page.active');
   if (!slot || !pg) return;   // 틀은 updateHeaderCenter가 처음 그릴 때 생긴다 — 그 전에 부르는 곳(서랍 초기화)에서는 할 일이 없다
+  dockSync();
   const page = pg.id.replace('page-', ''), rf = slot.children[0], st = slot.children[1];
   const parts = pickSel[page] || hcFilterSel(pg);
-  const html = pickTabHtml(page, parts.length > 0) + parts.map(p => p && p.color ? `<span style="color:${p.color}${memberGlow(p.color)}">${escapeHtml(p.name)}</span>` : `<span>${escapeHtml(p)}</span>`).join('<span class="pick-sep">·</span>');
+  const html = pickTabHtml(page, parts.length > 0) + parts.map(pickPartHtml).join('<span class="pick-sep">·</span>');
   if (html !== hcRot.st) {
     hcRot.st = html; st.innerHTML = html;
     if (html) { st.setAttribute('role', 'heading'); st.setAttribute('aria-level', '1'); } else st.removeAttribute('role');   // 지금 탭 이름 = 1단계 제목(2026-11-04 점검 N08 — 제목으로 건너뛸 곳이 음악 탭 이름뿐이었다)
@@ -8815,6 +8835,7 @@ function renderMusicSide(targets) {
     box.querySelectorAll('.cal-tab').forEach(b => b.addEventListener('click', () => { musicState.member = b.dataset.member; renderMusic(); syncHash(true); }));   // 고를 때 주소를 쌓는다(통계·달력과 같이)
   }
   box.querySelectorAll('.cal-tab').forEach(b => b.classList.toggle('active', b.dataset.member === musicState.member));
+  dockSync();
 }
 
 
@@ -9895,8 +9916,9 @@ function clipWinCells(w) { return w.cell === 'crew' ? clipAllCells() : [w.cell];
 function clipWinItems(w) { return w.cell === 'crew' ? clipAllItems(w.ym) : clipMonthItems(w.cell, w.ym); }
 function clipWinEnsure(w) { clipWinCells(w).forEach(c => ensureClipMonth(c, w.ym)); }
 function clipTitle(t) { return String(t || '').replace(CLIP_PFX, ''); }
-function clipCore(t) { return String(t || '').replace(CLIP_PFX, '').normalize('NFC').replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase(); }
-function clipN1(t) { return String(t || '').replace(CLIP_PFX, '').replace(/\s+/g, ' ').trim(); }
+// 같은 제목을 방송마다 되풀이해 견주므로 정리한 글을 기억한다(달력 탭 여는 시간)
+function clipCore(t) { const m = clipCore.m || (clipCore.m = new Map()); let v = m.get(t); if (v === undefined) m.set(t, v = String(t || '').replace(CLIP_PFX, '').normalize('NFC').replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase()); return v; }
+function clipN1(t) { const m = clipN1.m || (clipN1.m = new Map()); let v = m.get(t); if (v === undefined) m.set(t, v = String(t || '').replace(CLIP_PFX, '').replace(/\s+/g, ' ').trim()); return v; }
 // 기본 제목 판정(R1 rule.js — exact: 칸 정리 후 같음 · core: 한글 음절·영문·숫자만 남겨 같음(2자 이상 — 숲이 끝 글자 '>'·'...'를 떨군다) · numSuffix: 제목 + 1~3자리 숫자)
 function clipDefaultTitle(title, refs) {
   const b1 = clipN1(title), bc = clipCore(title);
@@ -11333,10 +11355,10 @@ function sessionDateKeys(s, monthPrefix, nowMs) {
   }
   const keys = [];
   const extraDays = Math.floor((e - t) / 86400000);
-  const startKey = isoToKstDateKey(new Date(t).toISOString());
+  const startKey = isoToKstDateKey(t);
   const base = (typeof s.bdate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.bdate) && s.bdate < startKey) ? Date.parse(s.bdate + 'T00:00:00+09:00') : t;
   for (let i = 0; i <= extraDays; i++) {
-    const dk = isoToKstDateKey(new Date(base + i * 86400000).toISOString());
+    const dk = isoToKstDateKey(base + i * 86400000);
     if (!dk) continue;
     if (monthPrefix && !dayInStatsMonth(dk, monthPrefix)) break;   // 결성일은 첫 달에 속한다(dayInStatsMonth)
     keys.push(dk);
@@ -11943,13 +11965,14 @@ function toggleAllChatFold(tl) {
   if (at && window.scrollY > 0) {
     window.scrollBy(0, at.getBoundingClientRect().top - y);
     if (fold && at.dataset.fold) showFoldedHead(tl, at);
+    holdRow(at, at.getBoundingClientRect().top);
   }
   syncChatLead();
 }
 // 붙은 목록 머리 줄 높이 → 날짜 줄과 띠 위 화살표가 붙는 자리(CSS .tl-date · .cb-ra-t). 머리 줄은 폭에 따라 한 줄·두 줄. 안 보이는 탭에서 잰 0은 버린다(§6)
 function syncTlBar(tl) {
-  const h = tl && tl.querySelector(':scope > .timeline-header');
-  if (h && h.offsetHeight) tl.style.setProperty('--tl-bar-h', h.offsetHeight + 'px');
+  const h = tl && tl.querySelector(':scope > .timeline-header'), v = h && h.offsetHeight;
+  if (v && tl.style.getPropertyValue('--tl-bar-h') !== v + 'px') tl.style.setProperty('--tl-bar-h', v + 'px');   // 같은 값을 다시 써도 줄 전체의 스타일을 다시 계산한다
 }
 
 // 대결 종료 아이템: 같은 key의 NOTICE 묶음(참가 멤버 채널당 1건) → "[팀별 멤버] 승/패(또는 무승부)" 한 행.
@@ -12087,9 +12110,57 @@ function updateTypeAllToggle() {
 }
 
 // 넓을 때는 내용의 첫 줄을 머리에 맞추고, 좁을 때만 시간 칸 옆으로 내용을 흘린다. 날짜 열과는 독립이다.
-function fitEventTimes(tl, evs = tl ? [...tl.querySelectorAll('.event')] : []) {
+// 화면 밖이라 계산을 건너뛰는 줄(.event의 content-visibility)은 재지 않는다 — 재는 순간 그 줄을 계산하게 된다. 화면에 들어올 때 아래 처리기가 맞춘다.
+const evShown = [];   // 막 화면에 들어온 줄 — 한 번에 모아 맞춘다
+function eventsNearView(tl) {
+  const all = [...tl.querySelectorAll('.event')];
+  if (!all.length || getComputedStyle(all[0]).contentVisibility !== 'auto') return all;
+  const near = [];
+  for (const e of all) { const r = e.getBoundingClientRect(); if (r.top > innerHeight) break; if (r.bottom > 0) near.push(e); }
+  return near;
+}
+document.getElementById('timeline')?.addEventListener('contentvisibilityautostatechange', e => {
+  if (e.skipped || !e.target.classList.contains('event')) return;
+  if (!evShown.length) requestAnimationFrame(() => { const evs = evShown.splice(0).filter(x => x.isConnected); if (evs.length && document.getElementById('timeline').clientWidth) measureEventTimes(evs); });
+  evShown.push(e.target);
+});
+// 화면에 들어온 줄이 제 높이를 찾으면 목표 자리가 달라진다 — 몇 프레임 다시 맞춘다
+function scrollSettle(step) {
+  let n = 6;
+  const go = () => { step(); if (--n) requestAnimationFrame(go); };
+  go();
+}
+// 읽던 줄을 화면의 y 높이에 붙든다. 첫 번만 y에 맞추고 뒤로는 위쪽 줄의 높이가 바뀐 만큼만 옮긴다 — 화면 자리로 되돌리면 그사이 사용자가 민 스크롤까지 되돌린다.
+//   그동안 브라우저의 자리 붙들기(overflow-anchor)는 끈다 — 같은 만큼 두 번 옮긴다
+let holdRun = 0;
+function holdRow(el, y) {
+  const run = ++holdRun, root = document.documentElement;
+  let at = null, owed = 0, still = 0, left = 40;   // 여섯 프레임 내리 그대로면 끝 — 옮긴 자리에 새로 들어온 줄이 또 제 높이를 찾는다. 40 = 끝없이 돌지 않게
+  root.style.overflowAnchor = 'none';
+  const go = () => {
+    if (run !== holdRun) return;
+    if (!el.isConnected || still > 5 || !left--) { root.style.overflowAnchor = ''; return; }
+    const from = window.scrollY, top = el.getBoundingClientRect().top, d = at === null ? top - y : top + from - at;
+    still = Math.abs(d) > 0.5 ? 0 : still + 1;
+    owed += d;
+    if (owed) window.scrollBy(0, owed);
+    owed -= window.scrollY - from;
+    if (Math.abs(owed) > 1) owed = 0;   // 1 안쪽은 브라우저가 버린 소수점 — 다음에 갚는다. 더 크면 문서 끝에 닿은 것
+    at = top + from;
+    requestAnimationFrame(go);
+  };
+  go();
+}
+function fitEventTimes(tl, only) {
   if (!tl || !tl.clientWidth) return;   // 안 보이는 탭(폭 0)에선 재지 않는다 — 탭이 열릴 때 switchPage가 다시 부른다
+  const evs = only || eventsNearView(tl);
   if (!evs.length) return;
+  // 건너뛰던 줄을 한 줄씩 재면 잴 때마다 배치를 다시 한다 — 재는 동안만 모두 켜서 한 번에 계산한다.
+  evs.forEach(e => { e.style.contentVisibility = 'visible'; });
+  measureEventTimes(evs);
+  evs.forEach(e => { e.style.contentVisibility = ''; });
+}
+function measureEventTimes(evs) {
   if (getComputedStyle(evs[0]).getPropertyValue('--ev-lay').trim() === 'cols') {
     const lead = evs.map(e => {
       const c = e.querySelector('.event-detail, .chat-bundle-rows');
@@ -12217,6 +12288,10 @@ function applyFilter() {
   const tlFocusables = (box) => box ? [box, ...box.querySelectorAll(tlFocusSel)].filter(el => el.matches(tlFocusSel)) : [];
   const tlAe = document.activeElement, tlRow = tlAe && tlAe !== tl && tl.contains(tlAe) ? (tlAe.closest('.event') || tlAe.closest('.timeline-header')) : null;
   const tlFocus = tlRow ? { rk: tlRow.classList.contains('event') ? tlRow.dataset.rk : null, i: tlFocusables(tlRow).indexOf(tlAe) } : null;
+  // 읽던 줄을 다시 그린 뒤에도 같은 높이에 둔다 — 새 줄의 높이는 화면에 들어오기 전까지 어림값이라, 두면 깊이 읽던 자리가 다른 때로 밀린다. 차례를 뒤집은 때는 제외
+  const readAt = window.scrollY > 0 && tl.clientWidth && tl.dataset.asc === String(eventSortAsc) ? (line => [...tl.querySelectorAll('.event')].find(e => e.getBoundingClientRect().bottom > line))(tlStickBottom(tl)) : null;
+  const readKey = readAt && readAt.dataset.rk.split(' ')[0], readY = readAt && readAt.getBoundingClientRect().top;
+  tl.dataset.asc = String(eventSortAsc);
   if (filtered.length === 0) {
     tl.innerHTML = headerHtml + (allEvents.length === 0
       ? '<div class="timeline-empty">아직 기록된 활동이 없습니다.<br><br>방송, 게시글, 유튜브 영상 등이 올라오면 여기에 표시됩니다.</div>'
@@ -12254,12 +12329,14 @@ function applyFilter() {
   applyVodLinks(tl);
   fitEventTimes(tl);   // 좁은 배치의 시간 칸(2026-09-23c)
   if (evFitRO) { evFitRO.disconnect(); evFitW = Math.round(tl.clientWidth); evFitRO.observe(tl); }
+  const readEl = readKey && [...tl.querySelectorAll('.event')].find(e => e.dataset.rk.split(' ').includes(readKey));
+  if (readEl) holdRow(readEl, readY);
   bindVodClicks(tl);
   // 맨 위/아래 = 페이지 끝(2026-09-03 세션 70, Crenop 실사고): 종전 scrollIntoView는 목록 상자의 위·아랫변을 화면에 맞추는 것이라
   // 위쪽은 붙어 있는 머리(띠+보조바 ≈ --head-h) 아래로 들어가 가려지고, 아래쪽은 상자 밑 여백(20px)만큼 못 갔다. 목록은 어느 폭에서도
   // 창 자체가 스크롤하므로(안쪽 스크롤 상자 없음) 창 기준 0·문서 끝으로 간다. 즉시 점프(탭 전환 window.scrollTo(0, 0)와 같은 방식).
   const scrollBottomBtn = document.getElementById('scrollToBottom');
-  if (scrollBottomBtn) scrollBottomBtn.addEventListener('click', () => { window.scrollTo(0, document.documentElement.scrollHeight); });
+  if (scrollBottomBtn) scrollBottomBtn.addEventListener('click', () => scrollSettle(() => window.scrollTo(0, document.documentElement.scrollHeight)));
   const scrollTopBtn = document.getElementById('scrollToTop');
   if (scrollTopBtn) scrollTopBtn.addEventListener('click', () => { window.scrollTo(0, 0); });
   const summary = document.getElementById('filterSummary');
@@ -16811,6 +16888,7 @@ function renderProfileBody() {
     ccView.profile.stop?.();
     renderProfileMember(body, profileState.selectedTab);
   }
+  dockSync();
 }
 
 // 크루탭 활동 리스트(시트 '크루활동' 탭 소스). 태그가 YYYY-MM-DD 날짜면 오늘(KST)까지 경과일을 (D+N일)로 동적 표기 — 결성 D+ 산식과 동일.
@@ -16850,7 +16928,7 @@ function mediaShelf(root, tab, rows, fallback, owner) {
     const items=groups[state.section].items, list=tab==='music' && !state.grid;
     const grid = items.map((v,i)=>state.grid
       ? `<a class="vs-tile" href="${escapeHtml(v.url)}" target="_blank" rel="noopener" data-song="${i}"><div class="vs-thumb"><img src="${picture(v)}" alt="" loading="lazy"></div><div class="vs-title">${escapeHtml(v.title)}</div></a>`
-      : list ? `<button type="button" data-song="${i}"><img loading="lazy" src="${picture(v)}" alt=""><span>${escapeHtml(v.title)}</span></button>` : '').join('');
+      : list ? `<button type="button" data-song="${i}" title="${escapeHtml(v.title)}"><img loading="lazy" src="${picture(v)}" alt=""><span>${escapeHtml(v.title)}</span></button>` : '').join('');
     const views = groupButtons(['격자 보기','가로 보기'],Number(!state.grid),'layout');
     if (side) side.innerHTML = views;
     host.innerHTML=`<div class="media-tools">${groupButtons(groups.map(g=>g.name),state.section,'section')}${side ? '' : views}</div>
@@ -16919,9 +16997,10 @@ function crewHistoryHtml(events) {
   return `<section class="crew-history"><div class="crew-key"><strong role="heading" aria-level="2">크루 연혁</strong>
     ${legend('crewStar','주요 사건')}${legend('crewVs','크루대전')}</div>${rows.join('')}</section>`;
 }
-// profile/00.webp의 왼쪽부터, 원본의 가로 좌표. 그림 교체 시 함께 맞춘다.
+// profile/00.webp의 왼쪽부터, 원본의 가로 좌표(edge)와 사람마다 머리 꼭대기(top — 이름이 그 위에 선다). 그림 교체 시 함께 맞춘다.
 function linkCrewPhoto(img) {
   const people = ['체비','달타','김웰로','캬앙','임하밍','빙밍','천양','나나문','문모모','모카','카푸','마다옴','플리'];
+  const top = [92,91,103,97,108,102,68,106,102,108,112,79,104];
   const edge = [41,151,255,357,454,551,655,789,896,1005,1108,1191,1292,1410];
   const connect = () => {
     if (!img.naturalWidth) return;
@@ -16933,6 +17012,7 @@ function linkCrewPhoto(img) {
       btn.setAttribute('aria-label', name);
       btn.style.left = edge[i] * 100 / 1428 + '%';
       btn.style.width = (edge[i+1] - edge[i]) * 100 / 1428 + '%';
+      btn.style.top = top[i] * 100 / 338 + '%';
       const tag = document.createElement('span');
       tag.textContent = name;
       btn.append(tag);

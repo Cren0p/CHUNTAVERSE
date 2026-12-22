@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
   :root {
-    --tag-valign: -6.2px;    /* 타임라인 모드 배지(20px SVG — 2026-11-01d, 종전 19) 줄 정렬 — 배지 박스 중심을 제목(400·13px) 잉크 중심에(폴백은 12px 때 -6의 13/12 비례 근사 − 0.5). calibrateBadgeValign() 실측 주입, 폴백은 정적 근사 */
+    --tag-valign: -5.8px;    /* 타임라인 모드 배지(20px SVG — 2026-11-01d, 종전 19) 줄 정렬 — 배지 박스 중심을 제목(400·14px) 잉크 중심에(폴백은 13px 때 -6.2에서 글씨가 커진 만큼 0.4 뺀 근사). calibrateBadgeValign() 실측 주입, 폴백은 정적 근사 */
     --daytag-valign: -6px;   /* 통계 일별 모드 배지 줄 정렬 — 제목(600·13px) 문맥. 상동(종전 -5.5 − 0.5) */
     --bg: #0A0A0A;
     --surface: #161616;
@@ -1544,7 +1544,7 @@
      띠와 막대는 상자 테두리(1px)를 사이에 두고 안팎으로 갈려 두 줄로 붙지 않는다(9/29 '민트를 바깥으로'의 까닭). */
   .event {
     display: flex; align-items: center; gap: 14px;
-    padding: 14px 18px;
+    padding: 10px 18px;
     transition: background 0.15s;
     position: relative;
   }
@@ -1651,7 +1651,7 @@
   .event-mode-tag {
     display: inline-block;
     margin-left: 0; margin-right: 6px;
-    vertical-align: var(--tag-valign);   /* 배지 박스 중심 = 제목(13px) 잉크 중심 — calibrateBadgeValign()이 실측 주입 */
+    vertical-align: var(--tag-valign);   /* 배지 박스 중심 = 제목(14px) 잉크 중심 — calibrateBadgeValign()이 실측 주입 */
   }
   .event-mode-tag.adult { color: var(--mode-adult); }
   .event-mode-tag.subscription { color: var(--mode-subscription); }
@@ -1659,7 +1659,7 @@
   .event-mode-tag.password { color: var(--mode-password); }
   .event-mode-tag.restricted { color: var(--mode-restricted); }
   .event-detail {
-    color: var(--text3); font-size: 13px;
+    color: var(--text3); font-size: 14px;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     margin-top: 3px;
   }
@@ -1700,7 +1700,7 @@
   }
   .chat-bundle-row {
     display: flex; align-items: baseline; gap: 8px;
-    font-size: 13px; line-height: 1.45;
+    font-size: 14px; line-height: 1.45;
     color: inherit; text-decoration: none;
   }
   .chat-bundle-row:hover .cbr-msg { color: var(--accent); }
@@ -1756,11 +1756,10 @@
     .event.cb-multi:not(.folded) .chat-bundle-row { display: grid; grid-template-columns: 38px calc(var(--wb) + 20px) minmax(0, 1fr); gap: 0; }
     .event.cb-multi:not(.folded) .cbr-name { grid-column: 2; justify-self: start; max-width: var(--wb); }
     .event.cb-multi:not(.folded) .cbr-msg { grid-column: 3; }
-    .event.cb-multi.folded .cb-name { padding-left: 4px; gap: 14px; }
-    :root[data-theme="light"] .event.cb-multi.folded .cb-name { gap: 12px; }
+    .event.cb-multi.folded .cb-name { padding-left: 4px; gap: 12px; }
   }
   @container timeline (width < 640px) {
-    .event { display: grid; grid-template-columns: 20px calc(var(--wa) + 20px) 28px minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; gap: 3px 0; align-items: center; padding: 12px 14px 12px 11px; }
+    .event { display: grid; grid-template-columns: 20px calc(var(--wa) + 20px) 28px minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; gap: 3px 0; align-items: center; padding: 10px 14px 10px 11px; }
     .event .event-icon { grid-column: 1; grid-row: 1; width: auto; height: 20px; justify-self: center; align-self: start; }
     .event .event-icon svg { width: 15px; height: 15px; }
     .event .event-avatar { width: 20px; height: 20px; }
@@ -1771,8 +1770,7 @@
     .event .event-time { --hh: 21px; grid-column: 5; grid-row: 1 / span 2; align-self: start; }
     .event .event-detail, .event.chat-bundle .chat-bundle-rows { grid-column: 1 / -1; grid-row: 3; margin-top: -3px; }
     .event.cb-multi .event-body > div:first-child { min-height: 33.6px; }
-    .event.cb-multi .cb-name { gap: 8px; }
-    :root[data-theme="light"] .event.cb-multi .cb-name { gap: 6px; }
+    .event.cb-multi .cb-name { gap: 6px; }
     .event.cb-multi.folded .event-member { margin-bottom: -6px; }
 
     /* 이름 칸 68을 확보하기 어려울 때만 종류 칸을 줄인다. */
@@ -1965,7 +1963,7 @@
   .stats-num-box, .stats-heat-box { background: var(--surface); border: 1px solid var(--border); padding: 12px 16px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; }
   .stats-num-box { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; align-content: center; gap: 8px min(20px, 5%); }   /* 가로 간격 = 상자 폭의 5%, 최대 20(2026-09-24): 1280px에서 상자 287px라 셋째 줄(게시 3)이 약 7px 모자라 '유튜브 업로드'만 넷째 줄로 떨어졌다(전 탭 점검). 넓은 상자는 그대로 20 */   /* row 명시(2026-09-18): 위 공통 규칙의 column을 덮는다 — 빠뜨려 한 줄에 하나씩 섰던 실사고 */   /* 8항목 2/3/3(방송 | 시청자 | 게시): 시간 통계 줄과 같은 간격으로 가운데 모음(2026-09-18 7차 — 격자는 좁은 화면에서 칸 폭만큼 벌어졌다). 상자 높이는 격자 stretch로 우측과 같음 */
   .kv-brk.kv-brk-on { display: block; flex-basis: 100%; height: 0; }   /* 기본으로 끊는 자리(2/3/3). 두 클래스로 — 아래 .kv-brk 숨김 규칙보다 무거워야 한다(2026-09-18 실사고: 같은 무게라 뒤 규칙에 밀려 3/3/2로 흘렀다) */
-  /* 8항목 줄 수(2026-09-25 Crenop '폭이 충분하면 1행 8 혹은 2행 5/3'): 그린 뒤 상자 폭으로 재서(fitNumRow) 한 줄 8(.rows-1) → 5/3(.rows-2, 다섯째 뒤만) → 2/3/3(기본) 순 — 모양은 기간마다 하나(그 기간 13명 중 줄이 가장 많이 필요한 멤버, 2026-09-25 Crenop F). 간격·항목 모양은 그대로 */
+  /* 8항목 줄 수(2026-09-25 Crenop '폭이 충분하면 1행 8 혹은 2행 5/3'): 그린 뒤 상자 폭으로 재서(fitNumRow) 한 줄 8(.rows-1) → 5/3(.rows-2, 다섯째 뒤만) → 2/3/3(기본) 순 — 모양은 월간·연간·멤버와 상관없이 폭마다 하나(2026-12-22o). 간격·항목 모양은 그대로 */
   .stats-num-box.rows-1 .kv-brk.kv-brk-on, .stats-num-box.rows-2 .kv-brk.kv-brk-a { display: none; }
   /* 시간 통계 줄바꿈(2026-09-18 6차): 기본은 한 줄. 그린 뒤 실제로 접혔는지 재서(fitTimeRow) 접혔을 때만 3/2, 그래도 접히면 3/1/1(8항목과 같이 기간마다 13명 기준 한 모양) — 폭 추정 임계는 실제와 어긋나 폐지 */
   .stats-time-row { flex-wrap: nowrap; }
@@ -3145,7 +3143,7 @@
     /* 순위는 목록 안의 자리(.like-rank-slot)에 나오고, 우측 칸은 통째로 감춘다 —
        안 골랐을 때 뜨던 '고르면 나옵니다' 상자도 이 규칙으로 같이 사라진다. */
     body .like-side { display: none; }   /* 뒤에 오는 기본 규칙의 display:flex를 이겨야 한다(같은 특이도면 나중 선언이 이긴다) */
-    .like-rank-slot { margin: 12px; }
+    .like-rank.like-rank-slot { border: 0; }   /* 묶음 폭 그대로 줄로 잇는다 — 안쪽에 상자를 하나 더 그리지 않는다(2026-12-22o Crenop 'pc처럼') */
     /* 여기선 순위가 그 글 묶음 머리 바로 아래라, 머리와 같은 글인 순위 칸 제목(likeRankTitleOf)은 빼고 'N위 컷 기준'만 둔다(2026-09-28 Crenop '나').
        정원이 없는 글은 남는 게 없어 머리 줄째 뺀다 */
     .like-rank-slot .rk-ev-title { display: none; }
@@ -3437,9 +3435,7 @@
   .hall-value .hall-space { width: 4px; }
   :is(.hall-v-val, .hall-row.m1 .hall-r-val) .hall-num { font-size: 19px; font-weight: 800; line-height: 0; }
   :is(.hall-v-val, .hall-row.m1 .hall-r-val) .hall-unit { font-weight: 800; }
-  .hall-row.m1 { align-items: center; }
-  .hall-row.m1 .hall-value { align-items:center; vertical-align:top; }
-  .hall-row.m1 .hall-num { line-height:18px; }
+  .hall-row.m1:has(> .two) { align-items: center; }   /* 두 줄이 된 값은 이름을 두 줄의 가운데에. 한 줄이면 이름 · 숫자 · 단위의 밑선을 맞춘다(2026-12-22o Crenop '배치가 확실히 이상하거든' — 숫자 가운데를 이름에 맞췄던 22b에서는 큰 숫자가 단위보다 1px 떴다) */
   .hall-r-val.two .hall-value { display: inline-grid; grid-template-columns: auto auto; gap: 1px; vertical-align: top; }
   .hall-r-val.two .hall-num { text-align: right; line-height: 20px; }
   .hall-r-val.two .hall-unit { text-align: left; }
@@ -3629,7 +3625,9 @@
   .media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr)); gap:18px 10px; }
   .vs-tile { width:100%; max-width:245px; justify-self:center; min-width:0; text-decoration:none; color:inherit; }
   .media-list { display:flex; flex-direction:column; overflow:auto; padding-left:4px; max-height:clamp(390px,42cqw,630px); }
-  .media-list button { display:grid; grid-template-columns:46px minmax(0,1fr); flex:none; gap:8px; align-items:center; padding:0 9px; height:52px; background:none; border:0; border-bottom:1px solid var(--border); font:inherit; font-size:13px; line-height:18px; text-align:left; color:var(--text); cursor:pointer; overflow-wrap:anywhere; text-wrap:pretty; }
+  .media-list button { display:grid; grid-template-columns:46px minmax(0,1fr); flex:none; gap:8px; align-items:center; padding:0 9px; height:52px; background:none; border:0; border-bottom:1px solid var(--border); font:inherit; font-size:13px; line-height:18px; text-align:left; color:var(--text); cursor:pointer; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance; }
+  .song-tok { display:inline-block; max-width:100%; font-style:normal; }   /* 괄호 묶음('(Feat. 체비)' · '(Concert Ver.)')은 가운데서 꺾지 않고 통째로 다음 줄에 */
+  @container shelf (min-width:541px) and (max-width:1333px) { .song-tok.long { display:inline; } }   /* 글 칸(116~156px)보다 긴 묶음(어림 폭 140px 위)은 보통 글처럼 꺾는다 — 묶음 안에서 또 꺾이면 세 줄이 된다 */
   .media-list span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }   /* 한 줄이든 두 줄이든 같은 높이(2026-12-22 Crenop). 잘린 제목은 누르면 가운데에 전문이 나온다 */
   .media-list button.active { background:var(--bg); font-weight:750; }
   .media-list img { width:100%; aspect-ratio:16/9; object-fit:cover; }
@@ -3649,7 +3647,7 @@
     .music-main .media-pair { grid-template-columns:minmax(0,1fr) 192px; }
   }
   @container music (min-width:836px) {
-    .music-main .media-shelf { display:grid; grid-template-columns:200px minmax(0,1fr) clamp(204px,21cqw,300px); gap:16px; align-items:start; }
+    .music-main .media-shelf { display:grid; grid-template-columns:200px minmax(0,1fr) clamp(232px,21cqw,300px); gap:16px; align-items:start; }
     .music-main .media-pair { display:contents; }
     .music-main .media-grid { grid-column:2 / -1; }
     .music-main .media-tools { margin:0; }
@@ -3894,7 +3892,7 @@
     .topbar-logo { flex: 1 1 0; justify-items: center; padding: 0; }
     .topbar-right { order: 3; width: 100%; flex: 0 0 auto; justify-content: center; padding: 0; }
     .topbar-right .header-center { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; text-align: center; }
-    /* 지금 탭 · 고른 것은 좌우 단추에 늘 보인다(휴대폰 2026-12-22l · 태블릿 2026-12-22n Crenop) — 상단 줄에서는 읽어 주는 제목으로만 남긴다 */
+    /* 지금 탭 · 고른 것은 좌우 단추에 늘 보인다(휴대폰 2026-12-22l · 태블릿 2026-12-22o Crenop) — 상단 줄에서는 읽어 주는 제목으로만 남긴다 */
     .header-center-line.hc-state { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .main-header { display: none; }   /* 보조바 폐지 — 내용물은 기둥의 우측 칸으로 내려간다 */
 
@@ -3983,7 +3981,7 @@
       overflow-y: auto; overscroll-behavior: contain;
       z-index: 40;
     }
-    @media (min-width:701px) { body.drawer-r .side-pick, body.drawer-r .filter-panel, body.drawer-r .chem-filter-panel { transform: none; } }
+    body.drawer-r .side-pick, body.drawer-r .filter-panel, body.drawer-r .chem-filter-panel { transform: none; }
     /* 필터·기둥이 서랍으로 빠지는 폭이므로 격자의 280px 칸도 여기서 함께 없앤다 — 탭마다 다른 값을 쓰면
        그 사이 폭에서 그 탭만 본문이 좁아진다(2026-09-02: 최근 활동·케미가 1100px으로 따로 놀던 것을 합침) */
     .profile-wrap, .stats-wrap, .cal-wrap, .recent-wrap, .chem-wrap, .banner-wrap { grid-template-columns: 1fr; }
@@ -3991,7 +3989,7 @@
     .recent-wrap > .tl-col, .chem-wrap > .chem-content { margin-left: 0; }
   }
 
-  /* 좌우 단추(휴대폰 = 하단 막대, 태블릿 = 상단바 양 끝 — 2026-12-22n Crenop '버튼크기만 모바일처럼'): 왼쪽 = 지금 탭 이름, 오른쪽 = 고른 것(2026-12-22 Crenop '버튼의 기능말고 선택 상태'). 두 단추는 같은 폭(2026-12-22l Crenop).
+  /* 좌우 단추(휴대폰 = 하단 막대, 태블릿 = 상단바 양 끝 — 2026-12-22o Crenop '버튼크기만 모바일처럼'): 왼쪽 = 지금 탭 이름, 오른쪽 = 고른 것(2026-12-22 Crenop '버튼의 기능말고 선택 상태'). 두 단추는 같은 폭(2026-12-22l Crenop).
      좁은 폭은 두 줄로 푼다: 첫 줄 = 첫 토막(누구), 둘째 줄 = 나머지(무엇 · 언제). 높이 54 = 두 줄(18 × 2) + 위아래 8 + 테두리. 하단 막대 67은 다른 모바일 사이트의 한 줄 막대 52~57(2026-12-22 네 곳 실측)에 둘째 줄을 더한 값 */
   @media (max-width: 1150px) {
     .drawer-btn { display:inline-flex; min-width:0; height:54px; padding:0 4px; gap:9px; font:inherit; font-size:13px; line-height:18px; font-weight:650; color:var(--text); }
@@ -4048,18 +4046,20 @@
   /* 모바일: 같은 기둥이 화면 밖으로 나가 ☰로 여는 서랍이 된다 */
   @media (max-width: 700px) {
     :root { --dock-h:calc(67px + env(safe-area-inset-bottom, 0px)); scroll-padding-bottom:var(--dock-h); }
-    body { --shift:0px; }
     .drawer-track { display:flex; flex-direction:column; flex:1; overflow-x:clip; }
     body::after { content:''; flex:none; height:var(--dock-h); }
     .site-update { bottom:calc(20px + var(--dock-h)); }
-    body.drawer-l { --shift:min(280px,90vw); }
-    body.drawer-r { --shift:max(-300px,-88vw); }
-    /* .main 안에 고정된 오른쪽 서랍이 있다. transform을 쓰면 고정 기준이 화면에서 본문으로 바뀐다. */
-    .main { left:var(--shift); transition:left .22s ease; }
+    /* 본문도 서랍과 같은 transform으로 민다(2026-12-22o) — 본문만 left였을 때는 화면이 바쁘면 본문이 멈춘 사이 서랍만 먼저 나와 겹쳤다. 조작부(고정)를 품은 상자를 밀면 고정 기준이 바뀌므로
+       조작부의 형제를 하나씩 민다. 새 탭에 조작부 기둥을 두면 그 감싼 상자 이름을 이 목록과 스크립트의 DRAWER_BODY 두 곳에 더한다 */
+    @media (prefers-reduced-motion: no-preference) { :where(body:not(.resizing)) :is(.main-header, .page > :not(:is(.profile-wrap, .recent-wrap, .cal-wrap, .banner-wrap, .music-wrap, .stats-wrap, .chem-wrap)), :is(.profile-wrap, .recent-wrap, .cal-wrap, .banner-wrap, .music-wrap, .stats-wrap, .chem-wrap) > :not(:is(.side-pick, .filter-panel, .chem-filter-panel))) { transition:transform .22s ease; } }   /* 동작 줄이기 · 폭이 바뀌는 동안에는 서랍도 바로 서므로 본문도 바로 */
+    body.drawer-l :is(.main-header, .page > :not(:is(.profile-wrap, .recent-wrap, .cal-wrap, .banner-wrap, .music-wrap, .stats-wrap, .chem-wrap)), :is(.profile-wrap, .recent-wrap, .cal-wrap, .banner-wrap, .music-wrap, .stats-wrap, .chem-wrap) > :not(:is(.side-pick, .filter-panel, .chem-filter-panel))) { transform:translateX(min(280px,90vw)); }
+    body.drawer-r :is(.main-header, .page > :not(:is(.profile-wrap, .recent-wrap, .cal-wrap, .banner-wrap, .music-wrap, .stats-wrap, .chem-wrap)), :is(.profile-wrap, .recent-wrap, .cal-wrap, .banner-wrap, .music-wrap, .stats-wrap, .chem-wrap) > :not(:is(.side-pick, .filter-panel, .chem-filter-panel))) { transform:translateX(max(-300px,-88vw)); }
     .sidebar, .side-pick, .filter-panel, .chem-filter-panel { top:var(--strip-h, 44px); bottom:var(--dock-h); max-height:none; }
-    .sidebar { transform:translateX(calc(-100% + max(0px,var(--shift)))); transition:transform .22s ease; max-width:90vw; }
-    body :is(.side-pick, .filter-panel, .chem-filter-panel) { transform:translateX(calc(100% + min(0px,var(--shift)))); }
-    body.dragging-drawer :is(.main, .sidebar, .side-pick, .filter-panel, .chem-filter-panel) { transition:none; }
+    .sidebar { transform:translateX(-100%); transition:transform .22s ease; max-width:90vw; }
+    body.drawer-l .sidebar { transform:none; }
+    /* 받는 중 띠(화면 고정)는 밀린 본문 안에 있어 본문이 밀린 동안 상단에서 벗어난다 — 그동안은 접어 둔다. 스크립트의 DRAWER_AT(끄는 동안)과 한 짝 */
+    .page :is(.cal-bar, .spinner, .cc-collect-empty > .spinner-s) { transition:transform 0s .22s; }
+    body:is(.drawer-l, .drawer-r) .page :is(.cal-bar, .spinner, .cc-collect-empty > .spinner-s) { transform:scaleY(0); transition:none; }
     /* 서랍은 본문과 겹치지 않고 나란히 움직이므로 제 바탕을 칠하지 않는다(2026-12-22l) — 칠하면 본문 카드의 그림자가 서랍 가장자리에서 잘려 밝은 화면에 세로선처럼 보인다 */
     body :is(.sidebar, .side-pick, .filter-panel, .chem-filter-panel, .like-side) { background:none; }
     .drawer-scrim { top:var(--strip-h,44px); bottom:var(--dock-h); }
@@ -4094,18 +4094,21 @@
   /* ── 라이트 모드 전용 규칙(2026-09-24h · 2026-09-25c · 2026-09-26 D6 · 2026-12-19) — 토큰만으로 안 되는 것. 어두운 화면에는 하나도 걸리지 않는다(전부 :root[data-theme="light"] 아래) ──
      멤버 이름 = 원색 칩(2026-12-19 Crenop — 종전 '원색 글자 + 같은 색상의 진한 번짐 세 겹'을 대신한다): 멤버 색으로 채우고 글자는 먹색, 문모모·캬앙·모카·빙밍은 흰색, 테두리는 체비만(MEMBERS의 chipWhite · chipEdge).
      이름을 멤버 색으로 칠하는 인라인 style 끝에 memberGlow(색)이 --nc(칩 색)·--nt(흰 글자)·--ne(테두리)를 붙인다 — 멤버가 아닌 이름엔 아무것도 안 붙는다. !important는 그 인라인 color를 이기려고.
-     폭은 둘이다. 좁게(좌우 2px, 기본) = 다른 글과 한 줄에 섞이는 이름: 바깥 여백 −2px라 글자 자리는 어두운 화면과 같다. 넓게(좌우 5px) = 이름이 한 줄·한 칸을 혼자 차지하는 이름표 자리(아래 목록).
+     폭은 둘이다. 좁게(좌우 2px, 기본) = 다른 글과 한 줄에 섞이는 이름, 넓게(좌우 5px) = 이름이 한 줄·한 칸을 혼자 차지하는 이름표 자리(아래 목록). 둘 다 칠한 만큼 바깥 여백을 빼서 글자 자리가 어두운 화면과 같다(2026-12-22o Crenop — 모드를 바꿀 때 넓은 이름표의 글자가 5px 밀렸다).
      새 이름 자리를 만들면 memberGlow만 붙이면 좁은 칩이 되고, 이름표 자리면 목록에 더한다. −2px가 잘리는 말줄임 상자 안이면 상자를 왼쪽으로 2px 넓힌다(아래 .lrq-l1처럼).
      가는 것(사진 테두리·말풍선·그래프 선)은 칩이 될 수 없어 원색 그대로, 번짐 없이 — 흰색인 체비만 흰색 둘레에 가는 선을 두른다(memberLine이 --nl로 표시). 최애·기념일은 그림과 테두리에 제 색을 쓰고 글자는 본문색이다.
      번짐이 남은 곳은 최애·기념일 도착 강조(.fav-flash)와 생일 로고(#bdglow)뿐이다(옅은 멤버 LIGHT_GLOW 아홉 명). */
   :root[data-theme="light"] [style*="--nc:"] { background: var(--nc); color: var(--nt, var(--btn-ink-dark)) !important; width: fit-content; max-width: calc(100% + 4px); padding-left: 2px; padding-right: 2px; margin-left: -2px; margin-right: -2px; }
   :root[data-theme="light"] [style*="--ne:"] { box-shadow: inset 0 0 0 1px var(--ne); }
-  :root[data-theme="light"] :where(.card-name:not(.clip-item .card-name), .cal-day-head strong, .clip-bc-name, .links-m-name, .links-th-name, .chem-member-name, .hall-v-name, .lr-chip)[style*="--nc:"] { max-width: 100%; padding-left: 5px; padding-right: 5px; margin-left: 0; margin-right: 0; }
+  :root[data-theme="light"] :where(.card-name:not(.clip-item .card-name), .cal-day-head strong, .clip-bc-name, .links-m-name, .links-th-name, .chem-member-name, .hall-v-name, .lr-chip)[style*="--nc:"] { max-width: calc(100% + 10px); padding-left: 5px; padding-right: 5px; margin-left: -5px; margin-right: -5px; }
   :root[data-theme="light"] :where(.links-th-name, .chem-member-name, .hall-v-name)[style*="--nc:"] { margin-left: auto; margin-right: auto; }   /* 사진 아래 가운데 맞춤 */
-  /* 괄호·얼굴과 붙은 이름('(X 방송)' · 채팅 묶음 머리 · 대결 결과)은 2px를 실제로 잡는다 — −2px면 칠이 괄호·얼굴 쪽으로 나간다. 묶음 머리는 대신 이름들을 담은 칸이 −2px라 꺾인 줄까지 글자 자리가 맞는다 */
+  /* 괄호·얼굴과 붙은 이름('(X 방송)' · 채팅 묶음 머리 · 대결 결과)은 2px를 실제로 잡는다 — −2px면 칠이 괄호·얼굴 쪽으로 나간다. 묶음 머리는 대신 이름들을 담은 칸이 −2px라 꺾인 줄까지 글자 자리가 맞는다.
+     어두운 화면도 같은 자리를 잡아 두 모드의 글자 자리가 같다(2026-12-22o) */
+  :is(.battle-result, .cb-name) > [style*="--nc:"] { padding-left: 2px; padding-right: 2px; }
   :root[data-theme="light"] :is(.event-target, .battle-result, .cb-name) > [style*="--nc:"] { margin-left: 0; margin-right: 0; }
-  :root[data-theme="light"] :where(.event:not(.cb-multi)) .event-member:has(> .cb-name) { margin-left: -2px; margin-right: -2px; }   /* 여럿 묶음(.cb-multi)은 뺀다 — 얼굴이 맨 앞이라 되돌릴 칩 2px가 없다. 접은 짝은 얼굴 뒤에서 이름 칸을 따로 맞춘다 */
-  @container timeline (width < 640px) { :root[data-theme="light"] .battle-result:has(> [style*="--nc:"]) { line-height: 17px; margin-block: -1px; } }
+  :is(.event-target, :root[data-theme="light"] .event-target) > [style*="--nc:"] { padding-left: 1px; padding-right: 1px; }   /* 괄호 안은 1px — 2px면 어두운 화면에서 '( 문모모 방송)'처럼 띄어 쓴 것으로 보인다 */
+  :where(.event:not(.cb-multi)) .event-member:has(> .cb-name) { margin-left: -2px; margin-right: -2px; }   /* 여럿 묶음(.cb-multi)은 뺀다 — 얼굴이 맨 앞이라 되돌릴 칩 2px가 없다. 접은 짝은 얼굴 뒤에서 이름 칸을 따로 맞춘다 */
+  @container timeline (width < 640px) { .battle-result:has(> [style*="--nc:"]) { line-height: 17px; margin-block: -1px; } }
   :root[data-theme="light"] .cbr-name[style*="--nc:"] { line-height: 16px; }   /* 채팅 줄(줄 높이 1.45)의 칩도 묶음 머리 칩과 같은 높이로 — 기준선은 그대로 */
   /* 좁은 클립 창의 방송 머리는 이름 칸이 첫 줄 높이 30px을 잡는다(위 clipcol 620) — 칩은 글자 높이만 칠하고 나머지는 바깥 여백으로(7.5 + 15 + 7.5) */
   @container clipcol (max-width: 620px) { :root[data-theme="light"] .clip-bc:not(.fold) .clip-bc-name[style*="--nc:"] { min-height: 0; margin-top: 7.5px; margin-bottom: 7.5px; } }
@@ -4113,6 +4116,8 @@
   :root[data-theme="light"] :is(.lrq-l1, .lrq-l2, .event-detail:not(.ev-wrap)) { margin-left: -2px; padding-left: 2px; }
   :root[data-theme="light"] .profile-member-avatar[style*="--nl:"] { box-shadow: 0 0 0 1px var(--nl); outline: 1px solid var(--nl); outline-offset: -4px; }   /* 흰 띠(3px) 안팎에 한 줄씩 — 안쪽 줄은 사진의 맨 가장자리 1px 위(−4 = 띠 3 + 줄 1). 사진 크기는 그대로 */
   :root[data-theme="light"] .chem-chat-ico[style*="--nl:"] svg { filter: url(#edge-bubble); }
+  :root[data-theme="light"] .profile-fan[style*="--nl:"] { position: relative; }
+  :root[data-theme="light"] .profile-fan[style*="--nl:"]::before { content: ''; position: absolute; inset: 0 auto 0 -6px; width: 6px; box-sizing: border-box; border: 1px solid var(--nl); }   /* 팬네임 앞 흰 띠의 둘레 */
   /* 종류 그림의 테두리(2026-12-19 Crenop '사이트에서 번짐을 뺐으니 여기도 번짐 없이 테두리 … 마크의 다이아몬드부분, 와우, 스타도 테두리 없으면 구분감이 부족함') — 흰 바탕에 묻히는 밝은 그림 아홉에
      같은 필터 하나(ensureGlowDefs의 #edge-pic — 밝은 부분만 두르므로 마크의 나무 자루에는 선이 없다). 새 종류 그림이 흰색이거나 이만큼 옅으면 이 목록과
      스크립트의 EDGE_TAGS에 더한다(수십 개씩 놓이는 자리에서는 bakeEdges가 이 필터 대신 미리 구운 테두리를 깐다).
@@ -4626,7 +4631,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-22n';
+const BUILD = '2026-12-22o';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -5303,13 +5308,23 @@ window.addEventListener('popstate', onOvHistPop);
     }
     return false;
   };
-  let dragging = false;
+  // 끄는 동안은 멈춰 둔 애니메이션의 시각만 옮긴다 — 요소의 style이나 body 변수를 바꾸면 손가락이 움직일 때마다 목록 전체의 스타일을 다시 계산했다(최근 활동 회당 8ms → 0, 2026-12-22o)
+  const DRAWER_WRAP = ':is(.profile-wrap, .recent-wrap, .cal-wrap, .banner-wrap, .music-wrap, .stats-wrap, .chem-wrap)', DRAWER_PANEL = ':is(.side-pick, .filter-panel, .chem-filter-panel)';
+  const DRAWER_BODY = `.main-header, .page.active > :not(${DRAWER_WRAP}), .page.active > ${DRAWER_WRAP} > :not(${DRAWER_PANEL})`;   // CSS의 휴대폰 서랍 규칙과 같은 목록
+  const DRAWER_AT = [[DRAWER_BODY, x => `translateX(${x}px)`], ['.sidebar', x => `translateX(calc(-100% + ${Math.max(0,x)}px))`], [`.page.active ${DRAWER_PANEL}`, x => `translateX(calc(100% + ${Math.min(0,x)}px))`],
+    ['.page.active :is(.cal-bar, .spinner, .cc-collect-empty > .spinner-s)', () => 'scaleY(0)']];   // 받는 중 띠는 본문이 밀린 동안 접는다(CSS와 한 짝)
+  const drawerHi = () => Math.min(280,innerWidth*.9), drawerLo = () => -Math.min(300,innerWidth*.88);
+  let dragging = null;   // 끄는 중이면 { x: 민 거리, els: [요소, 민 거리 → 자리, 멈춰 둔 애니메이션] }
   function endDrag() {
     track = false;
     if (!dragging) return;
-    dragging = false;
-    body.classList.remove('dragging-drawer');
-    body.style.removeProperty('--shift');
+    const { x, els } = dragging;
+    dragging = null;
+    queueMicrotask(() => {   // 손을 뗀 뒤 여닫을지 정해진 다음 — 놓은 자리에서 그 자리까지 미끄러진다
+      const to = body.classList.contains('drawer-l') ? drawerHi() : body.classList.contains('drawer-r') ? drawerLo() : 0;
+      const still = innerWidth > 700 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      els.forEach(([el, at, move]) => { move.cancel(); if (!still) el.animate([{ transform: at(x) }, { transform: at(to) }], { duration: 220, easing: 'ease' }); });
+    });
   }
   window.addEventListener('orientationchange', endDrag);
   document.addEventListener('touchcancel', endDrag, { passive:true });
@@ -5329,15 +5344,19 @@ window.addEventListener('popstate', onOvHistPop);
     if (!dragging) {
       if (Math.max(Math.abs(dx),Math.abs(dy))<9) return;
       if (Math.abs(dx)<Math.abs(dy)*1.5) { track=false; return; }
-      dragging=true;
-      body.classList.add('dragging-drawer');
+      dragging = { x: 0, els: DRAWER_AT.flatMap(([sel, at]) => [...document.querySelectorAll(sel)].map(el => {
+        const move = el.animate([drawerLo(), 0, drawerHi()].map(x => ({ transform: at(x), offset: (x-drawerLo())/(drawerHi()-drawerLo()) })), { duration: drawerHi()-drawerLo(), fill: 'both' });
+        move.pause();
+        return [el, at, move];
+      })) };
     }
     if (e.cancelable) e.preventDefault();
     const l=body.classList.contains('drawer-l'), r=body.classList.contains('drawer-r');
-    const hi=r ? 0 : Math.min(280,innerWidth*.9);
-    const lo=l || btnR.style.visibility==='hidden' ? 0 : -Math.min(300,innerWidth*.88);
+    const hi=r ? 0 : drawerHi();
+    const lo=l || btnR.style.visibility==='hidden' ? 0 : drawerLo();
     const x=Math.min(hi,Math.max(lo,(l ? hi : r ? lo : 0)+dx));
-    body.style.setProperty('--shift',x+'px');
+    dragging.x = x;
+    dragging.els.forEach(([, , move]) => { move.currentTime = x-drawerLo(); });
   }, { passive:false });
   document.addEventListener('touchend', e => {
     if (!track) return;
@@ -6318,14 +6337,17 @@ function applyChemNameRows(rows) {
 //   묶음에 케미를 더할 땐 그 줄에 낱말만 적으면 된다(종전엔 묶음의 모든 줄에 새 이름을 보태야 했다). 케미 이름은 보지 않는다(이름에 그 낱말이 들어 있다고 묶이지 않는다).
 //   옛 방식(다른 케미의 이름을 그대로 적은 줄)도 계속 통한다: 낱말이 실존 케미명과 똑같으면 그 이름의 케미도 그 묶음에 든다 — 시트를 한꺼번에 고치지 않아도 되고 배포 차례도 상관없다.
 //   (쉼표 든 케미명을 한 줄에 적은 옛 줄은 종전처럼 나누지 않는다.) 혼자만 적은 낱말·오타는 묶일 상대가 없어 링크가 안 생긴다(종전의 오타 참조와 같다).
-//   → Map(항목 → 연관 케미 이름들): 자기 자신을 뺀 묶음 식구, 시트 줄 차례. 낱말이 여럿이면 묶음들의 합집합
+//   순서(2026-12-22o Crenop '케미 배치 순서를 내가 일정하게 정하고 싶은부분이 있거든'): 낱말 뒤에 #번호('단체곡#2')를 붙이면 그 묶음은 번호 차례로 서고 지금 케미도 제 번호 자리에 남는다
+//     (어느 케미에서 열어도 같은 차례). 번호 없는 식구는 번호 있는 것들 뒤에 시트 줄 차례
+//   → Map(항목 → 연관 케미 이름들): 자기 자신을 뺀 묶음 식구, 번호 → 시트 줄 차례. 낱말이 여럿이면 묶음들의 합집합. 배열의 selfAt = 지금 케미가 설 자리(번호가 없으면 맨 앞)
 function chemRelatedMap() {
   const key = (x) => String(x || '').trim().replace(/\s*,\s*/g, ' · ').replace(/\s+/g, ' ').toLowerCase();
   const all = [...Object.values(CHEM_NAMES).flat(), ...CHEM_GROUPS.flatMap(g => g.entries)].sort((a, b) => a.row - b.row);
-  const nameKeys = new Set(all.map(e => key(e.name)));
+  const nameKeys = new Set(all.map(e => key(e.name))), order = new Map();   // order: 낱말 → Map(항목 → 번호)
   const tagsOf = new Map(all.map(e => {
     const s = new Set();
-    for (const line of (e.refs || [])) {
+    for (const raw of (e.refs || [])) {
+      const line = raw.replace(/([^,|/#]+?)\s*#\s*(\d+)\s*(?=[,|/]|$)/g, (_, w, n) => { const k = key(w); (order.get(k) || order.set(k, new Map()).get(k)).set(e, +n); return w; });
       const whole = key(line);
       if (whole) s.add(whole);
       if (nameKeys.has(whole)) continue;   // 옛 방식의 쉼표 든 케미명 한 줄 — 나누지 않는다
@@ -6341,7 +6363,11 @@ function chemRelatedMap() {
   for (const e of all) {
     const s = new Set();
     for (const w of tagsOf.get(e)) for (const x of groups.get(w)) if (x !== e && x.name !== e.name) s.add(x);
-    out.set(e, [...new Set([...s].sort((a, b) => a.row - b.row).map(x => x.name))]);
+    const nums = order.get([...tagsOf.get(e)].find(w => order.has(w))), no = x => nums?.get(x) ?? Infinity;   // 번호를 쓰는 첫 묶음의 차례
+    const by = (a, b) => (no(a) === no(b) ? 0 : no(a) - no(b)) || a.row - b.row;
+    const list = [...s].sort(by), names = [...new Set(list.map(x => x.name))];
+    names.selfAt = nums ? list.filter(x => by(x, e) < 0).length : 0;
+    out.set(e, names);
   }
   return out;
 }
@@ -8634,7 +8660,7 @@ function syncThemeBtn() {
   if (window.fitBtnIcons) fitBtnIcons();   // 마크업에 고정된 버튼(탭 줄)의 아이콘도 같은 규칙 — 화면 모드 버튼은 syncThemeBtn이 그릴 때
 })();
 
-// 좁은 화면(1150 이하)의 '지금 탭 · 고른 것'. 보이는 글은 좌우 단추(syncBtnL · dockPickHtml), 상단바에는 읽어 주는 1단계 제목으로만 둔다(2026-12-22n — 2026-12-02부터는 갱신 글과 4초마다 번갈아 보였다).
+// 좁은 화면(1150 이하)의 '지금 탭 · 고른 것'. 보이는 글은 좌우 단추(syncBtnL · dockPickHtml), 상단바에는 읽어 주는 1단계 제목으로만 둔다(2026-12-22o — 2026-12-02부터는 갱신 글과 4초마다 번갈아 보였다).
 //   고른 것 = 통계 · 달력 · 명전은 그리는 쪽이 넘기고(hcPick — 기둥에서 고른 것을 기둥 차례대로), 걸러 보는 탭은 기둥 칸에서 읽는다(hcFilterSel). PC(1151 이상)는 탭 줄과 기둥이 말한다.
 const hcDrawn = { rf: '', st: '' };   // 지금 그려진 두 글(같으면 다시 쓰지 않는다)
 const pickSel = {};   // 탭 → 고른 것(통계 · 달력 · 명전 — hcPick). 토막 = 멤버(이름을 멤버 색으로) 또는 글자
@@ -9568,7 +9594,7 @@ function manualLinkSections(links) {   // 구획별 HTML(머리 포함, 비면 '
   return out;
 }
 // 케미 모달(2026-09-09 Crenop): D열의 주소들 + 연관 케미들을 한 자리에. 연관 케미 구획엔 지금 케미(자기 자신)를 맨 위에 강조색으로 함께 둔다 —
-// A를 눌렀을 때 B·C만 보이면 묶음이 아니라 목록으로 읽힌다(Crenop). 자기 행은 누르면 닫히기만, 다른 행은 모달을 닫고 그 카드로 점프
+// A를 눌렀을 때 B·C만 보이면 묶음이 아니라 목록으로 읽힌다(Crenop). 묶음 낱말에 번호가 있으면 맨 위가 아니라 제 번호 자리(chemRelatedMap). 자기 행은 누르면 닫히기만, 다른 행은 모달을 닫고 그 카드로 점프
 function openChemModal(name, urls, refs, onJump, cardHtmlByName) {
   const head = document.getElementById('lrHead'), body = document.getElementById('lrBody');
   if (!head || !body) return;
@@ -9577,10 +9603,12 @@ function openChemModal(name, urls, refs, onJump, cardHtmlByName) {
   // 조회 도착 때는 본문만 다시 그린다(링크 고르기 창과 같다) — 종전엔 창을 통째로 다시 열어(showModal) 도착마다 0.5초 누름 막기(guardLayerClicks)가 다시 걸렸다(2026-11-14 검토 7번)
   const paint = () => {
     const linkHtml = urls.length ? manualLinkSectionsHtml(urls) : '';
-    // 연관 케미 = 이름·설명·구성원이 있는 간단 카드. 자기 카드가 맨 앞에 강조 테두리, 카드를 누르면 닫고 그 카드로 점프(자기 카드는 닫기만)
+    // 연관 케미 = 이름·설명·구성원이 있는 간단 카드. 자기 카드에 강조 테두리(맨 앞, 번호 있는 묶음은 제자리), 카드를 누르면 닫고 그 카드로 점프(자기 카드는 닫기만)
     const cardWrap = (nm, self) => { const html = cardHtmlByName ? cardHtmlByName(nm) : ''; return html ? `<div class="chem-modal-card${self ? ' self' : ''}" role="button" tabindex="0" data-cname="${escapeHtml(nm)}"${self ? ' data-self="1"' : ''}>${html}</div>` : ''; };
     // 모달 안에서는 설명이 항상 보인다(2026-09-10 Crenop) — 모달 전용 간단 카드에 설명 줄이 고정으로 있다(cardHtmlByName)
-    const refHtml = refs.length ? `<div class="vod-pick-sec" data-kind="chem">${SVG_ICONS.chemistry}<span>연관 케미</span></div><div class="chem-modal-grid">${cardWrap(name, true)}${refs.map(nm => cardWrap(nm, false)).join('')}</div>` : '';
+    const cards = refs.map(nm => cardWrap(nm, false));
+    cards.splice(refs.selfAt || 0, 0, cardWrap(name, true));
+    const refHtml = refs.length ? `<div class="vod-pick-sec" data-kind="chem">${SVG_ICONS.chemistry}<span>연관 케미</span></div><div class="chem-modal-grid">${cards.join('')}</div>` : '';
     body.innerHTML = (linkHtml + refHtml) || '<div class="lr-msg">링크가 없습니다.</div>';
     // 영상과 같은 기준으로 줄 수를 늘리지 않는 가장 좁은 열 수를 쓴다. 네 장은 2×2.
     const mg = body.querySelector('.chem-modal-grid');
@@ -12068,8 +12096,8 @@ document.getElementById('timeline')?.addEventListener('contentvisibilityautostat
 });
 // 화면에 들어온 줄이 제 높이를 찾으면 목표 자리가 달라진다 — 몇 프레임 다시 맞춘다
 function scrollSettle(step) {
-  let n = 6;
-  const go = () => { step(); if (--n) requestAnimationFrame(go); };
+  let n = 6, left = 40, was = 0;   // 여섯 프레임 내리 페이지 높이가 그대로면 끝 — 새로 들어온 줄이 여섯째 프레임 뒤에 제 높이를 찾으면 바닥에서 6px 모자랐다. 40 = 끝없이 돌지 않게
+  const go = () => { step(); const h = document.documentElement.scrollHeight; if (h !== was) { was = h; n = 6; } if (--n && --left) requestAnimationFrame(go); };
   go();
 }
 // 읽던 줄을 화면의 y 높이에 붙든다. 첫 번만 y에 맞추고 뒤로는 위쪽 줄의 높이가 바뀐 만큼만 옮긴다 — 화면 자리로 되돌리면 그사이 사용자가 민 스크롤까지 되돌린다.
@@ -14770,7 +14798,7 @@ function scanInkCenter(fontDecl, text, fontPx) {
 function calibrateBadgeValign() {
   try {
     const fam = getComputedStyle(document.body).fontFamily;
-    const evtInk = scanInkCenter(`400 13px ${fam}`, '방송제목가힣19+', 13);   // .event-detail 문맥(400·13px, 2026-09-23c) — CSS 변경 시 함께 갱신
+    const evtInk = scanInkCenter(`400 14px ${fam}`, '방송제목가힣19+', 14);   // .event-detail 문맥(400·14px, 2026-12-22o) — CSS 변경 시 함께 갱신
     const dayInk = scanInkCenter(`600 13px ${fam}`, '방송제목가힣19+', 13);   // .day-session-title 문맥(600·13px)
     if (evtInk !== null) document.documentElement.style.setProperty('--tag-valign', Math.max(-12, Math.min(0, -evtInk - 10)).toFixed(2) + 'px');
     if (dayInk !== null) document.documentElement.style.setProperty('--daytag-valign', Math.max(-12, Math.min(0, -dayInk - 10)).toFixed(2) + 'px');
@@ -16189,6 +16217,9 @@ function statsNumRowsHtml(memberId, sum, md, mode, year, month) {
   };
   // 배치 2/3/3(2026-09-18 Crenop): 방송 2 | 시청자 3 | 게시 3 — 항목을 가운데로 모으고(시간 통계 줄과 같은 간격) 둘째·다섯째 뒤에서 줄을 끊는다.
   // 폭이 되면 한 줄 8 또는 5/3(2026-09-25, fitNumRow) — 둘째 뒤(kv-brk-a)는 5/3에서 빠진다
+  return statsNumRowHtml(values);
+}
+function statsNumRowHtml(values) {
   return GRAPH_METRICS.map((g, i) => statsKvHtml(g.key, g.label, g.key === 'fan' ? FAN_ICON : SVG_ICONS[g.ic], g.icColor, values[g.key], `data-metric="${g.key}"`) + (i === 1 ? '<span class="kv-brk kv-brk-on kv-brk-a" aria-hidden="true"></span>' : i === 4 ? '<span class="kv-brk kv-brk-on" aria-hidden="true"></span>' : '')).join('');
 }
 // 시간 통계 줄(2026-09-18): 평균 시작·평균 종료·평균 시간·시간대 구성·주중/주말 — computeMonthTimeStats의 숫자 필드로 요약 줄과 같은 부품. 항목 클릭 = 월별 추이(2026-09-07 문법의 tkey).
@@ -16229,7 +16260,7 @@ function sortSessions(list, key, asc) {   // list = [{ s, ym, dk }] · asc=false
 const STATS_LOADING = '<div class="loading"><div class="spinner"></div><div>통계 불러오는 중...</div></div>';
 const STATS_FAILED = `<div class="loading"><div>${retryMsg('통계를 불러오지 못했습니다.')}</div></div>`;   // 통계 탭(1분 차례 — statsViewMissing)·명전(hallRetrySoon) 모두 스스로 다시 받는다(2026-11-04 점검 N15 '가')
 const statsFailAt = {};   // 실패한 달은 30초 동안 다시 묻지 않는다 — 달력 탭(calStatsFailAt)과 같은 태도. 종전 지난 활동은 실패 → 다시 그림 → 즉시 재요청이 맴돌았다(헤드리스 실측 2026-09-18)
-let statsFitAll = { num: [], time: [] };   // 지금 기간 13명의 8항목·다섯 값 줄 HTML — 모양 재기 재료(fitNumRow·fitTimeRow 곁 주석). renderStats가 기간·자료가 바뀔 때만 새로 만든다(statsFitSame)
+let statsFitAll = { time: [] };   // 지금 기간 13명의 다섯 값 줄 HTML — 모양 재기 재료(fitTimeRow 곁 주석). renderStats가 기간·자료가 바뀔 때만 새로 만든다(statsFitSame)
 let statsFontGen = 0;   // 글꼴 도착 횟수(loadingdone마다 +1) — 잰 모양 기억의 열쇠 하나(fitTimeRow·fitNumRow)
 // 13명 재료·잰 모양 기억(2026-09-25 — 없으면 멤버를 누를 때마다 13명을 새로 계산하고 복제 상자로 다시 잰다): 재료는 기간과 그 기간 자료만으로 정해져 멤버를 바꿔도 같다.
 // refs = [기간, 애청자 자료, 그 기간 달 자료…] — 자료는 받을 때마다 통째로 새 객체(loadStatsMonth·loadFancnt)라 객체가 모두 같으면 같은 자료다(내용은 비교하지 않는다).
@@ -16288,7 +16319,6 @@ function renderStats() {
     for (let mo = 1; mo <= 12; mo++) fitRefs.push(statsState.data[`${year}-${String(mo).padStart(2, '0')}`]);
     if (!statsFitSame(fitRefs)) statsFitAll = {   // 13명 재료 — 받아 둔 그 해 자료로(요청 없음). 방송이 없는 멤버는 다섯 값 줄이 없어 뺀다
       refs: fitRefs,
-      num: MEMBERS.map(mm => statsNumRowsHtml(mm.id, annualSums[mm.id], medals[mm.id], 'year', year, 0)),
       time: MEMBERS.map(mm => mm.id === memberId ? yt.stats : computeYearTime(mm.id, year, maxMonth).stats).filter(Boolean).map(t => timeStatsRowHtml(t)),
     };
     heatHtml = renderYearHeatmaps(yt);
@@ -16323,7 +16353,6 @@ function renderStats() {
     const fitRefs = [ym + (isCur ? '*' : ''), statsState.fancnt, statsState.data[ym]];   // 재료 열쇠(statsFitSame) — 이번 달(*)은 진행 중 방송을 지금까지로 센다
     if (!statsFitSame(fitRefs)) statsFitAll = {   // 13명 재료 — 메달 계산에 쓴 그 달 자료로(요청 없음). 방송이 없는 멤버는 다섯 값 줄이 없어 뺀다
       refs: fitRefs,
-      num: MEMBERS.map(mm => statsNumRowsHtml(mm.id, allSums[mm.id], medals[mm.id], 'month', year, month)),
       time: MEMBERS.map(mm => mm.id === memberId ? ts : computeMonthTimeStats(allSums[mm.id], computeTimeOfDayMinutes(allSums[mm.id].sessionsByDate, year, month, isCur), year, month, isCur)).filter(Boolean).map(t => timeStatsRowHtml(t)),
     };
     heatHtml = h;
@@ -16439,7 +16468,7 @@ if (typeof ResizeObserver === 'function') new ResizeObserver(entries => {
   fitCrewW = w;
   clearTimeout(fitCrewTimer); fitCrewTimer = setTimeout(fitCrewDates, 120);
 }).observe(document.getElementById('profileBody'));
-// 모양은 기간마다 하나(2026-09-25 Crenop F '나'): 아래 두 접기(다섯 값 줄·8항목)는 보이는 멤버가 아니라 그 기간(이번 달·XX년 전체) 13명 중 줄이 가장 많이 필요한
+// 모양은 기간마다 하나(2026-09-25 Crenop F '나'): 다섯 값 줄의 접기는 보이는 멤버가 아니라 그 기간(이번 달·XX년 전체) 13명 중 줄이 가장 많이 필요한
 // 멤버로 정한다 — 숫자 길이가 멤버마다 달라 같은 폭에서도 모양이 갈렸고, 멤버를 바꿀 때마다 아래 격자·목록이 47px씩 오르내렸다(820·1151 실측). 대가: 더 짧게 들어갈
 // 멤버도 줄이 많은 모양을 쓴다. 재는 법은 종전 실측 그대로 — 보이는 상자와 같은 부모·같은 폭의 보이지 않는 복제 상자에 13명(statsFitAll — renderStats가 받아 둔 그 기간
 // 자료로 만든다, 요청 없음)을 그려 모양마다 한 번씩 재고 곧바로 치운다(한 번의 계산 안이라 화면에 그려지지 않는다). 폭이 바뀌면·글꼴이 오면 아래 두 청취가 다시 잰다.
@@ -16477,20 +16506,27 @@ function fitTimeRow() {
   row.classList.remove('rows-2', 'rows-3');
   if (cls) row.classList.add(cls);
 }
-// 지표 8항목 줄 수(2026-09-25 Crenop): 끊는 자리만 바꿔 그려 보고 한 줄 8 → 5/3 → 2/3/3(기본) 중 13명의 항목이 모두 제 줄에 서는 첫 모양(위 곁 주석).
+// 지표 8항목 줄 수(2026-09-25 Crenop): 끊는 자리만 바꿔 그려 보고 한 줄 8 → 5/3 → 2/3/3(기본) 중 가장 긴 값의 항목이 모두 제 줄에 서는 첫 모양.
 // 항목 안 글은 줄바꿈 금지(nowrap)라 줄에 못 들면 통째로 다음 줄로 밀린다 — 폭 추정이 아니라 실측(fitTimeRow와 같은 태도).
+// 재는 글은 멤버·기간의 실제 값이 아니라 두 기간의 가장 긴 꼴이다(2026-12-22o Crenop — 1920에서 월간 2-3-3, 연간 5-3으로 갈렸다): 폭이 같으면 월간·연간·멤버와 상관없이 늘 같은 모양.
+//   자릿수는 2026-12-22 실제 자료의 최댓값(월 450시간 · 해 3344시간 · 애청자 70863 · 최고 시청자 12870). 한 자리 더 길어지면 여기 글도 늘린다
+const STATS_NUM_FIT = [['28일 / 28일', '888시간 88분', '88개'], ['888일', '8888시간 88분', '888개']].map(([days, time, n]) => {
+  const medal = `<span style="margin-right:3px;line-height:1">${MEDAL_ICONS[0]}</span>`;
+  return statsNumRowHtml({ broadcastDays: medal + days, broadcastTime: medal + time, fan: '88888명', peakViewer: '88888명', avgViewer: '8888명', post: medal + n, cafe: medal + n, youtube: medal + n });
+});
+const statsNumFit = { at: '', cls: '' };
 function fitNumRow() {
   const box = document.querySelector('#statsTopBox .stats-num-box');
   if (!box || !box.clientWidth) return;   // 안 보이는 탭(폭 0)에선 재지 않는다 — 탭에 들어와 폭이 생기면 아래 ResizeObserver·renderStats가 다시 잰다
-  const at = box.getBoundingClientRect().width + '|' + statsFontGen;   // 같은 재료·폭·글꼴이면 잰 모양 그대로(fitTimeRow와 같음)
-  let cls = statsFitAll.numAt === at ? statsFitAll.numCls : null;
+  const at = box.getBoundingClientRect().width + '|' + statsFontGen;   // 같은 폭·글꼴이면 잰 모양 그대로
+  let cls = statsNumFit.at === at ? statsNumFit.cls : null;
   if (cls === null) {
-    const probes = statsFitProbes(box, statsFitAll.num.map(h => `<div class="stats-num-box">${h}</div>`));
+    const probes = statsFitProbes(box, STATS_NUM_FIT.map(h => `<div class="stats-num-box">${h}</div>`));
     const sameLine = (p, a, b) => { const c = [...p.querySelectorAll('.stats-kv')].slice(a, b).map(el => el.offsetTop + el.offsetHeight / 2); return c.every(v => Math.abs(v - c[0]) < 2); };   // 세로 가운데 맞춤이라 같은 줄 = 같은 중심(메달 그림으로 항목 높이가 달라도)
-    const allFit = (c, test) => { probes.forEach(p => { p.classList.remove('rows-1', 'rows-2'); p.classList.add(c); }); return probes.every(test); };   // 13명을 한꺼번에 바꾸고 읽는다(배치 계산 두 번)
+    const allFit = (c, test) => { probes.forEach(p => { p.classList.remove('rows-1', 'rows-2'); p.classList.add(c); }); return probes.every(test); };   // 한꺼번에 바꾸고 읽는다(배치 계산 두 번)
     cls = allFit('rows-1', p => sameLine(p, 0, 8)) ? 'rows-1' : allFit('rows-2', p => sameLine(p, 0, 5) && sameLine(p, 5, 8)) ? 'rows-2' : '';
     probes.forEach(p => p.remove());
-    statsFitAll.numAt = at; statsFitAll.numCls = cls;
+    statsNumFit.at = at; statsNumFit.cls = cls;
   }
   box.classList.remove('rows-1', 'rows-2');
   if (cls) box.classList.add(cls);
@@ -16871,9 +16907,11 @@ function mediaShelf(root, tab, rows, fallback, owner) {
   }
   if (state.owner !== owner) { state.owner=owner; state.section=0; state.links=[]; }
   if (!groups[state.section]) state.section=0;
-  const picture = v => {
+  // 유튜브 그림 크기: 가로 보기 카드 hq720(1280×720) · 격자 hqdefault(480×360 — 위아래 검은 띠는 칸이 잘라 낸다) · 목록 mqdefault(320×180).
+  //   hq720이 없는 영상은 유튜브가 120×90 회색 그림을 준다(오류가 아니라 읽기 성공) — 아래 load에서 320짜리로 바꾼다
+  const picture = (v,size) => {
     const id = youtubeVideoId(v.url);
-    return escapeHtml(v.img || (id ? 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg' : fallback));
+    return escapeHtml(v.img || (id ? `https://i.ytimg.com/vi/${id}/${size}.jpg` : fallback));
   };
   const groupButtons = (labels,selected,key) => `<div class="cc-view" role="group" aria-label="${key==='layout'?'보기 방식':'목록 선택'}">`+labels.map((label,j)=>
     `<button type="button" class="stats-period-btn${j===selected?' active':''}" data-${key}="${j}" aria-pressed="${j===selected}">${escapeHtml(label)}</button>`).join('')+'</div>';
@@ -16881,8 +16919,8 @@ function mediaShelf(root, tab, rows, fallback, owner) {
     state.stop?.();
     const items=groups[state.section].items, list=tab==='music' && !state.grid;
     const grid = items.map((v,i)=>state.grid
-      ? `<a class="vs-tile" href="${escapeHtml(v.url)}" target="_blank" rel="noopener" data-song="${i}"><div class="vs-thumb"><img src="${picture(v)}" alt="" loading="lazy"></div><div class="vs-title">${escapeHtml(v.title)}</div></a>`
-      : list ? `<button type="button" data-song="${i}" title="${escapeHtml(v.title)}"><img loading="lazy" src="${picture(v)}" alt=""><span>${escapeHtml(v.title)}</span></button>` : '').join('');
+      ? `<a class="vs-tile" href="${escapeHtml(v.url)}" target="_blank" rel="noopener" data-song="${i}"><div class="vs-thumb"><img src="${picture(v,'hqdefault')}" alt="" loading="lazy"></div><div class="vs-title">${escapeHtml(v.title)}</div></a>`
+      : list ? `<button type="button" data-song="${i}" title="${escapeHtml(v.title)}"><img loading="lazy" src="${picture(v,'mqdefault')}" alt=""><span>${escapeHtml(v.title).replace(/[(\[][^()[\]]*[)\]]/g,m => `<i class="song-tok${[...m].reduce((w, c) => w + (c > '\u2e80' ? 10 : 6.5), 0) > 140 ? ' long' : ''}">${m}</i>`)}</span></button>` : '').join('');
     const views = groupButtons(['격자 보기','가로 보기'],Number(!state.grid),'layout');
     if (side) side.innerHTML = views;
     host.innerHTML=`<div class="media-tools">${groupButtons(groups.map(g=>g.name),state.section,'section')}${side ? '' : views}</div>
@@ -16905,9 +16943,14 @@ function mediaShelf(root, tab, rows, fallback, owner) {
       if (r.top<rect.top) rail.scrollTop+=r.top-rect.top;
       else if (r.bottom>rect.bottom) rail.scrollTop+=r.bottom-rect.bottom;
     };
-    const tile = v => `<a class="content-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(v.title)}" draggable="false"><div class="content-card-img"><img data-src="${picture(v)}" alt=""></div><div class="content-card-info"><div class="content-card-date"></div><div class="content-card-title">${escapeHtml(v.title)}</div><div class="content-card-members"></div></div></a>`;
+    const tile = v => `<a class="content-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(v.title)}" draggable="false"><div class="content-card-img"><img data-src="${picture(v,'hq720')}" alt=""></div><div class="content-card-info"><div class="content-card-date"></div><div class="content-card-title">${escapeHtml(v.title)}</div><div class="content-card-members"></div></div></a>`;
     renderCcDeck(tab,host.querySelector('.media-show'),items,{tile,selected,start:items.findIndex(v=>v.url===state.links[state.section])});
   }
+  host.addEventListener('load', e=>{
+    const im=e.target;
+    if (im.tagName!=='IMG' || im.naturalWidth!==120 || !im.src.endsWith('/hq720.jpg')) return;
+    e.stopPropagation(); im.src=im.src.replace('hq720','mqdefault');
+  },true);
   host.addEventListener('error', e=>{
     const im=e.target;
     if (im.tagName==='IMG' && im.getAttribute('src')!==fallback) { im.classList.add('ph'); im.src=fallback; }
@@ -17126,7 +17169,7 @@ function renderProfileMember(body, memberId) {
       </div>
       ${quickHtml ? `<div class="profile-member-quick">${quickHtml}</div>` : ''}
     </div>
-    ${info?.fanName && !/해당없음|알려져있지/.test(info.fanName) ? `<div class="profile-fan" data-mi="fanName"><b>팬네임</b><strong>${escapeHtml(info.fanName)}</strong></div>` : ''}
+    ${info?.fanName && !/해당없음|알려져있지/.test(info.fanName) ? `<div class="profile-fan" data-mi="fanName"${memberLine(m.color) ? ' style="--nl:var(--chip-edge)"' : ''}><b>팬네임</b><strong>${escapeHtml(info.fanName)}</strong></div>` : ''}
     ${titlesHtml ? `<div class="profile-member-titles">${titlesHtml}</div>` : ''}
   `;
 

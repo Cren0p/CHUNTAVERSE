@@ -90,7 +90,6 @@
     /* 겹 색·그림자 */
     --scrollbar-thumb: rgba(255,255,255,.16);
     --scrollbar-thumb-hover: rgba(255,255,255,.32);
-    --scrim: rgba(0,0,0,0.55);              /* 서랍 뒤 가림막 */
     --overlay: rgba(0,0,0,.5);
     --notice-bg: #61FFEC;                   /* 사이트 업데이트 알림 띠(2026-09-28 D14 가2 — 두 모드 모두 원래 민트로 채움) */
     --notice-ink: #0A0A0A;
@@ -115,6 +114,7 @@
     --head-band: var(--surface2);           /* 흰 판 안 묶음 머리 줄의 띠(좋아요 요청 묶음 머리 · 순위 상자 머리 — 2026-12-10 Crenop (나-2)) — 어두운 화면은 --cell과 같은 한 단, 라이트 값은 아래 표 */
     --on-accent: #0A0A0A;
     --accent-solid: #61FFEC;                /* 명패 기본색과 밝은 화면의 로딩·케미 막대 */
+    --internal-link: var(--accent-solid);
     /* 2026-12-21 제 색으로 테두리와 그림을 칠하고, 채움만 투명도를 낮춘다. */
     --btn-a-bg: 0.12;
     --btn-a-bg-hover: 0.22;
@@ -127,7 +127,6 @@
     --like-rgb: 52,211,153;                 /* 좋아요 요청 버튼·체크(에메랄드) */
     --accent-rgb: 97,255,236;               /* 민트의 세 값 — 일정 버튼·결성 주년 상자 */
     --chem-area: rgba(var(--accent-rgb),0.15);
-    --playlist-rgb: 255,61,61;
     --sheet-btn: #FFFFFF;                   /* 상단바 시트 버튼 기본색(E열이 비었을 때 — JS가 cssVar로 읽는다) */
     /* 안 읽음 표시(최근 활동·좋아요 요청 행) */
     --unread-bg: rgba(97,255,236,0.12);
@@ -225,7 +224,6 @@
     --sh-sel: 0 1px 2px rgba(0,0,0,.55), 0 4px 12px rgba(0,0,0,.4);
     --sh-head: 0 8px 18px rgba(0,0,0,0.38);                               /* 붙는 목록 머리 줄 */
     --sh-bar: 0 10px 28px rgba(0,0,0,0.55);                               /* 보조바(머리 맨 아래 띠) */
-    --sh-drawer: rgba(0,0,0,0.65);                                        /* 휴대폰 서랍 — 서랍 쪽 반대로 16 · 흐림 48 */
     --sh-panel: 0 30px 80px rgba(0,0,0,0.75), 0 4px 14px rgba(0,0,0,0.5);   /* 창(.lr-panel) */
     --glass-bar: rgba(22,22,22,.62);
     --glass-head: rgba(22,22,22,.7);
@@ -233,7 +231,7 @@
     --glass-panel: rgba(22,22,22,.78);
     --glass-sat: 1.7;                       /* 유리 뒤 색을 살리는 정도 — 밝은 화면은 글자가 어두워 낮게 */
 
-    --drawer-w: 300px;   /* 세로형에서 탭 기둥 폭 — 태블릿은 이만큼 본문을 밀고, 모바일은 이만큼 덮는다 */
+    --drawer-w: 300px;   /* 세로형에서 탭 기둥 폭 — 태블릿은 이만큼 본문을 밀고, 모바일은 본문 폭을 유지하며 나란히 이동한다 */
     --tab-w: 64px;      /* 탭 한 칸 폭 — 상단바와 보조바가 공유(칸 정렬의 단일 소스).
                            가장 긴 라벨은 '최근 활동·관련 링크' 44.34px(Pretendard 12px 600) — 안쪽 52(좌우 여백 6)에 든다.
                            12탭(2026-12-03 — 클립 탭이 달력으로 들어갔다): 64 × 12 + 간격 2 × 11 + 줄 여백 12 = 802. 13탭이던 동안(2026-09-26 ~ 12-03)은 58 · 간격 3으로 같은 802 —
@@ -259,6 +257,7 @@
   @media (prefers-contrast: more) { :root { --muted: var(--text3); } }
   /* 밝은 화면에서 달라지는 값. 멤버 이름은 아래의 원색 칩 규칙을 따른다. */
   :root[data-theme="light"] {
+    --internal-link: var(--quick-link-light);
     --bg: #E0E0E0;
     --focus-ring: #000000;
 
@@ -276,7 +275,6 @@
     --muted: #565656;
     --scrollbar-thumb: rgba(0,0,0,.2);
     --scrollbar-thumb-hover: rgba(0,0,0,.4);
-    --scrim: rgba(0,0,0,.4);
     --overlay: rgba(0,0,0,.3);
     --notice-shadow: rgba(0,0,0,.28);
     --divider: #BDBDBD;
@@ -297,7 +295,6 @@
     --sh-sel: 0 1px 3px rgba(0,0,0,0.39), 0 4px 12px rgba(0,0,0,0.25);
     --sh-head: 0 6px 14px rgba(0,0,0,0.11);
     --sh-bar: 0 8px 22px rgba(0,0,0,0.16);
-    --sh-drawer: rgba(0,0,0,.28);
     --sh-panel: 0 30px 80px rgba(0,0,0,0.37), 0 4px 14px rgba(0,0,0,0.21);
     --glass-bar: var(--strip);
     --glass-head: rgba(255,255,255,0.76);
@@ -647,8 +644,7 @@
     color: var(--muted); cursor: pointer;
   }
   .drawer-close svg { width: 22px; height: 22px; display: block; }   /* ☰·체크박스와 같은 22px(2026-09-13 상자 안 아이콘 통일) */
-  /* 우측 서랍 닫기 — 서랍이 열렸을 때만, 여는 버튼(깔때기)과 같은 자리에 겹쳐 띄운다.
-     상단바 '밖'에 있어야 한다: 안에 두면 z-index가 상단바(5)로 묶여 서랍(40)에 가린다. */
+  /* 태블릿 오른쪽 닫기는 상단바 바깥에서 여는 버튼과 겹친다. */
   .drawer-close-r { position: fixed; top: 6px; right: 10px; z-index: 45; margin: 0; }
   body.drawer-r .drawer-close-r { display: flex; }
   .drawer-close:hover { border-color: var(--accent); }   /* 테두리가 있는 요소 → 테두리색만 (신호 규칙 ①) */
@@ -720,14 +716,16 @@
   .drawer-btn .cb-bar { display: none; }
   .drawer-btn.filtered .cb-check { display: none; }
   .drawer-btn.filtered .cb-bar { display: inline; }
-  /* 드로어 뒤 가림막 — 누르면 닫힌다(우측 드로어의 유일한 닫기 경로이므로 값이 싸야 한다) */
+  .drawer-track { display:contents; }
+  .drawer-dock { display:none; }
+  /* 밀려난 본문을 누르면 닫는다. */
   .drawer-scrim {
-    position: fixed; inset: 0; background: var(--scrim);
+    position: fixed; inset: 0; background: transparent;
     opacity: 0; pointer-events: none; transition: opacity 0.22s;
     z-index: 30;
   }
   body.drawer-l .drawer-scrim, body.drawer-r .drawer-scrim { opacity: 1; pointer-events: auto; }
-  body.drawer-l, body.drawer-r { overflow: hidden; }   /* 덮는 서랍일 때만 뒤 본문 스크롤 잠금 */
+  body.drawer-l, body.drawer-r { overflow: hidden; }   /* 휴대폰 서랍을 연 동안 뒤 본문 스크롤 잠금 */
   @media (min-width: 701px) and (max-width: 1150px) { body.drawer-l, body.drawer-r { overflow: visible; } }   /* 태블릿은 덮지 않고 밀어내므로 본문을 계속 굴릴 수 있어야 한다 */
   .page-title {
     flex-shrink: 1;
@@ -1216,7 +1214,7 @@
     display: grid; grid-template-columns: minmax(0, 1fr);
     gap: 20px; align-items: center; align-content: center;
     max-width: 1842px; width: 100%; margin: 0 auto;
-    min-height: calc(100dvh - var(--head-h, 0px)); padding: 20px 24px;
+    min-height: calc(100dvh - var(--dock-h, 0px) - var(--head-h, 0px)); padding: 20px 24px;
     overflow-anchor: none; isolation: isolate;
   }
   .grid.live-side { grid-template-columns: minmax(0, 1fr) var(--roster-w); }
@@ -1246,7 +1244,7 @@
   /* 오른쪽 명단이 길어져도 타이머·다시보기는 보이는 본문을 기준으로 가운데에 둔다. */
   .live-side > .blackout-overlay {
     align-self: start; display: grid; align-items: center;
-    min-height: calc(100dvh - var(--head-h, 0px) - 40px);
+    min-height: calc(100dvh - var(--dock-h, 0px) - var(--head-h, 0px) - 40px);
   }
   .blackout-msg {
     text-align: center; color: var(--text); width: 100%;
@@ -2006,10 +2004,10 @@
   .toh-year-one { min-width: 0; max-width: max-content; }
   .toh-cap { font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; margin-bottom: 4px; }
   .stats-time-row { display: flex; justify-content: center; align-items: center; gap: 8px 20px; }
-  /* 연간만 다섯 값을 두 격자 옆으로 옮긴다. 값의 줄바꿈은 fitTimeRow가 실제 칸 폭으로 정한다. */
+  /* 월간·연간 모두 다섯 값을 격자 옆으로 옮긴다. 값의 줄바꿈은 fitTimeRow가 실제 칸 폭으로 정한다. */
   @container stats (min-width:1310px) {
-    .stats-heat-box:has(.toh-year):has(.stats-time-row) { display:grid; grid-template-columns:minmax(245px,310px) minmax(490px,1fr); align-items:center; gap:14px; }
-    .stats-heat-box:has(.toh-year) .stats-time-row.rows-3 { gap:7px 20px; }
+    .stats-heat-box:has(.stats-time-row) { display:grid; grid-template-columns:minmax(245px,310px) minmax(490px,1fr); align-items:center; gap:14px; }
+    .stats-heat-box .stats-time-row.rows-3 { gap:7px 20px; }
   }
   /* 항목/값 부품(좌 지표 8 · 우 시간 통계 5 공용, 2026-09-18 4차): 항목 위·값 아래, 클릭 = 추이 모달, hover 강조 테두리 */
   .stats-kv { display: flex; flex-direction: column; gap: 2px; min-width: 0; cursor: pointer; padding: 2px 6px; margin: -3px -7px; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s; }
@@ -3302,7 +3300,7 @@
   .filter-type .cal-tag { display: contents; }   /* 종류 칸의 그림 = 카드 제목 앞 종류 그림(태그 고유색은 물려받고 크기는 칸 규격 20px — 일정 버튼 .sch-btn .cal-tag와 같은 수법) */
   /* 가로 보기 — 손짓은 포스터 안에서만, 나머지 영역은 기존 서랍 손짓을 쓴다. */
   .cc-view { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 44px; }
-  .cc-deck { container: cc-deck / inline-size; position: relative; isolation: isolate; height: max(440px, calc(100dvh - var(--head-h, 90px) - 40px)); display: flex; flex-direction: column; overflow: hidden; }
+  .cc-deck { container: cc-deck / inline-size; position: relative; isolation: isolate; height: max(440px, calc(100dvh - var(--dock-h, 0px) - var(--head-h, 90px) - 40px)); display: flex; flex-direction: column; overflow: hidden; }
   .cc-aura { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; mask-image: linear-gradient(transparent, var(--bg) 14%, var(--bg) 70%, transparent), linear-gradient(90deg, transparent, var(--bg) 12%, var(--bg) 88%, transparent); mask-composite: intersect; }
   .cc-aura img { position: absolute; inset: 8%; width: 84%; height: 80%; object-fit: cover; filter: blur(54px) saturate(1.4); opacity: 0; transition: opacity .45s; }
   .cc-aura img.on { opacity: .36; }
@@ -3466,7 +3464,9 @@
   .hall-value .hall-space { width: 4px; }
   :is(.hall-v-val, .hall-row.m1 .hall-r-val) .hall-num { font-size: 19px; font-weight: 800; line-height: 0; }
   :is(.hall-v-val, .hall-row.m1 .hall-r-val) .hall-unit { font-weight: 800; }
-  .hall-row.m1:has(.two) { align-items: center; }
+  .hall-row.m1 { align-items: center; }
+  .hall-row.m1 .hall-value { align-items:center; vertical-align:top; }
+  .hall-row.m1 .hall-num { line-height:18px; }
   .hall-r-val.two .hall-value { display: inline-grid; grid-template-columns: auto auto; gap: 1px; vertical-align: top; }
   .hall-r-val.two .hall-num { text-align: right; line-height: 20px; }
   .hall-r-val.two .hall-unit { text-align: left; }
@@ -3585,6 +3585,10 @@
   .profile-crew-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,3.5fr); align-items:center; gap:clamp(14px,2cqw,32px); }
   .profile-crew-intro-img { width:90%; max-width:285px; aspect-ratio: 1164 / 964; object-fit:contain; justify-self:center; }
   .crew-photo { display:block; width:100%; height:auto; aspect-ratio:1428 / 338; object-fit:contain; }
+  .crew-portrait { position:relative; }
+  .crew-portrait button { display:block; position:absolute; top:20%; bottom:6%; padding:0; border:0; background:transparent; cursor:pointer; }
+  .crew-portrait button span { position:absolute; visibility:hidden; bottom:100%; left:50%; transform:translateX(-50%); white-space:nowrap; background:var(--accent-solid); color:var(--on-accent); font:700 14px/20px Pretendard,sans-serif; padding:0 4px; }
+  .crew-portrait button:is(:hover,:focus-visible) span { visibility:visible; }
   @container profile (max-width:530px) {
     .profile-crew-intro { grid-template-columns:1fr; }
     .profile-crew-intro-img { width:42%; }
@@ -3641,18 +3645,6 @@
   .music-main { container: music / inline-size; }
   .music-wrap { padding: 20px 24px; max-width: 1842px; width: 100%; margin: 0 auto; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; }
   @media (max-width: 1150px) { .music-wrap { grid-template-columns: 1fr; } }
-  /* 플레이리스트 버튼(2026-09-02): 종전 상단바 시트 버튼으로 제공하던 것을 음악 탭 우상단 붙박이로 옮겼다.
-     생김새는 시트 버튼(.tb-sheet-btn) 그대로 — 자리만 바뀌었지 같은 것이라 옷을 갈아입힐 이유가 없다. */
-  .music-head { display: flex; justify-content: flex-end; margin: 0 auto 16px; }   /* 곡이 하나도 없을 때만 쓰는 홀로 선 버튼 자리(폭·가운데정렬은 멤버 이름과 같은 값) */
-  .music-member-name .music-playlist { margin-left: auto; }   /* 첫 이름 행의 오른쪽 끝 — 이름 줄과 같은 행(2026-09-02 Crenop 지정) */
-  .music-member + .music-member { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
-  .music-member-name {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 16px; font-weight: 700; color: var(--text);
-    margin: 0 auto;
-  }
-  .music-member-name img { width: 32px; height: 32px; object-fit: cover; flex: none; }
-  .music-member-id { display: inline-flex; align-items: center; gap: 10px; padding: 2px 8px 2px 2px; margin: -2px -8px -2px -2px; }   /* 최애 도착 강조가 이름(사진+글자)만 감싸게 — 이름줄 전체는 폭이 넓어 어색했다(2026-09-04 Crenop) */
   .media-shelf { margin-top: 16px; background: var(--surface); padding: clamp(12px,2cqw,30px); border: 1px solid var(--border); container: shelf / inline-size; }
   .media-tools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
   .media-tools .cc-view { display:flex; flex-wrap:wrap; width:auto; gap:5px; margin:0; }
@@ -3667,16 +3659,36 @@
   .media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr)); gap:18px 10px; }
   .vs-tile { width:100%; max-width:245px; justify-self:center; min-width:0; text-decoration:none; color:inherit; }
   .media-list { display:flex; flex-direction:column; overflow:auto; max-height:clamp(390px,42cqw,630px); }
-  .media-list button { display:grid; grid-template-columns:24px 76px minmax(0,1fr); gap:10px; align-items:center; padding:10px; background:none; border:0; border-bottom:1px solid var(--border); font:inherit; font-size:14px; text-align:left; color:var(--text); cursor:pointer; overflow-wrap:anywhere; }
-  .media-list button.active { background:var(--bg); box-shadow:inset 3px 0 var(--accent-solid); }
-  .media-list button span:first-child { font-size:12px; color:var(--text2); }
+  .media-list button { display:grid; grid-template-columns:46px minmax(0,1fr); flex:none; gap:8px; align-items:center; padding:9px; min-height:50px; background:none; border:0; border-bottom:1px solid var(--border); font:inherit; font-size:14px; line-height:1.4; text-align:left; color:var(--text); cursor:pointer; overflow-wrap:anywhere; text-wrap:pretty; }
+  .media-list button.active { background:var(--bg); box-shadow:inset 4px 0 var(--accent-solid); font-weight:750; }
   .media-list img { width:100%; aspect-ratio:16/9; object-fit:cover; }
-  @container shelf (min-width:870px) { .media-pair:has(.media-list) { grid-template-columns:minmax(0,1fr) 32%; } }
   @container shelf (max-width:540px) {
     .media-tools .cc-view { width:100%; gap:4px; }
     .media-tools .stats-period-btn { flex:auto; padding-inline:3px; font-size:13px; }
     .media-show .cc-deck { height:338px; }
     .media-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  /* 음악은 양옆에 같은 폭을 준다. 종류와 곡 목록 모두 공통 스크롤바를 쓴다. */
+  .music-main .media-shelf { margin:0; --wing:clamp(172px,17cqw,226px); }
+  .music-main .media-tools { min-width:0; margin-bottom:12px; }
+  .music-main .media-tools .cc-view { min-width:0; flex-wrap:nowrap; overflow:auto; overscroll-behavior-x:contain; gap:6px; padding:2px; }
+  .music-main .media-tools .stats-period-btn { flex:none; height:auto; min-height:36px; padding:7px 12px; line-height:1.35; }
+  .music-main .media-pair { min-width:0; align-items:start; }
+  @container music (min-width:621px) {
+    .music-main .media-pair { grid-template-columns:minmax(0,1fr) 192px; }
+  }
+  @container music (min-width:836px) {
+    .music-main .media-shelf { display:grid; grid-template-columns:var(--wing) minmax(0,1fr) var(--wing); gap:16px; align-items:start; }
+    .music-main .media-pair { display:contents; }
+    .music-main .media-grid { grid-column:2 / -1; }
+    .music-main .media-tools { margin:0; }
+    .music-main .media-tools .cc-view { width:100%; flex-direction:column; max-height:clamp(390px,42cqw,630px); }
+    .music-main .media-tools .stats-period-btn { min-height:42px; justify-content:flex-start; text-align:left; }
+    :root .music-main .media-tools .cc-view .stats-period-btn.active { --choice-dir:to right; }
+  }
+  @container music (max-width:620px) {
+    .music-main .media-list { max-height:280px; }
+    .music-main .media-pair { gap:12px; }
   }
   .vs-thumb {
     aspect-ratio: 16 / 9; background: var(--bg);
@@ -3729,6 +3741,15 @@
   .crew-event .d { font-size:14px; color:var(--text2); font-weight:400; }
   .crew-event:not(:last-child)::before { content:''; position:absolute; left:11px; top:25px; bottom:1px; border-left:2px solid var(--border); }
   .crew-event .crew-act-link { min-width:0; }
+  @container profile (min-width:810px) {
+    .crew-event { grid-template-columns:minmax(0,1fr) 112px 24px 112px minmax(0,1fr); min-height:52px; padding-bottom:12px; }
+    .crew-event:not(:last-child)::before { left:calc(50% - 1px); }
+    .crew-event > :first-child { grid-area:1/3; }
+    .crew-event[data-kind=star] .d { grid-area:1/2; justify-self:end; }
+    .crew-event[data-kind=star] > :last-child { grid-area:1/1; justify-self:end; text-align:right; }
+    .crew-event[data-kind=vs] .d { grid-area:1/4; }
+    .crew-event[data-kind=vs] > :last-child { grid-area:1/5; }
+  }
   @container profile (max-width:620px) {
     .crew-event { grid-template-columns:24px minmax(0,1fr); gap:2px 10px; padding-bottom:14px; }
     .crew-event > :last-child { grid-column:2; font-size:14px; }
@@ -3749,29 +3770,33 @@
   .profile-member { display:grid; grid-template-columns:minmax(0,44fr) minmax(0,56fr); background:var(--surface); border:1px solid var(--border); }
   .profile-member-photo { position:relative; min-height:50cqw; background:var(--surface); border-bottom:8px solid var(--portrait); }
   .profile-member-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 28%; }
-  .profile-member-main { display:flex; flex-direction:column; justify-content:center; min-width:0; gap:18px; padding:clamp(18px,3cqw,46px); }
-  .profile-wordmark,.profile-member-header { display:flex; align-items:center; gap:12px; }
-  .profile-wordmark { font-size:13px; letter-spacing:.16em; font-weight:750; }
-  .profile-wordmark img { height:21px; }
-  .profile-member-avatar { width:clamp(64px,7cqw,110px); aspect-ratio:1; object-fit:cover; border: 3px solid var(--border); }
+  .profile-member-main { container:personal / inline-size; display:flex; flex-direction:column; justify-content:center; min-width:0; gap:18px; padding:clamp(18px,3cqw,46px); }
+  .profile-member-header { display:flex; min-width:0; align-items:center; gap:12px; }
+  .profile-member-avatar { flex:none; width:clamp(64px,7cqw,110px); aspect-ratio:1; object-fit:cover; border: 3px solid var(--border); }
   .profile-member-info { min-width:0; overflow-wrap:anywhere; }
   .profile-member-name { font-size:clamp(36px,4.7cqw,74px); line-height:1.1; letter-spacing:-.035em; font-weight:850; }
-  .profile-member-main .profile-fan { display:flex; align-items:center; gap:12px; padding-left:14px; border-left:6px solid var(--portrait); min-height:34px; cursor:pointer; }
+  .profile-member-main .profile-fan { display:flex; align-self:flex-start; max-width:100%; overflow-wrap:anywhere; align-items:center; gap:12px; padding:0 6px 0 14px; border-left:6px solid var(--portrait); min-height:34px; cursor:pointer; }
   .profile-fan:hover { background:var(--row-hover); outline:1px solid var(--accent-solid); }
   .profile-fan b { color:var(--muted); font-size:14px; }
   .profile-fan strong { font-size:23px; }
-  .profile-member-titles { display:flex; flex-wrap:wrap; gap:7px; }
-  .profile-member-title { max-width:100%; }
+  .profile-member-titles { display:grid; justify-content:start; align-items:center; gap:7px; }
+  .profile-member-title { display:block; max-width:100%; }
   .profile-member-title svg { display:block; max-width:100%; height:auto; }
   button.profile-member-title { background:none; border:none; padding:0; cursor:pointer; }
-  button.profile-member-title:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }   /* all: unset이 공용 초점 링까지 지워 키보드 초점이 안 보였다(2026-10-28 점검) — 명패 그림 위가 아니라 바깥에 */
-  button.profile-member-title:hover svg { filter: brightness(1.25); }
-  :root[data-theme="light"] button.profile-member-title:hover svg { filter: brightness(0.8); }   /* 밝은 화면에선 밝히면 흰 바탕에 묻힌다 — 1.25의 역수만큼 어둡게 */
+  :is(a,button).profile-member-title:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
+  :is(a,button).profile-member-title:hover svg { filter:brightness(1.25); }
+  :root[data-theme="light"] :is(a,button).profile-member-title:hover svg { filter:brightness(0.8); }
   .title-img-panel { width: fit-content; max-width: min(960px, calc(100vw - 32px)); }
   .title-img-wrap img { display: block; max-width: 100%; max-height: calc(100vh - 91px); max-height: calc(100dvh - 91px); }   /* 91 = 가림막 위아래 여백 40 + 제목 줄 49 + 패널 테두리 2 — 패널 상한(.lr-panel — 가림막 안쪽)과 같은 높이가 아니면 그림 아래가 잘리고 본문이 스크롤됐다(1280×800에서 49px, 2026-09-29 모달 점검).
      dvh = 지금 보이는 창 높이(주소창이 오르내리는 휴대폰에서 vh보다 작을 수 있다 — 못 읽는 옛 브라우저는 앞의 vh) */
   .profile-member-eng { color:var(--muted); font-size:14px; font-weight:630; letter-spacing:.17em; }
-  .profile-member-quick { display:flex; gap:6px; flex-wrap:wrap; }
+  .profile-member-quick { display:grid; grid-template-columns:repeat(4,36px); flex:none; gap:6px; margin-left:auto; }
+  @container personal (max-width:364px) {
+    .profile-member-quick { grid-template-columns:repeat(2,36px); }
+    .profile-member-header { gap:9px; }
+    .profile-member-header .profile-member-name { font-size:34px; }
+    .profile-member-header .profile-member-eng { letter-spacing:.05em; }
+  }
   .profile-quick-btn {
     width: 36px; height: 36px;
     display: flex; align-items: center; justify-content: center;
@@ -3880,9 +3905,7 @@
 
   /* ══ 세로형 배치(≤1150px) ═══════════════════════════════════════════════════
      상단 띠(로고 가운데 + 문구)는 그대로 두고, 탭 목록만 왼쪽 기둥으로 내린다.
-     태블릿(701~1150) = 그 기둥이 상시 보이며 본문을 밀어낸다.
-     모바일(≤700)     = 같은 기둥이 화면 밖으로 나가 ☰로 여는 서랍이 된다.
-     즉 두 모드는 '기둥이 밀어내느냐 덮느냐'만 다르고 나머지는 같다. 기둥 폭은 --drawer-w 하나로 묶는다.
+     태블릿(701~1150)은 기둥 옆으로 본문 폭이 줄고, 휴대폰은 본문 폭을 그대로 두고 서랍과 같이 움직인다.
      띠 높이는 문구 줄바꿈에 따라 달라져 JS가 --strip-h에 실측값을 넣는다(고정값이면 기둥이 띠를 덮거나 뜬다). */
   @media (max-width: 1150px) {
     /* 상단바 모달: PC처럼 중앙 + 내부 스크롤 유지. 헤더(X)가 고정돼야 내용 스크롤 중에도 닫기 가능 */
@@ -3921,7 +3944,6 @@
        두 컨테이너를 display:contents로 풀어 자식들이 곧바로 사이드바 격자의 칸이 되고, 탭과 그 부속에
        같은 행을 지정한다. 배지가 라벨을 덮는 것과 같은 문법이고, 부속은 행의 오른쪽 끝에 선다. */
     .nav-list, .subbar-mid { display: contents; }
-    #drawerClose { grid-row: 1; grid-column: 1; justify-self: start; }
     /* (옛) 가이드 줄(2026-09-04 — 2026-09-06 3열 격자로 대체, 가이드는 2026-09-24h 화면 모드 버튼으로): 맨 아래 묶음의 마지막 줄 — 왼쪽 묶음(시트 왼쪽 버튼)은 왼쪽 정렬, 가이드는 오른쪽 끝. 줄 폭 전체를 쓴다(묶음의 justify-items: end를 이 줄만 stretch) */
     /* 가이드 줄 = [왼쪽 열: 일정 → 시트 왼쪽 버튼 세로 쌓기(2026-09-06 Crenop) | 가이드(첫 행 높이에 맞춰 위)]. 왼쪽 열은 오른쪽 묶음의 행 리듬(행 높이·간격 2px)을 그대로 쓴다 */
     /* 배포본(2026-08-31a)과 같은 자리 — 라벨 우상단에 얹혀 글자를 상당 부분 덮는다.
@@ -3989,7 +4011,7 @@
       overflow-y: auto; overscroll-behavior: contain;
       z-index: 40;
     }
-    body.drawer-r .side-pick, body.drawer-r .filter-panel, body.drawer-r .chem-filter-panel { transform: none; }
+    @media (min-width:701px) { body.drawer-r .side-pick, body.drawer-r .filter-panel, body.drawer-r .chem-filter-panel { transform: none; } }
     /* 필터·기둥이 서랍으로 빠지는 폭이므로 격자의 280px 칸도 여기서 함께 없앤다 — 탭마다 다른 값을 쓰면
        그 사이 폭에서 그 탭만 본문이 좁아진다(2026-09-02: 최근 활동·케미가 1100px으로 따로 놀던 것을 합침) */
     .profile-wrap, .stats-wrap, .cal-wrap, .recent-wrap, .chem-wrap, .banner-wrap { grid-template-columns: 1fr; }
@@ -4004,7 +4026,8 @@
     /* 본문이 쓰는 폭을 '더 넓은 서랍' 기준으로 고정한다(2026-09-02) — 좌우 서랍 폭이 다르면 어느 쪽이
        열렸느냐에 따라 본문 폭이 달라져 케미·명전 격자의 열 수가 3↔2로 널뛰었다. 서랍 폭은 각자 두고,
        좁은 쪽이 열렸을 때 그 차액만큼 반대편을 비워 본문 폭을 같게 만든다. */
-    .main { margin-left: var(--drawer-w); min-width: 0; transition: margin-left 0.22s ease;
+    .main { margin-left: var(--drawer-w); min-width: 0; transition: margin-left 0.22s ease, margin-right 0.22s ease,
+        padding-left 0.22s ease, padding-right 0.22s ease;
       padding-left: calc((max(var(--drawer-w, 300px), 300px) - var(--drawer-w, 300px)) / 2);
       padding-right: calc((max(var(--drawer-w, 300px), 300px) - var(--drawer-w, 300px)) / 2); }
     /* 좌우 중 하나만 자리를 차지한다(2026-09-01, Crenop 제안). 탭을 고르고 나면 조작부가 더 자주 쓰이므로
@@ -4032,15 +4055,27 @@
   @media (min-width: 701px) and (max-width: 1150px) { body:not(.side-off) .content-grid, body.drawer-r .content-grid { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); } }   /* 조작부를 연 때(drawer-r — 기둥이 물러나 side-off가 붙지만 본문 폭은 기둥 편 때와 같다)도 — 2026-10-28 점검: 900에서 조작부를 열면 한 칸이 됐다 */
   /* 모바일: 같은 기둥이 화면 밖으로 나가 ☰로 여는 서랍이 된다 */
   @media (max-width: 700px) {
-    /* top: 0 — 서랍이 띠를 덮어야 안의 ✕가 ☰와 같은 자리에 온다. 띠 아래에서 시작하면 두 버튼이 어긋난다(실사고) */
-    .sidebar { top: 0; transform: translateX(-100%); transition: transform 0.22s ease; max-width: 90vw; }   /* 모바일은 덮으므로 화면 폭까지 허용 */
-    .side-pick, .filter-panel, .chem-filter-panel { top: 0; }
-    body.drawer-l .sidebar { transform: none; }
-    .drawer-btn#drawerBtnL { display: inline-flex; }
-    #drawerClose { display: flex; margin: 4px 0 -4px 2px; }   /* 왼쪽(메뉴) 닫기만 — 공용 클래스로 켜면 우측 서랍의 ✕까지 상시 노출된다(우상단 점거 사고). 자리 = ☰와 같은 왼쪽 10·위 6(서랍 여백 8·2 + 2·4 — 2026-10-28 점검: 8px 오른쪽·4px 위로 비껴 있었다. 오른쪽 ✕와 같은 '여는 단추 자리'), 아래 −4로 첫 줄 높이는 그대로 */
-    /* ✕가 왼쪽 칸의 첫 행을 차지하므로 부속 칸도 같은 행에서 시작해야 한다(그래서 여기서 행을 덮어쓰지 않는다).
-       일정 버튼의 두 줄 격자는 2026-09-02에 폐지 — 세로 배치는 D-day 한 칸뿐이라 행이 어긋날 여지가 없다. */
-
+    :root { --dock-h:calc(51px + env(safe-area-inset-bottom, 0px)); scroll-padding-bottom:var(--dock-h); }
+    body { --shift:0px; }
+    .drawer-track { display:flex; flex-direction:column; flex:1; overflow-x:clip; }
+    body::after { content:''; flex:none; height:var(--dock-h); }
+    .site-update { bottom:calc(20px + var(--dock-h)); }
+    body.drawer-l { --shift:min(280px,90vw); }
+    body.drawer-r { --shift:max(-300px,-88vw); }
+    /* .main 안에 고정된 오른쪽 서랍이 있다. transform을 쓰면 고정 기준이 화면에서 본문으로 바뀐다. */
+    .main { left:var(--shift); transition:left .22s ease; }
+    .sidebar, .side-pick, .filter-panel, .chem-filter-panel { top:var(--strip-h, 44px); bottom:var(--dock-h); max-height:none; }
+    .sidebar { transform:translateX(calc(-100% + max(0px,var(--shift)))); transition:transform .22s ease; max-width:90vw; }
+    body :is(.side-pick, .filter-panel, .chem-filter-panel) { transform:translateX(calc(100% + min(0px,var(--shift)))); }
+    body.dragging-drawer :is(.main, .sidebar, .side-pick, .filter-panel, .chem-filter-panel) { transition:none; }
+    .drawer-scrim { top:var(--strip-h,44px); bottom:var(--dock-h); }
+    body.drawer-r .drawer-close-r { display:none; }
+    .drawer-dock { position:fixed; bottom:0; left:0; right:0; z-index:45; height:var(--dock-h); display:flex; align-items:start; padding:6px 8px; gap:6px; border-top:1px solid var(--border); background:var(--surface); }
+    .drawer-dock .drawer-btn { display:inline-flex; flex:1; height:38px; gap:12px; font:inherit; font-size:15px; font-weight:650; color:var(--text); }
+    .drawer-dock .drawer-btn[aria-expanded="true"] { background:var(--choice-bg); color:var(--choice-ink); box-shadow:inset 0 -4px var(--accent-solid); }
+    .drawer-dock .drawer-btn[hidden] { display:none !important; }
+    .drawer-dock .drawer-btn[aria-expanded="false"]::after { content:attr(data-label); }
+    .drawer-dock #drawerBtnR { flex-direction:row-reverse; }
   }
   /* 차트(SVG) — 그래프 모달에서 사용 */
   .graph-svg { width:100%; height:auto; display:block; }
@@ -4075,7 +4110,7 @@
      번짐이 남은 곳은 최애·기념일 도착 강조(.fav-flash)와 생일 로고(#bdglow)뿐이다(옅은 멤버 LIGHT_GLOW 아홉 명). */
   :root[data-theme="light"] [style*="--nc:"] { background: var(--nc); color: var(--nt, var(--btn-ink-dark)) !important; width: fit-content; max-width: calc(100% + 4px); padding-left: 2px; padding-right: 2px; margin-left: -2px; margin-right: -2px; }
   :root[data-theme="light"] [style*="--ne:"] { box-shadow: inset 0 0 0 1px var(--ne); }
-  :root[data-theme="light"] :where(.card-name:not(.clip-item .card-name), .cal-day-head strong, .clip-bc-name, .music-member-id > span, .links-m-name, .links-th-name, .chem-member-name, .hall-v-name, .lr-chip)[style*="--nc:"] { max-width: 100%; padding-left: 5px; padding-right: 5px; margin-left: 0; margin-right: 0; }
+  :root[data-theme="light"] :where(.card-name:not(.clip-item .card-name), .cal-day-head strong, .clip-bc-name, .links-m-name, .links-th-name, .chem-member-name, .hall-v-name, .lr-chip)[style*="--nc:"] { max-width: 100%; padding-left: 5px; padding-right: 5px; margin-left: 0; margin-right: 0; }
   :root[data-theme="light"] :where(.links-th-name, .chem-member-name, .hall-v-name)[style*="--nc:"] { margin-left: auto; margin-right: auto; }   /* 사진 아래 가운데 맞춤 */
   /* 괄호·얼굴과 붙은 이름('(X 방송)' · 채팅 묶음 머리 · 대결 결과)은 2px를 실제로 잡는다 — −2px면 칠이 괄호·얼굴 쪽으로 나간다. 묶음 머리는 대신 이름들을 담은 칸이 −2px라 꺾인 줄까지 글자 자리가 맞는다 */
   :root[data-theme="light"] :is(.event-target, .battle-result, .cb-name) > [style*="--nc:"] { margin-left: 0; margin-right: 0; }
@@ -4132,8 +4167,9 @@
   /* 고대비 모드(forced-colors — 윈도우 고대비 테마 등)는 색을 시스템 색으로 바꾸는데, currentColor(속 채움)는 따라가고 고정 색(--mode-ink)은 남아 밝은 고대비 테마에서
      짙은 속 위 짙은 글자가 됐다(2026-09-26 검토 — 대비 약 1.1~1.4). 그 설정에서만 25m처럼 속은 바탕색(Canvas)·글자는 시스템 색 */
   @media (forced-colors: active) { :root[data-theme="light"] .badge-mode svg rect, :root[data-theme="light"] .event-mode-tag svg rect, :root[data-theme="light"] .day-session-mode svg rect { fill: Canvas; } :root[data-theme="light"] .badge-mode svg g, :root[data-theme="light"] .event-mode-tag svg g, :root[data-theme="light"] .day-session-mode svg g { fill: currentColor; } }
-  /* 프로필의 관련 링크 단추는 별도 색을 쓴다. */
-  :root[data-theme="light"] #profileGoLinks { border-color: var(--quick-link-light); color: var(--quick-link-light); background: var(--quick-link-light-bg); }
+  /* 사이트 안에서 다른 탭을 가리키는 그림과 단추 */
+  #profileGoLinks { border-color: currentColor; color: var(--internal-link); }
+  :root[data-theme="light"] #profileGoLinks { background: var(--quick-link-light-bg); }
   :root[data-theme="light"] #profileGoLinks:hover { background: var(--quick-link-light-bg-hover); }
 
   /* hover(2026-09-26 Crenop D7 H) — 밝은 화면의 글은 올려도 색을 유지하고 글자 둘레만 어둡게 칠한다.
@@ -4259,10 +4295,6 @@
      가림막이 가리려던 것은 머리 줄 밑으로 지나간 목록 줄이라 그대로 가린다. 보조바(5)보다는 아래 */
   .stats-top { position: relative; z-index: 4; }
   .lr-panel { box-shadow: var(--sh-panel); }
-  @media (max-width: 700px) {   /* 열린 서랍에만 — 닫힌 서랍은 화면 가장자리에 붙어 있어 그림자가 화면 안으로 약 50px 번졌다(2026-11-27 검토) */
-    body.drawer-l .sidebar { box-shadow: 16px 0 48px var(--sh-drawer); }
-    body.drawer-r :is(.side-pick, .filter-panel, .chem-filter-panel) { box-shadow: -16px 0 48px var(--sh-drawer); }   /* 오른쪽 서랍 — 같은 층, 그림자만 반대쪽 */
-  }
   /* 유리 — 흐림이 되는 브라우저에서만(안 되면 지금처럼 막힌 면: 옅은 면만 깔면 뒤 글자가 비쳐 읽기 어렵다).
      상단바 · 보조바는 흐림을 자신이 아니라 뒤에 깐 ::before에 건다 — 상단바에 직접 걸면 그 안의 휴대폰 서랍(position: fixed)이 상단바 크기에 갇혀 접힌다 */
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -4308,7 +4340,7 @@
 </defs></svg>
 
 <header class="topbar">
-  <button class="drawer-btn" id="drawerBtnL" type="button" aria-label="메뉴 열기" aria-expanded="false"></button>
+  <button class="drawer-btn" id="drawerBtnL" type="button" data-label="탭" aria-label="메뉴 열기" aria-expanded="false"></button>
   <div class="topbar-logo"><img id="siteLogoImg" alt="CHUNTAVERSE" onerror="if (this.dataset.fb && this.getAttribute('src') !== this.dataset.fb) { this.src = this.dataset.fb; this.style.filter = ''; }"><script>
     // 첫 로고는 머리 스크립트가 정한 모드의 판(2026-09-25b) — 마크업에 src를 두면 예비 로더가 라이트 모드에서도 흰 글자 Title-D를 먼저 받아 그려,
     // 느린 망에서 상단 띠에 별만 보이는 몇 초가 있었다(2026-09-25 검토: 빈 캐시·느린 3G 약 6초). 생일·시트 title 행은 부팅 끝의 syncLogo가 바꾼다
@@ -4316,7 +4348,6 @@
     (function () { var i = document.getElementById('siteLogoImg'); i.dataset.fb = 'Title.webp?v=2'; i.src = document.documentElement.getAttribute('data-theme') === 'light' ? 'Title-L.webp?v=2' : 'Title-D.webp?v=2'; })();
   </script></div>
 <nav class="sidebar" id="sidebar">
-  <button class="drawer-close" id="drawerClose" type="button" aria-label="메뉴 닫기"></button>
   <!-- 탭 순서(2026-08-31 → 2026-09-20 12탭): [프로필 · 생방송 · 최근 활동] 매일 보는 것 → [달력 · 통계 · 케미]
        쌓인 것을 보는 것 → [컨텐츠 · 현수막 · 명전] 모아 보는 것 → [음악 · 좋아요] → [관련 링크] 도구.
        ★ 이 순서를 바꾸면 세 곳을 같이 고친다: ① 아래 버튼 마크업(PC 상단바는 마크업 순서가 곧 화면 순서 — .nav-list가 grid-auto-flow: column)
@@ -4390,10 +4421,11 @@
        상단바 값(5)으로 묶인다. body 직속에 두면 가림막(30)이 상단바 전체(5) 위로 올라와 드로어까지 덮었다(실제 사고). -->
   <div class="drawer-scrim" id="drawerScrim"></div>
 </header>
-<!-- 우측 서랍 닫기: 상단바 '밖'에 둔다. 안에 두면 상단바 z-index(5)에 값이 묶여, 본문 쪽에서 뜨는
-     우측 서랍(전역 40)에 가려 안 보인다 — 좌측 가림막에서 겪은 것과 같은 쌓임 맥락 문제(실사고). -->
+<nav class="drawer-dock" id="drawerDock" aria-label="탭과 조작부"></nav>
+<!-- 태블릿 오른쪽 서랍을 닫는 단추 -->
   <button class="drawer-close drawer-close-r" id="drawerCloseR" type="button" aria-label="조작부 닫기"></button>
 
+<div class="drawer-track">
 <main class="main">
   <!-- 보조바: 탭별 버튼만 남는다(문구·가이드는 상단바 우측으로 올라갔다). 모바일에서는 통째로 사라지고
        내용물이 좌측 드로어의 여분 칸으로 옮겨간다 — 좁은 화면에서 줄 하나를 통째로 아낀다. -->
@@ -4579,6 +4611,7 @@
         </div>
       </div>
       <aside class="side-pick">
+        <div id="musicViewSide" hidden></div>
         <div><div role="group" aria-label="멤버" class="member-strip mgrid" id="musicMembersSide"></div></div>
       </aside>
     </div>
@@ -4616,9 +4649,10 @@
     </div>
   </div>
 </main>
+</div>
 
 <script>
-const BUILD = '2026-12-22a';
+const BUILD = '2026-12-22f';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -4916,7 +4950,10 @@ function rethemeProfile() {
   const crew = document.querySelector('#profileBody .profile-crew-intro-img');
   if (crew) crew.src = crewLogoSrc();
   const tt = document.querySelector('#profileBody .profile-member-titles'), info = MEMBER_INFO[profileState.selectedTab];
-  if (tt && info) tt.innerHTML = titleBadgesHtml(info.title, info.titleImg);
+  if (tt && info) {
+    tt.innerHTML = titleBadgesHtml(info.title, info.titleImg);
+    fitTitleGrid(tt);
+  }
 }
 // 프로필 크루 소개 로고: 모드별 짝 -L(라이트)·-D(어두운 화면, 2026-09-25 Crenop 결정표 2나 — 둘 다 1164×834 같은 짜임이라 전환해도 모양은 그대로, 색만 바뀐다).
 // 못 받으면 원래 파일로(마크업 onerror). 테마를 바꾸면 rethemeProfile이 src만 바꾼다
@@ -5024,13 +5061,11 @@ window.addEventListener('popstate', onOvHistPop);
   setTimeout(syncDrawerW, 0);
   window.syncDrawerW = syncDrawerW;
   const scrim = document.getElementById('drawerScrim');
-
-  // 겹쳐 뜨는 서랍(≤700)의 초점(2026-10-28 점검 — ☰로 열면 초점이 ✕ 밑에 깔려 안 보였고, Esc로 닫으면 페이지 처음으로 갔고, 서랍 끝에서 Tab을 더 누르면 서랍에 가려진 뒤 카드로 갔다):
-  //   열면 서랍의 ✕로, 닫을 때 초점이 서랍 안에 있었으면 연 단추로(모달의 modalReturnFocus와 같다), 열린 동안 Tab은 서랍 안에서만 돈다(trapDrawerTab — 모달의 trapModalTab과 같다).
-  //   오른쪽 조작부는 본문(.page) 안에 있어 본문을 inert로 막을 수 없다 — 그래서 가두기. 태블릿(701~1150)은 덮지 않고 밀어내는 서랍이라 그대로
+  // 휴대폰은 하단 두 단추와 현재 서랍 안에서만 초점이 돈다. Tab 순서도 문서의 실제 순서와 맞춘다.
   function drawerRoots(side) {
-    return side === 'l' ? [document.getElementById('sidebar')]
-      : [document.getElementById('drawerCloseR'), document.querySelector('.page.active .side-pick, .page.active .filter-panel, .page.active .chem-filter-panel')];
+    const dock = document.getElementById('drawerDock');
+    if (side === 'l') return [document.getElementById('sidebar'), dock];
+    return [dock, document.getElementById('drawerCloseR'), document.querySelector('.page.active .side-pick, .page.active .filter-panel, .page.active .chem-filter-panel')];
   }
   function drawerFocusables(side) {
     const out = [];
@@ -5076,7 +5111,7 @@ window.addEventListener('popstate', onOvHistPop);
     if (!wasOpen && isOpen) ovHistPush(); else if (wasOpen && !isOpen) ovHistDrop();
     if (on && !wasSide) {
       guardLayerClicks();   // 두 번 누르면 둘째 누름이 같은 자리의 ✕에 떨어져 바로 닫혔다(guardLayerClicks 곁 주석)
-      if (innerWidth <= 700) { const c = document.getElementById(side === 'l' ? 'drawerClose' : 'drawerCloseR'); if (c) c.focus({ preventScroll: true }); }
+      if (innerWidth <= 700) (side === 'l' ? btnL : btnR).focus({ preventScroll:true });
     } else if (focusIn) {
       // 연 단추가 보이면 그리로(모달의 modalReturnFocus와 같다). PC(1151~)는 단추가 없고 그 층이 늘 보인다 — 기둥은 고른 탭, 조작부는 첫 조작부로
       const b = side === 'l' ? btnL : btnR;
@@ -5099,7 +5134,7 @@ window.addEventListener('popstate', onOvHistPop);
     layerInerted.forEach(el => { el.inert = false; }); layerInerted = [];
     const ov = document.getElementById('lrOverlay');
     if (ov && !ov.hidden) layerInerted = layerIsolate([ov]);
-    else if (innerWidth <= 700 && body.classList.contains('drawer-l')) layerInerted = layerIsolate([side, scrim]);
+    else if (innerWidth <= 700 && body.classList.contains('drawer-l')) layerInerted = layerIsolate(drawerRoots('l').concat(scrim));
     else if (innerWidth <= 700 && body.classList.contains('drawer-r')) layerInerted = layerIsolate(drawerRoots('r').concat(scrim));
   }
   window.syncInert = syncInert;
@@ -5116,7 +5151,9 @@ window.addEventListener('popstate', onOvHistPop);
     // 아이콘 표는 이 블록보다 아래에서 만들어진다(const라 그 전엔 접근 자체가 예외 — 부팅이 통째로 멈춘다).
     // 그래서 여기서는 실패를 삼키고, 표가 준비된 뒤 아이콘 주입 블록이 한 번 더 부른다.
     try { btnL.innerHTML = closed ? SVG_ICONS.menu : SVG_ICONS.close; } catch (e) {}
-    btnL.setAttribute('aria-label', closed ? '메뉴 열기' : '메뉴 닫기');
+    try { if (btnR) btnR.innerHTML = innerWidth <= 700 && body.classList.contains('drawer-r') ? SVG_ICONS.close : SVG_ICONS.checkbox; } catch (e) {}
+    btnL.setAttribute('aria-label', (innerWidth <= 700 ? '탭' : '메뉴') + (closed ? ' 열기' : ' 닫기'));
+    if (btnR) btnR.setAttribute('aria-label', (innerWidth <= 700 ? btnR.dataset.label || '조작부' : '조작부') + (body.classList.contains('drawer-r') ? ' 닫기' : ' 열기'));
     btnL.setAttribute('aria-expanded', String(!closed));
   }
   window.syncBtnL = syncBtnL;
@@ -5165,7 +5202,9 @@ window.addEventListener('popstate', onOvHistPop);
     hcStateRender();   // 상단바의 '지금 탭 · 고른 것'도 같은 때에 다시 읽는다(걸러 보는 탭은 기둥 칸이 기준 — hcFilterSel)
     if (!btnR) return;
     const panel = document.querySelector('.page.active .filter-panel:not(:empty), .page.active .chem-filter-panel, .page.active .side-pick');   // :not(:empty) — 컨텐츠·현수막 기둥은 자료가 와야 채워진다(첫 방문·시트 실패 땐 빈 서랍이 열렸다)
-    // 자리는 늘 차지하고 보이기만 끈다 — display:none으로 빼면 그 폭만큼 로고가 왼쪽으로 밀린다(가운데 어긋남).
+    btnR.hidden = innerWidth <= 700 && !panel;
+    btnR.dataset.label = panel?.matches('.filter-panel,.chem-filter-panel') ? '필터' : panel?.querySelector('.cal-tab,.profile-tab') ? '멤버' : '조작부';
+    btnR.setAttribute('aria-label', (innerWidth <= 700 ? btnR.dataset.label : '조작부') + (body.classList.contains('drawer-r') ? ' 닫기' : ' 열기'));
     btnR.style.visibility = panel ? '' : 'hidden';
     syncInert();
     // 여는 버튼이 없으면 서랍 상태도 반드시 내린다 — 안 그러면 겹쳐 뜨는 ✕만 화면에 남는다(실사고)
@@ -5178,11 +5217,11 @@ window.addEventListener('popstate', onOvHistPop);
   };
   // 폭에 따라 실제로 요소를 옮긴다(CSS로는 부모를 못 바꾼다).
   //  PC   : [일정·링크·기념일] [탭별 부속 12칸] [링크·최애·화면 모드]  — 보조바 한 줄(기념일은 서랍에선 프로필 탭 칸 — updatePageTitle)
-  //  모바일: 드로어 우측 칸에 같은 순서로 세로 배치 — 기념일은 닫기 버튼 행, 오른쪽 묶음(최애·화면 모드)은 격자 아래 줄.
+  //  모바일: 드로어 우측 칸에 같은 순서로 세로 배치 — 기념일은 첫 부속 행, 오른쪽 묶음(최애·화면 모드)은 격자 아래 줄.
   // 두 배치의 대응이 1:1이라 한쪽을 고치면 다른 쪽 자리가 자동으로 정해진다.
   let wasMobile = null, wasOverlay = null;
   function syncBarPlacement() {
-    // 세 상태: 상단바(>1150) · 도킹 사이드바(701~1150) · 겹쳐 뜨는 서랍(≤700)
+    // 세 상태: 상단바(>1150) · 도킹 사이드바(701~1150) · 함께 움직이는 서랍(≤700)
     const mobile = innerWidth <= 1150;
     const overlay = innerWidth <= 700;
     // 폭이 넓어져 서랍이 사라졌는데 열림 상태가 남으면 가림막·닫기 버튼만 화면에 떠 있게 된다(실사고)
@@ -5192,7 +5231,17 @@ window.addEventListener('popstate', onOvHistPop);
     // 동시에 자리를 차지해 본문이 화면폭−600px이 된다(932px에서 약 330px). setDrawer(위 '여는 것은 명시적 행동' 줄)가
     // 태블릿에서 쓰는 규칙 — 조작부가 열려 있으면 기둥이 자리를 내준다 — 를 폭이 바뀌어 들어올 때도 똑같이 적용한다.
     if (mobile && !overlay && document.body.classList.contains('drawer-r')) setPillar(false);
-    syncInert();   // 폭 경계를 넘으면 닫힘의 뜻이 바뀐다(휴대폰 서랍 · 태블릿 기둥 · PC 상시)
+    if (overlay !== wasOverlay) {
+      const dock = document.getElementById('drawerDock');
+      if (overlay) dock.append(btnL,btnR);
+      else {
+        sideEl.parentNode.insertBefore(btnL,sideEl.parentNode.firstChild);
+        scrim.before(btnR);
+        btnR.hidden=false;
+      }
+      syncBtnL();
+    }
+    syncInert();   // 폭 경계에서 기둥과 닫힌 서랍의 초점 이동을 다시 가른다.
     if (mobile === wasMobile && overlay === wasOverlay) return;
     const barFlip = wasMobile !== null && mobile !== wasMobile;   // PC 보조바 ↔ 서랍 — 기념일 자리가 바뀐다(첫 호출은 부팅 중이라 제외: 그땐 부팅이 updatePageTitle을 부른다)
     wasMobile = mobile; wasOverlay = overlay;
@@ -5233,8 +5282,6 @@ window.addEventListener('popstate', onOvHistPop);
   syncStrip();
   if (stripEl && window.ResizeObserver) new ResizeObserver(syncStrip).observe(stripEl);
 
-  const closeBtn = document.getElementById('drawerClose');
-  if (closeBtn) closeBtn.addEventListener('click', () => setDrawer('l', false));
   const closeBtnR = document.getElementById('drawerCloseR');
   if (closeBtnR) closeBtnR.addEventListener('click', () => setDrawer('r', false));
   let rsz;
@@ -5275,7 +5322,18 @@ window.addEventListener('popstate', onOvHistPop);
     }
     return false;
   };
+  let dragging = false;
+  function endDrag() {
+    track = false;
+    if (!dragging) return;
+    dragging = false;
+    body.classList.remove('dragging-drawer');
+    body.style.removeProperty('--shift');
+  }
+  window.addEventListener('orientationchange', endDrag);
+  document.addEventListener('touchcancel', endDrag, { passive:true });
   document.addEventListener('touchstart', e => {
+    endDrag();
     if (e.touches.length !== 1 || innerWidth > 1150) { track = false; return; }   // 드래그는 기둥·조작부가 손짓으로 움직이는 폭에서만(태블릿 701~1150 + 모바일 ≤700)
     const ov = document.getElementById('lrOverlay');
     if (ov && !ov.hidden) { track = false; return; }   // 모달이 떠 있으면 뒤의 본문·서랍을 건드리지 않는다(2026-09-20) — 종전엔 모달 안에서 옆으로 훑으면 뒤에서 서랍이 열려 모달을 닫는 순간 튀어나왔다. 태블릿은 본문이 밀려나는 구조라 더 크게 보인다
@@ -5284,14 +5342,30 @@ window.addEventListener('popstate', onOvHistPop);
     sx = e.touches[0].clientX; sy = e.touches[0].clientY;
     track = sx > 20 && sx < innerWidth - 20;
   }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!track || innerWidth>700 || e.touches.length!==1) return;
+    const t=e.touches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if (!dragging) {
+      if (Math.max(Math.abs(dx),Math.abs(dy))<9) return;
+      if (Math.abs(dx)<Math.abs(dy)*1.5) { track=false; return; }
+      dragging=true;
+      body.classList.add('dragging-drawer');
+    }
+    if (e.cancelable) e.preventDefault();
+    const l=body.classList.contains('drawer-l'), r=body.classList.contains('drawer-r');
+    const hi=r ? 0 : Math.min(280,innerWidth*.9);
+    const lo=l || btnR.style.visibility==='hidden' ? 0 : -Math.min(300,innerWidth*.88);
+    const x=Math.min(hi,Math.max(lo,(l ? hi : r ? lo : 0)+dx));
+    body.style.setProperty('--shift',x+'px');
+  }, { passive:false });
   document.addEventListener('touchend', e => {
     if (!track) return;
-    track = false;
+    endDrag();
     // 폭은 손을 뗀 시점으로 다시 읽는다(2026-09-20). 손짓 도중 회전하면 화면은 이미 새 폭으로 다시 그려져 있어,
     // 시작 시점의 모드로 판단하면 지금 화면에 없는 것을 건드린다(모바일 판정으로 태블릿에서 drawer-l을 붙이는 식).
     if (innerWidth > 1150) return;   // 회전해서 PC 폭이 됐다 — 이 폭엔 기둥도 서랍도 없다
     const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (Math.abs(dx) < (innerWidth <= 700 ? 52 : 40) || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     const was = body.className;
     setTimeout(() => { if (body.className !== was) swipeHintDone(); }, 0);   // 아래 판정이 서랍·기둥을 실제로 움직였을 때만(더 갈 곳 없는 손짓은 세지 않는다) — 태블릿 분기가 return으로 끝나 한 박자 뒤에 본다
     const openL = body.classList.contains('drawer-l'), openR = body.classList.contains('drawer-r');
@@ -5333,7 +5407,7 @@ window.addEventListener('popstate', onOvHistPop);
 // [index.html]
 //  ① MEMBERS: id · name · img(members/NN.webp) · color(캐릭터 아트 실측, 대비보다 아트 충실도 우선) · chipWhite · chipEdge(밝은 화면의 이름 칩과 흰색 둘레의 선 — MEMBERS 위 주석)
 //  ② 시트 '관련 링크' 탭에 행 추가(2026-09-19 이관 — 코드 아님): 멤버·줄·라벨·주소·순서(·OGQ 플랫폼)
-//  ③ 시트 '멤버정보' 탭에 행 추가: 이름·engName·fanName·age·height·mbti·group·firstStream(H: 실제 첫 방송일)·soopDate(I: 숲 기준 — 따로 있는 멤버만)·vote(J)·election2026(K: 2026 반장선거)·title(L: 직함 — 반장/부반장 명찰) (코드 아님 — 2026-07 시트 이관, 2026-08-10 I열 삽입, 2026-08-24 L열 추가)
+//  ③ ‘멤버정보’에 행 추가. 이름·영문명·팬네임·나이·키·MBTI·[별명]·다른 소속·첫 방송일·숲 기준일·면접 득표·2026 반장선거·칭호·연결 순서. 별명은 14열일 때만 G열.
 //  ④ MEMBER_BIRTHDAYS: month·day·display·file(birthday/NAME.webp) — 단일 소스(로고 교체·프로필·기념일 공용). 로고는 file의 -D·-L 짝을 쓰고 file은 못 받을 때의 대체
 //  ⑤ 이미지 3종 레포 업로드: members/NN.webp(아바타) · profile/NN.webp(전신) · birthday/NAME.webp + NAME-D.webp · NAME-L.webp(생일 로고 — -L은 흰 글자를 #5B5B5B로)
 //  ⑥ 문서 상단 meta description 멤버 명단
@@ -5718,7 +5792,7 @@ function labelBadgeSvg(label) {
 function modeBadgeSvg(part) { return labelBadgeSvg(MODE_LABEL[part] || ''); }   // 기존 호출 3곳(멤버 카드·이벤트·일정) 서명 유지
 
 // ── 직함 명패(2026-08-24 확정 — 문구 "천타버스 1대 반장/부반장", 형태 V2: 양끝 뾰족 윙 + 다이아 악센트 + 상하 그라데이션) ──
-// 지위는 멤버정보 시트 L열(표시 문구 전체를 그대로 적음), 글리프·형태·색은 코드(지위/표현 분리).
+// 칭호와 연결은 멤버정보 마지막 두 열에 같은 순서로 적는다. 글자와 모양·색은 코드에서 관리한다.
 // 크기 문법: 높이24(2026-10-28 — 종전 22) · 글자 13px 상당(모드 배지 11px보다 한 단계 큼 — Crenop 지시) · 윙 깊이8 · 좌우 패딩12 · 테두리1.5 · 자간0.3px · 각진 정책 유지(뾰족=직선).
 // 색은 인자(hex)로 SVG에 직접 굽는다 — 그라데이션 stop-color는 currentColor·var()를 못 받는 브라우저가 있어 상수 주입이 안전.
 // 밝은 화면의 칭호는 보조바처럼 제 색 12% 바탕과 테두리, 본문색 글자로 그린다.
@@ -5746,15 +5820,15 @@ const badgeGid = (label, k) => k + [...label].reduce((a, c) => (a * 31 + c.charC
 const badgeGradV = (gid, color, a0, a1) => `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity="${a0}"/><stop offset="1" stop-color="${color}" stop-opacity="${a1}"/></linearGradient></defs>`;
 const badgeText = (L, color) => `<g fill="${color}" transform="translate(0 ${L.yBase.toFixed(3)}) scale(${L.s} ${-L.s})">${L.paths}</g>`;
 // 가족 1 — 반장·부반장: 양끝 뾰족 윙 + 다이아 악센트(2026-08-24 V2). 좌우 여백 20 = 윙 깊이 8 + 패딩 12
-function ornateTitleBadgeSvg(label, color, ink) {
-  const L = badgeTextLayout(label, 20, 20), { W, H, m } = L, P = 8, gid = badgeGid(label, 'tb');
+function ornateTitleBadgeSvg(label, color, ink, pad = 20) {
+  const L = badgeTextLayout(label, pad, pad), { W, H, m } = L, P = 8, gid = badgeGid(label, 'tb');
   const body = `M${P} 0.75H${(W - P).toFixed(2)}L${(W - 0.75).toFixed(2)} ${m}L${(W - P).toFixed(2)} ${H - 0.75}H${P}L0.75 ${m}Z`;
   const dia = (x) => `M${x.toFixed(1)} ${m - 2.6}L${(x + 2.6).toFixed(1)} ${m}L${x.toFixed(1)} ${m + 2.6}L${(x - 2.6).toFixed(1)} ${m}Z`;
   return `<svg width="${W.toFixed(2)}" height="${H}" viewBox="0 0 ${W.toFixed(2)} ${H}" aria-hidden="true">${ink ? '' : badgeGradV(gid, color, 0.16, 0.03)}<path d="${body}" fill="${ink ? color : `url(#${gid})`}" stroke="${color}" stroke-width="${ink ? 1.25 : 1.5}" fill-opacity="${ink ? 0.12 : 1}"/><path d="${dia(P + 3.4)}${dia(W - P - 3.4)}" fill="${color}"/>${badgeText(L, ink || color)}</svg>`;
 }
 // 가족 2 — 태양·태앙(2026-09-10 Crenop 안 7): 반듯한 상자, 양끝 안쪽에 각진 해(팔각 원반 + 8방 빛살). 둥근 데 없음(각진 정책)
-function sunTitleBadgeSvg(label, color, ink) {
-  const L = badgeTextLayout(label, 32, 32), { W, H, m } = L, gid = badgeGid(label, 'ts');
+function sunTitleBadgeSvg(label, color, ink, pad = 32) {
+  const L = badgeTextLayout(label, pad, pad), { W, H, m } = L, gid = badgeGid(label, 'ts');
   const body = `M0.75 0.75H${(W - 0.75).toFixed(2)}V${H - 0.75}H0.75Z`;
   const oct = (cx, r) => { const pts = []; for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; pts.push(`${(cx + Math.cos(a) * r).toFixed(2)},${(m + Math.sin(a) * r).toFixed(2)}`); } return `<polygon points="${pts.join(' ')}" fill="${color}"/>`; };
   const rays = (cx) => { let d = ''; for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; d += `M${(cx + Math.cos(a) * 4.6).toFixed(2)} ${(m + Math.sin(a) * 4.6).toFixed(2)}L${(cx + Math.cos(a) * 7.2).toFixed(2)} ${(m + Math.sin(a) * 7.2).toFixed(2)}`; } return `<path d="${d}" stroke="${color}" stroke-width="1.3"/>`; };
@@ -5762,8 +5836,8 @@ function sunTitleBadgeSvg(label, color, ink) {
   return `<svg width="${W.toFixed(2)}" height="${H}" viewBox="0 0 ${W.toFixed(2)} ${H}" aria-hidden="true">${ink ? '' : badgeGradV(gid, color, 0.18, 0.04)}<path d="${body}" fill="${ink ? color : `url(#${gid})`}" stroke="${color}" stroke-width="${ink ? 1.25 : 1.5}" fill-opacity="${ink ? 0.12 : 1}"/>${sun(15)}${sun(W - 15)}${badgeText(L, ink || color)}</svg>`;
 }
 // 가족 3 — 긴급소집(2026-09-10 Crenop C2): 좌우대칭 꼬리표(양끝이 안으로 파인 제비꼬리, 깊이 5), 표식 없음 — 색이 1등·꼴등·노쇼를 가른다
-function tagTitleBadgeSvg(label, color, ink) {
-  const L = badgeTextLayout(label, 16, 16), { W, H, m } = L, n = 5, gid = badgeGid(label, 'tt');
+function tagTitleBadgeSvg(label, color, ink, pad = 16) {
+  const L = badgeTextLayout(label, pad, pad), { W, H, m } = L, n = 5, gid = badgeGid(label, 'tt');
   const body = `M0.75 0.75H${(W - 0.75).toFixed(2)}L${(W - n).toFixed(2)} ${m}L${(W - 0.75).toFixed(2)} ${H - 0.75}H0.75L${n} ${m}Z`;
   return `<svg width="${W.toFixed(2)}" height="${H}" viewBox="0 0 ${W.toFixed(2)} ${H}" aria-hidden="true">${ink ? '' : badgeGradV(gid, color, 0.16, 0.03)}<path d="${body}" fill="${ink ? color : `url(#${gid})`}" stroke="${color}" stroke-width="${ink ? 1.25 : 1.5}" fill-opacity="${ink ? 0.12 : 1}" stroke-linejoin="miter"/>${badgeText(L, ink || color)}</svg>`;
 }
@@ -5777,32 +5851,85 @@ const TITLE_BADGE_STYLES = {
 const TITLE_BADGE_COLORS = Object.fromEntries(Object.entries(TITLE_BADGE_STYLES).map(([k, v]) => [k, v[1]]));   // 색만 보는 옛 소비처(스위트 발췌) 호환
 const TITLE_BADGE_FALLBACK = '--accent-solid';
 const TITLE_BADGE_DRAW = { wing: ornateTitleBadgeSvg, sun: sunTitleBadgeSvg, tag: tagTitleBadgeSvg };
-// 시트 문자열 → 명패 span HTML('' 가능). 순수 함수(스위트 발췌 대상). 글리프 전수 보유 시에만 그린다 —
-// 한 글자라도 미등록이면 통째 미표시(부분 렌더 방지). 공백은 폭 전용 글리프로 등록돼 자동 통과. 새 직함은 글리프 추출 추가가 선행 조건.
-// 시트 텍스트는 aria-label(escapeHtml)로만 나가고 도형은 등록 글리프 d패스뿐 — 시트발 HTML 유입 경로 없음.
-function titleBadgeHtml(title, img) {
+// 회차 숫자는 명패 모양에만 영향을 준다. 누를 곳은 시트의 연결 칸이 정한다.
+function titleBadgeStyle(t) {
+  const base = t.replace(/^(?:천타버스 )?긴급소집\d* (1등|꼴등|노쇼)$/, '천타버스 긴급소집 $1');
+  return TITLE_BADGE_STYLES[base] || ['wing', TITLE_BADGE_FALLBACK];
+}
+// 명패에 넣을 수 없는 글자가 있으면 해당 명패만 건너뛴다. 다른 칭호의 연결 순서는 유지한다.
+function titleBadgeHtml(title, target) {
   const t = (title || '').trim();
   if (!t || ![...t].every(ch => BADGE_GLYPHS.g[ch])) return '';
-  const [fam, color] = TITLE_BADGE_STYLES[t] || ['wing', TITLE_BADGE_FALLBACK];
-  const hex = cssVar(color), svg = TITLE_BADGE_DRAW[fam](t, hex, isLightTheme() ? cssVar('--title-ink') : '');
-  const u = String(img || '').trim();
-  // M열 이미지가 있으면 버튼 — 누르면 이미지 모달(2026-09-10 Crenop). 없으면 종전대로 그림 span
-  if (/^https?:\/\//i.test(u)) return `<button class="profile-member-title has-img" type="button" data-timg="${escapeHtml(u)}" data-tname="${escapeHtml(t)}" aria-label="${escapeHtml(t)} — 이미지 보기">${svg}</button>`;
-  return `<span class="profile-member-title" role="img" aria-label="${escapeHtml(t)}">${svg}</span>`;
+  const [fam, color] = titleBadgeStyle(t);
+  const svg = TITLE_BADGE_DRAW[fam](t, cssVar(color), isLightTheme() ? cssVar('--title-ink') : '');
+  const u = String(target || '').trim(), name = escapeHtml(t);
+  const plain = `<span class="profile-member-title" role="img" data-tname="${name}" aria-label="${name}">${svg}</span>`;
+  if (!u || /^x$/i.test(u)) return plain;
+  if (/^https?:\/\//i.test(u)) {
+    let path;
+    try { path = new URL(u).pathname; } catch { return plain; }
+    if (PHOTO_URL_RE.test(path) || /\.svg$/i.test(path)) return `<button class="profile-member-title has-img" type="button" data-timg="${escapeHtml(u)}" data-tname="${name}" aria-label="${name} — 이미지 보기">${svg}</button>`;
+    return `<a class="profile-member-title" href="${escapeHtml(u)}" target="_blank" rel="noopener" data-tname="${name}" aria-label="${name} — 새 탭에서 열기">${svg}</a>`;
+  }
+  if (/^(?:[a-z][\w+.-]*:|\/\/)/i.test(u)) return plain;
+  return `<button class="profile-member-title" type="button" data-tkey="${escapeHtml(u)}" data-tname="${name}" aria-label="${name} — 컨텐츠 보기">${svg}</button>`;
 }
-// 칭호 여러 개(2026-09-10): L열은 사이트 공통 구분자(쉼표·|·/), M열은 주소라 쉼표·|·줄바꿈만. 같은 순서로 짝지음(빈 자리는 이미지 없음)
-document.addEventListener('click', (e) => { const b = e.target.closest('.profile-member-title.has-img'); if (b) openTitleImageModal(b.dataset.tname || '', b.dataset.timg || ''); });   // 칭호 이미지(2026-09-10)
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.profile-member-title');
+  if (!b) return;
+  if (b.dataset.timg) openTitleImageModal(b.dataset.tname, b.dataset.timg);
+  else if (b.dataset.tkey) {
+    const key = b.dataset.tkey;
+    openContentCollect(/^\d{6}-\d+$/.test(key) ? { photo:key } : key);
+  }
+});
+// 기존 쉼표·세로줄 구분도 허용한다. 연결이 없는 자리는 X로 남긴다.
 function titleBadgesHtml(titleCell, imgCell) {
   const titles = String(titleCell || '').split(/[,|/\n]/).map(x => x.trim()).filter(Boolean);
-  const imgs = String(imgCell || '').split(/[,|\n]/).map(x => x.trim());
-  return titles.map((t, i) => titleBadgeHtml(t, imgs[i] || '')).join('');
+  const targets = String(imgCell || '').split(/[,|\n]/).map(x => x.trim());
+  return titles.map((t, i) => titleBadgeHtml(t, targets[i] || '')).join('');
+}
+let titleGridObserver;
+function fitTitleGrid(box) {
+  titleGridObserver?.disconnect();
+  if (!box || !box.children.length) return;
+  const badges = [...box.children].map(el => {
+    const t = el.dataset.tname, [fam, color] = titleBadgeStyle(t);
+    const ink = badgeTextLayout(t, 0, 0).W;
+    return { el, t, fam, color, ink, width: Number(el.firstElementChild.getAttribute('width')),
+      min: ink + 2 * ({ wing:16, sun:24, tag:8 }[fam]) };
+  });
+  const normal = Math.ceil(Math.max(...badges.map(b => b.width)));
+  let previous = 0;
+  function layout(width) {
+    if (width <= 0) return;
+    const gap = 7, half = Math.floor((width - gap) / 2);
+    const pair = width < 350 && badges.length > 1 && normal > half && badges.every(b => b.min <= half);
+    const slot = pair ? half : normal;
+    const capacity = Math.max(1, Math.floor((width + gap) / (slot + gap)));
+    const n = badges.length, rows = Math.ceil(n / capacity), cols = Math.ceil(n / rows);
+    box.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0,' + slot + 'px))';
+    // 각 줄의 개수 차이는 최대 하나. 마지막 줄도 첫 열에서 시작한다.
+    let start = 0, row = 0;
+    badges.forEach(({ el, t, fam, color, ink }, i) => {
+      el.style.gridColumn = i === start ? '1' : '';
+      if (i === start) start += Math.floor(n / rows) + (row++ < n % rows ? 1 : 0);
+      if (slot !== previous) el.innerHTML = TITLE_BADGE_DRAW[fam](t, cssVar(color), isLightTheme() ? cssVar('--title-ink') : '', (slot - ink) / 2);
+    });
+    previous = slot;
+  }
+  layout(box.getBoundingClientRect().width);
+  if (window.ResizeObserver) {
+    titleGridObserver = new ResizeObserver(entries => layout(entries[0].contentRect.width));
+    titleGridObserver.observe(box);
+  }
 }
 // 칭호 이미지 모달 — 사이트 공통 패널, 제목 자리에 칭호, 본문에 이미지 한 장(원본 비율, 패널 폭에 맞춤)
 function openTitleImageModal(name, url) {
   const head = document.getElementById('lrHead'), body = document.getElementById('lrBody');
   if (!head || !body) return;
   modalPanel('title-img-panel');
-  const hex = cssVar((TITLE_BADGE_STYLES[(name || '').trim()] || [0, TITLE_BADGE_FALLBACK])[1]);   // 명패 색
+  const hex = cssVar(titleBadgeStyle((name || '').trim())[1]);
   modalTone(hex);
   head.innerHTML = `<span>${escapeHtml(name)}</span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;
   body.innerHTML = `<div class="title-img-wrap"><img src="${escapeHtml(sheetImgSrc(url))}" alt="${escapeHtml(name)}"></div>`;
@@ -6025,8 +6152,12 @@ let chemFilterTypes = new Set(CHEM_TYPES.filter(t => !_chemTypeOff.has(t)));
 let chemShowDesc = false;   // '설명 보기' 토글(2026-08-08) — 명전 2·3위 토글과 동일하게 비저장(새로고침 시 꺼짐)
 // 관계도에서는 선택한 얼굴을 전부 포함하는 조합만 남긴다. 종류는 격자와 공유하고 멤버 선택은 별도로 유지한다.
 const LS_CHEM_VIEW = 'chuntaverse_chem_view';
-let chemMapOn = lsGet(LS_CHEM_VIEW, 'grid') === 'map';
-const chemMapState = { chosen:[], preview:'디스팸치' };
+let chemMapOn = lsGet(LS_CHEM_VIEW, 'map') === 'map';
+const chemMapState = { chosen:[], preview:'' };
+function resetChemSelection(fav) {
+  chemMapState.chosen = fav ? [fav] : [];
+  chemMapState.preview = '';
+}
 
 function renderChemMap(root, pairs, typeMatch, linkInfo, cardHtmlByName, pairBodyHtml) {
   const st = chemMapState;
@@ -6439,10 +6570,16 @@ function parseCrewActRows(rows) {
   return rows.filter(r => r[0] && r[2] && r[0] !== '섹션').map(r => ({ section: r[0], date: r[1] || '', text: r[2], tag: r[3] || '', key: (r[4] || '').trim() }));
 }
 function parseMemberInfoRows(rows) {
-  const o = {};
+  // 저장한 13열과 별명 G열을 끼운 14열을 함께 지원한다. 별명이 비어도 다른 열 위치는 같다.
+  const o = {}, shift = rows.some(r => r.length >= 14) ? 1 : 0;
   rows.forEach(r => {
     const m = MEMBERS.find(x => x.name === (r[0] || '').trim());   // A열 = 멤버 이름(케미·배너 등 다른 시트와 동일 관례) — 미등록 이름(헤더 포함)은 자연 무시, 내부 키는 id
-    if (m) o[m.id] = { engName: r[1] || '', fanName: r[2] || '', age: r[3] || '', height: r[4] || '', mbti: r[5] || '', group: r[6] || '', firstStream: r[7] || '', soopDate: r[8] || '', vote: r[9] || '', election2026: r[10] || '', title: r[11] || '', titleImg: r[12] || '' };   // H=실제 첫 방송일, I=숲 기준(따로 있는 멤버만), K=2026 반장선거 (2026-08-10 I열 삽입으로 득표 2열 한 칸 이동), L=직함(2026-08-24 — 프로필 명찰 배지)
+    if (!m) return;
+    const nickname = shift ? (r[6] || '').split(/[,|/\n]/).map(x => x.trim()).filter(x => x && !/해당없음|알려져있지/.test(x)).join(' · ') : '';
+    const [group, firstStream, soopDate, vote, election2026, title, titleImg] = r.slice(6 + shift);
+    o[m.id] = { engName: r[1] || '', fanName: r[2] || '', age: r[3] || '', height: r[4] || '', mbti: r[5] || '',
+      nickname, group: group || '', firstStream: firstStream || '', soopDate: soopDate || '', vote: vote || '',
+      election2026: election2026 || '', title: title || '', titleImg: titleImg || '' };
   });
   return o;
 }
@@ -6578,12 +6715,11 @@ function getTodayCelebrations() {
   // N00일 기념은 폐지(2026-08-11): 경과일(시작일=0) 기준이라 시작일을 1일차로 세는 실제 기념 방식과 하루 어긋난다.
   // 기준을 바꾸면 프로필의 (D+N일) 표기와 어긋나므로, 해석이 갈리지 않는 연 단위(주년)만 남긴다.
 
-  // 방송 기산 기준이 멤버마다 다름(2026-07-31 확정): 아래 명단은 '숲 기준일'을 기념하는 멤버 — "숲 방송"으로 표기하고 시트 I열(soopDate) 날짜로 기산(비면 H열 폴백).
-  // 그 외(마다옴·나나문·임하밍·문모모·체비·플리)는 '플랫폼 무관 첫 방송일(H열)'이라 "숲"을 빼고 "방송"으로 표기.
-  // 천양은 어느 쪽도 아니다(2026-08-11 명시): 시트 H열이 '2009년 (정확한 날짜는 알려져 있지 않음)'처럼 연도만 있는 서술형이라
+  // 방송 기산 기준이 멤버마다 다름(2026-07-31 확정): 아래 명단은 '숲 기준일'을 기념하는 멤버 — "숲 방송"으로 표기하고 soopDate로 기산(비면 firstStream 사용).
+  // 그 외(마다옴·나나문·임하밍·문모모·체비·플리)는 '플랫폼 무관 첫 방송일'이라 "숲"을 빼고 "방송"으로 표기.
+  // 천양은 어느 쪽도 아니다(2026-08-11 명시): 첫 방송일이 '2009년 (정확한 날짜는 알려져 있지 않음)'처럼 연도만 있는 서술형이라
   // 위 날짜 정규식(YYYY년 M월 D일)에 걸리지 않아 이 루프가 조용히 건너뛴다 — 명단 누락이 아니라 월·일 미상.
   // (모아보기 정렬은 miSortKey가 연도만으로도 읽어 2009-01-01로 취급하므로 고참 위치가 유지된다.)
-  // 2026-08-10 개편: 구 H열의 숲 기준일이 I열로 이동, H열은 전원 실제 첫 방송일 — 명단 멤버의 기산 날짜와 문구는 개편 전과 동일하게 유지된다.
   const SOOP_BASED_START = new Set(['kappuchan', 'kyaang123', 'wellro314', 'mocamu2', 'dalta20', 'tleod1818']);   // 빙밍: 숲 데뷔 2022-10-04 기준(2026-08-02)
   for (const m of MEMBERS) {
     const info = MEMBER_INFO[m.id];
@@ -7844,6 +7980,7 @@ function openFavPicker() {
     else if (currentPage === 'profile') selectProfileTab(id || 'crew');
     else if (currentPage === 'calendar' && id) { calState.member = id; queueCalRender(); syncHash(true); }   // 최애 해제면 보던 칸 그대로
     else if (currentPage === 'music' && id) { musicState.member = id; renderMusic(); syncHash(true); }   // 곡이 없는 멤버면 renderDisco가 크루로 되돌린다
+    else if (currentPage === 'chemistry') { resetChemSelection(id); if (chemMapOn) renderChemistry(); }
     // 달력·음악도 주소를 같이 쌓는다(통계·프로필은 selectStatsMember·selectProfileTab 안에서 — 2026-10-28 점검: 두 탭만 주소가 그대로라 새로고침하면 전에 보던 멤버로 돌아갔다)
   }));
   showModal();
@@ -8506,7 +8643,7 @@ function syncThemeBtn() {
     navMusicIcon: SVG_ICONS.music,
     navLikeIcon: SVG_ICONS.thumbsup,
     drawerBtnL: SVG_ICONS.menu, drawerBtnR: SVG_ICONS.checkbox,   // 우측 = 체크박스(2026-09-02, 깔때기 폐지)
-    drawerClose: SVG_ICONS.close, drawerCloseR: SVG_ICONS.close,
+    drawerCloseR: SVG_ICONS.close,
     navStatsIcon: SVG_ICONS.barChart,   // 통계 탭(2026-08-31) — 트로피는 '명예의 전당'이던 시절의 그림
     notifyBell: SVG_ICONS.bell + '<span>알림</span>',
   };
@@ -8644,11 +8781,6 @@ function updateHeaderCenter() {
 }
 
 // ══ 디스코그래피 (2026-08-31) ═══════════════════════════════════════════════
-// 프로필 하단에 붙어 있던 곡 목록을 자기 탭으로 뺐다. 시트(gid 1122643231)와 렌더 문법은 그대로 쓴다 —
-// 멤버를 고르는 스트립을 새로 두지 않고 크루 → 멤버 순으로 이어 붙인다. 크루 단위 곡이 빈약해도
-// 멤버 것을 모으면 한 화면이 차고, 선택기가 사이트에 세 번째로 늘어나지 않는다.
-// 음악 탭 우상단 플레이리스트(2026-09-02 Crenop 지정) — 상단바 시트에서 이리로 옮겨온 링크라 시트 행은 지우면 된다.
-const DISCO_PLAYLIST_URL = 'https://www.youtube.com/playlist?list=PLJ1RaYyFlDhQ';
 // 음악 탭 멤버 고르기(2026-09-06 Crenop): 기둥의 버튼 = 크루 + 시트에 곡이 있는 멤버(곡이 없는 멤버는 버튼이 안 생긴다, 지금은 천양 — 2026-11-28부터 그 자리는 빈칸, memberGridHtml).
 // 화면엔 고른 한 사람의 구획만. 첫 선택 = 최애(곡이 있으면), 없으면 크루. 최애 규칙(세션 70)은 지난 활동·프로필·썸네일과 같다.
 const musicState = { member: null };   // 'all' = 크루, 그 밖엔 멤버 id. null = 아직 안 골랐다(그릴 때 정한다)
@@ -8656,28 +8788,19 @@ function renderMusic() {
   const el = document.getElementById('musicBody');
   if (!el) return;
   // 크루 칸은 Favicon.webp — 멤버 칸이 정사각 얼굴이라 가로형 로고(CHUNTAVERSE.webp)는 줄에서 혼자 튄다
-  const targets = [{ id: 'all', name: '천타버스', img: 'Favicon.webp' + SITE_IMG_V, color: '' }].concat(MEMBERS.map(m => ({ id: m.id, name: m.name, img: m.img, color: m.color })))
+  const targets = [{ id: 'all', name: '천타버스', img: 'Favicon.webp' + SITE_IMG_V }].concat(MEMBERS.map(m => ({ id: m.id, name: m.name, img: m.img })))
     .filter(t => profileVideos.some(v => v.target === t.name));
   const fav = favMemberId();
   if (profVideoOk && !targets.some(t => t.id === musicState.member)) { musicState.member = targets.some(t => t.id === fav) ? fav : (targets[0] ? targets[0].id : null); if (currentPage === 'music') syncHash(false); }   // 바꾼 멤버를 주소에도(칸을 쌓지 않고 바로잡기 — 2026-10-28 점검: #music:chunyang으로 열면 화면은 크루인데 주소는 그대로)   // 영상 시트를 아직 못 받았으면 고르지 않는다(2026-10-08c) — 종전엔 저장본 없는 브라우저에서 #music:멤버 로 열면 '곡이 없는 멤버'로 보고 지워, 주소가 #music으로 바뀌고 시트가 온 뒤엔 크루·최애가 나왔다
   renderMusicSide(targets);
-  // 우상단 붙박이 버튼 — 곡이 없어도 남는다(자료가 아니라 이 탭이 늘 가진 링크다).
-  // 첫 이름 행(맨 위 묶음의 제목 줄) 오른쪽 끝에 같은 행으로 선다(2026-09-02 Crenop 지정 — 종전엔 이름 위 별도 줄).
-  const btn = `<a class="page-title-link tb-sheet-btn music-playlist" href="${DISCO_PLAYLIST_URL}" target="_blank" rel="noopener"`
-    + ` style="--btn-rgb:var(--playlist-rgb)">${SVG_ICONS.youtube}<span>천타버스 플레이리스트</span></a>`;
-  let placed = false;
-  const html = targets.filter(t => t.id === musicState.member).map(t => {
-    const strips = '<div class="media-shelf"></div>';
-    const color = t.color ? ` style="color:${t.color}${memberGlow(t.color)}"` : '';
-    const tail = placed ? '' : btn; placed = true;
-    return `<section class="music-member"><h2 class="music-member-name"><span class="music-member-id"${t.id !== 'all' ? ` data-member="${t.id}"` : ''}><img src="${escapeHtml(t.img)}" alt="" onerror="this.style.display='none'"><span${color}>${escapeHtml(t.name)}</span></span>${tail}</h2>${strips}</section>`;
-  }).join('');
   const none = profVideoOk ? '<div class="loading"><div>등록된 곡이 없습니다.</div></div>' : crewSheetsDone ? '<div class="loading"><div>음악을 불러오지 못했습니다.</div></div>' : '<div class="loading"><div class="spinner"></div><div>음악 불러오는 중...</div></div>';
-  el.innerHTML = html || `<div class="music-head">${btn}</div>${none}`;   // 곡이 하나도 없을 때만 버튼이 홀로 선다
   const selected = targets.find(t => t.id === musicState.member);
+  el.innerHTML = selected ? '<div class="media-shelf"></div>' : none;
   if (selected) mediaShelf(el, 'music', profileVideos.filter(v=>v.target===selected.name), selected.img, selected.id);
-  else ccView.music.stop?.();
-  fitBtnIcons(el);       // 우상단 플레이리스트 버튼도 같은 규칙
+  else {
+    ccView.music.stop?.();
+    document.getElementById('musicViewSide').hidden = true;
+  }
   // 최애 자동 스크롤(세션 70)은 폐지 — 구획이 늘어서지 않고 기둥에서 고르므로, 최애는 '첫 선택'으로 반영된다(2026-09-06)
 }
 // 기둥 — 버튼은 자료(곡이 있는 멤버)가 바뀔 때만 다시 만들고 평소엔 켜짐만 바꾼다(썸네일 탭 멤버 스트립과 같은 태도)
@@ -9497,9 +9620,12 @@ function openChemModal(name, urls, refs, onJump, cardHtmlByName) {
     // 모달 안에서는 설명이 항상 보인다(2026-09-10 Crenop) — 모달 전용 간단 카드에 설명 줄이 고정으로 있다(cardHtmlByName)
     const refHtml = refs.length ? `<div class="vod-pick-sec" data-kind="chem">${SVG_ICONS.chemistry}<span>연관 케미</span></div><div class="chem-modal-grid">${cardWrap(name, true)}${refs.map(nm => cardWrap(nm, false)).join('')}</div>` : '';
     body.innerHTML = (linkHtml + refHtml) || '<div class="lr-msg">링크가 없습니다.</div>';
-    // 격자 폭 = 카드 수만큼(최대 3열): 카드가 둘이면 두 장 폭 — 세 장 폭으로 비워 두지 않는다(2026-09-10 Crenop). max-width 100%가 좁은 화면을 막는다
+    // 영상과 같은 기준으로 줄 수를 늘리지 않는 가장 좁은 열 수를 쓴다. 네 장은 2×2.
     const mg = body.querySelector('.chem-modal-grid');
-    if (mg) { const n = Math.max(1, Math.min(3, mg.children.length)); mg.style.width = `${n * 300 + (n - 1) * 12}px`; }
+    if (mg) {
+      const n = vodPickCols([mg.children.length], 3, 1);
+      mg.style.width = `${n * 300 + (n - 1) * 12}px`;
+    }
     body.querySelectorAll('.chem-modal-card').forEach(b => {
       b.addEventListener('click', (ev) => { ev.preventDefault(); closeModal(); if (!b.dataset.self) onJump(b.dataset.cname); });
       b.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); b.click(); } });   // 키보드(A27)
@@ -10697,6 +10823,7 @@ function switchPage(page, opts) {
     fitLiveGrid();   // 다른 탭에서 받은 카드와 다시보기를 현재 본문 폭에 맞춘다
   }
   if (page === 'chemistry') {
+    resetChemSelection(favNow);
     renderChemistry();
   }
   if (page === 'banner') {
@@ -15157,6 +15284,9 @@ function contentCardHtml(c, withVods) {
 // ── 정기 활동 → 컨텐츠 모아보기(2026-08-24) — 크루활동 E열 검색어(줄바꿈·쉼표·| 다중 — 줄바꿈은 2026-11-06b)로 제목 부분일치 수집. 첫 검색어 = 모달 표시명.
 // 실데이터 검증: '티타임' 8건·'정기 모캡' 5건 일치, '비키니 모캡' 배제.
 function contentCollectMatches(key) {
+  // 칭호에서 한 회를 지정한 경우만 파일명 전체로 찾는다. 사진 순서가 달라져도 같은 카드가 열린다.
+  if (key?.photo) return contentAll().filter(c => (c.imgs || [c.url]).some(url =>
+    String(url).split(/[?#]/)[0].split('/').pop() === key.photo + '.webp'));
   const keys = String(key || '').split(/[\n|,]/).map(t => t.trim()).filter(Boolean);
   if (!keys.length) return [];
   return contentAll().filter(c => keys.some(k => (c.title || '').includes(k)));   // 사진 행만(2026-09-06 — 일정 행은 더 안 든다)
@@ -15175,7 +15305,7 @@ function openContentCollect(key) {
   if (!ov || !head || !body) return;
   const items = contentCollectMatches(key).slice().reverse();
   modalPanel(items.length === 1 ? 'cc-modal cc-one' : 'cc-modal');   // 폭 740(한 건이면 한 칸 377 — .cc-one) — 원복은 다음 modalPanel 호출이 통째로 한다
-  const label = String(key).split(/[\n|,]/)[0].trim();
+  const label = key?.photo ? '컨텐츠' : String(key).split(/[\n|,]/)[0].trim();
   // 한 건이면 머리글은 그 컨텐츠 제목만(2026-10-02 D36 Q1 '나' — 크루 연혁·대전 전적 줄처럼 한 건짜리 검색어: '… 모아보기 · 총 1회'는 맞지 않는다)
   const title = items.length === 1 ? (items[0].title || label) : `${label} 모아보기${items.length ? ` · 총 ${items.length}회` : ''}`;
   head.innerHTML = `<span>${escapeHtml(title)}</span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;
@@ -16130,7 +16260,7 @@ function renderStats() {
       num: MEMBERS.map(mm => statsNumRowsHtml(mm.id, annualSums[mm.id], medals[mm.id], 'year', year, 0)),
       time: MEMBERS.map(mm => mm.id === memberId ? yt.stats : computeYearTime(mm.id, year, maxMonth).stats).filter(Boolean).map(t => timeStatsRowHtml(t)),
     };
-    heatHtml = `<div class="stats-heat-cell" data-member="${m.id}">${renderYearHeatmaps(yt)}</div>`;
+    heatHtml = renderYearHeatmaps(yt);
     const startMo = year === STATS_START_YEAR ? STATS_START_MONTH : 1;
     for (let mo = startMo; mo <= maxMonth; mo++) {
       const ym = `${year}-${String(mo).padStart(2, '0')}`;
@@ -16165,7 +16295,7 @@ function renderStats() {
       num: MEMBERS.map(mm => statsNumRowsHtml(mm.id, allSums[mm.id], medals[mm.id], 'month', year, month)),
       time: MEMBERS.map(mm => mm.id === memberId ? ts : computeMonthTimeStats(allSums[mm.id], computeTimeOfDayMinutes(allSums[mm.id].sessionsByDate, year, month, isCur), year, month, isCur)).filter(Boolean).map(t => timeStatsRowHtml(t)),
     };
-    heatHtml = `<div class="stats-heat-cell" data-member="${m.id}">${h}</div>`;   // 그래프(다섯 값은 그 위 한 줄)
+    heatHtml = h;
     for (const [dk, arr] of Object.entries(sum.sessionsByDate)) for (const s of arr) sessions.push({ s, ym, dk });
   }
   // 방송별 목록 — 걸친 방송은 여러 날짜에 들어 있으므로 방송 하나로 모으고(시작 시각 기준), 기둥의 정렬대로(기본 최신순)
@@ -16175,7 +16305,7 @@ function renderStats() {
     if (seen.has(key)) continue; seen.add(key);
     rows.push(sessionRowHtml(s, memberId, ym, calDateHtml(isoToKstDateKey(s.start))));
   }
-  top.innerHTML = `<div class="stats-top-grid"><div class="stats-num-box">${numRows}</div><div class="stats-heat-box">${timeRow}${heatHtml}</div></div>`;   // 좌 지표 8행 | 우 시간 통계 + 그래프, 같은 높이(2026-09-18 3차)
+  top.innerHTML = `<div class="stats-top-grid"><div class="stats-num-box">${numRows}</div><div class="stats-heat-box">${timeRow}<div class="stats-heat-cell" data-member="${m.id}">${heatHtml}</div></div></div>`;   // 좌 지표 8행 | 우 시간 통계 + 그래프, 같은 높이(2026-09-18 3차)
   fitTimeRow(); fitNumRow();
   // 목록 상단바(2026-09-18 3차, 최근 활동 문법 그대로 — sticky): 왼쪽 '방송 N회', 오른쪽 정렬 5종 + 맨 위로·맨 아래로
   const sortBtns = STATS_SORTS.map(o => `<button class="sort-toggle${o.key === statsState.sortKey ? ' active' : ''}" data-sort="${o.key}" type="button" data-tip="${o.label}" aria-label="${o.label}">${SVG_ICONS[o.ic]}<span>${o.label}</span>${sortDirSvg(o.key === statsState.sortKey && statsState.sortAsc)}</button>`);   // 고르지 않은 버튼의 화살표는 기본 방향(↑, 흐리게) — 폭이 안 흔들린다
@@ -16541,8 +16671,8 @@ function renderHall() {
     { label: '유튜브도 놓치지 않는',       desc: '유튜브 업로드',      icon: SVG_ICONS.youtube,      color: 'var(--ev-youtube)', get: id => totalSums[id].youtubeCount,                          fmt: v => `${v}개` },
     { fail: chemFail, label: '멤버들을 좋아하는',          desc: '다른 멤버 방송에서 보낸 채팅',  icon: SVG_ICONS.send,         color: 'var(--ev-chat)',    get: id => chemOut[id],                                          fmt: v => `${v}회` },
     { fail: chemFail, label: '멤버들이 좋아하는',          desc: '본인 방송에서 받은 멤버 채팅',  icon: SVG_ICONS.heartBubble,  color: 'var(--ev-chat)',    get: id => chemIn[id],                                           fmt: v => `${v}회` },
-    { label: '천타버스에 충실한',          desc: '천타버스 컨텐츠 참여 횟수',    icon: SVG_ICONS.film,         color: 'var(--accent)',     get: id => contentCounts[id],                                    fmt: v => `${v}회` },
-    { label: '천타버스의 위상을 드높인',    desc: '천타버스 현수막 게시 횟수',    icon: SVG_ICONS.flag,         color: 'var(--accent)',     get: id => bannerCounts[id],                                     fmt: v => `${v}회` },
+    { label: '천타버스에 충실한',          desc: '천타버스 컨텐츠 참여 횟수',    icon: SVG_ICONS.film,         color: 'var(--internal-link)',     get: id => contentCounts[id],                                    fmt: v => `${v}회` },
+    { label: '천타버스의 위상을 드높인',    desc: '천타버스 현수막 게시 횟수',    icon: SVG_ICONS.flag,         color: 'var(--internal-link)',     get: id => bannerCounts[id],                                     fmt: v => `${v}회` },
   ];
 
   const ranksByCat = categories.map(cat => hallTopRanks(cat.get));
@@ -16674,6 +16804,7 @@ function selectProfileTab(tabId, opts) {
 function renderProfileBody() {
   const body = document.getElementById('profileBody');
   if (!body) return;
+  titleGridObserver?.disconnect();
   if (profileState.selectedTab === 'crew') {
     renderProfileCrew(body);
   } else {
@@ -16698,6 +16829,8 @@ function mediaShelf(root, tab, rows, fallback, owner) {
   const state = ccView[tab];
   state.stop?.();
   const host = root.querySelector('.media-shelf');
+  const side = tab === 'music' ? document.getElementById('musicViewSide') : null;
+  if (side) side.hidden = !rows.length;
   if (!host || !rows.length) return;
   const groups = [];
   for (const item of rows) {
@@ -16717,9 +16850,17 @@ function mediaShelf(root, tab, rows, fallback, owner) {
     const items=groups[state.section].items, list=tab==='music' && !state.grid;
     const grid = items.map((v,i)=>state.grid
       ? `<a class="vs-tile" href="${escapeHtml(v.url)}" target="_blank" rel="noopener" data-song="${i}"><div class="vs-thumb"><img src="${picture(v)}" alt="" loading="lazy"></div><div class="vs-title">${escapeHtml(v.title)}</div></a>`
-      : list ? `<button type="button" data-song="${i}"><span>${String(i+1).padStart(2,'0')}</span><img loading="lazy" src="${picture(v)}" alt=""><span>${escapeHtml(v.title)}</span></button>` : '').join('');
-    host.innerHTML=`<div class="media-tools">${groupButtons(groups.map(g=>g.name),state.section,'section')}${groupButtons(['가로 보기','격자 보기'],Number(state.grid),'layout')}</div>
+      : list ? `<button type="button" data-song="${i}"><img loading="lazy" src="${picture(v)}" alt=""><span>${escapeHtml(v.title)}</span></button>` : '').join('');
+    const views = groupButtons(['격자 보기','가로 보기'],Number(!state.grid),'layout');
+    if (side) side.innerHTML = views;
+    host.innerHTML=`<div class="media-tools">${groupButtons(groups.map(g=>g.name),state.section,'section')}${side ? '' : views}</div>
       ${state.grid?'<div class="media-grid">'+grid+'</div>':'<div class="media-pair"><div class="media-show"></div>'+(list?'<div class="media-list">'+grid+'</div>':'')+'</div>'}`;
+    if (side) {
+      const current=host.querySelector('[data-section].active'), rail=current.parentElement;
+      const r=current.getBoundingClientRect(), p=rail.getBoundingClientRect();
+      if (r.right>p.right) rail.scrollLeft+=r.right-p.right+2;
+      if (r.bottom>p.bottom) rail.scrollTop+=r.bottom-p.bottom+2;
+    }
     if (state.grid) return;
     const buttons=[...host.querySelectorAll('[data-song]')];
     const selected = index => {
@@ -16751,11 +16892,13 @@ function mediaShelf(root, tab, rows, fallback, owner) {
     if (b.classList.contains('active')) return;
     const top=host.getBoundingClientRect().top;
     if (section!==undefined) state.section=+section;
-    else { state.grid=!!+layout; lsSet(state.key,state.grid?'grid':'cover'); }
+    else { state.grid=layout==='0'; lsSet(state.key,state.grid?'grid':'cover'); }
     render();
     if (top<readLine()) window.scrollBy(0,host.getBoundingClientRect().top-readLine());
-    host.querySelector(section!==undefined?'[data-section].active':'[data-layout].active')?.focus({preventScroll:true});
+    if (side && layout!==undefined && document.body.classList.contains('drawer-r') && window.matchMedia('(max-width:700px)').matches) window.closeDrawers();
+    else (section!==undefined ? host.querySelector('[data-section].active') : (side || host).querySelector('[data-layout].active'))?.focus({preventScroll:true});
   };
+  if (side) side.onclick = host.onclick;
   render();
 }
 
@@ -16775,6 +16918,30 @@ function crewHistoryHtml(events) {
   });
   return `<section class="crew-history"><div class="crew-key"><strong role="heading" aria-level="2">크루 연혁</strong>
     ${legend('crewStar','주요 사건')}${legend('crewVs','크루대전')}</div>${rows.join('')}</section>`;
+}
+// profile/00.webp의 왼쪽부터, 원본의 가로 좌표. 그림 교체 시 함께 맞춘다.
+function linkCrewPhoto(img) {
+  const people = ['체비','달타','김웰로','캬앙','임하밍','빙밍','천양','나나문','문모모','모카','카푸','마다옴','플리'];
+  const edge = [41,151,255,357,454,551,655,789,896,1005,1108,1191,1292,1410];
+  const connect = () => {
+    if (!img.naturalWidth) return;
+    people.forEach((name, i) => {
+      const member = MEMBERS.find(m => m.name === name);
+      if (!member) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', name);
+      btn.style.left = edge[i] * 100 / 1428 + '%';
+      btn.style.width = (edge[i+1] - edge[i]) * 100 / 1428 + '%';
+      const tag = document.createElement('span');
+      tag.textContent = name;
+      btn.append(tag);
+      btn.addEventListener('click', () => selectProfileTab(member.id));
+      img.parentNode.append(btn);
+    });
+  };
+  if (img.complete) connect();
+  else img.addEventListener('load', connect, { once:true });
 }
 function renderProfileCrew(body) {
   // 데이터 없음 = 아직 로드 전('불러오는 중') 또는 실패('불러오지 못했습니다'). 재시도 발화는 switchPage(탭 진입)에서만 —
@@ -16800,13 +16967,14 @@ function renderProfileCrew(body) {
     <div class="profile-crew">
       <div class="profile-crew-intro">
         <img class="profile-crew-intro-img" src="${crewLogoSrc()}" alt="CHUNTAVERSE" onerror="if (!this.src.endsWith('/CHUNTAVERSE.webp${SITE_IMG_V}')) this.src = 'CHUNTAVERSE.webp${SITE_IMG_V}';">
-        <img class="crew-photo" src="profile/00.webp?v=3" alt="천타버스 단체사진" width="1428" height="338">
+        <div class="crew-portrait"><img class="crew-photo" src="profile/00.webp?v=3" alt="천타버스 단체사진" width="1428" height="338"></div>
       </div>
       ${actsGrid ? `<div class="profile-crew-activities"><div class="crew-act-body">${actsGrid}</div></div>` : ''}
       ${crewHistoryHtml(history)}
     </div>
     <div class="media-shelf"></div>
   `;
+  linkCrewPhoto(body.querySelector('.crew-photo'));
   fitCrewDates();   // 날짜 줄 두 줄 전환(2026-09-24)
   mediaShelf(body, 'profile', crewStripItems(), 'Favicon.webp' + SITE_IMG_V, 'crew');
   body.querySelectorAll('.crew-act-link').forEach(btn => btn.addEventListener('click', () => openContentCollect(btn.dataset.key)));
@@ -16850,8 +17018,7 @@ function buildMiCollect(kind, entries) {
     return ka - kb || a.base - b.base;
   });
 }
-// 숲에서 데뷔한 멤버(천양·임하밍·체비): 시트 I열(숲 기준)은 비워두지만 데뷔가 곧 숲 첫 방송이라 H열이 숲 기준일 그 자체 —
-// (숲 기준) 모아보기에 H열 값으로 포함한다. 그 외 I열 빈 멤버(타 플랫폼 데뷔, 숲 시작일 미추적)는 종전대로 미표시.
+// 숲에서 데뷔한 멤버는 숲 기준일을 비우고 첫 방송일을 모아보기에 쓴다. 나머지는 숲 기준일이 있을 때만 포함한다.
 const SOOP_NATIVE_DEBUT = new Set(['243000', 'imha22', 'chebi2']);
 const soopEffDate = (id, i) => i.soopDate || (SOOP_NATIVE_DEBUT.has(id) ? i.firstStream : '');
 const MI_COLLECT_FIELDS = {
@@ -16860,9 +17027,10 @@ const MI_COLLECT_FIELDS = {
   height:       { label: '키', kind: 'height', raw: (id, i) => i.height, display: (id, i) => i.height },
   mbti:         { label: 'MBTI', kind: 'mbti', raw: (id, i) => i.mbti, display: (id, i) => i.mbti },
   fanName:      { label: '팬네임', kind: null, raw: (id, i) => i.fanName, display: (id, i) => i.fanName },
+  nickname:     { label: '별명', kind: null, raw: (id, i) => i.nickname, display: (id, i) => i.nickname, onlyFilled: true },
   group:        { label: '다른 소속', kind: null, raw: (id, i) => i.group, display: (id, i) => i.group },
   firstStream:  { label: '첫 방송일', kind: 'date', raw: (id, i) => i.firstStream, display: (id, i) => calcDaysSince(i.firstStream) },   // 완전한 날짜만 (D+N일) 자동 병기(calcDaysSince 재사용)
-  soopDate:     { label: '숲 기준 첫 방송일', kind: 'date', raw: (id, i) => soopEffDate(id, i), display: (id, i) => calcDaysSince(soopEffDate(id, i)), onlyFilled: true },   // I열 있는 멤버 + 숲 데뷔 3인(H열)만 모아 표시 — 그 외 빈 멤버는 '—' 대신 행 제외(2026-08-10)
+  soopDate:     { label: '숲 기준 첫 방송일', kind: 'date', raw: (id, i) => soopEffDate(id, i), display: (id, i) => calcDaysSince(soopEffDate(id, i)), onlyFilled: true },
   vote:         { label: '면접 득표수/득표율', kind: 'rank', raw: (id, i) => i.vote, display: (id, i) => i.vote },
   election2026: { label: '2026 반장선거 득표수/득표율', kind: 'rank', raw: (id, i) => i.election2026, display: (id, i) => i.election2026 },
 };
@@ -16876,7 +17044,7 @@ function openMiCollect(fieldKey, currentId) {
     const info = MEMBER_INFO[m.id] || {};
     return { m, base, info, bd: MEMBER_BIRTHDAYS[m.id], raw: (f.raw(m.id, info) || '').trim() };
   });
-  const ordered = buildMiCollect(f.kind, f.onlyFilled ? entries.filter(e => e.raw) : entries);   // onlyFilled(숲 기준): 값 없는 멤버는 '—' 대신 행 자체 제외
+  const ordered = buildMiCollect(f.kind, f.onlyFilled ? entries.filter(e => e.raw) : entries);   // onlyFilled(숲 기준·별명): 값 없는 멤버는 '—' 대신 행 자체 제외
   modalPanel(null);
   head.innerHTML = `<span>${escapeHtml(f.label)}</span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;
   body.innerHTML = ordered.map(e => {
@@ -16912,17 +17080,16 @@ function renderProfileMember(body, memberId) {
 
   const titlesHtml = titleBadgesHtml(info?.title, info?.titleImg);
   const headerHtml = `
-    <div class="profile-wordmark"><img src="Favicon.webp${SITE_IMG_V}" alt="">CHUNTAVERSE</div>
     <div class="profile-member-header">
       <img class="profile-member-avatar" src="${m.img}" alt="" style="border-color:${m.color}${memberLine(m.color)}">
       <div class="profile-member-info">
         <div class="profile-member-name">${escapeHtml(m.name)}</div>
         ${info ? `<div class="profile-member-eng">${escapeHtml(info.engName)}</div>` : ''}
       </div>
+      ${quickHtml ? `<div class="profile-member-quick">${quickHtml}</div>` : ''}
     </div>
     ${info?.fanName && !/해당없음|알려져있지/.test(info.fanName) ? `<div class="profile-fan" data-mi="fanName"><b>팬네임</b><strong>${escapeHtml(info.fanName)}</strong></div>` : ''}
     ${titlesHtml ? `<div class="profile-member-titles">${titlesHtml}</div>` : ''}
-    ${quickHtml ? `<div class="profile-member-quick">${quickHtml}</div>` : ''}
   `;
 
   let infoHtml = '';
@@ -16933,12 +17100,13 @@ function renderProfileMember(body, memberId) {
       ['생일', 'birthday', bd ? bd.display : ''],
       ['키', 'height', info.height],
       ['MBTI', 'mbti', info.mbti],
+      ['별명', 'nickname', info.nickname],
       ['다른 소속', 'group', info.group],
     ].filter(r => !skip(r[2]));
     const firstStreamVal = calcDaysSince(info.firstStream);
     const soopDateVal = calcDaysSince(info.soopDate);
-    const pairedHtml = pairedRows.map(([label, key, value]) => `<div class="${key === 'group' ? 'profile-info-row-full' : 'profile-info-row'}" data-mi="${key}"><span class="profile-info-label">${escapeHtml(label)}</span><span class="profile-info-value">${escapeHtml(value)}</span></div>`).join('');
-    // 숲 기준일(I열)이 따로 있는 멤버만 [첫 방송일 | (숲 기준)] 반칸 2셀 분할 — 같은 grid 한 줄이라 PC 표 높이(=사진 높이) 불변. 나머지는 기존 전체폭 1행 그대로.
+    const pairedHtml = pairedRows.map(([label, key, value]) => `<div class="${key === 'group' || key === 'nickname' ? 'profile-info-row-full' : 'profile-info-row'}" data-mi="${key}"><span class="profile-info-label">${escapeHtml(label)}</span><span class="profile-info-value">${escapeHtml(value)}</span></div>`).join('');
+    // 숲 기준일이 따로 있는 멤버만 첫 방송일 밑에 한 줄 더 둔다.
     const firstStreamHtml = skip(firstStreamVal) ? '' : (!skip(soopDateVal)
       ? `<div class="profile-info-row-full" data-mi="firstStream"><span class="profile-info-label">첫 방송일</span><span class="profile-info-value">${escapeHtml(firstStreamVal)}</span></div><div class="profile-info-row-full" data-mi="soopDate"><span class="profile-info-label">숲 기준 첫 방송일</span><span class="profile-info-value">${escapeHtml(soopDateVal)}</span></div>`
       : `<div class="profile-info-row-full" data-mi="firstStream"><span class="profile-info-label">첫 방송일</span><span class="profile-info-value">${escapeHtml(firstStreamVal)}</span></div>`);
@@ -16957,7 +17125,7 @@ function renderProfileMember(body, memberId) {
       </div>
     </div>
   `;
-
+  if (titlesHtml) fitTitleGrid(body.querySelector('.profile-member-titles'));
   const goLinksBtn = document.getElementById('profileGoLinks');
   if (goLinksBtn) goLinksBtn.addEventListener('click', () => { if (MEMBER_BY_ID[memberId]) favGoWho = memberId; switchPage('links'); syncHash(true); });   // 그 멤버 칸으로 내려가 1.4초 강조(최애 도착과 같은 것 — favGoWho)
   // 항목 모아보기. 줄은 div라 키보드 차례·Enter/Space를 붙인다(2026-10-28 점검 — 마우스로만 열렸다. 같은 역할의 크루 활동 줄은 버튼)

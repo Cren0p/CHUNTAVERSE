@@ -632,18 +632,6 @@
   .main-header > .subbar-mid { grid-row: 1; grid-column: 2; }
   .main-header > .subbar-right { grid-row: 1; grid-column: 2 / 4; margin-left: calc(3 * var(--tab-w) + 18px); position: relative; z-index: 1; }
   .tab-aux { display: flex; align-items: center; justify-content: center; min-width: 0; }
-  /* 닫기 버튼 — ☰와 같은 규격. 모양을 여기(기본)에 두지 않으면 폭 구간에 따라 배경·테두리가 빠진다(실사고) */
-  .drawer-close {
-    display: none; align-items: center; justify-content: center;
-    width: 34px; height: 34px; flex-shrink: 0; margin-left: 10px;
-    background: var(--cell); border: 1px solid var(--border);
-    color: var(--muted); cursor: pointer;
-  }
-  .drawer-close svg { width: 22px; height: 22px; display: block; }   /* ☰·체크박스와 같은 22px(2026-09-13 상자 안 아이콘 통일) */
-  /* 태블릿 오른쪽 닫기는 상단바 바깥에서 여는 버튼과 겹친다. */
-  .drawer-close-r { position: fixed; top: 6px; right: 10px; z-index: 45; margin: 0; }
-  body.drawer-r .drawer-close-r { display: flex; }
-  .drawer-close:hover { border-color: var(--accent); }   /* 테두리가 있는 요소 → 테두리색만 (신호 규칙 ①) */
   .main-header {
     position: sticky; top: var(--topbar-h, 0px); z-index: 5;   /* 띠 아래에 붙는다 — 기둥·버튼바가 이 아래에서 멈춘다 */
     background: var(--surface);   /* 상단바와 같은 면(2026-09-02): 없으면 붙어 있는 동안 스크롤한 본문이 이 줄을 뚫고 비친다 */
@@ -1171,21 +1159,10 @@
     opacity: 0.75;
   }
   .hc-stale { color: var(--warn); }   /* 감지 지연 경고 — 기존 팔레트의 경고 주황(cbr-sanction과 동일 계열) */
-  /* 갱신 줄 자리(.hc-slot — updateHeaderCenter): PC(1151 이상)는 갱신 글만 — 틀은 없는 것처럼(contents). 1150 이하는 [지금 탭 · 고른 것](.hc-state)과 번갈아 보인다(아래 '세로형 배치' 묶음 · hcRotTick 곁 주석) */
+  /* 갱신 줄 자리(.hc-slot — updateHeaderCenter): 보이는 것은 갱신 글뿐이다. 지금 탭 · 고른 것(.hc-state)은 좁은 화면의 읽어 주는 1단계 제목으로만 남는다(아래 '세로형 배치' 묶음 — 보이는 글은 좌우 단추가 맡는다) */
   .hc-slot { display: contents; }
   .hc-refresh:empty, .header-center-line.hc-state { display: none; }
-  /* 지금 탭 [그림 이름](pickTabHtml)은 휴대폰만. 태블릿(701~1150)에서 고른 것이 없으면(.bare) 글이 통째로 없다 — 갱신 글도 없는 탭(.no-rf — 프로필 등)은 빈 칸이 '비공식…'을 가운데에서 밀지 않게 칸째 뺀다 */
-  .pick-tab, .pick-tab-sep { display: none; }
-  .pick-tab { align-items: center; gap: 4px; vertical-align: top; }
-  .pick-tab svg { width: 12px; height: 12px; display: block; flex: none; }
   .pick-sep { color: var(--muted); margin: 0 5px; }
-  @media (max-width: 700px) {
-    .pick-tab { display: inline-flex; }
-    .pick-tab-sep { display: inline; }
-  }
-  @media (min-width: 701px) and (max-width: 1150px) {
-    .hc-slot.bare > .header-center-line.hc-state, .hc-slot.no-rf.bare { display: none; }
-  }
   /* PC 갱신 문구 접기(2026-09-24 Crenop #10): 한 줄에 안 들어가면 '주기 ·' / '시각'으로 접는다(≤900의 두 줄과 같은 자리에서) — 종전엔 말줄임이 시각을 잘랐다.
      가장 긴 문구('10초마다 자동 갱신 · 오후 12:59:59 기준' 195px)가 1151~1240px에서 잘렸다(1260부터 한 줄에 든다). 폭 구간이 아니라 칸이 모자랄 때만 접히므로 문구 오른쪽에
      버튼(라이트 모드 등)이 붙어 칸이 줄어도 그대로 맞는다. 세 줄(14 × 3 + 간격 2 = 44)이라 띠 높이 56은 그대로. 시각 숫자는 등폭 — 초가 바뀔 때마다 폭이 흔들려 경계 폭에서 접힘이 오락가락하지 않게 */
@@ -3917,15 +3894,8 @@
     .topbar-logo { flex: 1 1 0; justify-items: center; padding: 0; }
     .topbar-right { order: 3; width: 100%; flex: 0 0 auto; justify-content: center; padding: 0; }
     .topbar-right .header-center { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; text-align: center; }
-    /* 갱신 줄 자리 번갈이(2026-12-02 — hcRotTick 곁 주석): [갱신 글]과 [지금 탭 · 고른 것]을 한 칸에 겹쳐 자리 폭 = 넓은 쪽 — 번갈 때 옆의 '비공식 팬사이트입니다.'가 움직이지 않는다.
-       번갈 때(.rot)만 .on 하나가 보인다: 다음 글은 아래에서 올라오고 보던 글은 위로 나간다(달력 칸 넘김 .cal-rot과 같은 0.4초 · ease-in-out, 방향만 위로 — 비교 목업의 넘김 (나)). 위로 나간 글이 아래 대기 자리로 돌아갈 땐 전환 없이.
-       지금 탭 글은 화면의 제목 구실이라 본문 색 · 굵게, 멤버 이름은 멤버 색(목업의 글씨 (나)). 크기는 갱신 글과 같은 12(Crenop '텍스트 크기는 기존의 상태 텍스트와 같게') */
-    .hc-slot { display: grid; align-items: center; justify-items: center; overflow: hidden; min-width: 0; max-width: 100%; }
-    .hc-slot > * { grid-area: 1 / 1; }
-    .header-center-line.hc-state { display: block; white-space: nowrap; color: var(--text); font-weight: 600; }
-    .hc-slot.rot > * { transform: translateY(100%); }
-    .hc-slot.rot > .on { transform: none; transition: transform 0.4s ease-in-out; }
-    .hc-slot.rot > .out { transform: translateY(-100%); transition: transform 0.4s ease-in-out; }
+    /* 지금 탭 · 고른 것은 좌우 단추에 늘 보인다(휴대폰 2026-12-22l · 태블릿 2026-12-22n Crenop) — 상단 줄에서는 읽어 주는 제목으로만 남긴다 */
+    .header-center-line.hc-state { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .main-header { display: none; }   /* 보조바 폐지 — 내용물은 기둥의 우측 칸으로 내려간다 */
 
     /* 3열 격자(2026-09-06 Crenop): 탭 12개 = 3열 × 4행, 행 하나가 곧 묶음(매일 · 쌓인 것 · 모아 보기 · 도구). 타일은 PC 탭과 같은 모양(그림 위 + 글자 아래).
@@ -4019,7 +3989,28 @@
     .profile-wrap, .stats-wrap, .cal-wrap, .recent-wrap, .chem-wrap, .banner-wrap { grid-template-columns: 1fr; }
     .profile-wrap > #profileBody, .stats-main, .cal-main, .music-main, .cc-main { padding-left: 0; }   /* 기둥이 서랍으로 빠지면 왼쪽 44px도 뜻이 없다 */
     .recent-wrap > .tl-col, .chem-wrap > .chem-content { margin-left: 0; }
-    .drawer-btn#drawerBtnR { display: inline-flex; }   /* 고르는 기둥이 서랍이므로 태블릿에서도 필요하다 */
+  }
+
+  /* 좌우 단추(휴대폰 = 하단 막대, 태블릿 = 상단바 양 끝 — 2026-12-22n Crenop '버튼크기만 모바일처럼'): 왼쪽 = 지금 탭 이름, 오른쪽 = 고른 것(2026-12-22 Crenop '버튼의 기능말고 선택 상태'). 두 단추는 같은 폭(2026-12-22l Crenop).
+     좁은 폭은 두 줄로 푼다: 첫 줄 = 첫 토막(누구), 둘째 줄 = 나머지(무엇 · 언제). 높이 54 = 두 줄(18 × 2) + 위아래 8 + 테두리. 하단 막대 67은 다른 모바일 사이트의 한 줄 막대 52~57(2026-12-22 네 곳 실측)에 둘째 줄을 더한 값 */
+  @media (max-width: 1150px) {
+    .drawer-btn { display:inline-flex; min-width:0; height:54px; padding:0 4px; gap:9px; font:inherit; font-size:13px; line-height:18px; font-weight:650; color:var(--text); }
+    .drawer-btn > svg { flex:none; }
+    .dock-lbl { min-width:0; margin:0 -3px; padding:0 3px; overflow:hidden; text-align:center; white-space:nowrap; }   /* 좌우 3 = 밝은 화면 이름 칩이 글자 밖으로 나온 몫(2) — 없으면 칩 양옆이 잘린다. 같은 만큼 당겨 자리는 그대로 */
+    .dock-lbl > span { display:block; }
+    /* 글자를 키워 글과 그림이 한 줄에 안 들어가면 그림이 다음 줄로 밀려 가려진다 — 고른 것의 글을 남긴다 */
+    #drawerBtnR { flex-wrap:wrap; align-content:flex-start; overflow:hidden; }
+    #drawerBtnR > svg { height:100%; order:1; }
+    #drawerBtnR > .dock-lbl { height:100%; display:grid; align-content:center; }
+    .drawer-btn[aria-expanded="true"] { --focus-ring:var(--choice-ink); background:var(--choice-bg); color:var(--choice-ink); }
+  }
+  /* 태블릿 상단바: 단추를 흐름에서 빼 양 끝에 세워 띠 높이(69)를 그대로 둔다. 169 = 휴대폰 360 폭의 단추 폭. 가운데 로고(248)와 갱신 글은 양옆 189(10 + 169 + 10)를 비운 자리에 선다 */
+  @media (min-width: 701px) and (max-width: 1150px) {
+    .topbar { padding: 6px 189px; }
+    .topbar-logo { min-height: 34px; }
+    .topbar > .drawer-btn { position:absolute; top:7px; width:169px; }
+    #drawerBtnL { left:10px; }
+    #drawerBtnR { right:10px; }
   }
 
   /* 태블릿: 기둥이 상시 보이고 본문을 밀어낸다(덮지 않는다) */
@@ -4034,7 +4025,6 @@
       padding-right: calc((max(var(--drawer-w, 300px), 300px) - var(--drawer-w, 300px)) / 2); }
     /* 좌우 중 하나만 자리를 차지한다(2026-09-01, Crenop 제안). 탭을 고르고 나면 조작부가 더 자주 쓰이므로
        조작부를 열 때 탭 기둥이 물러나 본문 폭을 지킨다. 다시 부르는 길은 좌상단 ☰. */
-    .drawer-btn#drawerBtnL { display: inline-flex; }
     /* 기둥을 접어 두는 상태(2026-09-02) — 우측 조작부가 열렸을 때와 같은 자리·같은 모양으로 좌측도 대칭이 된다.
        버튼 모양(☰↔✕)은 JS가 갈아끼운다: 기둥이 보이면 ✕(닫기), 접혀 있으면 ☰(열기). */
     /* 기둥이 접혔는지는 side-off 하나로만 정한다(2026-09-02). 종전엔 drawer-r에도 얹혀 있어서
@@ -4060,9 +4050,6 @@
     :root { --dock-h:calc(67px + env(safe-area-inset-bottom, 0px)); scroll-padding-bottom:var(--dock-h); }
     body { --shift:0px; }
     .drawer-track { display:flex; flex-direction:column; flex:1; overflow-x:clip; }
-    /* 지금 탭 · 고른 것은 하단 단추에 늘 보이므로 상단 갱신 줄에서 번갈지 않는다(2026-12-22l Crenop '상태표시는 없애도 되지 않나'). 제목(1단계)은 읽어 주는 글로만 남긴다. 하단 단추가 없는 태블릿은 그대로 번갈아 보인다 */
-    .topbar-right .header-center-line.hc-state { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-    .hc-slot.no-rf { position:absolute; }   /* 갱신 글이 없는 탭: 옆 글이 가운데에 서게 흐름에서 뺀다 */
     body::after { content:''; flex:none; height:var(--dock-h); }
     .site-update { bottom:calc(20px + var(--dock-h)); }
     body.drawer-l { --shift:min(280px,90vw); }
@@ -4076,19 +4063,8 @@
     /* 서랍은 본문과 겹치지 않고 나란히 움직이므로 제 바탕을 칠하지 않는다(2026-12-22l) — 칠하면 본문 카드의 그림자가 서랍 가장자리에서 잘려 밝은 화면에 세로선처럼 보인다 */
     body :is(.sidebar, .side-pick, .filter-panel, .chem-filter-panel, .like-side) { background:none; }
     .drawer-scrim { top:var(--strip-h,44px); bottom:var(--dock-h); }
-    body.drawer-r .drawer-close-r { display:none; }
     .drawer-dock { position:fixed; bottom:0; left:0; right:0; z-index:45; height:var(--dock-h); display:flex; align-items:start; padding:6px 8px; gap:6px; border-top:1px solid var(--border); background:var(--surface); }
-    /* 왼쪽 = 지금 탭 이름, 오른쪽 = 고른 것(2026-12-22 Crenop '버튼의 기능말고 선택 상태'). 두 단추는 같은 폭(2026-12-22l Crenop) — 오른쪽이 없는 탭에서는 그 자리를 비운다.
-       좁아진 폭은 두 줄로 푼다: 첫 줄 = 첫 토막(누구), 둘째 줄 = 나머지(무엇 · 언제). 높이 54 = 두 줄(18 × 2) + 위아래 8 + 테두리. 막대 67은 다른 모바일 사이트의 한 줄 막대 52~57(2026-12-22 네 곳 실측)에 둘째 줄을 더한 값 */
-    .drawer-dock .drawer-btn { display:inline-flex; flex:0 0 calc(50% - 3px); min-width:0; height:54px; padding:0 4px; gap:9px; font:inherit; font-size:13px; line-height:18px; font-weight:650; color:var(--text); }
-    .drawer-dock .drawer-btn > svg { flex:none; }
-    .dock-lbl { min-width:0; margin:0 -3px; padding:0 3px; overflow:hidden; text-align:center; white-space:nowrap; }   /* 좌우 3 = 밝은 화면 이름 칩이 글자 밖으로 나온 몫(2) — 없으면 칩 양옆이 잘린다. 같은 만큼 당겨 자리는 그대로 */
-    .dock-lbl > span { display:block; }
-    /* 글자를 키워 글과 그림이 한 줄에 안 들어가면 그림이 다음 줄로 밀려 가려진다 — 고른 것의 글을 남긴다 */
-    .drawer-dock #drawerBtnR { flex-wrap:wrap; align-content:flex-start; overflow:hidden; }
-    #drawerBtnR > svg { height:100%; order:1; }
-    #drawerBtnR > .dock-lbl { height:100%; display:grid; align-content:center; }
-    .drawer-dock .drawer-btn[aria-expanded="true"] { --focus-ring:var(--choice-ink); background:var(--choice-bg); color:var(--choice-ink); }
+    .drawer-dock .drawer-btn { flex:0 0 calc(50% - 3px); }   /* 오른쪽이 없는 탭에서는 그 자리를 비운다 */
     .drawer-dock .drawer-btn[hidden] { display:none !important; }
   }
   /* 차트(SVG) — 그래프 모달에서 사용 */
@@ -4119,7 +4095,7 @@
      멤버 이름 = 원색 칩(2026-12-19 Crenop — 종전 '원색 글자 + 같은 색상의 진한 번짐 세 겹'을 대신한다): 멤버 색으로 채우고 글자는 먹색, 문모모·캬앙·모카·빙밍은 흰색, 테두리는 체비만(MEMBERS의 chipWhite · chipEdge).
      이름을 멤버 색으로 칠하는 인라인 style 끝에 memberGlow(색)이 --nc(칩 색)·--nt(흰 글자)·--ne(테두리)를 붙인다 — 멤버가 아닌 이름엔 아무것도 안 붙는다. !important는 그 인라인 color를 이기려고.
      폭은 둘이다. 좁게(좌우 2px, 기본) = 다른 글과 한 줄에 섞이는 이름: 바깥 여백 −2px라 글자 자리는 어두운 화면과 같다. 넓게(좌우 5px) = 이름이 한 줄·한 칸을 혼자 차지하는 이름표 자리(아래 목록).
-     새 이름 자리를 만들면 memberGlow만 붙이면 좁은 칩이 되고, 이름표 자리면 목록에 더한다. −2px가 잘리는 말줄임 상자 안이면 상자를 왼쪽으로 2px 넓힌다(아래 .lrq-l1 · .hc-state처럼).
+     새 이름 자리를 만들면 memberGlow만 붙이면 좁은 칩이 되고, 이름표 자리면 목록에 더한다. −2px가 잘리는 말줄임 상자 안이면 상자를 왼쪽으로 2px 넓힌다(아래 .lrq-l1처럼).
      가는 것(사진 테두리·말풍선·그래프 선)은 칩이 될 수 없어 원색 그대로, 번짐 없이 — 흰색인 체비만 흰색 둘레에 가는 선을 두른다(memberLine이 --nl로 표시). 최애·기념일은 그림과 테두리에 제 색을 쓰고 글자는 본문색이다.
      번짐이 남은 곳은 최애·기념일 도착 강조(.fav-flash)와 생일 로고(#bdglow)뿐이다(옅은 멤버 LIGHT_GLOW 아홉 명). */
   :root[data-theme="light"] [style*="--nc:"] { background: var(--nc); color: var(--nt, var(--btn-ink-dark)) !important; width: fit-content; max-width: calc(100% + 4px); padding-left: 2px; padding-right: 2px; margin-left: -2px; margin-right: -2px; }
@@ -4134,8 +4110,7 @@
   /* 좁은 클립 창의 방송 머리는 이름 칸이 첫 줄 높이 30px을 잡는다(위 clipcol 620) — 칩은 글자 높이만 칠하고 나머지는 바깥 여백으로(7.5 + 15 + 7.5) */
   @container clipcol (max-width: 620px) { :root[data-theme="light"] .clip-bc:not(.fold) .clip-bc-name[style*="--nc:"] { min-height: 0; margin-top: 7.5px; margin-bottom: 7.5px; } }
   /* 말줄임 상자의 맨 앞에 이름이 오는 줄 — 칩의 왼쪽 2px가 잘리지 않게 상자를 그만큼 넓힌다(글자 자리는 그대로). .lrq-l2는 아래 hover 규칙 곁 */
-  :root[data-theme="light"] :is(.lrq-l1, .lrq-l2, .event-detail:not(.ev-wrap), .hc-slot, .header-center-line.hc-state) { margin-left: -2px; padding-left: 2px; }
-  :root[data-theme="light"] :is(.hc-slot, .header-center-line.hc-state) { max-width: calc(100% + 2px); }   /* 넓힌 2px만큼 — 100%면 글 끝이 2px 잘린다 */
+  :root[data-theme="light"] :is(.lrq-l1, .lrq-l2, .event-detail:not(.ev-wrap)) { margin-left: -2px; padding-left: 2px; }
   :root[data-theme="light"] .profile-member-avatar[style*="--nl:"] { box-shadow: 0 0 0 1px var(--nl); outline: 1px solid var(--nl); outline-offset: -4px; }   /* 흰 띠(3px) 안팎에 한 줄씩 — 안쪽 줄은 사진의 맨 가장자리 1px 위(−4 = 띠 3 + 줄 1). 사진 크기는 그대로 */
   :root[data-theme="light"] .chem-chat-ico[style*="--nl:"] svg { filter: url(#edge-bubble); }
   /* 종류 그림의 테두리(2026-12-19 Crenop '사이트에서 번짐을 뺐으니 여기도 번짐 없이 테두리 … 마크의 다이아몬드부분, 와우, 스타도 테두리 없으면 구분감이 부족함') — 흰 바탕에 묻히는 밝은 그림 아홉에
@@ -4219,7 +4194,6 @@
      가장 넓게 움직이는 것이 빠져 있었다). 그 0.22초 규칙들(.drawer-scrim·조작부·.sidebar·.main)보다 뒤에 둬야 이긴다(같은 특이도) */
   @media (prefers-reduced-motion: reduce) {
     .sidebar, .side-pick, .filter-panel, .chem-filter-panel, .main, .drawer-scrim { transition: none; }
-    .hc-slot.rot > .on, .hc-slot.rot > .out { transition: none; }   /* 상단바 갱신 줄 자리 번갈이 — 미끄러짐 없이 바로 바뀐다(둘 다 정보라 멈추지는 않는다) */
   }
   /* 창 폭이 바뀌는 동안(body.resizing — 읽던 자리 되맞추기 곁)도 같은 것을 끈다. 휴대폰을 가로로 돌려 태블릿 폭이 되면 본문 왼쪽 여백이 0.22초 미끄러지는 사이
      카드 키가 계속 바뀌어, 0.2초 뒤에 되맞춘 자리가 다시 41px 밀렸다(2026-11-04 N34 고친 판을 다시 잼). 단추로 여닫을 때의 미끄러짐은 그대로 */
@@ -4234,7 +4208,7 @@
     .stats-sessions .day-session, .links-section, .chem-card, .content-card, .hall-card,
     .profile-crew-intro, .profile-crew-activities, .crew-history, .chem-map, .profile-member, .like-main, .like-rank) { box-shadow: var(--sh-box); }
   :where(.timeline-scroll-btn, .sort-toggle, .filter-toggle-all, .cal-tab, .stats-period-btn, .stats-kind-btn, .filter-member, .filter-type,
-    .profile-tab, .lrg-rank-btn, .clip-more-btn, .drawer-btn, .drawer-close, .nav-notify-bell, .page-title-link, .celebration-box, .link-btn, .links-th-avatar, .links-m-avatar) { box-shadow: var(--sh-ctl); }   /* 링크 표의 얼굴(.links-th-avatar · .links-m-avatar): 2026-12-10 Crenop '버튼처럼 초상화 사각형에도 그림자' → '가로 ㄱㄱ' — 테두리는 두고 같은 줄의 단추와 같은 그림자 / .link-btn: 2026-12-10 —11-15에 빠져 라이트에서 단추와 뒷 상자가 같은 흰색으로 붙어 보였다(Crenop '구분감이 적네') */
+    .profile-tab, .lrg-rank-btn, .clip-more-btn, .drawer-btn, .nav-notify-bell, .page-title-link, .celebration-box, .link-btn, .links-th-avatar, .links-m-avatar) { box-shadow: var(--sh-ctl); }   /* 링크 표의 얼굴(.links-th-avatar · .links-m-avatar): 2026-12-10 Crenop '버튼처럼 초상화 사각형에도 그림자' → '가로 ㄱㄱ' — 테두리는 두고 같은 줄의 단추와 같은 그림자 / .link-btn: 2026-12-10 —11-15에 빠져 라이트에서 단추와 뒷 상자가 같은 흰색으로 붙어 보였다(Crenop '구분감이 적네') */
   /* 하나 고르기(2026-12-21 Crenop ‘틈을주니 더 민트가 잘 읽히네’). 민트 선 3px은 칸 바깥에 1px 띄워 긋는다(2026-12-22 Crenop ‘1나’ — 안쪽에 두면 글 · 그림과 선 사이가 1~3px뿐이던 칸이 답답했다).
      칸 사이가 6px이면 이웃까지 2px이 남는다. 넘치는 것을 자르는 칸 안에 두면 그쪽에 여백 4px이 필요하다(음악 종류 · 목록). */
   :root :is(.nav-item.active, .cal-tab.active, .stats-period-btn.active, .stats-kind-btn.active, .sort-toggle.active, .profile-tab.active, .lrg-rank-btn.on, .media-list .active, .drawer-btn[aria-expanded="true"]) {
@@ -4424,8 +4398,6 @@
   <div class="drawer-scrim" id="drawerScrim"></div>
 </header>
 <nav class="drawer-dock" id="drawerDock" aria-label="탭과 조작부"></nav>
-<!-- 태블릿 오른쪽 서랍을 닫는 단추 -->
-  <button class="drawer-close drawer-close-r" id="drawerCloseR" type="button" aria-label="조작부 닫기"></button>
 
 <div class="drawer-track">
 <main class="main">
@@ -4654,7 +4626,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-22l';
+const BUILD = '2026-12-22n';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -5067,14 +5039,14 @@ window.addEventListener('popstate', onOvHistPop);
   function drawerRoots(side) {
     const dock = document.getElementById('drawerDock');
     if (side === 'l') return [document.getElementById('sidebar'), dock];
-    return [dock, document.getElementById('drawerCloseR'), document.querySelector('.page.active .side-pick, .page.active .filter-panel, .page.active .chem-filter-panel')];
+    return [dock, document.querySelector('.page.active .side-pick, .page.active .filter-panel, .page.active .chem-filter-panel')];
   }
   function drawerFocusables(side) {
     const out = [];
     drawerRoots(side).forEach(r => {
       if (!r) return;
       const cand = r.matches('button') ? [r] : r.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
-      cand.forEach(el => { if (el.getClientRects().length) out.push(el); });   // 숨은 조작부 제외 — ✕는 position: fixed라 offsetParent로는 못 가른다
+      cand.forEach(el => { if (el.getClientRects().length) out.push(el); });   // 숨은 조작부 제외 — 서랍은 position: fixed라 offsetParent로는 못 가른다
     });
     return out;
   }
@@ -5089,7 +5061,7 @@ window.addEventListener('popstate', onOvHistPop);
     if (e.shiftKey && cur === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus(); }
   };
-  // 창이 넓어져 서랍이 저절로 닫힐 때는 CSS가 ✕를 먼저 숨겨 초점이 본문 처음으로 빠진 뒤라 지금 초점으로는 못 가른다 — 마지막으로 초점을 받은 요소로 가른다(2026-11-04 점검 N17)
+  // 창이 넓어져 서랍이 저절로 닫힐 때는 CSS가 단추를 먼저 숨겨 초점이 본문 처음으로 빠진 뒤라 지금 초점으로는 못 가른다 — 마지막으로 초점을 받은 요소로 가른다(2026-11-04 점검 N17)
   let lastFocusEl = null;
   document.addEventListener('focusin', e => { lastFocusEl = e.target; });
   function setDrawer(side, on) {
@@ -5125,7 +5097,7 @@ window.addEventListener('popstate', onOvHistPop);
   // 닫힌 층은 키보드 차례·화면 읽기에서 뺀다(inert — 2026-09-29 A2: 360에서 화면 밖 초점 대상 39개, 두 번째 Tab이 화면 밖 '메뉴 닫기'로 갔다).
   // ≤1150만: 왼쪽 탭 기둥은 휴대폰이면 서랍이 닫혔을 때·태블릿이면 접었을 때, 오른쪽 조작부는 서랍이 닫혔을 때. PC(1151 이상)는 둘 다 늘 보인다.
   // 조작부 상자는 탭이 그릴 때 생기기도 해서(케미) syncDrawerFilterBtn도 부른다
-  // 떠 있는 층의 밖도 막는다(2026-11-04 점검 N07 — layerIsolate 곁 주석): 창(모달)이 떠 있으면 창만, 아니면 겹쳐 뜨는 서랍(≤700)만 남긴다 — 왼쪽 = 탭 기둥·가림막, 오른쪽 = 지금 탭의 조작부·✕·가림막.
+  // 떠 있는 층의 밖도 막는다(2026-11-04 점검 N07 — layerIsolate 곁 주석): 창(모달)이 떠 있으면 창만, 아니면 겹쳐 뜨는 서랍(≤700)만 남긴다 — 왼쪽 = 탭 기둥·가림막, 오른쪽 = 지금 탭의 조작부·가림막.
   //   막기는 맨 위 층 하나로 여기서만 정한다(창을 여닫는 showModal·closeModal도 이것을 부른다). 창과 서랍이 막은 것을 따로 들고 있으면 서랍이 먼저 막은 것에 숨은 창이
   //   들어 있어, 서랍 속 단추(사용 가이드·최애·기기 동기화·일정·알림 종)로 연 창이 통째로 막혀 ✕도 가림막도 듣지 않았다(2026-11-08 Crenop 신고, 11-04a~11-08b)
   let layerInerted = [];
@@ -5153,13 +5125,14 @@ window.addEventListener('popstate', onOvHistPop);
                                   : !body.classList.contains('drawer-l');
     // 아이콘 표는 이 블록보다 아래에서 만들어진다(const라 그 전엔 접근 자체가 예외 — 부팅이 통째로 멈춘다).
     // 그래서 여기서는 실패를 삼키고, 표가 준비된 뒤 아이콘 주입 블록이 한 번 더 부른다.
-    const phone = W <= 700, openR = body.classList.contains('drawer-r');
+    const narrow = W <= 1150, openR = body.classList.contains('drawer-r');
     const page = ((document.querySelector('.page.active') || {}).id || '').replace('page-', '');
-    const lbl = f => phone ? `<span class="dock-lbl">${f(page)}</span>` : '';
+    const lbl = f => narrow ? `<span class="dock-lbl">${f(page)}</span>` : '';
     try { btnL.innerHTML = closed ? SVG_ICONS.menu + lbl(navTabName) : SVG_ICONS.close; } catch (e) {}
-    try { if (btnR) btnR.innerHTML = phone && openR ? SVG_ICONS.close : SVG_ICONS.checkbox + lbl(dockPickHtml); } catch (e) {}
-    btnL.setAttribute('aria-label', (W <= 700 ? '탭' : '메뉴') + (closed ? ' 열기' : ' 닫기'));
-    if (btnR) btnR.setAttribute('aria-label', '조작부' + (openR ? ' 닫기' : ' 열기'));
+    try { if (btnR) btnR.innerHTML = narrow && openR ? SVG_ICONS.close : SVG_ICONS.checkbox + lbl(dockPickHtml); } catch (e) {}
+    const say = b => [...b.querySelectorAll('.dock-lbl')].flatMap(e => e.children.length ? [...e.children] : [e]).map(e => e.textContent + ' · ').join('');   // 보이는 글도 읽어 준다
+    btnL.setAttribute('aria-label', say(btnL) + (W <= 700 ? '탭' : '메뉴') + (closed ? ' 열기' : ' 닫기'));
+    if (btnR) btnR.setAttribute('aria-label', say(btnR) + '조작부' + (openR ? ' 닫기' : ' 열기'));
     btnL.setAttribute('aria-expanded', String(!closed));
   }
   window.syncBtnL = syncBtnL;
@@ -5211,7 +5184,7 @@ window.addEventListener('popstate', onOvHistPop);
     btnR.hidden = innerWidth <= 700 && !panel;
     btnR.style.visibility = panel ? '' : 'hidden';
     syncInert();
-    // 여는 버튼이 없으면 서랍 상태도 반드시 내린다 — 안 그러면 겹쳐 뜨는 ✕만 화면에 남는다(실사고)
+    // 여는 버튼이 없으면 서랍 상태도 반드시 내린다 — 안 그러면 닫을 단추 없이 열린 상태만 남는다(실사고)
     if (!panel) { setDrawer('r', false); return; }
     // 걸러짐 여부만 본다(2026-09-03 Crenop 확정 — 비율 계산 폐지): 화면에 남은 항목 수 < 원래 수. 전부 꺼져 0이어도 같은 '걸러짐'.
     // 각 탭이 그리면서 filterCounts에 남긴 수를 쓴다. 고르는 기둥(.side-pick)만 있는 탭은 기록이 없어 걸러짐 아님.
@@ -5228,6 +5201,8 @@ window.addEventListener('popstate', onOvHistPop);
     // 세 상태: 상단바(>1150) · 도킹 사이드바(701~1150) · 함께 움직이는 서랍(≤700)
     const mobile = innerWidth <= 1150;
     const overlay = innerWidth <= 700;
+    // 단추를 옮기거나 숨기면 초점이 본문으로 빠진다 — 단추에 있던 초점은 아래에서 돌려준다
+    const ae = document.activeElement, was = wasOverlay !== null && (mobile !== wasMobile || overlay !== wasOverlay) && [btnL, btnR].find(b => b && (b === ae || (ae === body && b === lastFocusEl)));
     // 폭이 넓어져 서랍이 사라졌는데 열림 상태가 남으면 가림막·닫기 버튼만 화면에 떠 있게 된다(실사고)
     if (!overlay && document.body.classList.contains('drawer-l')) setDrawer('l', false);
     if (!mobile && document.body.classList.contains('drawer-r')) setDrawer('r', false);
@@ -5246,6 +5221,10 @@ window.addEventListener('popstate', onOvHistPop);
       syncBtnL();
     }
     syncInert();   // 폭 경계에서 기둥과 닫힌 서랍의 초점 이동을 다시 가른다.
+    if (was) {
+      const to = was.getClientRects().length ? was : was === btnL ? document.querySelector('#sidebar .nav-item.active') : drawerFocusables('r').find(e => !e.closest('#drawerDock'));
+      if (to) to.focus({ preventScroll: true });
+    }
     if (mobile === wasMobile && overlay === wasOverlay) return;
     const barFlip = wasMobile !== null && mobile !== wasMobile;   // PC 보조바 ↔ 서랍 — 기념일 자리가 바뀐다(첫 호출은 부팅 중이라 제외: 그땐 부팅이 updatePageTitle을 부른다)
     wasMobile = mobile; wasOverlay = overlay;
@@ -5286,8 +5265,6 @@ window.addEventListener('popstate', onOvHistPop);
   syncStrip();
   if (stripEl && window.ResizeObserver) new ResizeObserver(syncStrip).observe(stripEl);
 
-  const closeBtnR = document.getElementById('drawerCloseR');
-  if (closeBtnR) closeBtnR.addEventListener('click', () => setDrawer('r', false));
   let rsz;
   addEventListener('resize', () => {
     // 경계를 넘는 즉시 보조 버튼을 옮긴다. PC 탭 옆에 서랍 내용이 한 줄 더 붙으면 가로로 넘친다.
@@ -6414,7 +6391,7 @@ let crewActOk = false, linksOk = false;   // 크루 활동·관련 링크 시트
 let MEMBER_INFO = {};    // { id: {engName, fanName, age, height, mbti, group, firstStream, soopDate, vote, election2026, title} }
 
 // 파서 3종(순수 함수 — verify_crew_sheets 스위트가 검증). 헤더 스킵은 행 위치가 아니라 내용 기반(케미 파서 관례) — 시트에 헤더 행이 없어도 첫 데이터 행을 삼키지 않음.
-// 시트: 대상 | 목록제목 | 영상제목 | URL | 이미지URL(선택). 헤더 행 없음 — 1행부터 데이터다.
+// 시트: 대상 | 목록제목 | 영상제목 | URL | 이미지URL(선택) | 업로드 시각(시트에서 순서를 맞출 때 보는 칸 — 사이트는 읽지 않는다). 헤더 행 없음 — 1행부터 데이터다.
 // 앞 4열 중 하나라도 비면 버린다(그려도 클릭이 안 되는 타일이 되므로).
 function parseProfileVideoRows(rows) {
   return rows
@@ -8646,7 +8623,6 @@ function syncThemeBtn() {
     navMusicIcon: SVG_ICONS.music,
     navLikeIcon: SVG_ICONS.thumbsup,
     drawerBtnL: SVG_ICONS.menu, drawerBtnR: SVG_ICONS.checkbox,   // 우측 = 체크박스(2026-09-02, 깔때기 폐지)
-    drawerCloseR: SVG_ICONS.close,
     navStatsIcon: SVG_ICONS.barChart,   // 통계 탭(2026-08-31) — 트로피는 '명예의 전당'이던 시절의 그림
     notifyBell: SVG_ICONS.bell + '<span>알림</span>',
   };
@@ -8658,15 +8634,9 @@ function syncThemeBtn() {
   if (window.fitBtnIcons) fitBtnIcons();   // 마크업에 고정된 버튼(탭 줄)의 아이콘도 같은 규칙 — 화면 모드 버튼은 syncThemeBtn이 그릴 때
 })();
 
-// 좁은 화면(1150 이하)의 갱신 줄 자리 = [갱신 글] ↔ [지금 탭 · 고른 것] 번갈이(2026-12-02 Crenop '자동갱신 줄위치로 옮긴뒤에 지금탭 글씨랑 4초마다 번갈아 보여주는거 어떰?' · '탭줄은 선택/필터 상태를 같이 표시하는게 맞고 텍스트 크기는 기존의 상태 텍스트와 같게' · '탭줄은 목업대로 ㄱ').
-//   종전: 본문 위의 한 줄(휴대폰의 지금 탭 줄 #tabLine — 2026-10-28 점검 F07 · 통계 · 달력 · 명전의 '누구 · 언제' 줄 .pick-line — 2026-09-29 Q6)이 본문을 38 내렸다. 그 줄을 없애고 같은 글을 상단바로 올렸다.
-//   글 = [지금 탭 그림 · 이름](휴대폰만 — 태블릿은 탭 칸이 보인다, pickTabHtml) · 고른 것. 통계 · 달력 · 명전은 그리는 쪽이 넘기고(hcPick — 기둥에서 고른 것을 기둥 차례대로), 걸러 보는 탭은 기둥 칸에서 읽는다(hcFilterSel).
-//   PC(1151 이상)는 기둥이 말하므로 이 글이 없다(CSS .hc-state — 9/18 '통계 상단 사진·이름 없음' 그대로). 프로필 · 음악은 본문 맨 위에 고른 멤버 이름이 크게 있어 탭 이름만.
-//   번갈이: 달력 칸 그림 · 로고와 같은 4초 경계(CAL_ROT_MS)에 같이 넘어간다 — 따로 넘기면 화면 어딘가가 늘 움직인다. 글이 바뀌면(탭을 옮김 · 고른 것이 바뀜) 그 글부터 보이고, 다음 경계가 2초 안이면 한 번 건너뛴다(2~6초 보인다).
-//   멈추는 때: 그 자리에 마우스를 올린 동안 · 창이 가려짐. 기기의 동작 줄이기에서는 미끄러짐 없이 바로 바뀐다(CSS — 둘 다 정보라 하나만 남기지 않는다). 둘 중 하나만 있으면(갱신 글이 없는 탭 · 태블릿에서 고른 것이 없는 탭) 번갈지 않는다.
-//   눌러서 바로 넘기는 기능은 두지 않았다(2026-12-02 Crenop '해당영역 탭시 수동 전환되도록 기능을 넣는게 낳을지 그냥 4초 기다리게 할지만 결정해서' → Claude: 글줄 높이가 14라 누르는 자리 24를 못 채운다 — 띠를 키우면 얻은 38에서 10을 돌려준다 ·
-//   누를 수 있다는 표시가 없다 · 달력 칸 그림도 손으로 넘기지 않는다. 탭을 옮기거나 고른 것을 바꾼 직후에는 그 글부터 보이므로 기다리는 것은 갱신 시각 쪽이다).
-const hcRot = { rf: '', st: '', show: 'st', nextK: 0 };   // rf · st = 지금 그려진 두 글(같으면 다시 쓰지 않는다) · show = 보일 쪽 · nextK = 다음에 넘길 4초 칸
+// 좁은 화면(1150 이하)의 '지금 탭 · 고른 것'. 보이는 글은 좌우 단추(syncBtnL · dockPickHtml), 상단바에는 읽어 주는 1단계 제목으로만 둔다(2026-12-22n — 2026-12-02부터는 갱신 글과 4초마다 번갈아 보였다).
+//   고른 것 = 통계 · 달력 · 명전은 그리는 쪽이 넘기고(hcPick — 기둥에서 고른 것을 기둥 차례대로), 걸러 보는 탭은 기둥 칸에서 읽는다(hcFilterSel). PC(1151 이상)는 탭 줄과 기둥이 말한다.
+const hcDrawn = { rf: '', st: '' };   // 지금 그려진 두 글(같으면 다시 쓰지 않는다)
 const pickSel = {};   // 탭 → 고른 것(통계 · 달력 · 명전 — hcPick). 토막 = 멤버(이름을 멤버 색으로) 또는 글자
 function hcPick(page, parts) { pickSel[page] = parts || []; hcStateRender(); }
 // 걸러 보는 탭(최근 활동 · 클립 · 케미 · 컨텐츠 · 현수막)의 고른 것 — 기둥 칸(.filter-member · .filter-type의 .on)에서 읽는다(상태를 따로 들지 않는다). 다시 읽는 때 = 서랍 단추와 같다(syncDrawerFilterBtn — 칸을 누름 · 다시 그림 · 창 폭).
@@ -8679,20 +8649,13 @@ function hcFilterSel(pg) {
   });
   return out;
 }
-// 지금 탭의 [그림 이름](2026-10-28 점검 F07 Crenop '나' — 휴대폰은 탭 줄이 왼쪽 서랍 안이라 지금 보는 탭이 화면에 없었다. 컨텐츠·현수막은 첫 화면이 같은 큰 그림 카드다).
-//   휴대폰(700 이하)에서만 보인다(CSS .pick-tab — 태블릿·PC는 탭 줄이 있다). 그림·이름은 탭 줄 단추에서 가져온다(한 곳에서만 정한다)
+// 지금 탭의 이름 — 탭 줄 단추에서 가져온다(한 곳에서만 정한다)
 function navTabName(page) {
   const lb = [...document.querySelectorAll(`.nav-item[data-page="${page}"] span`)].find(x => !x.children.length);   // 자식 없는 첫 토막 = 탭 이름(그림 칸은 SVG를 품고, 최근 활동의 안 읽음 배지는 이름 뒤)
   return escapeHtml(lb ? lb.textContent.trim() : '');
 }
-function pickTabHtml(page, sep) {
-  const b = document.querySelector(`.nav-item[data-page="${page}"]`);
-  if (!b) return '';
-  const ico = b.querySelector('.nav-icon');
-  return `<span class="pick-tab">${ico ? ico.innerHTML : ''}<span>${navTabName(page)}</span></span>${sep ? '<span class="pick-sep pick-tab-sep">·</span>' : ''}`;
-}
 const pickPartHtml = p => p && p.color ? `<span style="color:${p.color}${memberGlow(p.color)}">${escapeHtml(p.name)}</span>` : `<span>${escapeHtml(p)}</span>`;
-// 휴대폰 하단 오른쪽 단추의 글 = 지금 고른 것(2026-12-22 Crenop). 통계 · 달력 · 명전과 걸러 보는 탭은 상단바와 같은 글, 프로필 · 음악은 기둥에서 고른 멤버. 거른 것이 없으면 '전체'
+// 오른쪽 단추(휴대폰 하단 · 태블릿 상단)의 글 = 지금 고른 것(2026-12-22 Crenop). 통계 · 달력 · 명전과 걸러 보는 탭은 상단바와 같은 글, 프로필 · 음악은 기둥에서 고른 멤버. 거른 것이 없으면 '전체'
 function dockPickHtml(page) {
   const pg = document.getElementById('page-' + page);
   if (!pg) return '';
@@ -8705,47 +8668,19 @@ function dockPickHtml(page) {
 let dockKey = '';
 function dockSync() {   // 글이 바뀐 때만 단추를 다시 그린다
   const pg = document.querySelector('.page.active');
-  if (!pg || innerWidth > 700 || !window.syncBtnL) return;
+  if (!pg || innerWidth > 1150 || !window.syncBtnL) return;
   const page = pg.id.replace('page-', ''), key = page + '|' + dockPickHtml(page);
   if (key !== dockKey) { dockKey = key; window.syncBtnL(); }
 }
 function hcStateRender() {
-  const slot = document.querySelector('#headerCenter .hc-slot'), pg = document.querySelector('.page.active');
-  if (!slot || !pg) return;   // 틀은 updateHeaderCenter가 처음 그릴 때 생긴다 — 그 전에 부르는 곳(서랍 초기화)에서는 할 일이 없다
+  const st = document.querySelector('#headerCenter .hc-state'), pg = document.querySelector('.page.active');
+  if (!st || !pg) return;   // 틀은 updateHeaderCenter가 처음 그릴 때 생긴다 — 그 전에 부르는 곳(서랍 초기화)에서는 할 일이 없다
   dockSync();
-  const page = pg.id.replace('page-', ''), rf = slot.children[0], st = slot.children[1];
-  const parts = pickSel[page] || hcFilterSel(pg);
-  const html = pickTabHtml(page, parts.length > 0) + parts.map(pickPartHtml).join('<span class="pick-sep">·</span>');
-  if (html !== hcRot.st) {
-    hcRot.st = html; st.innerHTML = html;
-    if (html) { st.setAttribute('role', 'heading'); st.setAttribute('aria-level', '1'); } else st.removeAttribute('role');   // 지금 탭 이름 = 1단계 제목(2026-11-04 점검 N08 — 제목으로 건너뛸 곳이 음악 탭 이름뿐이었다)
-    const now = Date.now();
-    hcRot.show = 'st'; hcRot.nextK = Math.floor(now / CAL_ROT_MS) + (CAL_ROT_MS - now % CAL_ROT_MS < 2000 ? 2 : 1);   // 바뀐 글부터 — 곧 넘어갈 참이면 한 번 건너뛴다
-  }
-  slot.classList.toggle('bare', !parts.length); slot.classList.toggle('no-rf', !hcRot.rf);   // 고른 것 없음(태블릿은 탭 이름도 없어 글이 통째로 없다) · 갱신 글 없음 — 보일지는 CSS가 폭으로 가른다
-  const both = !!hcRot.rf && st.offsetWidth > 8;   // 8 이하 = 휴대폰에서 읽어 주는 글로만 남긴 제목(1px + 밝은 화면 여백)
-  if (both && !slot.classList.contains('rot')) {   // 번갈이를 켜는 순간(갱신 글이 늦게 왔다 등): 보일 글을 먼저 정해 둔다 — .rot부터 붙이면 보이던 글이 아래로 내려갔다가 다시 올라온다
-    const to = hcRot.show === 'st' ? st : rf, other = to === st ? rf : st;
-    other.classList.remove('on', 'out'); to.classList.remove('out'); to.classList.add('on');
-  }
-  slot.classList.toggle('rot', both);
-  if (both) hcRotShow(slot, hcRot.show); else { rf.classList.remove('on', 'out'); st.classList.remove('on', 'out'); }
-}
-function hcRotShow(slot, which) {
-  const rf = slot.children[0], st = slot.children[1], to = which === 'st' ? st : rf, from = which === 'st' ? rf : st;
-  if (to.classList.contains('on')) return;
-  to.classList.remove('out'); void to.offsetWidth;   // 위로 나가 있던 글은 아래 대기 자리에 먼저 앉힌 뒤 올라온다(전환 없이 — CSS .hc-slot.rot 곁 주석)
-  if (from.classList.contains('on')) { from.classList.remove('on'); from.classList.add('out'); }
-  to.classList.add('on');
-}
-function hcRotTick() {   // 1초 틱이 부른다 — 4초 경계를 넘은 첫 틱에 한 번(calRotTick · logoRotTick과 같은 순간)
-  const k = Math.floor(Date.now() / CAL_ROT_MS);
-  if (k < hcRot.nextK || document.visibilityState === 'hidden') return;
-  hcRot.nextK = k + 1;
-  const slot = document.querySelector('#headerCenter .hc-slot.rot');
-  if (!slot || slot.matches(':hover')) return;   // 보고 있는 동안은 멈춘다 — 손을 떼면 다음 경계에
-  hcRot.show = hcRot.show === 'st' ? 'rf' : 'st';
-  hcRotShow(slot, hcRot.show);
+  const page = pg.id.replace('page-', '');
+  const html = [navTabName(page), ...(pickSel[page] || hcFilterSel(pg)).map(p => escapeHtml(p && p.name || p))].filter(Boolean).join(' · ');
+  if (html === hcDrawn.st) return;
+  hcDrawn.st = html; st.innerHTML = html;
+  if (html) { st.setAttribute('role', 'heading'); st.setAttribute('aria-level', '1'); } else st.removeAttribute('role');   // 지금 탭 이름 = 1단계 제목(2026-11-04 점검 N08 — 제목으로 건너뛸 곳이 음악 탭 이름뿐이었다)
 }
 
 // 시각 토막: 날짜가 붙으면 [날짜] [시각 기준] 두 덩어리(msg-tok — 실패 문구 토막과 같은 옷) — 좁은 폭에서 그 사이에서만 줄이 바뀐다(2026-11-04 N04 날짜 붙임)
@@ -8800,9 +8735,9 @@ function updateHeaderCenter() {
       ? `<span class="hc-period${detectWarn ? ' hc-stale' : ''}">${topLine.slice(0, sepIdx)}</span><span class="hc-mid"> · </span><span class="hc-stamp">${hcStampHtml(topLine.slice(sepIdx + 3))}</span>`
       : topLine;
   }
-  // 틀은 한 번만 만들고 글만 갈아 끼운다(종전엔 부를 때마다 통째로 다시 썼다 — 번갈아 넘기는 도중에 다시 쓰면 끊긴다): [갱신 글 | 지금 탭 · 고른 것] 한 칸(.hc-slot) + 비공식 문구
+  // 틀은 한 번만 만들고 글만 갈아 끼운다: [갱신 글 | 지금 탭 · 고른 것] 한 칸(.hc-slot) + 비공식 문구
   if (!el.firstElementChild) el.innerHTML = '<div class="hc-slot"><div class="header-center-line hc-refresh"></div><div class="header-center-line hc-state"></div></div><div class="header-center-line header-disclaimer">비공식 팬사이트입니다.</div>';
-  if (rfHtml !== hcRot.rf) { hcRot.rf = rfHtml; el.querySelector('.hc-refresh').innerHTML = rfHtml; }
+  if (rfHtml !== hcDrawn.rf) { hcDrawn.rf = rfHtml; el.querySelector('.hc-refresh').innerHTML = rfHtml; }
   hcStateRender();
 }
 
@@ -9422,7 +9357,7 @@ function renderCalendarTab(settle) {   // settle = 요청이 실패로 끝난 �
   const listForm = `<div class="cal-list-form">${failTag}${tiles ? `<div class="cal-flow">${tiles}</div>` : (calState.type === 'clip' && calCrew() ? noClips : noStats || noClips) ? '' : `<div class="cal-di-none">${({ live: '이 달에는 방송 기록이 없습니다.', clip: '이 달에는 클립이 없습니다.', youtube: '이 달에는 유튜브 업로드가 없습니다.', post: '이 달에는 숲 게시글이 없습니다.', cafe: '이 달에는 카페 게시글이 없습니다.' })[calState.type]}</div>`}</div>`;
 
   const calWho = calCrew() ? '천타버스' : calMember();
-  hcPick('calendar', calWho && [calWho, CAL_KIND_BY_KEY[calState.type].label, `${String(year).slice(2)}년 ${month}월`]);   // 누구 · 무엇 · 언제 — 상단바 갱신 줄 자리(1150 이하), 기둥 차례대로
+  hcPick('calendar', calWho && [calWho, CAL_KIND_BY_KEY[calState.type].label, `${String(year).slice(2)}년 ${month}월`]);   // 누구 · 무엇 · 언제 — 오른쪽 단추(1150 이하), 기둥 차례대로
   updateHeaderCenter();   // 갱신 글이 종류를 탄다(클립 = 그 달 묶음 5분 · 1시간, 그 밖 = 통계 1분) — 종류 · 달 · 칸을 바꾸면 여기서 다시 쓴다
   const blank = busy && !tiles && (calState.type === 'clip' && calCrew() ? noClips : noStats || noClips);   // 받은 것이 없는 채 받는 중(목록 폼이 빈 문구도 못 내는 조건과 같다) — 7열 달력도 같은 규칙
   body.innerHTML = blank ? CAL_LOADING : gridForm + listForm;
@@ -10884,6 +10819,7 @@ function switchPage(page, opts) {
   }
   refreshSheets(SHEET_BY_PAGE[page] || []);   // 이 탭이 쓰는 시트가 10분 넘게 낡았으면 다시 받는다(refreshSheets 곁 주석) — 바뀐 때만 로더가 다시 그린다
   if (page === 'live' || page === 'links') applyFavMark(document.getElementById('page-' + page));   // 진입 때 다시 그리지 않는 탭(생방송은 폴러가, 관련 링크는 부팅 때 그림) — 최애 도착은 여기서(세션 70)
+  if (window.syncDrawerFilterBtn) syncDrawerFilterBtn();   // 조작부가 없는 탭이면 오른쪽 단추를 바로 숨긴다(화면 변화 감시는 60ms 뒤라 '전체'가 잠깐 보였다)
   window.scrollTo(0, 0);   // 탭 전환은 항상 최상단에서 — 이전 탭의 스크롤 깊이가 새 탭에 이월되는 것 방지
 }
 
@@ -14795,7 +14731,7 @@ function likePollingState(runNow) {
   }
 }
 likePollingState(false);   // 부트 직후 — 위에서 4개를 이미 1회씩 호출했으므로 즉시 재실행 불필요
-setInterval(() => { tickSchedule(); tickBlackout(); calRotTick(); tickBarDay(); logoRotTick(); hcRotTick(); }, 1000);   // D-time 초 카운트다운 + 임박 일정 경과/소멸 감지 + 정전 경과 시간 + 달력 그림·로고 돌려 보이기 + 좁은 화면의 갱신 줄 자리 번갈이(calRotTick·logoRotTick·hcRotTick — 순수 로컬, 4초 경계에서만 바꾼다). tickSchedule은 순수 로컬 연산. tickBlackout은 오버레이에 부가 정보나 어제·오늘 다시보기가 아직 없으면 syncBlackoutTail→blackoutSubHtml·blackoutVodsHtml로 빠진 달을 loadStatsMonth에 요청할 수 있다(네트워크 있음 — 달별 30초 백오프로 매초 재요청은 안 함. 2026-09-19 정정: 종전 '전부 순수 로컬, 네트워크 없음'은 틀렸다)
+setInterval(() => { tickSchedule(); tickBlackout(); calRotTick(); tickBarDay(); logoRotTick(); }, 1000);   // D-time 초 카운트다운 + 임박 일정 경과/소멸 감지 + 정전 경과 시간 + 달력 그림·로고 돌려 보이기(calRotTick·logoRotTick — 순수 로컬, 4초 경계에서만 바꾼다). tickSchedule은 순수 로컬 연산. tickBlackout은 오버레이에 부가 정보나 어제·오늘 다시보기가 아직 없으면 syncBlackoutTail→blackoutSubHtml·blackoutVodsHtml로 빠진 달을 loadStatsMonth에 요청할 수 있다(네트워크 있음 — 달별 30초 백오프로 매초 재요청은 안 함. 2026-09-19 정정: 종전 '전부 순수 로컬, 네트워크 없음'은 틀렸다)
 
 // ── 텍스트 잉크 세로중심 실측(캔버스 픽셀 스캔) — calibrateBadgeValign()의 제목 잉크 계측용 ──
 // (구 모드 배지 내부 보정(--badge-vnudge)은 2026-07-13 SVG 전환으로 소멸 — 지금은 줄 정렬 축만 이 함수를 씀)
@@ -16324,7 +16260,7 @@ function renderStats() {
   }
   const { year, month } = statsState.viewMonth;
   const m = MEMBER_BY_ID[memberId];
-  hcPick('stats', m && [m, `${String(year).slice(2)}년 ${statsState.periodAll ? '전체' : month + '월'}`]);   // 누구 · 언제 — 상단바 갱신 줄 자리(1150 이하)
+  hcPick('stats', m && [m, `${String(year).slice(2)}년 ${statsState.periodAll ? '전체' : month + '월'}`]);   // 누구 · 언제 — 오른쪽 단추(1150 이하)
   let numRows = '', timeRow = '', heatHtml = '', sessions = [];   // sessions: [{ s, ym, dk }]
   if (statsState.periodAll) {
     const now = kstNow();
@@ -16574,7 +16510,7 @@ if (document.fonts && document.fonts.addEventListener) document.fonts.addEventLi
 // ── 명전 탭(2026-09-18 독립) — 기둥: 2·3위 토글 + 기간(통산·상/하반기). 본문은 renderHall이 그린다. ──
 function renderHallTab() {
   // 보고 있는 기간 한 줄(2026-10-22 Crenop '1 고칩시다' — 기둥이 서랍에 들어가는 폭에서 통계·달력은 '누구 · 언제'가 보이는데 명전만 기간이 서랍 안에만 있었다).
-  //   통계·달력과 같이 상단바 갱신 줄 자리에(hcPick — 1150 이하에서만 보인다), 명전은 멤버가 없어 기간만('통산' · '26년 전체' · '26년 상반기')
+  //   통계·달력과 같이 오른쪽 단추에(hcPick — 1150 이하에서만 보인다), 명전은 멤버가 없어 기간만('통산' · '26년 전체' · '26년 상반기')
   hcPick('hall', [hallPerLabel(statsPeriod, hallYear)]);
   const side = document.getElementById('hallPeriodSide');
   if (side) {

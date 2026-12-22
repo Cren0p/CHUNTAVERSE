@@ -327,7 +327,7 @@
     --plate: #FFFFFF;
     --unread-bg: rgba(97,255,236,0.24);
     --card-glow: rgba(0,200,180,.22);
-    --choice-bg: #1F1F1F;
+    --choice-bg: #3F3F3F;   /* 2026-12-23 Crenop — #1F1F1F는 너무 튀고, #4A4A4A부터는 '너무 회색같다' */
     --choice-ink: #FFFFFF;
     --plate-edge: transparent;
     --plate-ink: var(--text);
@@ -1744,12 +1744,12 @@
     .event .ev-what { order: -1; flex: none; width: var(--wa); margin-left: calc(-1 * var(--wa) - 20px); margin-right: 58px; }
     .event .event-action-label { white-space: normal; }
     .event .event-time { grid-column: 6; grid-row: 1; }
-    .event .event-detail, .event .chat-bundle-rows { grid-column: 5; grid-row: 1; margin-top: var(--ev-lead, 0px); }
+    .event .event-detail, .event .chat-bundle-rows { grid-column: 5; grid-row: 1; margin: var(--ev-lead, 0px) 0; }   /* 첫 줄이 이름 높이까지 내려온 만큼 마지막 줄 아래도 비운다(2026-12-23 Crenop '채팅이 여러개일때 위쪽이 아래쪽보다 여백이 넓어보임') — 한 줄이면 줄 높이는 그대로 */
     .event .event-body > div:first-child:has(.battle-result) { display: contents; }
     .event .event-body > div:first-child:has(.battle-result) .ev-what { grid-column: 2; margin: 0; line-height: 33.6px; }
     .event:has(.battle-result) :is(.event-icon, .event-avatar, .ev-what, .event-time) { grid-row: 1 / span 2; }
     .event .battle-result { line-height: 18px; grid-column: 5; grid-row: 1; align-self: end; margin-bottom: 3px; }
-    .event:has(.battle-result) .event-detail { grid-row: 2; margin-top: 0; }
+    .event:has(.battle-result) .event-detail { grid-row: 2; margin: 0; }
     .event:not(:has(.event-detail)) .battle-result { grid-row: 1 / span 2; align-self: start; margin-top: 8px; }
     .event:not(.cb-multi):has(.ev-where2) .event-member { align-self: flex-start; margin-top: 8.4px; }
     .event.cb-multi:not(.folded) .chat-bundle-rows { grid-column: 3 / 6; }
@@ -1803,6 +1803,7 @@
   }
   @container timeline (315px <= width < 640px) {
     .event { --wa: 96px; }   /* 세 글자 방송명과 접힌 묶음의 얼굴 사이에도 틈을 남긴다. */
+    .event:has(.ev-where2):has(.event-icon:is(.chat,.chat_emoticon)) :is(.event-detail, .chat-bundle-rows) { margin-bottom: 3px; }   /* 머리가 시간 두 줄의 가운데라 얼굴 위가 16.8 — 마지막 글자 아래도 같게 */
   }
   /* 날짜는 목록 자리 1253px부터 왼쪽 바깥 열에 붙인다. */
   .tl-col { min-width: 0; container: tlcol / inline-size; }
@@ -4631,7 +4632,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-22o';
+const BUILD = '2026-12-23b';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -6150,7 +6151,7 @@ const _chemTypeOff = lsGetSet(LS_CHEM_FILTER_TYPES_OFF, []);
 let chemFilterMembers = new Set(MEMBERS.map(m => m.id).filter(id => !_chemMemOff.has(id)));
 let chemFilterTypes = new Set(CHEM_TYPES.filter(t => !_chemTypeOff.has(t)));
 let chemShowDesc = false;   // '설명 보기' 토글(2026-08-08) — 명전 2·3위 토글과 동일하게 비저장(새로고침 시 꺼짐)
-// 관계도에서는 선택한 얼굴을 전부 포함하는 조합만 남긴다. 종류는 격자와 공유하고 멤버 선택은 별도로 유지한다.
+// 관계도에서는 선택한 얼굴을 전부 포함하는 조합만 남긴다. 종류 필터는 격자에만 있고(2026-12-23 Crenop — 어떤 케미가 있는지 모르고 찾는 화면) 관계도는 늘 모든 종류를 보인다. 멤버 선택은 별도로 유지한다.
 const LS_CHEM_VIEW = 'chuntaverse_chem_view';
 let chemMapOn = lsGet(LS_CHEM_VIEW, 'map') === 'map';
 const chemMapState = { chosen:[], preview:'' };
@@ -6159,13 +6160,11 @@ function resetChemSelection(fav) {
   chemMapState.preview = '';
 }
 
-function renderChemMap(root, pairs, typeMatch, linkInfo, cardHtmlByName, pairBodyHtml) {
+function renderChemMap(root, pairs, linkInfo, cardHtmlByName, pairBodyHtml) {
   const st = chemMapState;
   const groups = pairs.map(pair => ({
     pair, members:[pair.m1.id, pair.m2.id], entries:CHEM_NAMES[`${pair.m1.id}:${pair.m2.id}`] || []
   })).concat(CHEM_GROUPS);
-  const enabled = e => typeMatch(e.types);
-  const available = g => g.entries.length ? g.entries.some(enabled) : chemFilterTypes.has('미분류');
   // 얼굴 버튼(14×15)의 중심에서 모서리까지 약 10.3칸. 테두리까지 피하도록 12칸 안쪽 꼭짓점끼리만 잇는다.
   const nodes = MEMBERS.map((m,i) => {
     const angle = i * 2 * Math.PI / MEMBERS.length;
@@ -6182,23 +6181,17 @@ function renderChemMap(root, pairs, typeMatch, linkInfo, cardHtmlByName, pairBod
   const q = sel => root.querySelector(sel);
   const buttons = [...root.querySelectorAll('.chem-face')], detail = q('.cx-detail');
   function jump(name) {
-    const target = groups.find(g => g.entries.some(e => e.name === name));
-    if (!target) return;
+    if (!groups.some(g => g.entries.some(e => e.name === name))) return;
     st.chosen = [];
     st.preview = name;
-    const entry = target.entries.find(e => e.name === name);
-    if (!enabled(entry)) {
-      entry.types.forEach(t => chemFilterTypes.add(t));
-      saveChemFilters();
-    }
     renderChemistry();
     window.scrollTo(0,0);
     document.querySelector('.chem-map .chem-face.active')?.focus({preventScroll:true});
   }
   function draw() {
     const pick = st.chosen;
-    const options = groups.filter(g => available(g) && pick.every(id => g.members.includes(id)));
-    const active = st.preview ? options.find(g => g.entries.some(e => e.name === st.preview && enabled(e)))
+    const options = groups.filter(g => pick.every(id => g.members.includes(id)));
+    const active = st.preview ? options.find(g => g.entries.some(e => e.name === st.preview))
                               : options.find(g => g.members.length === pick.length);
     const ids = active?.members || pick;
     const selected = nodes.filter(({m}) => ids.includes(m.id));
@@ -6216,22 +6209,19 @@ function renderChemMap(root, pairs, typeMatch, linkInfo, cardHtmlByName, pairBod
       `<span>${i ? ' · ' : ''}${escapeHtml(MEMBER_BY_ID[id].name)}</span>`).join(' ') : `조합 ${options.length}개`;
     q('.cx-chat')?.remove();
     if (active) {
-      const visible = active.entries.filter(enabled);
-      const links = visible.map(linkInfo);
-      detail.innerHTML = visible.length ? visible.map((e,i) => {
+      const entries = active.entries, links = entries.map(linkInfo);
+      detail.innerHTML = entries.length ? entries.map((e,i) => {
         const info = links[i];
         const action = info.link ? `<button type="button" aria-label="${escapeHtml(e.name)} ${info.isUrl ? '관련 자료' : '연관 케미'}">${SVG_ICONS.link}${info.isUrl ? '관련 자료' : '연관 케미'}</button>` : '';
         return `<div class="cx-name"><b>${escapeHtml(e.name)}</b>${e.desc ? `<span>${escapeHtml(e.desc)}</span>` : ''}${action}</div>`;
       }).join('') : '<div class="cx-hint">미분류 · 등록된 케미 이름이 없습니다.</div>';
       detail.querySelectorAll('.cx-name').forEach((row,i) => {
         const btn = row.querySelector('button');
-        if (btn) btn.onclick = () => openChemModal(visible[i].name, links[i].urls, links[i].refs, jump, cardHtmlByName);
+        if (btn) btn.onclick = () => openChemModal(entries[i].name, links[i].urls, links[i].refs, jump, cardHtmlByName);
       });
       if (active.pair) detail.insertAdjacentHTML('afterend', `<section class="cx-chat"><strong>채팅 수</strong><div class="cx-two">${pairBodyHtml(active.pair)}</div></section>`);
     } else {
-      const hint = !options.length ? (chemFilterTypes.size ? '선택한 종류에 맞는 조합이 없습니다.' : '종류를 선택해 주십시오.')
-                                   : (pick.length ? '함께한 멤버를 더 골라 주십시오.' : '얼굴을 눌러 조합을 찾아보십시오.');
-      detail.innerHTML = `<div class="cx-hint">${hint}</div>`;
+      detail.innerHTML = `<div class="cx-hint">${pick.length ? '함께한 멤버를 더 골라 주십시오.' : '얼굴을 눌러 조합을 찾아보십시오.'}</div>`;
     }
     if (pick.length >= 2 && next.length) detail.insertAdjacentHTML('beforeend', `<span class="cx-more">더 고를 수 있는 멤버 ${next.length}명</span>`);
   }
@@ -6337,9 +6327,9 @@ function applyChemNameRows(rows) {
 //   묶음에 케미를 더할 땐 그 줄에 낱말만 적으면 된다(종전엔 묶음의 모든 줄에 새 이름을 보태야 했다). 케미 이름은 보지 않는다(이름에 그 낱말이 들어 있다고 묶이지 않는다).
 //   옛 방식(다른 케미의 이름을 그대로 적은 줄)도 계속 통한다: 낱말이 실존 케미명과 똑같으면 그 이름의 케미도 그 묶음에 든다 — 시트를 한꺼번에 고치지 않아도 되고 배포 차례도 상관없다.
 //   (쉼표 든 케미명을 한 줄에 적은 옛 줄은 종전처럼 나누지 않는다.) 혼자만 적은 낱말·오타는 묶일 상대가 없어 링크가 안 생긴다(종전의 오타 참조와 같다).
-//   순서(2026-12-22o Crenop '케미 배치 순서를 내가 일정하게 정하고 싶은부분이 있거든'): 낱말 뒤에 #번호('단체곡#2')를 붙이면 그 묶음은 번호 차례로 서고 지금 케미도 제 번호 자리에 남는다
+//   순서(2026-12-22o Crenop '케미 배치 순서를 내가 일정하게 정하고 싶은부분이 있거든'): 낱말 뒤에 #번호('단체곡#2')를 붙이면 그 묶음은 번호 차례로 선다
 //     (어느 케미에서 열어도 같은 차례). 번호 없는 식구는 번호 있는 것들 뒤에 시트 줄 차례
-//   → Map(항목 → 연관 케미 이름들): 자기 자신을 뺀 묶음 식구, 번호 → 시트 줄 차례. 낱말이 여럿이면 묶음들의 합집합. 배열의 selfAt = 지금 케미가 설 자리(번호가 없으면 맨 앞)
+//   → Map(항목 → 연관 케미 이름들): 자기 자신을 뺀 묶음 식구, 번호 → 시트 줄 차례. 낱말이 여럿이면 묶음들의 합집합. 배열의 selfAt = 지금 케미가 설 제 차례의 자리(2026-12-23 Crenop — 종전엔 맨 앞이라 여는 케미마다 차례가 달랐다)
 function chemRelatedMap() {
   const key = (x) => String(x || '').trim().replace(/\s*,\s*/g, ' · ').replace(/\s+/g, ' ').toLowerCase();
   const all = [...Object.values(CHEM_NAMES).flat(), ...CHEM_GROUPS.flatMap(g => g.entries)].sort((a, b) => a.row - b.row);
@@ -6366,7 +6356,7 @@ function chemRelatedMap() {
     const nums = order.get([...tagsOf.get(e)].find(w => order.has(w))), no = x => nums?.get(x) ?? Infinity;   // 번호를 쓰는 첫 묶음의 차례
     const by = (a, b) => (no(a) === no(b) ? 0 : no(a) - no(b)) || a.row - b.row;
     const list = [...s].sort(by), names = [...new Set(list.map(x => x.name))];
-    names.selfAt = nums ? list.filter(x => by(x, e) < 0).length : 0;
+    names.selfAt = new Set(list.filter(x => by(x, e) < 0).map(x => x.name)).size;
     out.set(e, names);
   }
   return out;
@@ -9593,8 +9583,8 @@ function manualLinkSections(links) {   // 구획별 HTML(머리 포함, 비면 '
   const out = {}; for (const k of LINK_SEC_ORDER) out[k] = secHtml(k);
   return out;
 }
-// 케미 모달(2026-09-09 Crenop): D열의 주소들 + 연관 케미들을 한 자리에. 연관 케미 구획엔 지금 케미(자기 자신)를 맨 위에 강조색으로 함께 둔다 —
-// A를 눌렀을 때 B·C만 보이면 묶음이 아니라 목록으로 읽힌다(Crenop). 묶음 낱말에 번호가 있으면 맨 위가 아니라 제 번호 자리(chemRelatedMap). 자기 행은 누르면 닫히기만, 다른 행은 모달을 닫고 그 카드로 점프
+// 케미 모달(2026-09-09 Crenop): D열의 주소들 + 연관 케미들을 한 자리에. 연관 케미 구획엔 지금 케미(자기 자신)를 제 차례에 강조색으로 함께 둔다 —
+// A를 눌렀을 때 B·C만 보이면 묶음이 아니라 목록으로 읽힌다(Crenop). 차례는 chemRelatedMap. 자기 행은 누르면 닫히기만, 다른 행은 모달을 닫고 그 카드로 점프
 function openChemModal(name, urls, refs, onJump, cardHtmlByName) {
   const head = document.getElementById('lrHead'), body = document.getElementById('lrBody');
   if (!head || !body) return;
@@ -9603,11 +9593,11 @@ function openChemModal(name, urls, refs, onJump, cardHtmlByName) {
   // 조회 도착 때는 본문만 다시 그린다(링크 고르기 창과 같다) — 종전엔 창을 통째로 다시 열어(showModal) 도착마다 0.5초 누름 막기(guardLayerClicks)가 다시 걸렸다(2026-11-14 검토 7번)
   const paint = () => {
     const linkHtml = urls.length ? manualLinkSectionsHtml(urls) : '';
-    // 연관 케미 = 이름·설명·구성원이 있는 간단 카드. 자기 카드에 강조 테두리(맨 앞, 번호 있는 묶음은 제자리), 카드를 누르면 닫고 그 카드로 점프(자기 카드는 닫기만)
+    // 연관 케미 = 이름·설명·구성원이 있는 간단 카드. 자기 카드에 강조 테두리(제 차례의 자리), 카드를 누르면 닫고 그 카드로 점프(자기 카드는 닫기만)
     const cardWrap = (nm, self) => { const html = cardHtmlByName ? cardHtmlByName(nm) : ''; return html ? `<div class="chem-modal-card${self ? ' self' : ''}" role="button" tabindex="0" data-cname="${escapeHtml(nm)}"${self ? ' data-self="1"' : ''}>${html}</div>` : ''; };
     // 모달 안에서는 설명이 항상 보인다(2026-09-10 Crenop) — 모달 전용 간단 카드에 설명 줄이 고정으로 있다(cardHtmlByName)
     const cards = refs.map(nm => cardWrap(nm, false));
-    cards.splice(refs.selfAt || 0, 0, cardWrap(name, true));
+    cards.splice(refs.selfAt, 0, cardWrap(name, true));
     const refHtml = refs.length ? `<div class="vod-pick-sec" data-kind="chem">${SVG_ICONS.chemistry}<span>연관 케미</span></div><div class="chem-modal-grid">${cards.join('')}</div>` : '';
     body.innerHTML = (linkHtml + refHtml) || '<div class="lr-msg">링크가 없습니다.</div>';
     // 영상과 같은 기준으로 줄 수를 늘리지 않는 가장 좁은 열 수를 쓴다. 네 장은 2×2.
@@ -15626,10 +15616,10 @@ function renderChemistry() {
   if (chemMapOn) {
     chemFitRO?.disconnect();
     delete filterCounts.chemistry;
-    body.innerHTML = `<div class="chem-content"></div><div class="chem-filter-panel">${viewBar}${typeSection}</div>`;
-    bindFilters();
+    body.innerHTML = `<div class="chem-content"></div><div class="chem-filter-panel">${viewBar}</div>`;
+    bindViews();
     const root = body.querySelector('.chem-content');
-    if (chemLoaded) renderChemMap(root, pairs, typeMatch, linkInfo, cardHtmlByName, pairBodyHtml);
+    if (chemLoaded) renderChemMap(root, pairs, linkInfo, cardHtmlByName, pairBodyHtml);
     else root.innerHTML = loading;
     return;
   }

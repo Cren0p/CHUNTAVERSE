@@ -4668,7 +4668,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-23k';
+const BUILD = '2026-12-23l';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -9593,7 +9593,7 @@ function pickVodTiles(pick) {
 let linkPickToken = 0;   // 열 때마다 하나씩 — 도착 감시가 닫힌 모달이나 다른 내용의 모달을 건드리지 않게
 // 숲 게시글 주소(sooplive.com/station/아이디/post/번호) — 일정 행이 예고 글을 C열에 달아 두는 꼴(2026-09-06 Crenop). 번호만 돌려준다.
 function soopPostNo(u) { const m = String(u || '').match(/sooplive\.(?:com|co\.kr)\/station\/[^/]+\/post\/(\d+)/i); return m ? m[1] : ''; }
-// 불러온 월 통계(멤버 글 목록)에서 같은 게시글을 찾는다 — 제목·멤버 이름줄용(findLoadedYoutube와 같은 태도, 바깥 조회 없음)
+// 불러온 월 통계(멤버 글 목록)에서 같은 게시글을 찾는다 — 제목·멤버 이름줄용(findLoadedYoutube와 같은 태도). 없으면 ensurePostMonth가 그 글의 달을 불러온다
 function findLoadedPost(postNo) {
   if (!postNo) return null;
   for (const monthData of Object.values(statsState.data || {})) for (const m of MEMBERS) {
@@ -9627,6 +9627,7 @@ function manualLinkSections(links) {   // 구획별 HTML(머리 포함, 비면 '
     const id = ytVideoId(u), postNo = id ? '' : soopPostNo(u);
     const found = (id ? findLoadedYoutube(id) : (postNo ? findLoadedPost(postNo) : null));   // 불러온 목록에 있으면 제목·멤버를 거기서(시트 제목이 있으면 제목은 시트 것)
     let yt = null;   // 유튜브 조회(2026-09-11): 시트에도 목록에도 없을 때만 — 제목·채널(→ 멤버)
+    if (postNo && !found && !manual) ensurePostMonth(postNo);
     if (id && !found && !(manual && sp.member)) { yt = ytInfoState.data[id]; if (yt === undefined) { ensureYtInfo(id); yt = null; } }
     let host = ''; try { host = new URL(u).hostname.replace(/^www\./, ''); } catch (e) {}
     const label = manual || vt || (found && (found.y ? found.y.title : found.p.title)) || (yt && yt.title) || (id ? `유튜브 ${nth.youtube + 1}` : postNo ? '게시글' : (host || `링크 ${nth.link + 1}`));
@@ -12798,6 +12799,24 @@ function ensureVodInfo(no, isCatch) {
   fetch(`${WORKER_URL}/vodinfo?no=${encodeURIComponent(no)}${isCatch ? '&kind=catch' : ''}&v=2`).then(r => r.ok ? r.json() : null).then(j => {   // &v= = 워커 VODINFO_V(조회 모양의 판) — 올리면 브라우저 하루 캐시의 옛 응답을 건너뛴다(2: 다시보기·캐치 주인, 2026-09-22)
     vodInfoState.data[no] = (j && j.ok) ? j : false;
   }).catch(() => { vodInfoState.data[no] = false; }).finally(() => { if (vodInfoState.data[no] === false) vodInfoState.failAt[no] = Date.now(); vodInfoState.loading.delete(no); if (modalRepaint) modalRepaint(); });
+}
+// ── 숲 게시글 제목(2026-12-23l Crenop '이거 게시글은 제목을 못가져오나보네'): 시트에 제목이 없고 불러온 달에도 없으면, 이번 달부터 한 달씩 거슬러 월 통계를 불러 찾는다.
+//    종전엔 이번 달(과 우연히 본 달)의 글만 제목이 나왔다. 숲에 묻지 않는 까닭: 애청자 공개 글은 제목을 주지 않는데(403), 우리 기록에는 있다.
+//    숲 글 번호는 날짜 순서로 커진다(13개월 8,730건에서 달끼리 겹침 0) — 그 달의 가장 작은 번호가 찾는 번호보다 작거나 같으면 거기가 그 글의 달이다. 없으면(멤버 글이 아님·지워짐) '게시글'로 둔다.
+const postFindState = { data: {}, loading: new Set(), failAt: {} };   // no → true | false(못 찾음 — 10분 뒤 다시, infoRetryDue)
+async function ensurePostMonth(no) {
+  infoRetryDue(postFindState, no);
+  if (postFindState.data[no] !== undefined || postFindState.loading.has(no)) return;
+  postFindState.loading.add(no);
+  for (let ym = kstNow().toISOString().slice(0, 7); ym >= STATS_FIRST_YM && !findLoadedPost(no); ym = prevYmOf(ym)) {
+    if (!statsState.data[ym]) await loadStatsMonth(ym);
+    const nos = Object.values(statsState.data[ym] || {}).flatMap(m => (m.posts || []).map(p => +soopPostNo(p.url)).filter(Boolean));
+    if (nos.length && Math.min(...nos) <= +no) break;
+  }
+  postFindState.data[no] = !!findLoadedPost(no);
+  if (!postFindState.data[no]) postFindState.failAt[no] = Date.now();
+  postFindState.loading.delete(no);
+  if (modalRepaint) modalRepaint();
 }
 function isSoopCatchUrl(u) { return /vod\.sooplive\.(?:com|co\.kr)\/player\/\d+\/catch/i.test(String(u || '')); }
 // ── 유튜브 영상 조회(2026-09-11 Crenop): 시트에 제목·멤버가 없고 불러온 목록에도 없는 유튜브 링크는 워커 /ytinfo(oEmbed)로 제목·채널을 받는다.

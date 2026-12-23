@@ -3396,7 +3396,7 @@
   .hall-cat-icon svg { width: 15px; height: 15px; display: block; }
   /* 카드 본문: 두 레이아웃 공존. 끔=세로(hall-v, 1위만), 켬=수평(hall-h, 1~3위). 토글로 전환, 높이는 JS 실측으로 통일 */
   .hall-content { display: flex; flex-direction: column; justify-content: center; }
-  .hall-h { display: none; flex-direction: column; gap: 3px; padding-right: 20px; }   /* 우측 여백: 토글 ON에서 카드 간 기록 값(우측 정렬) 열을 맞추기 위해 단독·공동 모두 동일 적용 */
+  .hall-h { display: none; flex-direction: column; gap: 11px; padding-right: 20px; }   /* 틈 11: 1위 숫자는 줄보다 커서 위로 솟는다(line-height 0) — 설명과 숫자 사이의 보이는 틈을 순위 줄 사이(12)와 맞춘 값. 우측 여백: 토글 ON에서 카드 간 기록 값(우측 정렬) 열을 맞추기 위해 단독·공동 모두 동일 적용 */
   .hall-h-body { display: flex; align-items: center; gap: 12px; }   /* 설명 제외 [사진 | 1·2·3행] — 사진 수직중앙이 행 블록(=2등 행) 중앙과 맞음 */
   /* show-ranks는 #hallBody에 붙는다 — 종전엔 그 요소가 .hall-wrap이기도 했으나 2026-09-01 마크업 분리로 갈렸다 */
   .show-ranks .hall-v { display: none; }
@@ -3420,12 +3420,12 @@
     border: 2px solid var(--medal-gold);     /* 1위 = 금 테두리. 크기는 단독 64 / 공동 48(.co) — CSS에 둔다(2026-09-24: 좁은 카드 질의가 줄일 수 있게. 종전 JS 인라인은 CSS가 못 이긴다) */
   }
   .hall-photos.co img { width: 48px; height: 48px; }
-  .hall-data { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .hall-data { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   .hall-desc { color: var(--muted); font-weight: 600; font-size: 13px; text-align: right; }
   .hall-cat > span:last-child, .hall-desc { text-wrap: balance; }   /* 줄이 넘치면 줄 길이를 고르게 — 끝 줄에 낱말 하나만 남던 것(2026-10-28 점검, 사이트의 .cal-txt-line·.ogq-name과 같은 처방) */
   .hall-row {
     display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-    font-size: 13px; font-weight: 700; line-height: 18px;   /* 1.4(=18.2px 소수)면 행 피치 21.2px가 21/22px로 번갈아 라운딩 → 줄간격 비대칭(2026-08-02 스크린샷 실측). 정수 18px로 피치 21px 균일화 */
+    font-size: 13px; font-weight: 700; line-height: 18px;   /* 줄 높이 18 + 틈 4 = 22px. 짝수여야 배율 150%에서도 33칸으로 고르다 — 21px은 31.5칸이라 32칸 · 31칸으로 번갈았다(2026-12-23g Crenop '또 정렬문제가 있는데'). 1.4 같은 소수 줄 높이도 같은 까닭으로 안 쓴다 */
   }
   .hall-r-name { text-align: left; word-break: keep-all; }
   .hall-r-val { text-align: right; white-space: nowrap; flex-shrink: 0; }
@@ -3448,7 +3448,7 @@
   /* ── 명전 휴대폰·태블릿 배치(2026-09-23 Crenop, 목업 B안): 창 1008px 이하 — 명전이 1열이 될 수 있는 기기 전부(기둥을 접어 2열이어도 같은 모양) ──
      1행 [제목 ··· 설명] · 2행 [1위 사진 | 1위 이름 ··· 값] · 2·3위를 켜면 3·4행 [2위]·[3위]. PC의 2·3위 보기 부품(.hall-h)을 그대로 쓰고,
      감싸는 상자(.hall-content·.hall-h)를 풀어(display: contents) 설명을 제목 줄 오른쪽으로 올린다. 끔 모양(.hall-v)은 쓰지 않는다.
-     사진은 켜고 꺼도 같은 크기(단독 64·공동 48 — PC 켬과 같은 값). 끄면 1위 한 줄이 사진 가운데 높이에, 켜면 세 줄(18×3 + 3×2 = 60)이 사진 64 안에 든다.
+     사진은 켜고 꺼도 같은 크기(단독 64·공동 48 — PC 켬과 같은 값). 끄면 1위 한 줄이 사진 가운데 높이에, 켜면 세 줄(18×3 + 4×2 = 62)이 사진 64 안에 든다.
      여백은 PC와 같다: 사진 칸 104에 사진을 가운데(양옆 20), 값·설명은 오른쪽에서 20 안쪽, 제목도 20 들여 제목 그림이 사진 왼쪽 끝과 맞는다.
      높이는 전 카드 공통·토글 불변(fitHallHeights — 이 배치에선 카드에 건다). 1008은 태블릿 좌 기둥을 편 상태에서 명전이 1열이 되는 창 폭의 상한 */
   @media (max-width: 1008px) {
@@ -3642,7 +3642,12 @@
   .music-main .media-shelf { margin:0; }
   .music-main .media-tools { min-width:0; margin-bottom:12px; }
   .music-main .media-tools .cc-view { min-width:0; flex-wrap:nowrap; overflow:auto; overscroll-behavior-x:contain; gap:6px; padding:2px 2px 8px 4px; margin:0 0 -6px -2px; }   /* 왼쪽 4 · 아래 8 = 고른 칸의 민트 선(4)과 가로로 밀 때 뜨는 스크롤 막대(4)가 겹치지 않고 설 자리. 더한 만큼 당겨 단추 자리는 그대로 */
-  .music-main .media-tools .stats-period-btn { flex:none; height:auto; min-height:36px; padding:7px 12px; line-height:1.35; }
+  .music-main .media-tools .stats-period-btn { flex:none; height:auto; min-height:36px; padding:7px var(--kp, 12px); line-height:1.35; }
+  /* 종류가 넘칠 때(peekRow가 row-over를 붙인다): 줄이 카드 끝까지 이어지고, 끝의 단추가 잘린 채 흐려져 옆에 더 있음을 알린다(2026-12-23g Crenop — '옆에 뭐가 있다는걸 자연스럽게 안내'). 스크롤 막대는 두지 않는다 */
+  .music-main .cc-view.row-over { width:auto; flex:1 1 100%; gap:var(--kg, 6px); margin-inline:-14px; padding-inline:16px 14px; scrollbar-width:none; --fl:0px; --fr:0px; mask-image:linear-gradient(90deg, transparent, var(--bg) var(--fl), var(--bg) calc(100% - var(--fr)), transparent); }
+  .music-main .cc-view.row-over::-webkit-scrollbar { display:none; }
+  .music-main .cc-view.row-over.fade-l { --fl:24px; }
+  .music-main .cc-view.row-over.fade-r { --fr:24px; }
   .music-main .media-pair { min-width:0; align-items:start; }
   @container music (min-width:621px) {
     .music-main .media-pair { grid-template-columns:minmax(0,1fr) 192px; }
@@ -4085,13 +4090,19 @@
   .graph-modal-panel .lr-head { color: var(--text); }   /* 이름만 멤버 색(어두운 화면 글자 · 밝은 화면 칩), 그 뒤는 두 모드 다 본문 색(2026-12-19 Crenop — 종전 어두운 화면은 제목 전체가 멤버 색) */
   .graph-modal-panel .lr-head > span:first-child { flex-wrap: wrap; row-gap: 2px; min-width: 0; }
   .graph-modal-panel .sg-per { display: inline-flex; gap: 6px; }   /* 기간 앞 '·'는 기간과 함께 꺾인다(2026-09-29 A16 — 360에서 첫 줄 끝에 '·'만 남았다) */   /* 제목(이름·지표·기간)이 좁은 폭에서 ✕를 밀지 않고 줄바꿈되게 */
-  .graph-modal-panel .lr-body { padding:22px 20px; }
-  /* 그래프 모달 본문: [‹][차트][›] — ‹›는 한 달 이동(기간줄 스테퍼와 동일 버튼 문법) */
-  .graph-modal-panel .lr-body { display: flex; align-items: center; gap: 2px; }
-  .graph-modal-panel .sg-chart { flex: 1; min-width: 0; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; }
+  /* 그래프 창 본문 = [그래프][막대](2026-12-23f Crenop — 컨텐츠 · 현수막 · 음악의 가로 보기와 같은 막대, 화살표 없이 연속으로 밀린다). 그래프는 창 양 끝까지 닿고, 더 있는 쪽 끝만 흐려진다(fade-l · fade-r) */
+  .graph-modal-panel .lr-body { padding: 22px 0 10px; }
+  .graph-modal-panel .sg-chart { container: sgc / inline-size; position: relative; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; outline: none; user-select: none; -webkit-user-select: none; cursor: grab; --fl: 0px; --fr: 0px; mask-image: linear-gradient(90deg, transparent, var(--bg) var(--fl), var(--bg) calc(100% - var(--fr)), transparent); }
+  .graph-modal-panel .sg-chart::-webkit-scrollbar { display: none; }
+  .graph-modal-panel .sg-chart.fade-l { --fl: 16px; }
+  .graph-modal-panel .sg-chart.fade-r { --fr: 16px; }
   .graph-modal-panel .sg-chart:active { cursor: grabbing; }
-  .graph-modal-panel .sg-nav { flex-shrink: 0; }
-  .graph-modal-panel .sg-nav:disabled { color: var(--border); cursor: not-allowed; }
+  .graph-modal-panel .sg-legend { display: block; position: sticky; left: 0; height: 30px; margin-bottom: -30px; }   /* 막대 그래프의 범례는 밀어도 제자리 */
+  .graph-modal-panel .sg-rail { width: auto; margin: 0 20px; }
+  .graph-modal-panel .sg-all .sg-rail { display: none; }   /* 모든 달이 한 번에 보이면 밀 것이 없다 */
+  .graph-modal-panel .sg-all .sg-chart { cursor: auto; }
+  @container sgc (max-width: 499px) { .g-vlabel { font-size: 13px; } }
+  @media (max-width: 580px) { .graph-modal-panel .lr-body { padding: 18px 0 6px; } .graph-modal-panel .sg-rail { margin: 0 14px; height: 44px; } }
   /* ── 라이트 모드 전용 규칙(2026-09-24h · 2026-09-25c · 2026-09-26 D6 · 2026-12-19) — 토큰만으로 안 되는 것. 어두운 화면에는 하나도 걸리지 않는다(전부 :root[data-theme="light"] 아래) ──
      멤버 이름 = 원색 칩(2026-12-19 Crenop — 종전 '원색 글자 + 같은 색상의 진한 번짐 세 겹'을 대신한다): 멤버 색으로 채우고 글자는 먹색, 문모모·캬앙·모카·빙밍은 흰색, 테두리는 체비만(MEMBERS의 chipWhite · chipEdge).
      이름을 멤버 색으로 칠하는 인라인 style 끝에 memberGlow(색)이 --nc(칩 색)·--nt(흰 글자)·--ne(테두리)를 붙인다 — 멤버가 아닌 이름엔 아무것도 안 붙는다. !important는 그 인라인 color를 이기려고.
@@ -4194,8 +4205,6 @@
   :root[data-theme="light"] :is(.chem-nrow.has-link:hover, .chem-nrow.hl) :is(.chem-nicon, .chem-name-link), :root[data-theme="light"] :is(.chem-name-part.has-link:hover, .chem-name-part.hl) .chem-name-link { color: var(--muted); }
   :root[data-theme="light"] :is(.chem-nrow.has-link:hover, .chem-nrow.hl) .chem-ndesc { color: var(--text); }
   :root[data-theme="light"] .cb-rail:hover, :root[data-theme="light"] .cb-rail:hover .cb-ra, :root[data-theme="light"] .tl-fold-all:hover { color: var(--text3); background-image: linear-gradient(var(--hover-tint), var(--hover-tint)); }   /* 채팅 묶음 접기 띠 — 화살표 칸도 같은 겹칠이라 띠와 한 색 */
-  /* 차트가 뷰포트 높이를 넘지 않게(세로 스크롤 방지). meet라 비율 유지하며 축소 */
-  .graph-modal-panel .graph-svg { max-height: calc(90vh - 100px); }
   /* 동작 줄이기(위 'prefers-reduced-motion' 묶음과 같은 대비)에서 서랍·조작부가 미끄러지고 태블릿 기둥을 접을 때 본문이 옆으로 밀리던 것도 끈다(2026-11-04 점검 N18 —
      가장 넓게 움직이는 것이 빠져 있었다). 그 0.22초 규칙들(.drawer-scrim·조작부·.sidebar·.main)보다 뒤에 둬야 이긴다(같은 특이도) */
   @media (prefers-reduced-motion: reduce) {
@@ -4632,7 +4641,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-23d';
+const BUILD = '2026-12-23g';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -7704,7 +7713,7 @@ document.addEventListener('keydown', (e) => {
     const graph = e.target.closest('.graph-modal-panel');
     if (graph) {
       e.preventDefault();
-      graph.querySelector(e.key === 'ArrowLeft' ? '.sg-nav[data-dir="-1"]' : '.sg-nav[data-dir="1"]')?.click();
+      graph.querySelector('.sg-chart')?.sgStep?.(e.key === 'ArrowLeft' ? -1 : 1);
     }
   }
   if (e.key === 'Tab') {
@@ -10755,8 +10764,17 @@ document.addEventListener('click', e => {
   selectLikeRank(post);
 });
 
+// 휴대폰 서랍에서 탭을 고르면 서랍은 미끄러지지 않고 새 본문과 같은 그림에서 사라진다(2026-12-23e Crenop — 새 본문은 바로 제자리에 뜨는데 탭 단추만 0.22초 이상 그 위에 겹쳐 남았다).
+//   지금 탭을 다시 누르거나 그냥 닫을 때는 본문과 같이 미끄러진다
+function snapDrawer() {
+  if (innerWidth > 700) return;
+  const els = document.querySelectorAll('.sidebar, .main-header');
+  els.forEach(e => { e.style.transition = 'none'; });
+  requestAnimationFrame(() => requestAnimationFrame(() => els.forEach(e => { e.style.transition = ''; })));
+}
 function switchPage(page, opts) {
   if (!VALID_PAGES.includes(page)) page = 'live';
+  if (page !== currentPage) snapDrawer();
   if (currentPage === 'recent' && page !== 'recent') {
     setLastSeenToNow();
     refreshUnreadIndicator();
@@ -12962,10 +12980,10 @@ function ymDiff(a, b) {   // a - b (개월 수)
 // anchor: { center: ym } 선택 달 중심(경계에 닿으면 시프트) | { end: ym } 그 달을 오른쪽 끝으로(왼쪽을 과거 달로 채움 — '전체'용)
 // n: 표시 개수(화면 폭에서 산정). 가용(minYm~maxYm) 총 개월이 n 미만이면 전부 반환.
 // 가로 눈금 글자의 가운데 x — 그림 밖으로 나가지 않게 양 끝에서 안으로 민다(2026-10-28 점검: 휴대폰에서 해를 걸친 첫 눈금 ''25 12월'이 왼쪽 여백 16을 넘어 ':5 12월'처럼 잘렸다).
-//   글 폭은 값 글자와 같은 어림(한글 = 글자 크기, 숫자·기호 0.6 — .g-xlabel: 900px 이하 14 · 그 위 12)
+//   글 폭은 값 글자와 같은 어림(한글 = 글자 크기, 숫자 0.6, 따옴표와 빈칸 0.28 — .g-xlabel: 900px 이하 14 · 그 위 12)
 function graphXLabelHalf(txt) {
   const fs = (typeof window !== 'undefined' && window.innerWidth <= 900) ? 14 : 12;
-  return [...txt].reduce((a, ch) => a + fs * (/[가-힣]/.test(ch) ? 0.95 : 0.6), 0) / 2 + 1;
+  return [...txt].reduce((a, ch) => a + fs * (/[가-힣]/.test(ch) ? 0.95 : /[' ]/.test(ch) ? 0.28 : 0.6), 0) / 2 + 1;
 }
 function graphXLabelX(x, txt, W) {
   const half = graphXLabelHalf(txt);
@@ -12995,7 +13013,14 @@ function computeGraphRange(anchor, n, minYm, maxYm) {
 
 // 그래프 탭: 멤버 다중 필터 + 종류 단일 필터 → 켠 멤버들의 월별 추이 라인(SVG). 연 단위.
 // 월별 추이 라인 차트(SVG). 단일 멤버 라인(멤버 색). x=range의 연속 개월('yyyy-mm' 배열, 해 걸침 가능), y=메트릭값. 값 없는 월은 라인 끊김. (그래프 모달에서 호출)
-function drawGraphChart(wrap, memberId, range, metric) {
+// view = 창에 보이는 폭(그림은 모든 달을 담아 그보다 길다 — openStatGraphModal). 양 끝 여백은 끝 달의 값 글자 절반이 들어가는 폭
+function graphPad(view) {
+  return view < 500 ? 28 : 48;
+}
+function graphHeight(view) {
+  return Math.max(170, Math.min(view < 500 ? 300 : 380, ((typeof window !== 'undefined' && window.innerHeight) || 900) * 0.9 - 150));   // 150 = 머리 · 막대 · 여백 — 눕힌 휴대폰에서도 창 안에
+}
+function drawGraphChart(wrap, memberId, range, metric, view) {
   if (!wrap) return;
   const id = memberId;
   const m = MEMBER_BY_ID[id];
@@ -13027,12 +13052,11 @@ function drawGraphChart(wrap, memberId, range, metric) {
   if (yMin < 0) yMin = 0;
   if (yMax <= yMin) yMax = yMin + step;
 
-  // 폭 실측(viewBox 1:1) — 표시 개수(n)는 호출부가 같은 폭으로 산정했으므로 라벨은 솎지 않고 전 표시
+  // 폭 실측(viewBox 1:1) — 달 간격은 호출부가 값 글자가 들어가게 정했으므로 라벨은 솎지 않고 전 표시
   const W = wrap.clientWidth || (typeof window !== 'undefined' && window.innerWidth <= 900 ? 380 : 720);
-  const narrow = W < 500;
-  const H = narrow ? 300 : 380;
-  const padL = narrow ? 16 : 32, padR = narrow ? 16 : 32, padT = narrow ? 22 : 30, padB = 36;
-  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const vw = view || W, narrow = vw < 500, H = graphHeight(vw), padL = graphPad(vw), padR = padL, padT = 30, padB = 36;
+  const vfs = narrow ? 13 : (typeof window !== 'undefined' && window.innerWidth <= 900) ? 14 : 12;   // 값 글자 크기(.g-vlabel)
+  const plotW = W - padL - padR, plotH = H - padT - padB - vfs - 8;   // vfs + 8 = 맨 아래 점(0)의 값이 달 이름과 겹치지 않게 비우는 한 줄(2026-12-23e)
   const xOf = (i) => range.length <= 1 ? padL + plotW / 2 : padL + (i / (range.length - 1)) * plotW;
   // invertY(시각 축, 2026-09-07 Crenop): 이른 시각이 위, 늦은 시각이 아래 — 히트맵·시간대 분포 막대의 세로 방향과 같게
   const yOf = (v) => metric.invertY ? padT + ((v - yMin) / (yMax - yMin)) * plotH : padT + (1 - (v - yMin) / (yMax - yMin)) * plotH;
@@ -13043,21 +13067,20 @@ function drawGraphChart(wrap, memberId, range, metric) {
     const y = yOf(v);
     grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" class="g-grid"/>`;
   }
-  // X라벨: 범위가 해를 걸치면 1월(및 첫 점)에 연도 병기("'27 1월") — 어느 해인지 모호함 방지
+  // X라벨: 범위가 해를 걸치면 1월(및 첫 점)에 연도 병기("'27 1월") — 어느 해인지 모호함 방지. 첫 점이 12월이면 바로 옆 1월이 말하므로 붙이지 않는다(둘 다 붙이면 서로 밀려 점에서 어긋난다)
   const spansYears = range[0].slice(0, 4) !== range[range.length - 1].slice(0, 4);
   const xts = range.map((ym, i) => {
     const [y, mo] = ym.split('-').map(Number);
-    const withYear = spansYears && (mo === 1 || i === 0);
+    const withYear = spansYears && (mo === 1 || (i === 0 && mo < 12));
     return `${withYear ? `'${String(y).slice(2)} ` : ''}${mo}월`;
   });
   const xxs = graphXLabelXs(range.map((ym, i) => xOf(i)), xts, W);
   const xlab = xts.map((t, i) => `<text x="${xxs[i].toFixed(1)}" y="${H - padB + 22}" class="g-xlabel">${t}</text>`).join('');
 
-  // 라인 + 각진 마커 + 값 텍스트(멤버색, 상시 표시). 양끝 점은 앵커로 잘림 방지.
+  // 라인 + 각진 마커 + 값 텍스트(멤버색, 상시 표시). 좁은 폭에서는 '261시간 31분'을 두 줄로 — 한 번에 여섯 달이 들어간다(2026-12-23f Crenop '4개인데 너무 적게').
   // 값 자리(2026-09-24 전 탭 점검): 양옆보다 낮은 점(골짜기)은 점 아래에 — 위에 두면 양옆 선이 숫자를 뚫었다. 이웃 값과 글 상자가 겹치면 뒤 값을 반대편으로
-  // (끝 점은 안쪽으로 민 숫자가 옆 숫자와 포개졌다 — 애청자 마지막 두 달). 글 폭은 글자 크기로 어림(.g-vlabel: 900px 이하 14·그 위 12)
+  // 글 폭은 글자 크기로 어림(vfs)
   let d = '', started = false, marks = '';
-  const vfs = (typeof window !== 'undefined' && window.innerWidth <= 900) ? 14 : 12;
   const lab = [];
   pts.forEach((v, i) => {
     if (v == null) { started = false; return; }
@@ -13065,16 +13088,16 @@ function drawGraphChart(wrap, memberId, range, metric) {
     d += (started ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
     started = true;
     marks += `<rect x="${(x - 3).toFixed(1)}" y="${(y - 3).toFixed(1)}" width="6" height="6" fill="${color}"/>`;
-    const anchor = i === 0 ? 'start' : (i === range.length - 1 ? 'end' : 'middle');
-    const txt = showVal(v), w = [...txt].reduce((a, ch) => a + vfs * (/[가-힣]/.test(ch) ? 0.95 : 0.6), 0);   // 한글은 글자 크기만큼, 숫자·기호는 0.6
+    const txt = showVal(v), rows = narrow ? txt.split(' ') : [txt];
+    const w = Math.max(...rows.map(t => [...t].reduce((a, ch) => a + vfs * (/[가-힣]/.test(ch) ? 0.95 : 0.6), 0)));   // 한글은 글자 크기만큼, 숫자·기호는 0.6
     const nb = [pts[i - 1], pts[i + 1]].filter(u => u != null).map(yOf);
     const below = nb.length > 0 && nb.every(ny => y > ny);   // 화면에서 양옆(있는 쪽)보다 아래 = 골짜기
-    lab.push({ x, y, anchor, txt, w, below, x0: anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2 });
+    lab.push({ x, y, rows, w, below, x0: x - w / 2 });
   });
-  const ly = l => l.below ? l.y + 8 + vfs : l.y - 11;
-  const hit = (a, b) => a.x0 < b.x0 + b.w && b.x0 < a.x0 + a.w && Math.abs(ly(a) - ly(b)) < vfs + 2;
+  const lh = vfs + 2, ly = l => l.below ? l.y + 8 + vfs : l.y - 11 - (l.rows.length - 1) * lh;   // 첫 줄의 자리
+  const hit = (a, b) => a.x0 < b.x0 + b.w + 4 && b.x0 < a.x0 + a.w + 4 && ly(a) < ly(b) + b.rows.length * lh && ly(b) < ly(a) + a.rows.length * lh;
   for (let k = 1; k < lab.length; k++) if (hit(lab[k], lab[k - 1])) lab[k].below = !lab[k].below;
-  const vlabels = lab.map(l => `<text x="${l.x.toFixed(1)}" y="${ly(l).toFixed(1)}" text-anchor="${l.anchor}" class="g-vlabel" fill="${color}">${l.txt}</text>`).join('');
+  const vlabels = lab.map(l => `<text x="${l.x.toFixed(1)}" y="${ly(l).toFixed(1)}" text-anchor="middle" class="g-vlabel" fill="${color}">${l.rows.map((t, k) => k ? `<tspan x="${l.x.toFixed(1)}" dy="${lh}">${t}</tspan>` : t).join('')}</text>`).join('');
   const line = d ? `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : '';
 
   const edge = m.chipEdge ? `<g class="g-edge">${line}${marks}</g>` : '';
@@ -13083,10 +13106,9 @@ function drawGraphChart(wrap, memberId, range, metric) {
   wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="graph-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${aria}">${grid}${edge}${line}${marks}${vlabels}${xlab}</svg>`;
 }
 
-// 카드 지표 행·멤버탭 요약 항목 클릭 → 그 멤버 × 그 지표의 월별 추이 모달. 연 단위로 자르지 않음(2026-07-06 확정):
-// 표시 개수 n = 화면 폭에서 산정(점 간격이 값 라벨 최악 폭 이상 — 라벨 솎기 없이 데이터 개수 자체를 줄임).
-// 앵커 = 월 선택 상태면 그 달 중심 / '전체'(통합탭 연간 뷰)면 그 연도 마지막 가용 달을 오른쪽 끝으로(부족분은 과거 달로 채움).
-// 화살표·휠은 한 달씩, 그래프를 쓸어 넘기면 가로로 민 칸 수만큼 이동한다.
+// 카드 지표 행·멤버탭 요약 항목 클릭 → 그 멤버 × 그 지표의 월별 추이 모달. 연 단위로 자르지 않음(2026-07-06 확정).
+// 모든 달을 한 장에 길게 그려 놓고 창은 그 위를 민다(2026-12-23f Crenop '뚝뚝끊기는게 아니라 연속되게끔') — 세로 눈금도 모든 달에 하나라 밀어도 선이 출렁이지 않는다.
+// 한 번에 보이는 달 수 n = 화면 폭에서 산정(점 간격이 값 라벨 최악 폭 이상). 처음 자리 = 월 선택 상태면 그 달 중심 / '전체'(통합탭 연간 뷰)면 그 연도 마지막 가용 달이 오른쪽 끝.
 function openStatGraphModal(memberId, metricKey) {
   const m = MEMBER_BY_ID[memberId];
   const metric = GRAPH_METRICS.find(g => g.key === metricKey) || TIME_GRAPHS.find(g => g.key === metricKey);   // 시간대 다섯 값도 같은 틀(2026-09-07)
@@ -13099,18 +13121,17 @@ function openStatGraphModal(memberId, metricKey) {
   if (MEMBER_BY_ID[memberId]) modalTone(MEMBER_BY_ID[memberId].color, toneForText(MEMBER_BY_ID[memberId].color));   // 멤버 색(그래프 선과 같은 색)
   showModal();         // clientWidth 측정을 위해 먼저 표시(아래 chart.clientWidth가 숨김 상태면 0이 된다)
   body.innerHTML = `
-    <button class="stats-month-btn sg-nav" data-dir="-1" type="button" aria-label="이전 달">${SVG_ICONS.chevronLeft}</button>
-    <div class="sg-chart"></div>
-    <button class="stats-month-btn sg-nav" data-dir="1" type="button" aria-label="다음 달">${SVG_ICONS.chevronRight}</button>`;
-  const chart = body.querySelector('.sg-chart');
+    <div class="sg-chart" tabindex="-1"><div class="sg-plot"></div></div>
+    <div class="cc-rail sg-rail"><input type="range" min="0" step="any" aria-label="보는 기간"></div>`;
+  const chart = body.querySelector('.sg-chart'), plot = chart.firstElementChild, bar = body.querySelector('.sg-rail input');
 
   // 표시 개수: 점 간격(plotW/(n-1))이 슬롯 폭 이상이 되는 최대 n. 슬롯 = 값 라벨 최악 "12,345"(6자)의
   // 근사 폭(폰트×0.6×6: 14px≈50 / 12px≈43) + 최소 간극 8. 폰트 분기는 g-vlabel 미디어쿼리(900px)와 동일 기준.
   const nFor = (w) => {
     const narrow = window.innerWidth <= 900;
-    const SLOT = narrow ? 58 : 51;
     const cw = w || (narrow ? 380 : 720);
-    const plotW = cw - (cw < 500 ? 16 : 32) * 2;
+    const SLOT = cw < 500 ? 51 : narrow ? 58 : 51;   // 좁은 그래프의 값은 13px(다섯 자리 + 명 = 약 51)
+    const plotW = cw - graphPad(cw) * 2;
     return Math.max(3, Math.min(12, Math.floor(plotW / SLOT) + 1));
   };
   let lastW = chart.clientWidth;
@@ -13126,49 +13147,57 @@ function openStatGraphModal(memberId, metricKey) {
     : computeGraphRange({ center: `${vm.year}-${String(vm.month).padStart(2, '0')}` }, n, minYm, maxYm);
 
   const iconSvg = metric.key === 'fan' ? FAN_ICON : SVG_ICONS[metric.ic];
-  const btns = body.querySelectorAll('.sg-nav');
+  const months = [];
+  for (let ym = minYm; ym <= maxYm; ym = ymShift(ym, 1)) months.push(ym);
+  const stack = metric.kind === 'stack', perText = () => `${range[0].replace('-', '.')} ~ ${range[range.length - 1].replace('-', '.')}`;
+  head.innerHTML = `<span><span class="lr-chip" style="color:var(--rk-c)${memberGlow(m.color)}">${m.name}</span><span>·</span><span class="stats-row-icon" style="color:${metric.icColor}">${iconSvg}</span><span>${metric.label}</span><span class="sg-per"><span>·</span><span>${perText()}</span></span></span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;
+  labelModalTitle(document.querySelector('#lrOverlay .lr-panel'));   // 이 창은 띄운 뒤에 머리를 쓴다(clientWidth 측정 — 위 showModal 곁 주석)
+  const per = head.querySelector('.sg-per span:last-child');
+  let step = 1, max = 0, pad = 0;   // 달 간격 · 끝까지 민 거리 · 양 끝 여백(px)
+  // 민 자리에 맞춰 막대 · 끝 흐림 · 제목의 기간만 고친다(그림은 다시 그리지 않는다)
   const sync = () => {
-    // 'yyyy-mm' 사전순 = 시간순이라 문자열 비교로 경계 판정
-    const off0 = range[0] <= minYm, off1 = range[range.length - 1] >= maxYm, ae = document.activeElement;
-    // 끝 달에 닿아 꺼질 화살표에 초점이 있으면 반대쪽으로 먼저 옮긴다(2026-10-28 점검 — 꺼진 단추가 초점을 놓쳐 창 밖 페이지 처음으로 갔고, 닫아도 지표로 안 돌아왔다)
-    if ((off0 && ae === btns[0]) || (off1 && ae === btns[1])) {
-      const other = ae === btns[0] ? btns[1] : btns[0];
-      if (!(ae === btns[0] ? off1 : off0)) other.focus({ preventScroll: true }); else body.focus({ preventScroll: true });
-    }
-    btns[0].disabled = off0;
-    btns[1].disabled = off1;
-    head.innerHTML = `<span><span class="lr-chip" style="color:var(--rk-c)${memberGlow(m.color)}">${m.name}</span><span>·</span><span class="stats-row-icon" style="color:${metric.icColor}">${iconSvg}</span><span>${metric.label}</span><span class="sg-per"><span>·</span><span>${range[0].replace('-', '.')} ~ ${range[range.length - 1].replace('-', '.')}</span></span></span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;
-    labelModalTitle(document.querySelector('#lrOverlay .lr-panel'));   // 이 창은 띄운 뒤에 머리를 쓴다(clientWidth 측정 — 위 showModal 곁 주석)
+    if (!chart.clientWidth) return;   // 창이 닫히며 온 스크롤 신호
+    const x = chart.scrollLeft, first = i => pad + step * (stack ? i + 0.5 : i) - x;
+    bar.value = x; bar.style.setProperty('--cc-pct', (max ? x / max * 100 : 100) + '%');
+    chart.classList.toggle('fade-l', x > 1); chart.classList.toggle('fade-r', x < max - 1);
+    range = months.filter((ym, i) => first(i) > pad * 0.6 && first(i) < chart.clientWidth - pad * 0.6);   // 점이 양 끝 흐림 밖에 있는 달
+    const t = perText(); if (per.textContent !== t) { per.textContent = t; bar.setAttribute('aria-valuetext', t); }
   };
   const stillOpen = () => { const el = document.getElementById('lrOverlay'); return el && !el.hidden; };   // 오버레이 단일화(2026-08-31) — 지역 ov 대신 그 자리에서 조회
+  const paint = () => {
+    const view = lastW = chart.clientWidth, n = Math.min(months.length, nFor(view)), at = months.indexOf(range[0]), mid = at + (range.length - 1) / 2;
+    pad = graphPad(view);
+    step = (view - pad * 2) / (stack ? n : n - 1);
+    plot.style.width = pad * 2 + step * (stack ? months.length : months.length - 1) + 'px';
+    drawFn(plot, memberId, months, metric, view);
+    max = chart.scrollWidth - view;
+    bar.max = max; body.classList.toggle('sg-all', max < 1);
+    chart.scrollLeft = (mid - (n - 1) / 2) * step;   // 보던 가운데 달을 그대로
+    sync();
+  };
+  const message = html => { plot.style.width = ''; plot.innerHTML = `<div class="lr-msg">${html}</div>`; max = 0; body.classList.add('sg-all'); chart.classList.remove('fade-l', 'fade-r'); };
+  let retried = false;
   const draw = () => {
     if (!stillOpen()) return;
-    sync();
-    // special(애청자)=fancnt 전체 1회, 그 외=범위 내 미보유 월만 로드(해 걸침 가능 — annualMonthsToLoad 대신 범위 기반)
+    // special(애청자)=fancnt 전체 1회, 그 외=미보유 월을 모두 받는다 — 밀었을 때 이미 있어야 이어진다(지난달은 브라우저가 간직해 한 번뿐)
     const pending = metric.special
       ? (statsState.fancnt ? [] : [loadFancnt()])
-      : range.filter(ym => !statsState.data[ym]).map(ym => loadStatsMonth(ym));   // 받는 중인 달도 기다린다(2026-09-27i)
-    if (pending.length) {
-      chart.innerHTML = '<div class="lr-msg"><span class="spinner-s"></span>그래프 불러오는 중...</div>';
-      const cur = range;
-      Promise.all(pending).then(() => {
-        if (!stillOpen() || range !== cur) return;
-        // 못 받은 것이 남으면 빈 그래프 대신 실패 문구(2026-10-28 점검 — 점 하나만 찍혀 '방송을 안 했다'로 읽혔다. 명전과 같은 처리: 30초 뒤 한 번 다시)
-        const failed = metric.special ? !(statsState.fancnt && Object.keys(statsState.fancnt).length) : range.some(ym => !statsState.data[ym]);
-        if (failed) {
-          const head = `${metric.special ? '애청자 수' : '통계'}를 불러오지 못했습니다.`;
-          chart.innerHTML = `<div class="lr-msg">${retried ? head : retryMsg(head)}</div>`;   // 다시 받기는 한 번뿐 — 그 한 번이 남았을 때만 꼬리(2026-11-04 점검 N15)
-          if (!retried) { retried = true; setTimeout(() => { if (stillOpen() && range === cur && chart.isConnected) draw(); }, 30500); }
-          return;
-        }
-        drawFn(chart, memberId, range, metric);
-      });
-    } else {
-      drawFn(chart, memberId, range, metric);
-    }
+      : months.filter(ym => !statsState.data[ym]).map(ym => loadStatsMonth(ym));   // 받는 중인 달도 기다린다(2026-09-27i)
+    if (!pending.length) { paint(); return; }
+    if (!plot.querySelector('.graph-svg')) message('<span class="spinner-s"></span>그래프 불러오는 중...');
+    Promise.all(pending).then(() => {
+      if (!stillOpen() || !chart.isConnected) return;
+      // 처음 보일 달을 못 받았으면 빈 그래프 대신 실패 문구(2026-10-28 점검 — 점 하나만 찍혀 '방송을 안 했다'로 읽혔다. 명전과 같은 처리: 30초 뒤 한 번 다시). 밀어야 보이는 달만 빠졌으면 그 달만 비워 그린다
+      const miss = metric.special ? [] : months.filter(ym => !statsState.data[ym]);
+      const failed = metric.special ? !(statsState.fancnt && Object.keys(statsState.fancnt).length) : range.some(ym => miss.includes(ym));
+      if (failed) {
+        const head = `${metric.special ? '애청자 수' : '통계'}를 불러오지 못했습니다.`;
+        message(retried ? head : retryMsg(head));   // 다시 받기는 한 번뿐 — 그 한 번이 남았을 때만 꼬리(2026-11-04 점검 N15)
+      } else paint();
+      if ((failed || miss.length) && !retried) { retried = true; setTimeout(() => { if (stillOpen() && chart.isConnected) draw(); }, 30500); }
+    });
   };
-  let retried = false;
-  // 창을 연 채 폭이 바뀌면(태블릿 돌리기·창 줄이기) 점 개수를 다시 정해 다시 그린다(2026-10-28 점검 — 그림이 통째로 줄어 글자가 12px 아래가 됐다). 가운데 달은 그대로
+  // 창을 연 채 폭이 바뀌면(태블릿 돌리기·창 줄이기) 달 간격을 다시 정해 다시 그린다(2026-10-28 점검 — 그림이 통째로 줄어 글자가 12px 아래가 됐다). 가운데 달은 그대로
   if (window.ResizeObserver) {
     let rt = 0;
     const ro = new ResizeObserver(() => {
@@ -13176,74 +13205,39 @@ function openStatGraphModal(memberId, metricKey) {
       const w = chart.clientWidth;
       if (!w || Math.abs(w - lastW) < 1) return;   // 숨은 때(0)·첫 알림(같은 폭)은 넘긴다
       clearTimeout(rt);
-      rt = setTimeout(() => {
-        if (!chart.isConnected || !stillOpen()) return;
-        lastW = chart.clientWidth;
-        const n2 = nFor(lastW);
-        if (n2 !== range.length) range = computeGraphRange({ center: range[Math.floor((range.length - 1) / 2)] }, n2, minYm, maxYm);
-        draw();
-      }, 120);
+      rt = setTimeout(() => { if (chart.isConnected && stillOpen() && plot.querySelector('.graph-svg')) paint(); }, 120);
     });
     ro.observe(chart);
   }
-  function move(d) {
-    if (!d) return;
-    const s2 = ymShift(range[0], d);
-    if (ymDiff(s2, minYm) < 0 || ymDiff(ymShift(s2, range.length - 1), maxYm) > 0) return;
-    range = range.map(ym => ymShift(ym, d));
-    draw();
-  }
-  btns.forEach(b => b.addEventListener('click', () => move(Number(b.dataset.dir))));
-
-  // SVG는 달이 바뀌면 교체된다. 손짓은 교체되지 않는 바깥 칸에서 받는다.
+  chart.addEventListener('scroll', () => { if (max) sync(); }, { passive: true });
+  bar.addEventListener('input', () => { chart.scrollLeft = +bar.value; });
+  // 휠 · 방향키는 부드럽게 — 이어서 누르면 가던 자리에 더한다
+  let goal = 0, goalAt = -Infinity;
+  const glide = d => {
+    const now = performance.now();
+    goal = Math.max(0, Math.min(max, (now - goalAt < 300 ? goal : chart.scrollLeft) + d)); goalAt = now;
+    chart.scrollTo({ left: goal, behavior: Math.abs(d) < 40 ? 'auto' : smoothOrAuto() });
+  };
+  chart.sgStep = d => glide(d * step);   // 방향키 = 한 달(전역 keydown)
+  // 손가락은 브라우저의 스크롤 그대로, 마우스만 잡아서 끈다
   let drag = null;
   chart.onpointerdown = e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    const w = chart.clientWidth, plot = w - (w < 500 ? 32 : 64);
-    const slots = metric.kind === 'stack' ? range.length : range.length - 1;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, start: range[0], step: plot / Math.max(1, slots) };
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !max) return;
+    drag = { x: e.clientX, left: chart.scrollLeft };
     chart.setPointerCapture(e.pointerId);
   };
-  chart.onpointermove = e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const dx = drag.x - e.clientX, dy = drag.y - e.clientY;
-    if (!drag.horizontal) {
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
-      if (Math.abs(dx) < Math.abs(dy)) { drag = null; return; }
-      drag.horizontal = true;
-    }
-    const steps = Math.round(dx / drag.step) - ymDiff(range[0], drag.start);
-    if (!steps) return;
-    const d = Math.max(ymDiff(minYm, range[0]), Math.min(steps, ymDiff(maxYm, range[range.length - 1])));
-    move(d);
-  };
-  chart.onpointerup = chart.onpointercancel = chart.onlostpointercapture = e => {
-    if (drag && e.pointerId === drag.id) drag = null;
-  };
-
-  // 트랙패드의 작은 이동은 모으고 한 번 굴린 휠의 관성으로 여러 달이 넘어가지 않게 한다.
-  let sum = 0, last = 0, movedAt = -Infinity;
-  chart.addEventListener('wheel', e => {
-    if (e.ctrlKey || e.metaKey) return;
-    const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-    if (!horizontal && body.scrollHeight > body.clientHeight + 1) return;
-    const delta = horizontal ? e.deltaX : e.deltaY;
-    if (!delta) return;
+  chart.onpointermove = e => { if (drag) chart.scrollLeft = drag.left + drag.x - e.clientX; };
+  chart.onpointerup = chart.onpointercancel = chart.onlostpointercapture = () => { drag = null; };
+  chart.addEventListener('wheel', e => {   // 세로 휠도 가로로 — 창이 세로로 넘칠 때(눕힌 휴대폰)만 창이 받는다
+    if (e.ctrlKey || e.metaKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || body.scrollHeight > body.clientHeight + 1) return;
     e.preventDefault();
-    const now = performance.now();
-    if (now - last > 160 || sum * delta < 0) sum = 0;
-    last = now;
-    sum += delta;
-    if ((!e.deltaMode && Math.abs(sum) < 12) || now - movedAt < 320) return;
-    move(Math.sign(sum));
-    movedAt = now;
-    sum = 0;
+    glide(e.deltaMode ? Math.sign(e.deltaY) * step : e.deltaY);
   }, { passive: false });
   draw();
 }
 
 // 시간대 통계 그래프 그리기 — 선 두 종(시각 축·시간)은 drawGraphChart에 값 함수만 바꿔 넘기고, 분포 두 종은 쌓은 막대를 직접 그린다.
-function drawTimeGraph(wrap, memberId, range, def) {
+function drawTimeGraph(wrap, memberId, range, def, view) {
   if (!wrap) return;
   const m = MEMBER_BY_ID[memberId]; if (!m) { wrap.innerHTML = ''; return; }
   const hm = v => `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`;
@@ -13263,7 +13257,7 @@ function drawTimeGraph(wrap, memberId, range, def) {
       proxy.fmt = v => hm(Math.round(v + anchor) % 1440);
       proxy.invertY = true;   // 이른 시각 위 · 늦은 시각 아래
     }
-    drawGraphChart(wrap, memberId, range, proxy);
+    drawGraphChart(wrap, memberId, range, proxy, view);
     return;
   }
   // 쌓은 100% 막대 — 달마다 한 막대, 구획은 표 순서로 위→아래(새벽 위 … 야간 아래 / 주중 위 · 주말 아래). 값 라벨은 구획이 14px 이상일 때만 안에 쓴다. 범례는 위 한 줄.
@@ -13277,14 +13271,12 @@ function drawTimeGraph(wrap, memberId, range, def) {
   const labelFill = k => steps ? ` style="fill:${contrastRatio(ink, steps[def.lv[k]]) >= contrastRatio(paper, steps[def.lv[k]]) ? ink : paper}"` : '';
   const pts = range.map(ym => { const ts = timeStatsOf(memberId, ym); return ts ? def.get(ts) : null; });
   const W = wrap.clientWidth || (window.innerWidth <= 900 ? 380 : 720);
-  const narrow = W < 500;
-  const H = narrow ? 300 : 380;
-  const padL = narrow ? 16 : 32, padR = narrow ? 16 : 32, padT = 34, padB = 36;
+  const vw = view || W, H = graphHeight(vw), padL = graphPad(vw), padR = padL, padT = 34, padB = 36;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const slot = plotW / range.length, barW = Math.min(44, slot * 0.6);
   const spansYears = range[0].slice(0, 4) !== range[range.length - 1].slice(0, 4);
   let bars = '';
-  const xts = range.map((ym, i) => { const [y, mo] = ym.split('-').map(Number); return `${spansYears && (mo === 1 || i === 0) ? `'${String(y).slice(2)} ` : ''}${mo}월`; });
+  const xts = range.map((ym, i) => { const [y, mo] = ym.split('-').map(Number); return `${spansYears && (mo === 1 || (i === 0 && mo < 12)) ? `'${String(y).slice(2)} ` : ''}${mo}월`; });
   const xxs = graphXLabelXs(range.map((ym, i) => padL + slot * i + (slot - barW) / 2 + barW / 2), xts, W);
   const xlab = xts.map((t, i) => `<text x="${xxs[i].toFixed(1)}" y="${H - padB + 22}" class="g-xlabel">${t}</text>`).join('');
   range.forEach((ym, i) => {
@@ -13304,7 +13296,7 @@ function drawTimeGraph(wrap, memberId, range, def) {
   // (2026-09-24 전 탭 점검: 13px로 어림해 360px에서 마지막 '야간'이 그림 밖에서 잘렸다)
   const lgFont = window.innerWidth <= 900 ? 14 : 12;
   const lgItemW = def.series.map(name => 14 + name.length * lgFont);
-  const lgGap = Math.max(6, Math.min(14, (plotW - lgItemW.reduce((a, b) => a + b, 0)) / Math.max(1, def.series.length - 1)));
+  const lgGap = Math.max(6, Math.min(14, (vw - padL * 2 - lgItemW.reduce((a, b) => a + b, 0)) / Math.max(1, def.series.length - 1)));
   let legend = ''; let lx = padL;
   def.series.forEach((name, k) => {
     legend += `<rect x="${lx.toFixed(1)}" y="10" width="10" height="10" fill="${fillOf(k)}"/><text x="${(lx + 14).toFixed(1)}" y="19" class="g-legend">${name}</text>`;
@@ -13312,7 +13304,7 @@ function drawTimeGraph(wrap, memberId, range, def) {
   });
   const grid = [0, 25, 50, 75, 100].map(p => { const yy = padT + plotH * (1 - p / 100); return `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" class="g-grid"/>`; }).join('');
   const aria = `${m.name} ${def.label} — ${range.map((ym, i) => { const [y, mo] = ym.split('-').map(Number); return `${y}년 ${mo}월 ${pts[i] ? def.series.map((name, k) => `${name} ${pts[i][k]}%`).join(' ') : '방송 없음'}`; }).join(', ')}`;   // 화면 읽기용 이름(drawGraphChart와 같다 — N27)
-  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="graph-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${aria}">${legend}${grid}${bars}${xlab}</svg>`;
+  wrap.innerHTML = `<svg class="sg-legend" width="${vw}" height="30" aria-hidden="true">${legend}</svg><svg viewBox="0 0 ${W} ${H}" class="graph-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${aria}">${grid}${bars}${xlab}</svg>`;
 }
 
 // 축 눈금 간격을 보기 좋은 값(1·2·2.5·5·10 ×10ⁿ)으로
@@ -16951,6 +16943,7 @@ function mediaShelf(root, tab, rows, fallback, owner) {
       if (r.right>p.right) rail.scrollLeft+=r.right-p.right+2;
       if (r.bottom>p.bottom) rail.scrollTop+=r.bottom-p.bottom+2;
     }
+    if (tab==='music') peekRow(host.querySelector('.media-tools .cc-view'));
     if (state.grid) return;
     const buttons=[...host.querySelectorAll('[data-song]')];
     const selected = index => {
@@ -16985,10 +16978,11 @@ function mediaShelf(root, tab, rows, fallback, owner) {
       return;
     }
     if (b.classList.contains('active')) return;
-    const top=host.getBoundingClientRect().top;
+    const top=host.getBoundingClientRect().top, kinds=() => host.querySelector('.media-tools .cc-view'), at=kinds().scrollLeft;
     if (section!==undefined) state.section=+section;
     else { state.grid=layout==='0'; lsSet(state.key,state.grid?'grid':'cover'); }
     render();
+    kinds().peek?.(at);
     if (top<readLine()) window.scrollBy(0,host.getBoundingClientRect().top-readLine());
     if (side && layout!==undefined && document.body.classList.contains('drawer-r') && window.matchMedia('(max-width:700px)').matches) window.closeDrawers();
     else (section!==undefined ? host.querySelector('[data-section].active') : (side || host).querySelector('[data-layout].active'))?.focus({preventScroll:true});
@@ -16997,6 +16991,58 @@ function mediaShelf(root, tab, rows, fallback, owner) {
   render();
 }
 
+// 가로로 넘치는 단추 줄(음악 종류) — 끝의 단추가 폭에 딱 맞거나 거의 다 보이면 더 있는 줄 모른다(2026-12-23g Crenop '딱 맞는경우가 생길수 있는데 그때도 읽히냐').
+// 그래서 단추 안 여백(기본 12)과 사이 틈(기본 6)을 조금씩 바꿔 끝 단추가 PEEK_MIN~PEEK_MAX만큼 보이는 값 가운데 기본에 가장 가까운 것을 쓴다. 폭이 바뀌면 다시 잰다
+const PEEK_MIN = 0.38, PEEK_MAX = 0.68, PEEK_PX = 32;   // 짧은 단추는 비율만으로는 흐려지는 끝(24px)에 묻혀 32px은 보이게 한다
+const peekMiss = ([v, w]) => Math.max(0, Math.min(PEEK_MAX, Math.max(PEEK_MIN, PEEK_PX / w)) - v, v - PEEK_MAX);   // [보이는 비율, 단추 폭]
+function peekFit(ws, view, x0) {   // ws = 여백 12일 때 단추 폭들
+  let best = null;
+  const back = [...ws].reverse();
+  const total = (p, g) => ws.reduce((a, w) => a + w + (p - 12) * 2 + g, x0 - g);
+  for (let p = 12; p >= 9; p--) for (let g = 6; g >= 4; g--) if (total(p, g) + 14 <= view) return { p, g, all: true };   // 조금 모자란 것은 좁혀서 다 넣는다
+  for (let p = 9; p <= 17; p++) for (let g = 4; g <= 12; g++) {
+    const end = (list, x) => { for (const w0 of list) { const w = w0 + (p - 12) * 2; if (x + w > view) return [(view - x) / w, w]; x += w + g; } return [1, 1e3]; };   // 끝에 걸린 단추가 보이는 비율. 1 = 다 보이는데 여백만 모자람(딱 맞는 경우)
+    const seen = end(ws, x0), last = end(back, 14);   // 처음 자리의 오른쪽 끝 · 끝까지 민 자리의 왼쪽 끝
+    const cost = peekMiss(seen) * 3000 + peekMiss(last) * 300 + Math.abs(p - 12) * 2 + Math.abs(g - 6);
+    if (!best || cost < best.cost) best = { p, g, seen: seen[0], cost };
+  }
+  return best;
+}
+function peekRow(row) {
+  const btns = [...row.children];
+  let lastW = -1;
+  const mark = () => { row.classList.toggle('fade-l', row.scrollLeft > 1); row.classList.toggle('fade-r', row.scrollLeft < row.scrollWidth - row.clientWidth - 1); };
+  const fit = () => {
+    row.classList.remove('row-over'); row.style.removeProperty('--kp'); row.style.removeProperty('--kg');
+    btns.forEach(b => { b.style.transition = 'none'; });   // 여백이 서서히 바뀌는 동안 재면 틀린다
+    if (getComputedStyle(row).flexDirection === 'row' && row.scrollWidth - row.clientWidth > 1) {
+      row.classList.add('row-over');
+      const best = peekFit(btns.map(b => b.getBoundingClientRect().width), row.clientWidth, 16);
+      row.style.setProperty('--kp', best.p + 'px'); row.style.setProperty('--kg', best.g + 'px');
+    }
+    row.offsetWidth; btns.forEach(b => { b.style.transition = ''; });
+    lastW = row.parentNode.clientWidth; mark();
+  };
+  // 고른 단추를 가운데로 — 고른 단추가 다 보이는 안에서 양 끝 단추가 가장 알맞게 잘리는, 가운데에 가까운 자리. from = 미끄러지기 시작할 자리(없으면 바로)
+  row.peek = from => {
+    const max = row.scrollWidth - row.clientWidth, a = row.querySelector('.active');
+    if (max <= 1 || !a) return;
+    const r = row.getBoundingClientRect(), box = btns.map(b => { const q = b.getBoundingClientRect(); return [q.left - r.left + row.scrollLeft, q.width]; }), i = btns.indexOf(a);
+    const cut = x => { const b = box.find(([l, w]) => l < x && l + w > x); return b ? [(x - b[0]) / b[1], b[1]] : [1, 1e3]; };
+    const mid = box[i][0] + box[i][1] / 2 - row.clientWidth / 2;
+    let to = Math.max(0, Math.min(max, mid)), low = Infinity;
+    const slack = Math.max(0, Math.floor((row.clientWidth - box[i][1]) / 2 - 24));   // 고른 단추가 흐려지는 끝(24px)에 닿지 않는 만큼만 비킨다
+    for (let d = -slack; d <= slack; d++) {
+      const at = Math.max(0, Math.min(max, mid + d)), l = cut(at), left = at > 1 ? [1 - l[0] || 1, l[1]] : null, right = at < max - 1 ? cut(at + row.clientWidth) : null;
+      const cost = (left === null ? 0 : peekMiss(left)) * 1000 + (right === null ? 0 : peekMiss(right)) * 1000 + Math.abs(d); if (cost < low) { low = cost; to = at; }
+    }
+    if (from === undefined) row.scrollLeft = to;
+    else { row.scrollLeft = from; row.scrollTo({ left: to, behavior: smoothOrAuto() }); }
+  };
+  row.addEventListener('scroll', mark, { passive: true });
+  fit(); row.peek();
+  if (window.ResizeObserver) new ResizeObserver(() => { if (row.isConnected && row.parentNode.clientWidth && row.parentNode.clientWidth !== lastW) { fit(); row.peek(); } }).observe(row.parentNode);
+}
 function crewHistoryHtml(events) {
   if (!events.length) return '';
   const legend = (kind, title) => `<span>${SVG_ICONS[kind]} ${title}</span>`;

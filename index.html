@@ -793,7 +793,7 @@
     background: var(--surface);
     border: 1px solid rgba(var(--rk-rgb, var(--panel-rgb)), 0.4);   /* 머리 글자와 한 벌 — 고유 색(modalTone)이 없으면 기본 창 테두리(2026-09-29 D25 Q2 가) */
     width: 100%; max-width: 560px;
-    max-height: 100%;   /* 가림막 안쪽 = 창 높이 − 위아래 20(가림막 여백 — 좌우와 같은 값). 2026-11-01 Crenop '억울하게 세로 스크롤' → '너가 적절하게 정해서 해': 종전 80vh는 위아래를 92px씩(1920×919) 비워 둔 채
+    max-height: calc(100% - var(--pk, 0px));   /* --pk = 휴대폰에서 끝 줄을 걸치게 낮추는 값(peekEnd). 가림막 안쪽 = 창 높이 − 위아래 20(가림막 여백 — 좌우와 같은 값). 2026-11-01 Crenop '억울하게 세로 스크롤' → '너가 적절하게 정해서 해': 종전 80vh는 위아래를 92px씩(1920×919) 비워 둔 채
                            내용이 1px만 넘쳐도 스크롤했다(그날 그 창에서 컨텐츠 카드 90개 중 20개 — 6개는 1px. 이 값이면 3개). 칭호 그림 상한(.title-img-wrap img)이 이 값을 따른다 */
     display: flex; flex-direction: column;
   }
@@ -4060,7 +4060,9 @@
     @media (prefers-reduced-motion: no-preference) { :where(body:not(.resizing)) .slide-body { transition:transform .22s ease; } }   /* 동작 줄이기 · 폭이 바뀌는 동안에는 서랍도 바로 서므로 본문도 바로 */
     body.drawer-l .slide-body { transform:translateX(min(280px,90vw)); }
     body.drawer-r .slide-body { transform:translateX(max(-300px,-88vw)); }
-    .sidebar, .side-pick, .filter-panel, .chem-filter-panel { top:var(--strip-h, 44px); bottom:var(--dock-h); max-height:none; }
+    .sidebar, .side-pick, .filter-panel, .chem-filter-panel { top:var(--strip-h, 44px); bottom:calc(var(--dock-h) + var(--pk, 0px)); max-height:none; }
+    /* 창 · 서랍이 넘치면 끝이 흐려지고, 줄이 딱 맞게 끝나면 --pk만큼 낮아져 마지막 줄이 걸친다(peekEnd 곁 주석) */
+    .end-fade { mask-image:linear-gradient(180deg, var(--bg) calc(100% - 24px), transparent); }
     .sidebar { transform:translateX(-100%); transition:transform .22s ease; max-width:90vw; }
     body.drawer-l .sidebar { transform:none; }
     /* 받는 중 띠(화면 고정)는 밀린 본문 안에 있어 본문이 밀린 동안 상단에서 벗어난다 — 그동안은 접어 둔다. 스크립트의 DRAWER_AT(끄는 동안)과 한 짝 */
@@ -4641,7 +4643,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-23g';
+const BUILD = '2026-12-23h';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -5085,6 +5087,7 @@ window.addEventListener('resize', () => { innerWidth = window.innerWidth; }, tru
   let lastFocusEl = null;
   document.addEventListener('focusin', e => { lastFocusEl = e.target; });
   function setDrawer(side, on) {
+    if (on && !body.classList.contains('drawer-' + side)) drawerRoots(side).forEach(peekEnd);   // 상태를 바꾸기 전에 잰다 — 바꾼 뒤에 재면 화면 전체를 한 번 더 계산한다
     const wasOpen = body.classList.contains('drawer-l') || body.classList.contains('drawer-r');   // 뒤로 가기 칸(ovHistPush 곁 주석) — 서랍 층이 뜨고 지는 순간만
     const wasSide = body.classList.contains('drawer-' + side);
     const W = innerWidth;   // 상태를 바꾼 뒤에 읽으면 읽을 때마다 화면 전체를 다시 계산한다 — 먼저 한 번 읽어 넘긴다
@@ -7483,6 +7486,7 @@ function showModal(onClose) {
     if (body && body.focus && (opening || !(panel && panel.contains && panel.contains(document.activeElement)))) body.focus({ preventScroll: true });
   }
   syncBodyScrollLock();
+  if (typeof peekEnd === 'function') peekEnd(document.getElementById('lrBody'));
 }
 let modalOnClose = null;
 // 모달을 연 순간 포커스가 있던 요소(2026-09-17 외부 평가·9/14 점검). 닫을 때 그 자리로 되돌린다 — 키보드 사용자가 열었던 버튼으로 복귀.
@@ -16991,6 +16995,51 @@ function mediaShelf(root, tab, rows, fallback, owner) {
   render();
 }
 
+// 휴대폰의 창 · 서랍 — 스크롤바가 사라져, 줄이 끝에 딱 맞으면 더 있는 줄 모른다(2026-12-23h Crenop '휴대폰에서 일정 스크롤바가 사라지네 대신 맨아래쪽 일정이 잘려있어서 스크롤할 이유는 생겼어').
+// 넘칠 때 맨 위 자리에서 끝에 글 · 그림 · 단추가 걸치는지 보고, 아니면 걸칠 만큼만 상자를 낮춘다(--pk). PC · 태블릿과 다 들어가는 창은 그대로다
+function peekEndCut(box, most) {   // 0~most px 낮출 때 가운데 끝이 무언가를 자르는 가장 작은 값. 못 찾으면 0
+  const end = box.getBoundingClientRect().top + box.clientTop + box.clientHeight, spans = [];
+  const add = q => { if (q.height >= 12 && q.width && q.top <= end - 10 && q.bottom >= end - most + 5) spans.push([q.top + 10, q.bottom - 5]); };   // 10px은 보이고 5px은 가려야 잘린 것으로 읽힌다
+  const w = document.createTreeWalker(box, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, n => {
+    if (n.nodeType === 3) return n.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    const q = n.getBoundingClientRect();
+    return q.height && (q.bottom < end - most || q.top > end) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;   // 끝에서 먼 것은 속까지 보지 않는다
+  });
+  for (let n; (n = w.nextNode());) {
+    if (n.nodeType === 3) { const g = document.createRange(); g.selectNodeContents(n); for (const q of g.getClientRects()) add(q); }
+    else if (/^(IMG|svg|BUTTON|A)$/.test(n.tagName)) { const q = n.getBoundingClientRect(); if (q.height <= 60 || n.tagName === 'IMG') add(q); }
+  }
+  for (let d = 0; d <= most; d++) if (spans.some(([a, b]) => a <= end - d && b >= end - d)) return d;
+  return 0;
+}
+const peekEnds = new Map();   // 상자 → 다시 재는 함수
+function peekEnd(box) {
+  if (!box) return;
+  if (!peekEnds.has(box)) {
+    const host = box.closest('.lr-panel') || box;
+    let key = '', wait = 0;
+    const more = () => innerWidth <= 700 && box.scrollHeight - box.clientHeight - (parseFloat(getComputedStyle(box).paddingBottom) || 0);   // 끝 여백만 넘친 것은 넘친 것이 아니다
+    const mark = () => box.classList.toggle('end-fade', more() > 8 && box.scrollTop < box.scrollHeight - box.clientHeight - 1);
+    const fit = () => {
+      if (!box.clientHeight) return;
+      const now = [box.scrollHeight, innerHeight, innerWidth, host.className, host.style.getPropertyValue('--pk')].join();
+      if (now !== key && box.scrollTop <= 1) {   // 내려서 읽는 중에는 크기를 바꾸지 않는다
+        host.style.removeProperty('--pk');
+        const d = more() > 8 && !host.classList.contains('clip-win-panel') ? peekEndCut(box, 60) : 0;   // 클립 창은 칸을 바꿔도 높이가 같아야 해서 흐림만
+        if (d) host.style.setProperty('--pk', d + 'px');
+        key = [box.scrollHeight, innerHeight, innerWidth, host.className, host.style.getPropertyValue('--pk')].join();
+      }
+      mark();
+    };
+    const later = () => { if (!wait && innerWidth <= 700) wait = requestAnimationFrame(() => { wait = 0; if (box.closest('.lr-overlay') || document.body.matches('.drawer-l, .drawer-r')) fit(); }); };
+    peekEnds.set(box, fit);
+    box.addEventListener('scroll', mark, { passive: true });
+    box.addEventListener('load', later, true);   // 늦게 온 그림
+    new MutationObserver(later).observe(box, { childList: true, subtree: true });
+    addEventListener('resize', later);
+  }
+  peekEnds.get(box)();
+}
 // 가로로 넘치는 단추 줄(음악 종류) — 끝의 단추가 폭에 딱 맞거나 거의 다 보이면 더 있는 줄 모른다(2026-12-23g Crenop '딱 맞는경우가 생길수 있는데 그때도 읽히냐').
 // 그래서 단추 안 여백(기본 12)과 사이 틈(기본 6)을 조금씩 바꿔 끝 단추가 PEEK_MIN~PEEK_MAX만큼 보이는 값 가운데 기본에 가장 가까운 것을 쓴다. 폭이 바뀌면 다시 잰다
 const PEEK_MIN = 0.38, PEEK_MAX = 0.68, PEEK_PX = 32;   // 짧은 단추는 비율만으로는 흐려지는 끝(24px)에 묻혀 32px은 보이게 한다

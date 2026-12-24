@@ -65,6 +65,8 @@
     --muted: #A6A6A6;
     --rk-in: #34d399;    /* 좋아요 순위 — 컷 위(안정권) */
     --rk-out: #f87171;
+    --vs-up: #34d399;    /* 통계 시청자 표 — 전체보다 많은 시간대 · 요일 */
+    --vs-down: #f87171;
     --rk-cut: #fb923c;              /* 합격선 줄의 글자 — 등수에는 쓰지 않는다(등수는 합격 초록 · 탈락 빨강) */
     --rk-cut-line: rgba(251,146,60,0.5);     /* 합격선 줄의 위아래 점선 */   /* 좋아요 순위 — 컷 아래. 모달 배경(--surface) 대비 6.50으로 묻히지 않는 빨강(사이트 빨간점과 동일 색) */
     --ev-start: #60a5fa;
@@ -275,6 +277,8 @@
     --divider: #BDBDBD;
     --hover-wash: rgba(0,0,0,.05);
     --check-bg: rgba(255,255,255,0.85);
+    --vs-up: #0B7F55;
+    --vs-down: #C93434;
     --kv-hl: #000000;                           /* 가장 큰 구성 값 — 어두운 화면의 '더 밝게'를 '더 진하게'로 */
     --name-fallback: #1F1F1F;
     --link-site: #767676;
@@ -393,7 +397,7 @@
   /* 글자 크기 하한(2026-09-23 Crenop — 100%에서 읽는 데 문제없게, 사용 가이드의 '배율을 맞춰 쓰라'는 안내를 안 읽는 사람이 더 많다):
      모든 글자 12px 이상, 읽는 글(내용·이름 — 방송·영상 제목, 최근 활동 세부·채팅, 케미 설명·구성원 이름, 명전 설명 등) 13px 이상.
      일괄 확대(+1·+2px)는 기각 — 이미 괜찮은 제목까지 커져 배치가 깨졌다. 13px 이상 제목급과 12px 조작 라벨(탭 이름·버튼·필터·정렬·표 머리·차트 눈금)은 그대로.
-     예외: 글자가 아닌 11px(.day-kind-icon — 아이콘 상자). 시간대 분포 가로 날짜 눈금(.toh-xlabel)은 2026-09-24 토·일 합친 눈금으로 겹칠 까닭이 없어져 12px.
+     예외: 글자가 아닌 11px(.day-kind-icon — 아이콘 상자). 시간대 격자의 가로 날짜 눈금(.toh-xlabel)은 2026-09-24 토·일 합친 눈금으로 겹칠 까닭이 없어져 하한을 지킨다.
      보조바 버튼·기념일·알림 종은 2026-09-24 보조바 개선 때 12px로 올렸다. 새 글자도 이 하한을 따른다(verify_legibility_20260923). */
   /* 배경은 단색(--bg). 화면에 고정된 별 점 6개(body::before의 radial-gradient)는 2026-09-03 Crenop 지정으로 제거 — 지저분해 보였다. */
 
@@ -1898,40 +1902,20 @@
   .cal-tab:hover { border-color: var(--accent); }
   @media (min-width: 1151px) { :is(.side-pick, .filter-panel, .chem-filter-panel) { --pill: var(--raised); } }   /* PC 기둥은 바탕 위 — 안 고른 버튼 흰색(라이트, D10 Q2 '나'). 서랍(≤1150)·모달은 --pill-panel */
 
-  /* 통계 상단(2026-09-18 3차, Crenop 피드백): 좌 = 지표 8행 목록(사진·이름 없음) · 우 = 시간 통계 다섯 값 + 시간대 그래프. 두 상자는 같은 행에서 높이를 맞춘다(stretch).
-     좁으면(≤860) 위아래. 시간 관련 숫자는 그래프 옆에 두어 묶음이 보이게 한다. */
-  .stats-top-grid { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr); gap: 16px; align-items: stretch; }
-  @container (max-width: 860px) { .stats-top-grid { grid-template-columns: minmax(0, 1fr); } }
-  .stats-num-box, .stats-heat-box { background: var(--surface); border: 1px solid var(--border); padding: 12px 16px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; }
-  .stats-num-box { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; align-content: center; gap: 8px min(20px, 5%); }   /* 가로 간격 = 상자 폭의 5%, 최대 20(2026-09-24): 1280px에서 상자 287px라 셋째 줄(게시 3)이 약 7px 모자라 '유튜브 업로드'만 넷째 줄로 떨어졌다(전 탭 점검). 넓은 상자는 그대로 20 */   /* row 명시(2026-09-18): 위 공통 규칙의 column을 덮는다 — 빠뜨려 한 줄에 하나씩 섰던 실사고 */   /* 8항목 2/3/3(방송 | 시청자 | 게시): 시간 통계 줄과 같은 간격으로 가운데 모음(2026-09-18 7차 — 격자는 좁은 화면에서 칸 폭만큼 벌어졌다). 상자 높이는 격자 stretch로 우측과 같음 */
-  .kv-brk.kv-brk-on { display: block; flex-basis: 100%; height: 0; }   /* 기본으로 끊는 자리(2/3/3). 두 클래스로 — 아래 .kv-brk 숨김 규칙보다 무거워야 한다(2026-09-18 실사고: 같은 무게라 뒤 규칙에 밀려 3/3/2로 흘렀다) */
-  /* 8항목 줄 수(2026-09-25 Crenop '폭이 충분하면 1행 8 혹은 2행 5/3'): 그린 뒤 상자 폭으로 재서(fitNumRow) 한 줄 8(.rows-1) → 5/3(.rows-2, 다섯째 뒤만) → 2/3/3(기본) 순 — 모양은 월간·연간·멤버와 상관없이 폭마다 하나(2026-12-22o). 간격·항목 모양은 그대로 */
-  .stats-num-box.rows-1 .kv-brk.kv-brk-on, .stats-num-box.rows-2 .kv-brk.kv-brk-a { display: none; }
-  /* 시간 통계 줄바꿈(2026-09-18 6차): 기본은 한 줄. 그린 뒤 실제로 접혔는지 재서(fitTimeRow) 접혔을 때만 3/2, 그래도 접히면 3/1/1(8항목과 같이 기간마다 13명 기준 한 모양) — 폭 추정 임계는 실제와 어긋나 폐지 */
-  .stats-time-row { flex-wrap: nowrap; }
-  .stats-time-row.rows-2, .stats-time-row.rows-3 { flex-wrap: wrap; }
-  .kv-brk { display: none; }
-  .stats-time-row.rows-2 .kv-brk-2, .stats-time-row.rows-3 .kv-brk-2, .stats-time-row.rows-3 .kv-brk-3 { display: block; flex-basis: 100%; height: 0; }
-  .stats-heat-box { justify-content: center; gap: 12px; }
-  .stats-heat-box .stats-heat-cell { background: transparent; border: 0; padding: 0; margin: 0; }
-  .toh-year { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 12px min(40px, 7%); }   /* 연간: 월별 격자 · 요일별 격자 나란히(좁으면 위아래) */
-  /* 나란히가 먼저(2026-09-25 Crenop '2행으로 가는거 별로, 격자 크기 조절해도 되고'): 기준 폭(flex-basis) = 칸을 가장 작게 줄인 폭이라 그것도 안 들어갈 때만 줄이 바뀌고,
-     남는 폭은 두 격자 본래 폭(12×24 : 7×28)에 비례해 나눠 가져 두 격자의 칸이 같은 비율로 커진다 — 본래 크기(max-content)에서 멈춘다. 값은 renderYearHeatmaps.
-     사이 간격도 같은 비율로: 7% ≈ 본래 간격 40 ÷ 본래 한 줄 폭 568(격자 310 + 218 + 40) — 그보다 좁으면 격자와 함께 줄어든다 */
-  .toh-year-one { min-width: 0; max-width: max-content; }
-  .toh-cap { font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; margin-bottom: 4px; }
-  .stats-time-row { display: flex; justify-content: center; align-items: center; gap: 8px 20px; }
-  /* 월간·연간 모두 다섯 값을 격자 옆으로 옮긴다. 값의 줄바꿈은 fitTimeRow가 실제 칸 폭으로 정한다. */
-  @container stats (min-width:1310px) {
-    .stats-heat-box:has(.stats-time-row) { display:grid; grid-template-columns:minmax(245px,310px) minmax(490px,1fr); align-items:center; gap:14px; }
-    .stats-heat-box .stats-time-row.rows-3 { gap:7px 20px; }
-  }
-  /* 항목/값 부품(좌 지표 8 · 우 시간 통계 5 공용, 2026-09-18 4차): 항목 위·값 아래, 클릭 = 추이 모달, hover 강조 테두리 */
+  /* 통계 상단(2026-12-25 Crenop '네묶음으로 하더라도 상자는 하나로' · '두줄 베이스로' · '왜 멀리가 지금 프론트처럼'): 상자 하나에 네 묶음 — 방송 5 | 시청자 3 | 글 3 | 분포 2(차례는 STATS_ROWS).
+     항목은 제 글자 폭 · 간격 20 · 가운데 모음, 줄은 묶음 사이에서만 끊는다: 담는 칸 790부터 8 / 5(두 줄일 때만 위아래 여백 18) · 540부터 5 / 6 / 2 · 그 아래 3 / 2 / 3 / 3 / 1 / 1.
+     잰 폭은 13명 × 달 · 해의 실제 값(2026-12-25, 169화면 × 아홉 폭)에서 항목이 제 줄에 다 드는 자리 — 모양이 멤버 · 기간과 상관없이 폭마다 하나다. 값의 자릿수가 늘거나 항목을 더하면 다시 잰다 */
+  .stats-num-box { background: var(--surface); border: 1px solid var(--border); padding: 12px 16px; min-width: 0; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px min(20px, 5%); }
+  .kv-brk { display: none; flex-basis: 100%; height: 0; }   /* 줄 끊는 자리 — 숫자 = 앞에 선 항목 수 */
+  @container stats (min-width: 790px) { .stats-num-box { padding-block: 18px; } .kv-brk-8 { display: block; } }
+  @container stats (min-width: 540px) and (max-width: 789.9px) { .kv-brk:is(.kv-brk-5, .kv-brk-11) { display: block; } }
+  @container stats (max-width: 539.9px) { .kv-brk { display: block; } }
+  /* 항목/값 부품(2026-09-18 4차): 항목 위·값 아래, 클릭 = 추이 모달, hover 강조 테두리 */
   .stats-kv { display: flex; flex-direction: column; gap: 2px; min-width: 0; cursor: pointer; padding: 2px 6px; margin: -3px -7px; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s; }
   .stats-kv:hover { background: var(--row-hover); border-color: var(--accent); }
   .stats-kv-label { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
   .stats-kv-value { font-size: 13px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .stats-kv-value .hl { color: var(--kv-hl); }   /* 시간대·주중주말 구성에서 가장 큰 항목 */
+  .stats-kv-value .hl { color: var(--kv-hl); }   /* 시간대·요일 분포에서 가장 큰 항목 */
   /* 목록 상단바(최근 활동 부품): 여기선 .timeline 상자 밖이라 양옆 선을 직접 긋고, 첫 방송과의 간격은 방송 사이 간격(8px)과 같게 */
   .stats-sessions .timeline-header { border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
   .stats-sessions .day-detail-list { margin-top: 8px; }
@@ -2105,20 +2089,15 @@
   /* 썸네일 폼 폐지(2026-08-31): 셀에 16:9 그림을 넣으려면 달력만 1450px가 필요해, 그 폭을 못 만드는
      화면에서는 아예 못 보는 기능이었다. 썸네일 모아보기는 달력 탭이 맡고, 여기는 통계 본분(컴팩트 셀)으로 돌아간다.
      남은 폼은 둘 — 넓으면 [달력 | 일별 요약] 좌우, 좁으면 위아래. */
-  /* 시간대별 방송 분포 히트맵 (멤버 개별 화면) — v3(2026-08-29): 셀을 15×15 정사각으로 고정(열 폭=행 높이). */
-  .toh-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
-  .toh-headright { display: inline-flex; align-items: center; gap: 10px; }
-  .toh-tendency { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }   /* 성향 라벨: 아이콘·텍스트 단일 색 통일(여기 한 줄로 조절) */
-  .toh-tendency svg { width: 12px; height: 12px; }
-  .toh-body { display: flex; align-items: flex-start; padding: 7px 0; }
-  .toh-yaxis { position: relative; width: 22px; flex: none; }
-  .toh-ylabel { position: absolute; right: 4px; font-size: 12px; line-height: 13px; color: var(--text2); }   /* 축 숫자 = 2차 */
-  .toh-right { flex: 1; min-width: 0; }   /* v4: 스크롤 제거 — 열을 minmax(0,15px)로 두어 좁으면 셀이 줄어든다(스크롤바 억제) */
+  /* 시간대별 방송 분포 격자(통계 창의 날짜별 · 월별 · 요일별 — statGrid) */
+  .toh-yaxis { position: relative; width: 26px; flex: none; }
+  .toh-ylabel { position: absolute; right: 4px; font-size: 13px; line-height: 13px; color: var(--text2); }   /* 축 숫자 = 2차 */
+  .toh-right { flex: 0 1 auto; min-width: 0; }   /* 열이 minmax(0, 본래 폭)이라 좁으면 칸이 줄어든다 */
   .toh-grid { display: grid; gap: 0; }
   .toh-grid > div { background: rgba(var(--heat-rgb), var(--ha)); }
-  .toh-xaxis { display: grid; gap: 0; margin-top: 3px; }
-  .toh-xlabel { font-size: 12px; line-height: 13px; display: flex; justify-content: center; white-space: nowrap; }   /* 두 자리(20·26)가 세로로 쪼개지던 것 — 칸보다 넓어도 넘치게 두고 줄만 안 바꾼다. 넘칠 땐 양옆으로 고르게(flex 가운데 — text-align: center는 넘치는 줄을 왼쪽에 붙여 눈금이 칸 오른쪽으로 쏠렸다).
-     월 화면의 토·일은 두 칸 합친 눈금 하나라(renderTimeOfDayHeatmap) 이웃이 7칸 떨어져 12px 하한을 지켜도 안 겹친다(2026-09-24, 종전 11px 예외). 크기·줄 간격 = 세로 눈금 */
+  .toh-xaxis { display: grid; gap: 0; margin-top: 6px; }
+  .toh-xlabel { font-size: 13px; line-height: 13px; display: flex; justify-content: center; white-space: nowrap; }   /* 두 자리(20·26)가 세로로 쪼개지던 것 — 칸보다 넓어도 넘치게 두고 줄만 안 바꾼다. 넘칠 땐 양옆으로 고르게(flex 가운데 — text-align: center는 넘치는 줄을 왼쪽에 붙여 눈금이 칸 오른쪽으로 쏠렸다).
+     달을 볼 때의 토·일은 두 칸 합친 눈금 하나라(statDayGrid) 이웃이 7칸 떨어져 12px 하한을 지켜도 안 겹친다(2026-09-24, 종전 11px 예외). 크기·줄 간격 = 세로 눈금 */
   .toh-xsep { color: var(--muted); }
 
   .day-kind-icon {
@@ -3255,14 +3234,6 @@
   @media (prefers-reduced-motion: reduce) { .cc-aura img { transition: none; } }
 
   /* === 명예의 전당 탭 === */
-  /* 통계 탭 상단 — 크루 숫자 격자(통계 카드 재사용) + 멤버별 시간대 분포 */
-  .stats-heat-cell { background: var(--surface); border: 1px solid var(--border); padding: 12px; min-width: 0; }
-  /* 격자 묶음(y축+일자 열)을 카드 가운데에 — 달마다 열 수가 달라 왼쪽 정렬이면 2월은 오른쪽이 비어 보였다(2026-09-02 Crenop).
-     카드 안 히트맵은 .toh-wrap 없이 .toh-head/.toh-body만 있으므로(구 .toh-wrap 규칙은 닿는 곳이 없었다) 몸통에서 가운데 맞춤. */
-  .stats-heat-cell .toh-body { justify-content: center; }
-  .stats-heat-cell .toh-right { flex: 0 1 auto; }
-  /* 월간은 다섯 값이 격자 위, 연간은 넓은 본문에서 격자 왼쪽. */
-
   .sort-toggle svg { width: 12px; height: 12px; display: block; flex-shrink: 0; }
   .sort-toggle .sort-dir { display: inline-flex; }   /* 글씨 오른쪽 방향 화살표(↑ 최신·큰 값 먼저 / ↓ 역순) */
   .sort-toggle:not(.active) .sort-dir { opacity: 0.45; }   /* 고르지 않은 버튼은 기본 방향을 흐리게(폭 유지) */
@@ -4031,6 +4002,55 @@
   .graph-modal-panel .sg-all .sg-rail { display: none; }   /* 모든 달이 한 번에 보이면 밀 것이 없다 */
   .graph-modal-panel .sg-all .sg-chart { cursor: auto; }
   @container sgc (max-width: 499px) { .g-vlabel { font-size: 13px; } }
+  /* 창 안의 보기(2026-12-25 — statViews): 제목 줄 아래 왼쪽에 버튼(클립 창과 같은 자리 · 높이 34), 추이 말고는 그래프 자리에 칸 하나(.vf-pane) — 높이는 떠나온 추이만큼 잡아 창이 흔들리지 않는다. 격자 · 표 · 카테고리는 흰 상자 위(빈칸 색이 묻히지 않게) */
+  .vf-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: -10px 20px 16px; }
+  .vf-tabs .sort-toggle { height: 34px; padding: 4px 14px; font-size: 13px; font-weight: 700; }
+  .vf-pane { padding: 0 24px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+  .vf-pane[hidden], .graph-modal-panel :is(.sg-chart, .sg-rail)[hidden] { display: none; }
+  .vf-big, .vf-wrap { background: var(--surface); border: 1px solid var(--border); padding: 18px 16px; box-sizing: border-box; }
+  .vf-big { display: flex; justify-content: center; width: 100%; margin: auto 0; }
+  .vf-svg { display: block; width: 100%; }
+  .vf-svg text { font-size: 13px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .vf-svg .vf-strong { fill: var(--text); font-weight: 700; }
+  .vf-wrap { width: 100%; max-width: 620px; margin: 0 auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .vf-key { display: flex; justify-content: center; gap: 16px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .vf-key span { display: inline-flex; align-items: center; gap: 4px; }
+  :is(.vf-key, .vf-c) svg { width: 12px; height: 12px; color: var(--ic-orange); flex: none; }
+  .vf-grid { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)) 6px minmax(0, 1.05fr); grid-template-rows: auto repeat(4, minmax(46px, 1fr)) 6px minmax(46px, 1fr); flex: 1; gap: 2px; }
+  .vf-grid > div { min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+  .vf-grid > .vf-h { min-height: 24px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .vf-grid > .vf-r { align-items: flex-start; padding-right: 10px; font-size: 13px; font-weight: 700; line-height: 1.3; }
+  .vf-r span { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .vf-c { background: rgba(var(--heat-rgb), calc(.07 + .34 * var(--hv))); }   /* --hv = 표 안에서 0(가장 적음)~1(가장 많음) */
+  :root[data-theme="light"] .vf-c { background: rgba(var(--heat-rgb), calc(.14 + .68 * var(--hv))); }
+  :is(.vf-c, .vf-t) b { font-size: 15px; font-weight: 700; }
+  .vf-c i { font-style: normal; font-size: 12px; font-weight: 600; color: var(--text2); display: inline-flex; align-items: center; gap: 2px; }
+  .vf-grid > .vf-c.none { background: transparent; color: var(--muted); }
+  .vf-t { background: var(--graph-empty); }
+  .vf-t i { font-style: normal; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .vf-t.up i { color: var(--vs-up); }
+  .vf-t.dn i { color: var(--vs-down); }
+  .vf-cats { position: relative; margin: auto 0; display: flex; flex-direction: column; gap: 24px; padding-top: 24px; }
+  .vf-cat { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; font-size: 13px; }
+  .vf-cat .n { font-weight: 600; min-width: 0; }
+  .vf-cat .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .vf-bar { grid-column: 1 / -1; position: relative; height: 10px; background: var(--graph-empty); }
+  .vf-bar i { position: absolute; left: 0; top: 0; bottom: 0; }
+  .vf-bar u { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text); }
+  .vf-ref { position: absolute; top: 0; transform: translateX(-50%); font-size: 12px; font-weight: 700; white-space: nowrap; }
+  :root[data-theme="light"] .vf-bar i[style*="--nl:"] { box-shadow: inset 0 0 0 1px var(--nl); }
+  @media (max-width: 580px) {
+    .vf-tabs { margin: -8px 14px 14px; }
+    .vf-pane { padding: 0 12px 10px; }
+    .vf-big, .vf-wrap { padding: 12px 4px 8px; }
+    .vf-grid { grid-template-columns: auto repeat(3, minmax(0, 1fr)) minmax(0, 1.12fr) 4px minmax(0, 1fr); }
+    .vf-grid > .vf-h { font-size: 12px; }
+    .vf-grid > .vf-r { padding-right: 2px; }
+    :is(.vf-c, .vf-t) b { font-size: 14px; }
+    .vf-c svg { display: none; }
+    .vf-t i { font-size: 12px; }
+    .vf-wrap .vf-cats { gap: 20px; padding: 24px 4px 0; }
+  }
   @media (max-width: 580px) { .graph-modal-panel .lr-body { padding: 18px 0 6px; } .graph-modal-panel .sg-rail { margin: 0 14px; height: 44px; } }
   /* ── 라이트 모드 전용 규칙(2026-09-24h · 2026-09-25c · 2026-09-26 D6 · 2026-12-19) — 토큰만으로 안 되는 것. 어두운 화면에는 하나도 걸리지 않는다(전부 :root[data-theme="light"] 아래) ──
      멤버 이름 = 원색 칩(2026-12-19 Crenop — 종전 '원색 글자 + 같은 색상의 진한 번짐 세 겹'을 대신한다): 멤버 색으로 채우고 글자는 먹색, 문모모·캬앙·모카·빙밍은 흰색, 테두리는 체비만(MEMBERS의 chipWhite · chipEdge).
@@ -4171,7 +4191,7 @@
   /* ── 깊이 · 유리(2026-11-15 Crenop 디자인 컨셉 '(다2)' — 값과 층 나눔은 :root 표의 --sh-* · --glass-* 곁 주석) ──
      일반 칸의 그림자는 :where로 묶고, 고른 조작부는 하나 고르기와 여러 칸 켜기로 나눠 적용한다.
      흰 판(창 · 서랍) 안의 칸(--cell)은 판이 이미 떠 있어 그림자를 주지 않는다. 모서리는 전부 각진 채(둥근 꼴 두 안은 고르지 않았다 — CLAUDE.md §4) */
-  :where(.card-lift, .timeline, .stats-num-box, .stats-heat-box, .stats-heat-cell:not(.stats-heat-box .stats-heat-cell), .calendar, .calendar-day.cal-cell,
+  :where(.card-lift, .timeline, .stats-num-box, .calendar, .calendar-day.cal-cell,
     .stats-sessions .day-session, .links-section, .chem-card, .content-card, .hall-card,
     .profile-crew-intro, .profile-crew-activities, .crew-history, .chem-map, .profile-member, .like-main, .like-rank) { box-shadow: var(--sh-box); }
   :where(.timeline-scroll-btn, .sort-toggle, .filter-toggle-all, .cal-tab, .stats-period-btn, .stats-kind-btn, .filter-member, .filter-type,
@@ -4558,7 +4578,7 @@
     </div>
   </div>
 
-  <!-- 통계 탭(2026-09-18 재편): 멤버 한 명의 기간 수치. 위 = 지표 카드(메달 유지) | 시간대 띠(+시간 통계 다섯 값 상시), 아래 = 방송별 지표 목록(행 클릭 = 그 방송 다시보기).
+  <!-- 통계 탭(2026-09-18 재편): 멤버 한 명의 기간 수치. 위 = 숫자 열셋(메달 유지, 누르면 창), 아래 = 방송별 지표 목록(행 클릭 = 그 방송 다시보기).
        크루 뷰(13명 카드표·13명 시간대 격자)는 폐지 — 멤버 간 직접 비교는 사이트 안에서 권장하지 않는다(Crenop 방침). 비교의 여지는 명전과 메달뿐. -->
   <div class="page" id="page-stats">
     <div class="stats-wrap">
@@ -4593,7 +4613,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-24c';
+const BUILD = '2026-12-25b';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -4653,7 +4673,7 @@ function savedTheme() { const t = lsGet(LS_THEME, ''); return t === 'light' || t
 // 흰 카드 대비 2 미만인 옅은 멤버 아홉 명(다음 빙밍 2.35와 간격이 크다): 멤버 id → 번짐 색 = 멤버 색상 그대로 OKLCH 밝기 0.35, 채도 max(C, 0.05)(채도가 사실상 0인 체비 흰색은 0)·색역 안
 // (2026-09-26 Crenop D7 G '나'). 라이트 모드에서 번짐이 남은 곳은 둘 — 생일 로고(#bdglow)와 최애·기념일 도착 강조(--fav-glow). 멤버 이름의 번짐은 2026-12-19에 원색 칩이 대신했다(memberGlow).
 const LIGHT_GLOW = { '243000': '#004348', madaomm: '#4C3700', nanamoon777: '#363754', imha22: '#4A2E51', kappuchan: '#552F1B', wellro314: '#294400', chebi2: '#3A3A3A', plincess: '#123D5F', dalta20: '#4C3600' };
-// 시간대 분포·주중/주말 막대(통계 그래프 모달)의 라이트 모드 칸 색 — 투명도 단계는 흰 바탕에서 옅은 멤버의 네 칸이 한 색으로 뭉개져(1.06~1.11),
+// 시간대 분포·요일 분포 막대(통계 그래프 모달)의 라이트 모드 칸 색 — 투명도 단계는 흰 바탕에서 옅은 멤버의 네 칸이 한 색으로 뭉개져(1.06~1.11),
 // 같은 색상의 밝기 네 단계로 바꾼다(OKLCH 밝기 .86/.72/.58/.44 · 채도 max(C, .09) — 옅음 → 진함, 이웃 칸 대비 최소 1.609 — 천양 첫 두 칸). 칸 번호는 TIME_GRAPHS의 lv.
 // 멤버를 늘리면 같은 식으로 한 줄(체크리스트 ①).
 const LIGHT_STEPS = {
@@ -4672,7 +4692,7 @@ const LIGHT_STEPS = {
   'tleod1818':   ['#68E8E7', '#2FBAB9', '#008C8C', '#005F5F'],
 };
 // 2026-12-21 시간대 격자는 두 화면 모두 같은 민트 투명도(.14~.82). 빈 칸은 별색.
-function heatCell(v) {   // v = 0~1(3시간 칸의 분 ÷ 180)
+function heatCell(v) {   // v = 0~1(2시간 칸의 분 ÷ 120)
   if (v <= 0) return '<div style="background:var(--heat-empty);"></div>';
   return `<div style="--ha:${(0.14 + 0.68 * v).toFixed(3)}"></div>`;
 }
@@ -7270,8 +7290,6 @@ function ensureLikePostNames(onlys) {
 //   곧바로 빼지 않는 까닭: 묻는 곳이 그리기 함수라 실패 → 다시 그리기 → 다시 묻기가 맴돈다(§6)
 function likePostRetry(titleNo) { setTimeout(() => likePostAsked.delete(titleNo), 60000); }
 
-const LRQ_CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><polyline points="4 12.5 10 18.5 20 6.5"/></svg>';
-
 // 렌더 대상(2026-08-31): 종전엔 공용 모달 본문(#lrBody)에 박혀 있었다. 컨텐츠 신청 탭이 같은 목록을
 // 자기 화면에 그리므로 대상만 갈아끼운다 — 목록을 만드는 규칙은 한 벌로 유지한다.
 let likeReqTarget = 'lrBody';
@@ -7323,7 +7341,7 @@ function renderLikeReqBody() {
         + `<span class="lrq-main"><span class="lrq-l1"><span style="color:${m ? m.color + memberGlow(m.color) : 'var(--name-fallback)'}">${escapeHtml(e.member_name)}</span><span class="lrq-label"><span class="ax-gap"> </span>좋아요 요청</span></span>`
         + (l2 ? `<span class="lrq-l2">${l2}</span>` : '')
         + `</span></a>`
-        + `<button class="lrq-check" type="button" aria-label="확인 표시" aria-pressed="${checked.has(key)}">${LRQ_CHECK_SVG}</button></div>`;
+        + `<button class="lrq-check" type="button" aria-label="확인 표시" aria-pressed="${checked.has(key)}">${SVG_ICONS.checkAll}</button></div>`;
     }).join('');
     // 좁은 폭에서 이 묶음의 순위를 보는 중이면, 댓글 자리에 순위 자리를 대신 찍는다(다른 묶음의 댓글은 그대로).
     const rankHere = likeNarrow() && post && likeRankPost === post.titleNo;
@@ -10261,7 +10279,7 @@ function onClipOpen(e) {
 document.addEventListener('click', onClipOpen);
 document.addEventListener('auxclick', onClipOpen);
 // data-clipno = 이 칸이 보이는 항목 번호(같은 장면 카드는 전부, 칸으로 구분) — 확인 표시를 맞출 때 타일을 찾는 열쇠(clipSyncSeen)
-function clipCheckHtml(on, label) { return `<button class="clip-check" type="button" aria-label="${label}" aria-pressed="${!!on}">${LRQ_CHECK_SVG}</button>`; }
+function clipCheckHtml(on, label) { return `<button class="clip-check" type="button" aria-label="${label}" aria-pressed="${!!on}">${SVG_ICONS.checkAll}</button>`; }
 function clipTileHtml(x, sec) { const on = clipIsSeen(x.title_no); return `<div class="clip-item${on ? ' clip-seen' : ''}" data-clipno="${escapeHtml(x.title_no)}">${clipTileInner(x, null, false, sec)}${clipCheckHtml(on, '확인 표시')}</div>`; }
 // 숲 말머리를 뗀 뒤 대표를 고를 때만 쓴다. 짧은 제목도 살리도록 반응만 남는 경우를 좁게 가른다.
 function clipTitleRank(title) {
@@ -10754,7 +10772,7 @@ function slideNewBody() {
 //   숫자: 통계 · 명전에 들어와 값이 처음 보인 때부터 0.4초. 시각(12:30)은 세지 않는다.
 //   명전처럼 자료가 올 때마다 다시 그리는 탭이 있어, 시작한 때를 하나만 두고 새로 그려진 칸은 그 시계의 지금 자리부터 이어 간다.
 const RISE_MS = 220, COUNT_MS = 400, RISE_EASE = 'cubic-bezier(0.20, 0.70, 0.25, 1)';
-const RISE_CARD = '.card, .bv-tile, .event, .cal-cell, .stats-num-box, .stats-heat-box, .stats-sessions .day-session, .chem-card, .content-card:not(.cc-stage *), .hall-card, .vs-tile, .lrq-row, .like-rank, .profile-crew-intro, .profile-crew-activities, .links-m-card';
+const RISE_CARD = '.card, .bv-tile, .event, .cal-cell, .stats-num-box, .stats-sessions .day-session, .chem-card, .content-card:not(.cc-stage *), .hall-card, .vs-tile, .lrq-row, .like-rank, .profile-crew-intro, .profile-crew-activities, .links-m-card';
 const RISE_BAR = '.cal-bar, .spinner, .cc-collect-empty > .spinner-s';   // 받는 중 띠(화면 고정) — 품은 덩어리를 올리면 그동안 화면이 아니라 그 덩어리에 붙어 95px쯤 내려온다(2026-12-23m Crenop '로딩바 위치가 깨지는 문제')
 let riseAt = -Infinity, riseGap = 8, riseRuns = new Map(), countAt = -Infinity, countLast = 0, countRuns = new Map(), countTick = 0;   // countAt 0 = 값이 보이기를 기다림
 function riseMore() {
@@ -12500,17 +12518,29 @@ const FAN_ICON = SVG_ICONS.fan;   // 실물은 SVG_ICONS.fan으로 통합(산포
 //  · 평균 시작·종료 = 선 그래프인데 값이 시각(시계)이라 축을 0시가 아니라 '창 안 평균 시각의 정반대'에서 잘라 그린다(23:30 → 00:30이 하루 벌어져 보이지 않게).
 //    평균이 '—'인 달(방향이 상쇄됨)은 점을 비운다(선이 끊긴다).
 //  · 평균 시간 = 선 그래프(시간). 방송이 없는 달은 0이 아니라 빈 점.
-//  · 시간대 분포 = 달마다 100% 쌓은 막대(새벽·오전·오후·야간). 주중/주말도 같은 막대(하루 평균 시간의 비율 — 두 줄 통계와 같은 값. 분 합계로 비교하면 5:2 날수 탓에 늘 주중이 커서 뜻이 없다).
-//    쌓는 순서는 위→아래 = 표 순서(새벽이 맨 위, 야간이 맨 아래 — 히트맵 세로축 00→24와 같은 방향 · 주중 위, 주말 아래) (2026-09-07 Crenop 지정).
-//    색은 멤버색의 진하기 단계(시간 순으로 옅→진, 주말이 주중보다 진함) — 히트맵이 민트 진하기로 양을 말하는 것과 같은 태도라 새 팔레트를 만들지 않았다.
+//  · 시간대 분포 = 달마다 100% 쌓은 막대(낮·저녁·밤·새벽 — STATS_BANDS). 요일 분포(월~목·금·토·일과 공휴일, 2026-12-25 — 종전 주중/주말)도 같은 막대(하루 평균 시간의 비율 — 두 줄 통계와 같은 값. 분 합계로 비교하면 5:2 날수 탓에 늘 주중이 커서 뜻이 없다).
+//    쌓는 순서는 위→아래 = 표 순서(낮이 맨 위, 새벽이 맨 아래 — 격자 세로축 08→다음 날 08과 같은 방향) (2026-09-07 Crenop 지정).
+//    색은 멤버색의 진하기 단계(차례대로 옅→진) — 히트맵이 민트 진하기로 양을 말하는 것과 같은 태도라 새 팔레트를 만들지 않았다.
 //  · 회차가 적은 달의 평균은 튈 수 있다 — 회차 수 표기는 하지 않는다(Crenop).
+// 통계의 하루 = 08시 ~ 다음 날 08시(2026-12-25 Crenop '8AM~8AM으로 수정하는게 더 나을것 같음' — 자정을 넘긴 방송이 두 날로 갈리지 않고, 금요일 자정 뒤는 금요일이다). 방송 일수 · 달력은 자정 그대로.
+//   시간대 넷은 켠 직후 1시간을 뺀 시각별 시청자 차이가 가장 잘 갈리는 자리(2026-12-24 실측). 격자는 2시간 열두 줄 — 08 · 16 · 20 · 00시에 선이 맞는다.
+//   요일은 월~목 · 금 · 토 · 일과 공휴일. HOLIDAYS는 worker.js와 한 벌(일요일은 없어도 된다) — 해마다 12월에 다음 다음 해를 더한다
+const STATS_DAY_MS = 1 * 3600 * 1000;   // UTC + 1시간 = KST에서 8시간 앞당긴 시계 — 이 시계의 0시가 KST 08시
+const STATS_BANDS = ['낮', '저녁', '밤', '새벽'], STATS_BAND_HOURS = ['8~16시', '16~20시', '20~24시', '0~8시'];
+const STATS_DAYS = ['월~목', '금', '토', '일·공휴일'];
+const HOLIDAYS = new Set('2025-12-25 2026-01-01 2026-02-16 2026-02-17 2026-02-18 2026-03-01 2026-03-02 2026-05-01 2026-05-05 2026-05-24 2026-05-25 2026-06-03 2026-06-06 2026-07-17 2026-08-15 2026-08-17 2026-09-24 2026-09-25 2026-09-26 2026-10-03 2026-10-05 2026-10-09 2026-12-25 2027-01-01 2027-02-06 2027-02-07 2027-02-08 2027-02-09 2027-03-01 2027-05-01 2027-05-03 2027-05-05 2027-05-13 2027-06-06 2027-07-17 2027-07-19 2027-08-15 2027-08-16 2027-09-14 2027-09-15 2027-09-16 2027-10-03 2027-10-04 2027-10-09 2027-10-11 2027-12-25 2027-12-27'.split(' '));
+function statsBandOf(b) { return b < 4 ? 0 : b < 6 ? 1 : b < 8 ? 2 : 3; }   // 2시간 줄(0 = 08~10시) → 시간대
+function statsDayOf(year, month1, d) {   // 날짜 → 요일 묶음
+  const t = new Date(Date.UTC(year, month1 - 1, d)), w = t.getUTCDay();
+  return w === 0 || HOLIDAYS.has(t.toISOString().slice(0, 10)) ? 3 : w === 6 ? 2 : w === 5 ? 1 : 0;
+}
 const TIME_GRAPHS = [
-  // 아이콘·색(2026-09-18 Crenop 지정 — 통계 상자와 모달이 같은 표를 쓴다): 시작 = 해(노랑) · 종료 = 달(노랑) · 시간 = 모래시계(주황) · 분포 = 시계(파랑) · 주중/주말 = 달력(파랑)
+  // 아이콘·색(2026-09-18 Crenop 지정 — 통계 상자와 모달이 같은 표를 쓴다): 시작 = 해(노랑) · 종료 = 달(노랑) · 시간 = 모래시계(주황) · 분포 = 시계(파랑) · 요일 = 달력(파랑)
   { key: 'tStart', label: '평균 시작', ic: 'sun',       icColor: 'var(--ev-yellow)', kind: 'clock', get: ts => ts.startMin },
   { key: 'tEnd',   label: '평균 종료', ic: 'moon',      icColor: 'var(--ev-yellow)', kind: 'clock', get: ts => ts.endMin },
   { key: 'tAvg',   label: '평균 시간', ic: 'hourglass', icColor: 'var(--ic-orange)', kind: 'line',  get: ts => ts.avgMin / 60, fmt: v => formatDuration(v * 3600000) },
-  { key: 'tBands', label: '시간대 분포', ic: 'clockTime', icColor: 'var(--ev-start)', kind: 'stack', series: ['새벽', '오전', '오후', '야간'], alphas: [0.3, 0.5, 0.72, 1], lv: [0, 1, 2, 3], get: ts => ts.bands },
-  { key: 'tWdWe',  label: '주중/주말',  ic: 'calendar',  icColor: 'var(--ev-start)', kind: 'stack', series: ['주중', '주말'], alphas: [0.5, 1], lv: [1, 3], get: ts => ts.wdwe },   // lv = 라이트 모드 밝기 단계 칸(LIGHT_STEPS) — 알파와 같은 자리
+  { key: 'tBands', label: '시간대 분포', ic: 'clockTime', icColor: 'var(--ev-start)', kind: 'stack', series: STATS_BANDS, alphas: [0.3, 0.5, 0.72, 1], lv: [0, 1, 2, 3], get: ts => ts.bands },
+  { key: 'tWdWe',  label: '요일 분포', ic: 'calendar',  icColor: 'var(--ev-start)', kind: 'stack', series: STATS_DAYS, alphas: [0.3, 0.5, 0.72, 1], lv: [0, 1, 2, 3], get: ts => ts.days },   // lv = 라이트 모드 밝기 단계 칸(LIGHT_STEPS) — 알파와 같은 자리
 ];
 function fanCellMonth(memberId, year, month1) { const v = fancntMonthEnd(memberId, year, month1); return v != null ? v + '명' : '-'; }
 function fanCellYear(memberId, year) { const v = fancntYearEnd(memberId, year); return v != null ? v + '명' : '-'; }
@@ -13230,6 +13260,7 @@ function openStatGraphModal(memberId, metricKey) {
   body.innerHTML = `
     <div class="sg-chart" tabindex="-1"><div class="sg-plot"></div></div>
     <div class="cc-rail sg-rail"><input type="range" min="0" step="any" aria-label="보는 기간"></div>`;
+  let stale = false;   // 다른 보기를 보는 동안 도착한 그림 — 추이로 돌아올 때 그린다
   const chart = body.querySelector('.sg-chart'), plot = chart.firstElementChild, bar = body.querySelector('.sg-rail input');
 
   // 표시 개수: 점 간격(plotW/(n-1))이 슬롯 폭 이상이 되는 최대 n. 슬롯 = 값 라벨 최악 "12,345"(6자)의
@@ -13272,6 +13303,8 @@ function openStatGraphModal(memberId, metricKey) {
   };
   const stillOpen = () => { const el = document.getElementById('lrOverlay'); return el && !el.hidden; };   // 오버레이 단일화(2026-08-31) — 지역 ov 대신 그 자리에서 조회
   const paint = () => {
+    if (chart.hidden) { stale = true; return; }
+    stale = false;
     const view = lastW = chart.clientWidth, n = Math.min(months.length, nFor(view)), at = months.indexOf(range[0]), mid = at + (range.length - 1) / 2;
     pad = graphPad(view);
     step = (view - pad * 2) / (stack ? n : n - 1);
@@ -13342,6 +13375,7 @@ function openStatGraphModal(memberId, metricKey) {
     glide(e.deltaMode ? Math.sign(e.deltaY) * step : e.deltaY);
   }, { passive: false });
   draw();
+  mountStatViews(memberId, metric.key, body, per, perText, () => { if (stale) paint(); });
 }
 
 // 시간대 통계 그래프 그리기 — 선 두 종(시각 축·시간)은 drawGraphChart에 값 함수만 바꿔 넘기고, 분포 두 종은 쌓은 막대를 직접 그린다.
@@ -13368,7 +13402,7 @@ function drawTimeGraph(wrap, memberId, range, def, view) {
     drawGraphChart(wrap, memberId, range, proxy, view);
     return;
   }
-  // 쌓은 100% 막대 — 달마다 한 막대, 구획은 표 순서로 위→아래(새벽 위 … 야간 아래 / 주중 위 · 주말 아래). 값 라벨은 구획이 14px 이상일 때만 안에 쓴다. 범례는 위 한 줄.
+  // 쌓은 100% 막대 — 달마다 한 막대, 구획은 표 순서로 위→아래. 값 라벨은 구획이 14px 이상일 때만 안에 쓴다. 범례는 위 한 줄.
   const color = m.color;
   const rgba = a => { const c = hexToRgb(color); return `rgba(${c},${a})`; };
   // 칸 색: 어두운 화면 = 멤버 색의 투명도 단계, 라이트 모드 = 같은 색상의 밝기 단계(LIGHT_STEPS — 흰 바탕에선 투명도 단계가 옅은 멤버에서 한 색으로 뭉개진다).
@@ -13401,7 +13435,7 @@ function drawTimeGraph(wrap, memberId, range, def, view) {
     });
   });
   // 범례 폭 = 상자·틈 14 + 글자 수 × 글자 크기(.g-legend: 900px 이하 14·그 위 12 — 미디어 쿼리와 같은 기준). 간격은 그림 폭 안에 들어가게 6~14에서 줄인다
-  // (2026-09-24 전 탭 점검: 13px로 어림해 360px에서 마지막 '야간'이 그림 밖에서 잘렸다)
+  // (2026-09-24 전 탭 점검: 13px로 어림해 360px에서 마지막 이름이 그림 밖에서 잘렸다)
   const lgFont = window.innerWidth <= 900 ? 14 : 12;
   const lgItemW = def.series.map(name => 14 + name.length * lgFont);
   const lgGap = Math.max(6, Math.min(14, (vw - padL * 2 - lgItemW.reduce((a, b) => a + b, 0)) / Math.max(1, def.series.length - 1)));
@@ -13426,17 +13460,30 @@ function niceNum(v) {
 }
 
 
-// 시간대별 방송 분포: 세션 [start,end]를 KST 기준 일·3시간밴드 경계로 쪼개 분 단위 누적.
-// 자정 넘는 방송은 양일에 나눠 들어가고, 표시 월 밖으로 넘어가는 구간은 잘라낸다(클립). 진행 중 세션은 현재 월에서만 now까지 집계.
+// 시간대별 방송 분포: 세션 [start,end]를 통계의 하루(08시~) · 2시간 줄 경계로 쪼개 분 단위 누적.
+// 자정 넘는 방송은 08시까지 같은 날이고, 표시 월 밖으로 넘어가는 구간은 잘라낸다(클립). 진행 중 세션은 현재 월에서만 now까지 집계.
+// near = 앞뒤 달의 방송 가운데 이 달 칸에 걸친 것(statsNear) — 다음 달 1일 08시 전에 켠 방송은 이 달 마지막 날 칸이다(2026-12-24 실측 4258개 중 12개).
 // 첫 달(2025-12)은 결성일 11/30 칸이 격자 맨 앞에 하나 더 선다(2026-10-08d Crenop '나') — 종전엔 달력상 12월 날짜만 받아, 같은 줄의 방송 일수·방송 시간·평균 시작은 11/30을 세는데
-//   격자·시간대 분포·주중/주말에서만 그날 방송이 빠졌다. 격자를 쓰는 곳(그리기·달 통계·연간 통계)은 앞 칸 수 timeGridLead로 칸 ↔ 날짜를 맞춘다(칸 i = 그 달 (i + 1 − 앞 칸 수)일, 0일 = 전달 말일).
+//   격자·시간대 분포·요일 분포에서만 그날 방송이 빠졌다. 격자를 쓰는 곳(그리기·달 통계·연간 통계)은 앞 칸 수 timeGridLead로 칸 ↔ 날짜를 맞춘다(칸 i = 그 달 (i + 1 − 앞 칸 수)일, 0일 = 전달 말일).
 function timeGridLead(year, month1) { return statsDaysInMonth(year, month1) - daysInMonth(year, month1); }
-function computeTimeOfDayMinutes(sessionsByDate, year, month1, isCurrentMonth) {
+function statsNear(memberId, year, month1) {
+  const ym = `${year}-${String(month1).padStart(2, '0')}`, edge = 8 * 3600 * 1000;
+  const from = kstMonthStartMs(year, month1) + edge, to = kstMonthStartMs(year, month1 + 1) + edge;
+  return [-1, 1].flatMap(k => ((statsState.data[ymShift(ym, k)] || {})[memberId] || {}).sessions || [])
+    .filter(s => new Date(s.start).getTime() < to && (!s.end || new Date(s.end).getTime() > from));
+}
+// 이 달에서 지나간 날 수(하루 평균의 분모) — 이번 달은 오늘까지, 1일 08시 전에는 아직 0
+function statsDaysPassed(year, month1, cells, isCurrentMonth) {
+  if (!isCurrentMonth) return cells;
+  const k = new Date(Date.now() + STATS_DAY_MS);
+  return k.getUTCFullYear() === year && k.getUTCMonth() + 1 === month1 ? Math.min(cells, timeGridLead(year, month1) + k.getUTCDate()) : 0;
+}
+function computeTimeOfDayMinutes(sessionsByDate, year, month1, isCurrentMonth, near) {
   const dim = daysInMonth(year, month1), lead = timeGridLead(year, month1);
   const grid = [];
-  for (let i = 0; i < lead + dim; i++) grid.push([0, 0, 0, 0, 0, 0, 0, 0]);
+  for (let i = 0; i < lead + dim; i++) grid.push(Array(12).fill(0));
   const nowMs = Date.now();
-  const sessions = [];
+  const sessions = [...(near || [])];
   for (const arr of Object.values(sessionsByDate || {})) {
     for (const s of arr) sessions.push(s);
   }
@@ -13453,13 +13500,13 @@ function computeTimeOfDayMinutes(sessionsByDate, year, month1, isCurrentMonth) {
     let guard = 0;
     while (cursor < endMs && guard < 400) {
       guard++;
-      const k = new Date(cursor + 9 * 3600 * 1000);   // KST 벽시계 성분
+      const k = new Date(cursor + STATS_DAY_MS);   // 08시에 날이 바뀌는 시계의 성분
       const yr = k.getUTCFullYear();
       const mo = k.getUTCMonth() + 1;
       const dom = k.getUTCDate();
-      const band = Math.floor(k.getUTCHours() / 3);    // 0..7 (3시간 단위, 자정=밴드0 시작과 일치)
-      const boundaryKst = Date.UTC(yr, mo - 1, dom, 0, 0, 0) + (band + 1) * 3 * 3600 * 1000;
-      const segEnd = Math.min(endMs, boundaryKst - 9 * 3600 * 1000);   // 이 밴드 끝(=다음 경계)까지
+      const band = Math.floor(k.getUTCHours() / 2);    // 0..11 (0 = 08~10시)
+      const boundary = Date.UTC(yr, mo - 1, dom, 0, 0, 0) + (band + 1) * 2 * 3600 * 1000;
+      const segEnd = Math.min(endMs, boundary - STATS_DAY_MS);   // 이 밴드 끝(=다음 경계)까지
       if (yr === year && mo === month1 && dom >= 1 && dom <= dim) {
         grid[lead + dom - 1][band] += (segEnd - cursor) / 60000;
       } else if (lead && ymdKey(yr, mo, dom) === CREW_START_DAY) grid[0][band] += (segEnd - cursor) / 60000;   // 결성일(첫 달의 앞 칸)
@@ -13469,50 +13516,11 @@ function computeTimeOfDayMinutes(sessionsByDate, year, month1, isCurrentMonth) {
   return grid;
 }
 
-// 방송 성향(월별): 방송 시간을 KST 시각 기준 3구간(새벽 1~9 / 낮 9~17 / 저녁 17~익일 1)에 분 단위 배분 —
-// computeTimeOfDayMinutes와 동일한 세션 클립 규칙(진행 중 세션은 현재 월만 now까지, 과거 월 고아 제외, 타월 분 미산입)을 1시간 경계로 걷는다.
-// 우세 구간이 그 달 방송 시간의 과반(50%) 이상이면 그 성향, 미만(동률 포함)이면 무작위형. 방송 0분이면 null(라벨 미표시).
-function computeBroadcastTendency(sessionsByDate, year, month1, isCurrentMonth) {
-  const buckets = { dawn: 0, day: 0, evening: 0 };
-  const nowMs = Date.now();
-  for (const arr of Object.values(sessionsByDate || {})) {
-    for (const s of arr) {
-      const startMs = new Date(s.start).getTime();
-      if (isNaN(startMs)) continue;
-      let endMs;
-      if (s.end) endMs = new Date(s.end).getTime();
-      else if (isCurrentMonth) endMs = nowMs;
-      else continue;
-      if (isNaN(endMs) || endMs <= startMs) continue;
-      let cursor = startMs;
-      let guard = 0;
-      while (cursor < endMs && guard < 999) {
-        guard++;
-        const k = new Date(cursor + 9 * 3600 * 1000);   // KST 벽시계 성분
-        const yr = k.getUTCFullYear(), mo = k.getUTCMonth() + 1, hr = k.getUTCHours();
-        const boundaryKst = Date.UTC(yr, mo - 1, k.getUTCDate(), hr + 1, 0, 0);
-        const segEnd = Math.min(endMs, boundaryKst - 9 * 3600 * 1000);   // 다음 정시(KST)까지
-        if (yr === year && mo === month1) {
-          const key = (hr >= 1 && hr < 9) ? 'dawn' : (hr >= 9 && hr < 17) ? 'day' : 'evening';
-          buckets[key] += (segEnd - cursor) / 60000;
-        }
-        cursor = segEnd;
-      }
-    }
-  }
-  const total = buckets.dawn + buckets.day + buckets.evening;
-  if (total <= 0) return null;
-  const top = Object.entries(buckets).sort((a, b) => b[1] - a[1])[0];
-  return top[1] / total >= 0.5 ? top[0] : 'random';
-}
-
-// 히트맵 렌더: 가로=일(월별, 1fr로 폭은 달력에 맞춤), 세로=3시간 8밴드(경계눈금 00..24), 농도=선형 min(분/180,1).
-// 주말만 날짜를 색으로 표기(토 파랑·일 빨강), 간격 없이 연속. 세션이 전혀 없는 달은 '' 반환(숨김).
-// 시간대 카드의 이름 옆 통계(2026-09-02 Crenop 지정). 그 달 회차 기준.
+// 시간 통계 다섯 값(2026-09-02 Crenop 지정). 그 달 회차 기준.
 // 평균 시각은 '시계 위 평균'(원형 평균): 시각을 시계판의 방향으로 보고 방향의 평균을 낸다 — 23시와 1시의 평균이 0시가 되고(단순 평균이면 12시),
 // 새벽 시작은 새벽 시작 그대로 계산된다. 방향이 서로 상쇄돼 평균을 정할 수 없으면(고르게 퍼진 경우) '—'.
 // 평균 시간 = 총 방송시간 ÷ 회차(명전 후보 '평균 방송 길이'와 같은 정의). 진행 중 방송은 이번 달에서만 지금까지로 세고 종료 평균에선 뺀다.
-// 시간대 분포 = 방송한 분(分)을 새벽 0~6 · 오전 6~12 · 오후 12~18 · 야간 18~24로(격자의 3시간 띠 둘씩) · 주중/주말 = 방송한 분의 요일(토·일=주말).
+// 시간대 분포 = 방송한 분(分)을 STATS_BANDS 넷으로 · 요일 분포 = STATS_DAYS 넷의 하루 평균 비율(STATS_DAY_MS 곁 주석).
 // 백분율은 반올림 뒤 합이 100이 되게 나머지가 큰 순으로 1씩 보정.
 function circularMeanMinutes(list) {
   if (!list.length) return null;
@@ -13543,24 +13551,19 @@ function computeMonthTimeStats(sum, grid, year, month1, isCurrentMonth) {
   }
   if (!n) return null;
   const avgMin = Math.round(durMs / n / 60000);
-  const bands = [0, 0, 0, 0]; let wd = 0, we = 0, wdDays = 0, weDays = 0;
-  // 주중/주말은 하루 평균으로 비교한다(2026-09-02 Crenop 정정): 주중 5일·주말 2일이라 분(分) 합계로 비교하면 늘 주중이 크다.
+  const bands = [0, 0, 0, 0], dayMin = [0, 0, 0, 0], dayN = [0, 0, 0, 0];
+  // 요일은 하루 평균으로 비교한다(2026-09-02 Crenop 정정): 월~목은 나흘이라 분(分) 합계로 비교하면 늘 가장 크다.
   // 이번 달은 오늘까지의 날수로, 지난달은 그 달 전체 날수로 나눈다.
-  const lead = timeGridLead(year, month1);
-  const lastDom = isCurrentMonth ? Math.min(grid.length, lead + new Date(nowMs + 9 * 3600 * 1000).getUTCDate()) : grid.length;
+  const lead = timeGridLead(year, month1), passed = statsDaysPassed(year, month1, grid.length, isCurrentMonth);
   grid.forEach((row, i) => {
-    row.forEach((mins, b) => { bands[Math.floor(b / 2)] += mins; });
-    const dow = new Date(Date.UTC(year, month1 - 1, i + 1 - lead)).getUTCDay();
-    const dayMin = row.reduce((a, b) => a + b, 0);
-    const weekend = dow === 0 || dow === 6;
-    if (weekend) we += dayMin; else wd += dayMin;
-    if (i < lastDom) { if (weekend) weDays++; else wdDays++; }
+    const g = statsDayOf(year, month1, i + 1 - lead);
+    row.forEach((mins, b) => { bands[statsBandOf(b)] += mins; dayMin[g] += mins; });
+    if (i < passed) dayN[g]++;
   });
-  const b = pctRound(bands), w = pctRound([wdDays ? wd / wdDays : 0, weDays ? we / weDays : 0]);
+  const b = pctRound(bands), days = pctRound(dayMin.map((v, g) => dayN[g] ? v / dayN[g] : 0));
   const startMin = circularMeanMinutes(starts), endMin = circularMeanMinutes(ends);
-  // 표시(다섯 값 줄)는 timeStatsRowHtml이 이 숫자 필드로 만든다(2026-09-18 — 구 line1·line2 HTML 반환 폐지)
   return {
-    startMin, endMin, avgMin, bands: b, wdwe: w, n,
+    startMin, endMin, avgMin, bands: b, days, n,
   };
 }
 // 한 멤버 × 한 달의 시간대 통계(그래프 재료) — 그 달 통계가 없거나 방송이 없으면 null
@@ -13569,54 +13572,151 @@ function timeStatsOf(memberId, ym) {
   if (!ms) return null;
   const [y, mo] = ym.split('-').map(Number);
   const sum = computeMonthSummary(ms, y, mo), isCur = isCurrentMonth(ym);
-  return computeMonthTimeStats(sum, computeTimeOfDayMinutes(sum.sessionsByDate, y, mo, isCur), y, mo, isCur);
+  return computeMonthTimeStats(sum, computeTimeOfDayMinutes(sum.sessionsByDate, y, mo, isCur, statsNear(memberId, y, mo)), y, mo, isCur);
 }
-function renderTimeOfDayHeatmap(year, month1, sum, isCurrentMonth) {
-  const grid = computeTimeOfDayMinutes(sum.sessionsByDate, year, month1, isCurrentMonth);
-  // 방송이 없어도 빈 격자를 그린다(2026-09-01): 카드가 통째로 사라지면 '그 달에 없었다'와
-  // '이 멤버가 없다'가 구별되지 않고, 멤버별로 카드 수가 달라져 줄이 어긋난다.
-  const dim = grid.length;
-  const R = 15, H = R * 8;
-  const ylab = ['00', '03', '06', '09', '12', '15', '18', '21', '24'];
-  let yc = `<div class="toh-yaxis" style="height:${H}px;">`;
-  for (let i = 0; i < 9; i++) yc += `<span class="toh-ylabel" style="top:${i * R - 6}px;">${ylab[i]}</span>`;
-  yc += `</div>`;
-  let cells = `<div class="toh-grid" style="grid-template-columns:repeat(${dim},minmax(0,${R}px));grid-auto-rows:${R}px;">`;
-  for (let b = 0; b < 8; b++) {
-    for (let d = 1; d <= dim; d++) {
-      const minutes = grid[d - 1][b];
-      const v = Math.min(minutes / 180, 1);
-      cells += heatCell(v);   // 칸 글상자(날짜·시간대·분)는 삭제(2026-09-03 Crenop — 글상자는 말줄임 전문일 때만)
-    }
+// ── 통계 창의 보기(2026-12-25 Crenop '글자를 누르면 그래프가 나온다는 이 문법을 전체적으로' · '모달에 숨겨둬도 좋다') ──
+// 평균 시청자 = 추이 | 방송 흐름 | 카테고리 · 시간대 분포 = 추이 | 날짜별(해를 보면 월별) | 시청자 · 요일 분포 = 추이 | 요일별(그 해). 늘 추이가 먼저.
+// 방송 흐름 · 시청자 · 카테고리는 워커가 모아 준 수(GET /vflow — 뜻과 셈은 worker.js viewerFlow 곁 주석)로 어느 달을 보고 있어도 결성 뒤 전체다(달마다 끊으면 방송 몇 개에 튄다). 격자는 이 화면이 가진 월 통계로 그린다.
+const VFLOW_CAT_FROM = '2026-06';   // 카테고리 기록이 있는 달부터(worker.js와 한 벌)
+const vflowGot = {};   // 멤버 → 받는 중이거나 받은 약속(실패는 지워 다음에 다시)
+function loadVflow(id) {
+  return vflowGot[id] = vflowGot[id] || fetch(`${WORKER_URL}/vflow?member=${id}`).then(r => { if (!r.ok) throw new Error('vflow'); return r.json(); }).catch(() => { delete vflowGot[id]; return null; });
+}
+function durText(m) { return m < 60 ? m + '분' : Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + m % 60 + '분' : ''); }
+// 방송 흐름 — 가로 = 그 멤버의 평균 방송 시간, 선 = 그동안의 평균적인 시청자, 오른쪽 띠 = 마지막 1시간
+function flowSvg(m, d, w, h) {
+  const H = Math.max(230, h), L = 10, R = 10, T = 14, B = 30, base = H - B;
+  const mx = Math.max(...d.v, d.avg) * 1.06, x = t => L + t / d.len * (w - L - R), y = v => T + (1 - v / mx) * (base - T);
+  const pts = d.v.map((v, i) => [5 + i * 10, v]); pts.push([d.len, d.v[d.v.length - 1]]);
+  const line = `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${m.color}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const at = t => { let i = 1; while (i < pts.length - 1 && pts[i][0] < t) i++; const [a, b] = [pts[i - 1], pts[i]]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0] || 1); };
+  const rx = x(d.reach), ry = y(at(d.reach)), kx = x(d.len - 60), step = (w - L - R) / (d.len / 60) < 34 ? 2 : 1;
+  // '평균 시청자' 글이 선에 닿지 않는 자리: 평균선 위 · 아래, 도달과 마지막 1시간 사이에서 선과 가장 먼 곳
+  let best = null;
+  for (const dy of [19, -10]) for (let c = rx + 70; c <= kx - 66; c += 6) {
+    const ty = y(d.avg) + dy; let g = 14;
+    for (let q = c - 70; q <= c + 70; q += 7) { const cy = y(at((q - L) / (w - L - R) * d.len)); g = Math.min(g, cy < ty - 12 ? ty - 12 - cy : cy > ty + 4 ? cy - ty - 4 : -1); }
+    g -= Math.abs(c - w / 2) / 1000;
+    if (!best || g > best.g) best = { g, c, ty };
   }
-  cells += `</div>`;
-  let xa = `<div class="toh-xaxis" style="grid-template-columns:repeat(${dim},minmax(0,${R}px));">`;
-  // 주말 눈금: 토·일이 붙어 있으면 두 칸을 합친 눈금 하나 '토·일'(2026-09-24 Crenop이 든 안 중 '셀을 합쳐 이어 적기') — 휴대폰에선 칸이 8px 남짓이라
-  //   칸마다 두 자리 날짜를 적으면 이웃과 겹쳐 '1213'으로 읽혔다(360px 실측 겹침 3곳). 합친 눈금의 이웃은 7칸 떨어져 있어 어느 폭에서도 안 겹친다. 색은 그대로(토 파랑·일 빨강)
-  const lead = timeGridLead(year, month1);
-  for (let d = 1; d <= dim; d++) {
-    const dn = d - lead;   // 칸 d의 날짜 — 첫 달의 앞 칸은 0(= 전달 말일, 결성일 11/30)
-    const g = new Date(year, month1 - 1, dn).getDay();
-    if (g === 6 && d < dim) { xa += `<div class="toh-xlabel" style="grid-column:span 2;"><span style="color:var(--day-sat);">${dn}</span><span class="toh-xsep">·</span><span style="color:var(--day-sun);">${dn + 1}</span></div>`; d++; continue; }
-    const c = g === 0 ? 'var(--day-sun)' : (g === 6 ? 'var(--day-sat)' : '');
-    const label = dn < 1 ? `${Number(CREW_START_DAY.slice(5, 7))}/${Number(CREW_START_DAY.slice(8, 10))}` : dn;   // 앞 칸의 글자는 달력 칸과 같은 '11/30'(1 왼쪽에 '30'만 있으면 오타로 읽힌다 — monthGridCells 곁 주석)
-    // 앞 칸 글자는 칸 왼쪽 끝에서 시작한다 — 칸(15px, 휴대폰 8.5px)보다 넓어(29px) 가운데 두면 왼쪽으로 넘쳐 세로 눈금 '24'와 겹쳤다(2026-10-08 실측: 1280에서 3.1px · 360에서 6.3px)
-    xa += `<div class="toh-xlabel" style="color:${c || 'transparent'};${dn < 1 ? 'justify-content:flex-start;' : ''}">${c ? label : ''}</div>`;
+  if (!best || best.g < 2) best = { c: (rx + kx) / 2, ty: y(d.avg) + 46 };
+  let ticks = '';
+  for (let t = 0; x(t * 60) < w - R - (w > 520 ? 116 : 98); t += step) ticks += `<text x="${x(t * 60)}" y="${base + 20}" text-anchor="${t ? 'middle' : 'start'}">${t ? t + (w > 520 ? '시간' : '') : '시작'}</text>`;
+  return `<svg class="vf-svg" viewBox="0 0 ${w} ${H}" height="${H}" role="img" aria-label="방송 흐름 — 평균 시청자 ${d.avg}명, 평균 도달 ${durText(d.reach)}, 평균 방어 ${d.keep}%, 평균 방송 시간 ${durText(d.len)}">
+    <rect x="${kx}" y="${T}" width="${w - R - kx}" height="${base - T}" style="fill:var(--graph-empty)"/>
+    <line x1="${L}" x2="${w - R}" y1="${base}" y2="${base}" class="g-grid"/>
+    <line x1="${L}" x2="${w - R}" y1="${y(d.avg)}" y2="${y(d.avg)}" stroke="var(--muted)" stroke-dasharray="4 3"/>
+    <line x1="${rx}" x2="${rx}" y1="${ry}" y2="${base}" stroke="var(--text)"/>
+    ${m.chipEdge ? `<g class="g-edge">${line}</g>` : ''}${line}
+    <rect x="${rx - 3.5}" y="${ry - 3.5}" width="7" height="7" fill="var(--text)"/>
+    <text x="${rx + 8}" y="${base - 28}">평균 도달</text><text x="${rx + 8}" y="${base - 11}" class="vf-strong">${durText(d.reach)}</text>
+    <text x="${w - R - 6}" y="${base - 28}" text-anchor="end">평균 방어</text><text x="${w - R - 6}" y="${base - 11}" text-anchor="end" class="vf-strong">${d.keep}%</text>
+    <text x="${best.c}" y="${best.ty}" text-anchor="middle">평균 시청자 <tspan class="vf-strong">${d.avg}명</tspan></text>
+    ${ticks}<text x="${w - R}" y="${base + 20}" text-anchor="end" class="vf-strong">${durText(d.len)}</text></svg>`;
+}
+// 시간대 × 요일 시청자 — 칸 = 보통 · 최고. 합 칸 = 보통과 전체의 차이: 색은 10% 이상 다르고 방송이 전체의 10분의 1 이상일 때만(방송을 반씩 갈라 잰 흔들림이 시간대 6.6 · 요일 10.3%p — 2026-12-25)
+function viewerTableHtml(d) {
+  const all = d.grid.flat().filter(v => v !== null), lo = Math.min(...all), hi = Math.max(...all), [avg, , n] = d.al;
+  const tot = ([v, , cnt]) => { const p = Math.round((v / avg - 1) * 100), on = Math.abs(p) >= 10 && cnt >= n / 10; return `<div class="vf-t${on ? p > 0 ? ' up' : ' dn' : ''}"><b>${v}</b><i>${p > 0 ? '+' + p : p < 0 ? '−' + -p : 0}%</i></div>`; };
+  const cell = (v, top) => v === null ? '<div class="vf-c none">-</div>' : `<div class="vf-c" style="--hv:${(hi > lo ? (v - lo) / (hi - lo) : 0).toFixed(3)}"><b>${v}</b><i>${SVG_ICONS.arrowUp}${top}</i></div>`;
+  const dayColor = ['', '', ' style="color:var(--day-sat)"', ' style="color:var(--day-sun)"'];
+  return `<div class="vf-wrap"><div class="vf-key"><span>${SVG_ICONS.barChart}보통</span><span>${SVG_ICONS.arrowUp}최고</span></div><div class="vf-grid"><div class="vf-h"></div>${
+    STATS_DAYS.map((t, i) => `<div class="vf-h"${dayColor[i]}>${t}</div>`).join('')}<span></span><div class="vf-h">전체</div>${
+    d.grid.map((row, k) => `<div class="vf-r">${STATS_BANDS[k]}<span>${STATS_BAND_HOURS[k]}</span></div>${row.map((v, q) => cell(v, d.max[k][q])).join('')}<span></span>${tot(d.zt[k])}`).join('')}<span style="grid-column:1/-1"></span><div class="vf-r">전체</div>${
+    d.wt.map(tot).join('')}<span></span><div class="vf-t"><b>${avg}</b></div></div></div>`;
+}
+// 카테고리 — 보통 시청자가 많은 여섯(버추얼은 늘 넣는다 — 견줄 바탕), 세로 줄 = 같은 기간의 보통
+function viewerCatsHtml(m, d) {
+  const vt = d.cat.find(c => c[0] === '버추얼'); let l = d.cat.slice(0, 6); if (vt && !l.includes(vt)) l = [...l.slice(0, 5), vt];
+  const mx = Math.max(d.cref * 1.15, ...l.map(c => c[1])), p = d.cref / mx * 100;
+  return `<div class="vf-wrap"><div class="vf-cats"><span class="vf-ref" style="left:clamp(40px, ${p}%, calc(100% - 40px))">전체 보통 ${d.cref}명</span>${
+    l.map(([name, v]) => `<div class="vf-cat"><div class="n">${escapeHtml(name)}</div><div class="v">${v}명</div><div class="vf-bar"><i style="width:${v / mx * 100}%;background:${m.color}${memberLine(m.color)}"></i><u style="left:${p}%"></u></div></div>`).join('')}</div></div>`;
+}
+// 시간대 격자 — 세로 = 08시부터 다음 날 08시까지 2시간 열두 줄, 칸의 진하기 = 하루 평균 몇 분 방송했는가(120분 = 최대). 칸 폭은 maxW까지, 좁으면 준다
+function statGrid(w, cols, maxW, minutesOf, labels) {
+  const rh = w > 520 ? 24 : 21, col = `grid-template-columns:repeat(${cols},minmax(0,${maxW}px))`;
+  const ys = [[0, '08'], [4, '16'], [6, '20'], [8, '00'], [12, '08']].map(([k, t]) => `<span class="toh-ylabel" style="top:${k * rh - 6}px">${t}</span>`).join('');
+  let cells = '';
+  for (let b = 0; b < 12; b++) for (let c = 0; c < cols; c++) cells += heatCell(Math.min(minutesOf(b, c) / 120, 1));
+  return `<div class="vf-big"><div class="toh-yaxis" style="height:${rh * 12}px">${ys}</div><div class="toh-right"><div class="toh-grid" style="${col};grid-auto-rows:${rh}px">${cells}</div><div class="toh-xaxis" style="${col}">${labels}</div></div></div>`;
+}
+function statGridLabel(text, color, style) { return `<div class="toh-xlabel" style="color:${color || 'var(--muted)'};${style || ''}">${text}</div>`; }
+function statYearTime(id, year) { const n = kstNow(); return computeYearTime(id, year, year === n.getUTCFullYear() ? n.getUTCMonth() + 1 : 12); }
+function statDayGrid(id, w, year, month) {   // 날짜별 — 주말만 날짜를 적는다(토 파랑 · 일 빨강). 토·일이 붙어 있으면 두 칸을 합친 눈금 하나(2026-09-24 Crenop — 칸마다 적으면 휴대폰에서 이웃과 겹친다)
+  const ym = `${year}-${String(month).padStart(2, '0')}`, isCur = isCurrentMonth(ym), lead = timeGridLead(year, month);
+  const sum = computeMonthSummary((statsState.data[ym] || {})[id], year, month), g = computeTimeOfDayMinutes(sum.sessionsByDate, year, month, isCur, statsNear(id, year, month));
+  let labels = '';
+  for (let d = 1; d <= g.length; d++) {
+    const dn = d - lead, w7 = new Date(year, month - 1, dn).getDay();   // 첫 달의 앞 칸은 0일 = 결성일 11/30(timeGridLead)
+    if (dn < 1) labels += statGridLabel(`${Number(CREW_START_DAY.slice(5, 7))}/${Number(CREW_START_DAY.slice(8, 10))}`, 'var(--day-sun)', 'justify-content:flex-start');   // 칸보다 넓어 왼쪽 끝에서 시작(가운데 두면 세로 눈금과 겹친다)
+    else if (w7 === 6 && d < g.length) { labels += statGridLabel(`<span style="color:var(--day-sat)">${dn}</span><span class="toh-xsep">·</span><span style="color:var(--day-sun)">${dn + 1}</span>`, '', 'grid-column:span 2'); d++; }
+    else labels += statGridLabel(w7 === 0 || w7 === 6 ? dn : '', w7 === 0 ? 'var(--day-sun)' : 'var(--day-sat)');
   }
-  xa += `</div>`;
-  // 방송 성향 라벨 — 비활성화(2026-07-04, Crenop): 실데이터가 거의 전원 저녁형이라 변별력 없음. 컷오프 재설계 시 재활성 후보라 계산 함수·아이콘·CSS 포함 보존.
-  const tendHtml = '';
-  /*
-  const tendency = computeBroadcastTendency(sum.sessionsByDate, year, month1, isCurrentMonth);
-  const TENDENCY = {
-    dawn: { icon: SVG_ICONS.moon, label: '새벽형' },
-    day: { icon: SVG_ICONS.sun, label: '낮방형' },
-    evening: { icon: SVG_ICONS.flame, label: '저녁형' },
-    random: { icon: SVG_ICONS.help, label: '무작위형' },
+  return statGrid(w, g.length, 20, (b, c) => g[c][b], labels);
+}
+function statMonthGrid(id, w, year) { const yt = statYearTime(id, year); return statGrid(w, 12, 44, (b, c) => yt.monthAvg[b][c], Array.from({ length: 12 }, (_, c) => statGridLabel(c + 1)).join('')); }
+function statDowGrid(id, w, year) {
+  const yt = statYearTime(id, year), D = [1, 2, 3, 4, 5, 6, 0];   // 월요일부터
+  return statGrid(w, 7, 76, (b, c) => yt.dowAvg[b][D[c]], D.map(d => statGridLabel('일월화수목금토'[d], d === 0 ? 'var(--day-sun)' : d === 6 ? 'var(--day-sat)' : '')).join(''));
+}
+// 보기 = { name, per(기간 글), get(자료 약속 — null이면 실패), html(칸 폭, 자료, 잡아 둔 높이) }. 추이뿐이면 null
+function statViews(id, key) {
+  const m = MEMBER_BY_ID[id], { year, month } = statsState.viewMonth, n = kstNow(), dot = ym => ym.replace('-', '.');
+  const first = `${STATS_START_YEAR}-${String(STATS_START_MONTH).padStart(2, '0')}`, last = `${n.getUTCFullYear()}-${String(n.getUTCMonth() + 1).padStart(2, '0')}`;
+  const all = `${dot(first)} ~ ${dot(last)}`, y0 = `${year}-01`, y1 = `${year}-12`, yearPer = `${dot(y0 > first ? y0 : first)} ~ ${dot(y1 < last ? y1 : last)}`;
+  const flow = (name, per, html) => ({ name, per, get: () => loadVflow(id), html: (w, j, h) => j.d && html(w, j.d, h) });
+  const months = () => {   // 그 해 달과 양 끝 달 — 추이가 이미 받는 중이면 같이 기다린다
+    const list = []; for (let ym = ymShift(y0, -1); ym <= ymShift(y1, 1); ym = ymShift(ym, 1)) if (ym >= first && ym <= last) list.push(ym);
+    return Promise.all(list.map(ym => statsState.data[ym] || loadStatsMonth(ym))).then(() => list.every(ym => statsState.data[ym]) || null);
   };
-  const tendHtml = tendency ? `<span class="toh-tendency" title="새벽 1~9시 · 낮 9~17시 · 저녁 17~익일 1시 — 방송 시간의 과반을 차지한 구간">${TENDENCY[tendency].icon}${TENDENCY[tendency].label}</span>` : '';
-  */
-  return `<div class="toh-head"><span class="toh-headright">${tendHtml}</span></div><div class="toh-body">${yc}<div class="toh-right">${cells}${xa}</div></div>`;
+  if (key === 'avgViewer') return [flow('방송 흐름', all, (w, d, h) => flowSvg(m, d, w, h)), flow('카테고리', `${dot(VFLOW_CAT_FROM)} ~ ${dot(last)}`, (w, d) => d.cat.length ? viewerCatsHtml(m, d) : '')];
+  if (key === 'tBands') return [
+    statsState.periodAll ? { name: '월별', per: yearPer, get: months, html: w => statMonthGrid(id, w, year) } : { name: '날짜별', per: dot(currentViewYm()), get: months, html: w => statDayGrid(id, w, year, month) },
+    flow('시청자', all, (w, d) => viewerTableHtml(d))];
+  if (key === 'tWdWe') return [{ name: '요일별', per: yearPer, get: months, html: w => statDowGrid(id, w, year) }];
+  return null;
+}
+function mountStatViews(id, key, body, per, perText, back) {
+  const views = statViews(id, key);
+  if (!views) return;
+  const chart = body.querySelector('.sg-chart'), rail = body.querySelector('.sg-rail');
+  const bar = document.createElement('div'), pane = document.createElement('div');
+  bar.className = 'vf-tabs'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '보기');
+  bar.innerHTML = ['추이', ...views.map(v => v.name)].map((t, i) => `<button type="button" class="sort-toggle${i ? '' : ' active'}" aria-pressed="${!i}">${t}</button>`).join('');
+  pane.className = 'vf-pane'; pane.hidden = true;
+  body.prepend(bar); body.append(pane);
+  let cur = 0, high = 0, wide = 0;
+  const msg = html => { pane.innerHTML = `<div class="lr-msg">${html}</div>`; };
+  const fill = () => {
+    const at = cur, v = views[at - 1];
+    msg('<span class="spinner-s"></span>그래프 불러오는 중...');
+    v.get().then(got => {
+      if (cur !== at || !pane.isConnected) return;
+      if (!got) { msg('통계를 불러오지 못했습니다.'); return; }
+      const cs = getComputedStyle(pane), w = pane.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (!(w > 0)) return;   // 창이 닫히는 중
+      const html = v.html(w, got, high - parseFloat(cs.paddingBottom));
+      if (html) pane.innerHTML = html; else msg('방송 기록이 없습니다.');
+    });
+  };
+  const show = i => {
+    if (!chart.hidden) high = Math.max(high, chart.offsetHeight + rail.offsetHeight, graphHeight(chart.clientWidth));
+    cur = i;
+    [...bar.children].forEach((b, k) => { b.classList.toggle('active', k === i); b.setAttribute('aria-pressed', k === i); });
+    chart.hidden = rail.hidden = !!i; pane.hidden = !i;
+    per.textContent = i ? views[i - 1].per : perText();
+    if (i) { pane.style.minHeight = high + 'px'; fill(); } else back();
+  };
+  [...bar.children].forEach((b, i) => b.addEventListener('click', () => { if (i !== cur) show(i); else if (i && pane.querySelector('.lr-msg')) fill(); }));   // 실패한 보기는 다시 눌러 다시 받는다
+  if (window.ResizeObserver) {   // 폭이 바뀌면 보던 칸을 다시 그린다(추이는 openStatGraphModal의 감시가)
+    wide = body.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (!pane.isConnected) { ro.disconnect(); return; }
+      if (!body.clientWidth || body.clientWidth === wide) return;
+      wide = body.clientWidth; if (cur) fill();
+    });
+    ro.observe(body);
+  }
 }
 
 // ── 통합 피드 폴러(2026-08-09): 생방송 스냅샷 + 이벤트를 /feed 한 요청으로 ──
@@ -16300,8 +16400,7 @@ function dayItemRowHtml(kind, data) {
 
 // ── 통계 탭(2026-09-18 재편) ──
 // 멤버 스트립(13명, 크루 없음 — 멤버 간 직접 비교를 사이트 안에서 권장하지 않는다는 방침) + 기간(연/월).
-// 위: 좌 지표 8행 | 우 시간 통계 다섯 값 + 시간대 그래프(같은 높이 — 2026-09-18 3차 Crenop 피드백). 아래: 방송별 지표 목록(최신순, 행 클릭 = 다시보기).
-// 기간 '연'은 지표 카드·목록만 연간 — 시간대 띠는 한 달의 날짜×시간 격자라 연 단위로 합칠 수 없어 안내 한 줄.
+// 위: 숫자 열셋이 든 상자 하나(2026-12-25 — STATS_ROWS), 누르면 그 숫자의 그래프 창. 아래: 방송별 지표 목록(최신순, 행 클릭 = 다시보기).
 function initStatsMembers() {
   const box = document.getElementById('statsMembersSide');
   if (!box) return;
@@ -16314,14 +16413,11 @@ function selectStatsMember(id, opts) {
   renderStats();
   if (!(opts && opts.fromHash)) syncHash(true);   // 직접 고른 경우만 주소를 쌓는다(프로필과 같은 규칙)
 }
-// 지표 카드 — 옛 크루 카드표의 카드 한 장(항목·메달·행 클릭 = 월별 추이 그래프 모달 그대로). mode 'month'|'year'.
-// 지표 요약 줄(2026-09-18 — 옛 지난 활동의 요약 줄 형식): 8항목, 항목 클릭 = 그 지표의 월별 추이 그래프. mode 'month'|'year'.
-// 지표 8행(2026-09-18 3차 — 사진·이름 없음, 행 클릭 = 그 지표의 월별 추이 그래프). mode 'month'|'year'.
-// 지표 8항목(2026-09-18 4차 — 항목 위·값 아래, 우측 시간 통계와 같은 부품 .stats-kv · 글·아이콘·색은 모달 표 GRAPH_METRICS에서). 항목 클릭 = 월별 추이 그래프. mode 'month'|'year'.
+// 지표 8항목의 값 — mode 'month'|'year'. 메달은 13명 가운데 1~3위.
 function statsKvHtml(key, label, icon, color, value, attr) {
   return `<div class="stats-kv" ${attr} role="button" tabindex="0"><span class="stats-kv-label"><span class="stats-row-icon" style="color:${color}">${icon}</span>${label}</span><span class="stats-kv-value">${value}</span></div>`;
 }
-function statsNumRowsHtml(memberId, sum, md, mode, year, month) {
+function statsNumValues(memberId, sum, md, mode, year, month) {
   const mv = (k) => (md && md[k]) ? `<span style="margin-right:3px;line-height:1">${md[k]}</span>` : '';
   // 방송 일수 분모: 이번 달은 오늘까지의 날 수(2026-10-28 점검 F81 Crenop '추천대로' — 종전 그 달 전체라 아직 안 온 날까지 들어가 '31일 중 22일만'으로 읽혔다).
   //   첫 달의 결성일 하루(statsDaysInMonth − 달력 날수)는 그대로 더한다. 지난달은 그 달 전체
@@ -16335,22 +16431,22 @@ function statsNumRowsHtml(memberId, sum, md, mode, year, month) {
     avgViewer: sum.viewerCount > 0 ? Math.round(sum.viewerSum / sum.viewerCount) + '명' : '-',
     post: `${mv('postCount')}${sum.postCount}개`, cafe: `${mv('cafeCount')}${sum.cafeCount}개`, youtube: `${mv('youtubeCount')}${sum.youtubeCount}개`,
   };
-  // 배치 2/3/3(2026-09-18 Crenop): 방송 2 | 시청자 3 | 게시 3 — 항목을 가운데로 모으고(시간 통계 줄과 같은 간격) 둘째·다섯째 뒤에서 줄을 끊는다.
-  // 폭이 되면 한 줄 8 또는 5/3(2026-09-25, fitNumRow) — 둘째 뒤(kv-brk-a)는 5/3에서 빠진다
-  return statsNumRowHtml(values);
+  return values;
 }
-function statsNumRowHtml(values) {
-  return GRAPH_METRICS.map((g, i) => statsKvHtml(g.key, g.label, g.key === 'fan' ? FAN_ICON : SVG_ICONS[g.ic], g.icColor, values[g.key], `data-metric="${g.key}"`) + (i === 1 ? '<span class="kv-brk kv-brk-on kv-brk-a" aria-hidden="true"></span>' : i === 4 ? '<span class="kv-brk kv-brk-on" aria-hidden="true"></span>' : '')).join('');
+// 항목의 차례(2026-12-25 — CSS .stats-num-box 곁 주석): 방송 5 | 시청자 3 | 글 3 | 분포 2. 수 = 그 항목 뒤의 줄 끊는 자리(.kv-brk-N). 글 · 아이콘 · 색은 창의 표(GRAPH_METRICS · TIME_GRAPHS)에서, 누르면 창
+const STATS_ROWS = ['broadcastDays', 'broadcastTime', 'tAvg', 3, 'tStart', 'tEnd', 5, 'fan', 'peakViewer', 'avgViewer', 8, 'post', 'cafe', 'youtube', 11, 'tBands', 12, 'tWdWe'];
+function statsBoxHtml(values) {
+  return `<div class="stats-num-box">${STATS_ROWS.map(k => {
+    if (typeof k === 'number') return `<span class="kv-brk kv-brk-${k}" aria-hidden="true"></span>`;
+    const t = TIME_GRAPHS.find(g => g.key === k), g = t || GRAPH_METRICS.find(x => x.key === k);
+    return statsKvHtml(k, g.label, k === 'fan' ? FAN_ICON : SVG_ICONS[g.ic], g.icColor, values[k], t ? `data-tkey="${k}"` : `data-metric="${k}"`);
+  }).join('')}</div>`;
 }
-// 시간 통계 줄(2026-09-18): 평균 시작·평균 종료·평균 시간·시간대 구성·주중/주말 — computeMonthTimeStats의 숫자 필드로 요약 줄과 같은 부품. 항목 클릭 = 월별 추이(2026-09-07 문법의 tkey).
-// 시간 통계 다섯 값(2026-09-18): 평균 시작·평균 종료·평균 시간·시간대 구성·주중/주말 — 그래프 상자 위에 한 줄(관련 숫자를 그래프 옆에 묶는다). 항목 클릭 = 월별 추이(2026-09-07 문법의 tkey).
-// 시간 통계 다섯 값(2026-09-18): 글·아이콘·색은 모달 표 TIME_GRAPHS에서(단일 출처). 그래프 상자 위 한 줄, 항목 클릭 = 월별 추이(2026-09-07 문법의 tkey).
-function timeStatsRowHtml(ts) {
-  const hm = (min) => min === null ? '—' : `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;   // 평균을 정할 수 없으면(끝난 방송 없음 · 방향 상쇄 — circularMeanMinutes가 null) '—'. 종전엔 null을 0으로 셈해 '00:00'이 나왔다(2026-10-08c)
-  const hl = (labels, vals) => { const mx = Math.max(...vals); return labels.map((l, i) => vals[i] === mx ? `<span class="hl">${l} ${vals[i]}%</span>` : `${l} ${vals[i]}%`).join('/'); };
-  const values = { tStart: hm(ts.startMin), tEnd: hm(ts.endMin), tAvg: `${Math.floor(ts.avgMin / 60)}시간 ${ts.avgMin % 60}분`, tBands: hl(['새벽', '오전', '오후', '야간'], ts.bands), tWdWe: hl(['주중', '주말'], ts.wdwe) };
-  // 줄바꿈(2026-09-18 Crenop): 한 줄이 안 되면 3/2(시작·종료·시간 | 분포·주중/주말), 더 좁으면 3/1/1 — 상자 폭 기준 컨테이너 규칙(.kv-brk)
-  return `<div class="stats-time-row">${TIME_GRAPHS.map((g, i) => statsKvHtml(g.key, g.label, SVG_ICONS[g.ic], g.icColor, values[g.key], `data-tkey="${g.key}"`) + (i === 2 ? '<span class="kv-brk kv-brk-2" aria-hidden="true"></span>' : i === 3 ? '<span class="kv-brk kv-brk-3" aria-hidden="true"></span>' : '')).join('')}</div>`;
+function timeStatsValues(ts) {   // 방송이 없거나(ts = null) 정할 수 없는 평균(끝난 방송 없음 · 방향 상쇄)은 '-' — 옆의 시청자 칸과 같다
+  const hm = min => min === null ? '-' : `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+  const hl = (labels, vals) => { const mx = Math.max(...vals); return mx ? labels.map((l, i) => vals[i] === mx ? `<span class="hl">${l} ${vals[i]}%</span>` : `${l} ${vals[i]}%`).join('/') : '-'; };
+  if (!ts) return { tStart: '-', tEnd: '-', tAvg: '-', tBands: '-', tWdWe: '-' };
+  return { tStart: hm(ts.startMin), tEnd: hm(ts.endMin), tAvg: `${Math.floor(ts.avgMin / 60)}시간 ${ts.avgMin % 60}분`, tBands: hl(STATS_BANDS, ts.bands), tWdWe: hl(STATS_DAYS, ts.days) };
 }
 // 방송별 목록 정렬(2026-09-18 Crenop): 최신순·과거순·방송 시간·최고 시청자·평균 시청자 — 값 없는 방송(진행 중 등)은 뒤로.
 // 정렬 버튼(2026-09-18 Crenop 5차): 키마다 버튼 하나 — 왼쪽 아이콘 + 글씨 + 오른쪽 방향 화살표(↑ = 최신·큰 값 먼저, ↓ = 역순). 고른 버튼을 다시 누르면 역정렬.
@@ -16380,13 +16476,15 @@ function sortSessions(list, key, asc) {   // list = [{ s, ym, dk }] · asc=false
 const STATS_LOADING = '<div class="loading"><div class="spinner"></div><div>통계 불러오는 중...</div></div>';
 const STATS_FAILED = `<div class="loading"><div>${retryMsg('통계를 불러오지 못했습니다.')}</div></div>`;   // 통계 탭(1분 차례 — statsViewMissing)·명전(hallRetrySoon) 모두 스스로 다시 받는다(2026-11-04 점검 N15 '가')
 const statsFailAt = {};   // 실패한 달은 30초 동안 다시 묻지 않는다 — 달력 탭(calStatsFailAt)과 같은 태도. 종전 지난 활동은 실패 → 다시 그림 → 즉시 재요청이 맴돌았다(헤드리스 실측 2026-09-18)
-let statsFitAll = { time: [] };   // 지금 기간 13명의 다섯 값 줄 HTML — 모양 재기 재료(fitTimeRow 곁 주석). renderStats가 기간·자료가 바뀔 때만 새로 만든다(statsFitSame)
-let statsFontGen = 0;   // 글꼴 도착 횟수(loadingdone마다 +1) — 잰 모양 기억의 열쇠 하나(fitTimeRow·fitNumRow)
-// 13명 재료·잰 모양 기억(2026-09-25 — 없으면 멤버를 누를 때마다 13명을 새로 계산하고 복제 상자로 다시 잰다): 재료는 기간과 그 기간 자료만으로 정해져 멤버를 바꿔도 같다.
-// refs = [기간, 애청자 자료, 그 기간 달 자료…] — 자료는 받을 때마다 통째로 새 객체(loadStatsMonth·loadFancnt)라 객체가 모두 같으면 같은 자료다(내용은 비교하지 않는다).
-// 잰 모양은 이 재료 객체에 폭·글꼴 도착 횟수와 함께 달아 두므로(timeAt/timeCls·numAt/numCls) 재료를 새로 만들면 같이 버려진다.
-// 알고 둔 것: 진행 중 방송·오늘 날짜처럼 시계로 변하는 값은 다음 자료 도착(당월은 1분 폴링)까지 옛 값으로 잰 모양을 쓴다 — 보이는 멤버의 숫자는 늘 새로 계산한다.
-function statsFitSame(refs) { const o = statsFitAll.refs; return !!o && o.length === refs.length && refs.every((r, i) => r === o[i]); }
+// 08시에 바뀌는 하루라 보는 기간의 양 끝은 앞뒤 달 방송도 본다(statsNear) — 아직 없는 그 두 달
+function statsEdges(first, last) {
+  const now = kstNow(), cur = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`, min = `${STATS_START_YEAR}-${String(STATS_START_MONTH).padStart(2, '0')}`;
+  return [ymShift(first, -1), ymShift(last, 1)].filter(ym => ym >= min && ym <= cur && !statsState.data[ym]);
+}
+function statsEdgeLoad(first, last) {   // 보는 달은 이미 있을 때: 뒤에서 받아 오면 한 번 더 그린다. 못 받으면 그대로(1분 차례가 다시 묻는다 — 30초 쉼은 loadStatsMonth)
+  const need = statsEdges(first, last).filter(ym => !statsState.loadingMonths.has(ym));
+  if (need.length) Promise.all(need.map(ym => loadStatsMonth(ym))).then(() => { if (currentPage === 'stats' && need.some(ym => statsState.data[ym])) renderStats(); });
+}
 function renderStats() {
   const top = document.getElementById('statsTopBox'), list = document.getElementById('statsSessionsBox'), side = document.getElementById('statsPeriodSide');
   if (!top || !list) return;
@@ -16413,7 +16511,7 @@ function renderStats() {
   const { year, month } = statsState.viewMonth;
   const m = MEMBER_BY_ID[memberId];
   hcPick('stats', m && [m, `${String(year).slice(2)}년 ${statsState.periodAll ? '전체' : month + '월'}`]);   // 누구 · 언제 — 오른쪽 단추(1150 이하)
-  let numRows = '', timeRow = '', heatHtml = '', sessions = [];   // sessions: [{ s, ym, dk }]
+  let values = null, sessions = [];   // sessions: [{ s, ym, dk }]
   if (statsState.periodAll) {
     const now = kstNow();
     const maxMonth = year === now.getUTCFullYear() ? now.getUTCMonth() + 1 : 12;
@@ -16422,7 +16520,7 @@ function renderStats() {
       const failKey = `${year}-all`;
       if (Date.now() - (statsFailAt[failKey] || 0) > 30000) {
         top.innerHTML = STATS_LOADING; list.innerHTML = '';
-        Promise.all(toLoad.map(ym => loadStatsMonth(ym))).then(() => {
+        Promise.all([...toLoad, ...statsEdges(`${year}-01`, `${year}-12`)].map(ym => loadStatsMonth(ym))).then(() => {
           if (currentPage !== 'stats') return;
           // 못 받은 달이 남으면 멈춘다. 실패 문구는 아직 그 해 전체를 보고 있을 때만(2026-10-08e) — 받는 동안 다른 기간으로 옮겼으면 그 화면을 덮지 않는다(종전엔 다음 그리기까지 멀쩡한 화면 위에 문구가 남았다). 쉼 표시(statsFailAt)는 그대로 적는다
           if (annualMonthsToLoad(year, maxMonth).length > 0) { statsFailAt[failKey] = Date.now(); if (statsState.periodAll && statsState.viewMonth.year === year) { top.innerHTML = STATS_FAILED; list.innerHTML = ''; } return; }
@@ -16433,16 +16531,8 @@ function renderStats() {
     }
     const annualSums = computeAnnualSums(year);
     const medals = computeMedals(annualSums, ANNUAL_MEDAL_KEYS);
-    numRows = statsNumRowsHtml(memberId, annualSums[m.id], medals[m.id], 'year', year, 0);
-    const yt = computeYearTime(memberId, year, maxMonth);   // 연간 시간대(2026-09-18 Crenop): 달들을 합쳐 월별·요일별 격자 + 다섯 값
-    timeRow = yt.stats ? timeStatsRowHtml(yt.stats) : '';
-    const fitRefs = [`${year}-all-${maxMonth}`, statsState.fancnt];   // 재료 열쇠(statsFitSame) — computeAnnualSums가 그 해 1~12월을 다 읽는다
-    for (let mo = 1; mo <= 12; mo++) fitRefs.push(statsState.data[`${year}-${String(mo).padStart(2, '0')}`]);
-    if (!statsFitSame(fitRefs)) statsFitAll = {   // 13명 재료 — 받아 둔 그 해 자료로(요청 없음). 방송이 없는 멤버는 다섯 값 줄이 없어 뺀다
-      refs: fitRefs,
-      time: MEMBERS.map(mm => mm.id === memberId ? yt.stats : computeYearTime(mm.id, year, maxMonth).stats).filter(Boolean).map(t => timeStatsRowHtml(t)),
-    };
-    heatHtml = renderYearHeatmaps(yt);
+    statsEdgeLoad(`${year}-01`, `${year}-12`);
+    values = { ...statsNumValues(memberId, annualSums[m.id], medals[m.id], 'year', year, 0), ...timeStatsValues(computeYearTime(memberId, year, maxMonth).stats) };
     const startMo = year === STATS_START_YEAR ? STATS_START_MONTH : 1;
     for (let mo = startMo; mo <= maxMonth; mo++) {
       const ym = `${year}-${String(mo).padStart(2, '0')}`;
@@ -16453,7 +16543,7 @@ function renderStats() {
     const ym = currentViewYm();
     if (!statsState.data[ym]) {
       if (statsState.loadingMonths.has(ym) || Date.now() - (statsFailAt[ym] || 0) > 30000) {
-        loadStatsMonth(ym).then(() => {   // 받는 중이면 그 요청을 같이 기다린다(2026-09-27i — 종전엔 부르지 않아 '불러오는 중'에 멈췄다)
+        Promise.all([ym, ...statsEdges(ym, ym)].map(k => loadStatsMonth(k))).then(() => {   // 받는 중이면 그 요청을 같이 기다린다(2026-09-27i — 종전엔 부르지 않아 '불러오는 중'에 멈췄다)
           if (currentPage !== 'stats') return;
           if (!statsState.data[ym]) { statsFailAt[ym] = Date.now(); if (!statsState.periodAll && currentViewYm() === ym) { top.innerHTML = STATS_FAILED; list.innerHTML = ''; } return; }   // 문구는 아직 그 달을 보고 있을 때만(2026-10-08e — 위 해 전체 가지와 같음)
           renderStats();
@@ -16466,17 +16556,8 @@ function renderStats() {
     MEMBERS.forEach(mm => { allSums[mm.id] = computeMonthSummary(statsState.data[ym][mm.id], year, month); });   // 메달은 13명 자료로 계산(비교는 메달까지만)
     const medals = computeMedals(allSums, MONTHLY_MEDAL_KEYS);
     const sum = allSums[memberId];
-    numRows = statsNumRowsHtml(memberId, sum, medals[memberId], 'month', year, month);
-    const isCur = isCurrentMonth(ym);
-    const h = renderTimeOfDayHeatmap(year, month, sum, isCur);
-    const ts = h ? computeMonthTimeStats(sum, computeTimeOfDayMinutes(sum.sessionsByDate, year, month, isCur), year, month, isCur) : null;   // 방송 없는 달은 null
-    timeRow = ts ? timeStatsRowHtml(ts) : '';
-    const fitRefs = [ym + (isCur ? '*' : ''), statsState.fancnt, statsState.data[ym]];   // 재료 열쇠(statsFitSame) — 이번 달(*)은 진행 중 방송을 지금까지로 센다
-    if (!statsFitSame(fitRefs)) statsFitAll = {   // 13명 재료 — 메달 계산에 쓴 그 달 자료로(요청 없음). 방송이 없는 멤버는 다섯 값 줄이 없어 뺀다
-      refs: fitRefs,
-      time: MEMBERS.map(mm => mm.id === memberId ? ts : computeMonthTimeStats(allSums[mm.id], computeTimeOfDayMinutes(allSums[mm.id].sessionsByDate, year, month, isCur), year, month, isCur)).filter(Boolean).map(t => timeStatsRowHtml(t)),
-    };
-    heatHtml = h;
+    statsEdgeLoad(ym, ym);
+    values = { ...statsNumValues(memberId, sum, medals[memberId], 'month', year, month), ...timeStatsValues(timeStatsOf(memberId, ym)) };
     for (const [dk, arr] of Object.entries(sum.sessionsByDate)) for (const s of arr) sessions.push({ s, ym, dk });
   }
   // 방송별 목록 — 걸친 방송은 여러 날짜에 들어 있으므로 방송 하나로 모으고(시작 시각 기준), 기둥의 정렬대로(기본 최신순)
@@ -16486,8 +16567,7 @@ function renderStats() {
     if (seen.has(key)) continue; seen.add(key);
     rows.push(sessionRowHtml(s, memberId, ym, calDateHtml(isoToKstDateKey(s.start))));
   }
-  top.innerHTML = `<div class="stats-top-grid"><div class="stats-num-box">${numRows}</div><div class="stats-heat-box">${timeRow}<div class="stats-heat-cell" data-member="${m.id}">${heatHtml}</div></div></div>`;   // 좌 지표 8행 | 우 시간 통계 + 그래프, 같은 높이(2026-09-18 3차)
-  fitTimeRow(); fitNumRow();
+  top.innerHTML = statsBoxHtml(values);
   // 목록 상단바(2026-09-18 3차, 최근 활동 문법 그대로 — sticky): 왼쪽 '방송 N회', 오른쪽 정렬 5종 + 맨 위로·맨 아래로
   const sortBtns = STATS_SORTS.map(o => `<button class="sort-toggle${o.key === statsState.sortKey ? ' active' : ''}" data-sort="${o.key}" type="button" data-tip="${o.label}" aria-label="${o.label}">${SVG_ICONS[o.ic]}<span>${o.label}</span>${sortDirSvg(o.key === statsState.sortKey && statsState.sortAsc)}</button>`);   // 고르지 않은 버튼의 화살표는 기본 방향(↑, 흐리게) — 폭이 안 흔들린다
   const sortPairs = [sortBtns.slice(0, 2), sortBtns.slice(2)].map(pr => `<div class="tl-pair">${pr.join('')}</div>`).join('');   // 정렬 4개 = 두 짝(날짜·방송 시간 | 최고·평균) — 접힐 때 2/2
@@ -16510,15 +16590,14 @@ function renderStats() {
   }));
 }
 // ── 연간 시간대(2026-09-18 Crenop): 그 해 달들을 합친다 ──
-// 격자 두 개 — 세로는 월 화면과 같은 3시간 띠(8줄), 가로는 달(1~12월)과 요일(일~토). 칸의 진하기 = 그 시간대를 하루 평균 몇 분 썼는가(월 화면과 같은 눈금, 180분 = 최대).
-// 다섯 값은 월 화면과 같은 정의를 그 해 전체에 적용(평균 시작·종료 = 시각의 원형 평균, 시간대 구성 = 띠별 합, 주중/주말 = 하루 평균).
+// monthAvg · dowAvg = [2시간 줄][달 · 요일(일~토)]의 하루 평균 분(창의 월별 · 요일별 격자). stats = 다섯 값 — 월과 같은 정의를 그 해 전체에.
 function computeYearTime(memberId, year, maxMonth) {
   const nowMs = Date.now();
   const kstMin = ms => { const k = new Date(ms + 9 * 3600 * 1000); return k.getUTCHours() * 60 + k.getUTCMinutes(); };
   const starts = [], ends = []; let durMs = 0, n = 0;
-  const bands = [0, 0, 0, 0]; let wd = 0, we = 0, wdDays = 0, weDays = 0;
-  const monthAvg = Array.from({ length: 8 }, () => Array(12).fill(0));   // [띠][달-1] 하루 평균 분
-  const dowSum = Array.from({ length: 8 }, () => Array(7).fill(0)), dowDays = Array(7).fill(0);
+  const bands = [0, 0, 0, 0], dayMin = [0, 0, 0, 0], dayN = [0, 0, 0, 0];
+  const monthAvg = Array.from({ length: 12 }, () => Array(12).fill(0));   // [줄][달-1] 하루 평균 분
+  const dowSum = Array.from({ length: 12 }, () => Array(7).fill(0)), dowDays = Array(7).fill(0);
   const minMo = year === STATS_START_YEAR ? STATS_START_MONTH : 1;
   for (let mo = minMo; mo <= maxMonth; mo++) {
     const ym = `${year}-${String(mo).padStart(2, '0')}`;
@@ -16531,43 +16610,18 @@ function computeYearTime(memberId, year, maxMonth) {
       if (isNaN(en) || en <= st) continue;
       n++; durMs += en - st; starts.push(kstMin(st)); if (s.end) ends.push(kstMin(en));
     }
-    const grid = computeTimeOfDayMinutes(sum.sessionsByDate, year, mo, isCur);
-    const lead = timeGridLead(year, mo);
-    const lastDom = isCur ? Math.min(grid.length, lead + new Date(nowMs + 9 * 3600 * 1000).getUTCDate()) : grid.length;   // 이번 달은 오늘까지의 날수
+    const grid = computeTimeOfDayMinutes(sum.sessionsByDate, year, mo, isCur, statsNear(memberId, year, mo));
+    const lead = timeGridLead(year, mo), passed = statsDaysPassed(year, mo, grid.length, isCur);
     grid.forEach((row, i) => {
-      const dow = new Date(Date.UTC(year, mo - 1, i + 1 - lead)).getUTCDay();
-      const dayMin = row.reduce((a, b) => a + b, 0);
-      const weekend = dow === 0 || dow === 6;
-      row.forEach((mins, b) => { bands[Math.floor(b / 2)] += mins; monthAvg[b][mo - 1] += mins; if (i < lastDom) dowSum[b][dow] += mins; });
-      if (weekend) we += dayMin; else wd += dayMin;
-      if (i < lastDom) { if (weekend) weDays++; else wdDays++; dowDays[dow]++; }
+      const d = i + 1 - lead, dow = new Date(Date.UTC(year, mo - 1, d)).getUTCDay(), g = statsDayOf(year, mo, d);
+      row.forEach((mins, b) => { bands[statsBandOf(b)] += mins; dayMin[g] += mins; monthAvg[b][mo - 1] += mins; if (i < passed) dowSum[b][dow] += mins; });
+      if (i < passed) { dayN[g]++; dowDays[dow]++; }
     });
-    for (let b = 0; b < 8; b++) monthAvg[b][mo - 1] = lastDom ? monthAvg[b][mo - 1] / lastDom : 0;
+    for (const row of monthAvg) row[mo - 1] = passed ? row[mo - 1] / passed : 0;
   }
   const dowAvg = dowSum.map(row => row.map((v, d) => dowDays[d] ? v / dowDays[d] : 0));
-  const stats = n ? { startMin: circularMeanMinutes(starts), endMin: circularMeanMinutes(ends), avgMin: Math.round(durMs / n / 60000), bands: pctRound(bands), wdwe: pctRound([wdDays ? wd / wdDays : 0, weDays ? we / weDays : 0]), n } : null;
-  return { stats, monthAvg, dowAvg, minMo, maxMonth };
-}
-// 연간 격자 그리기 — 월 화면 격자(renderTimeOfDayHeatmap)와 같은 부품(.toh-*)·같은 색 눈금. 칸 폭만 넓다(달 24px·요일 28px).
-// 두 격자는 한 줄이 먼저(2026-09-25, CSS .toh-year 곁 주석): 칸 폭을 두 격자 같은 비율로 MIN배(달 15px — 월 화면 격자의 본래 칸, 가장 붙는 가로 눈금 '10'·'11' 사이
-// 3.5px ≥ 띄어쓰기 3.0px — 12px 실측)까지 줄여 보고, 그래도 안 들어가는 폭(휴대폰)만 위아래. 세로(띠 높이 R)는 그대로 — 월 화면도 좁으면 열만 준다.
-function renderYearHeatmaps(yt) {
-  const R = 15, H = R * 8, MIN = 15 / 24;
-  const ylab = ['00', '03', '06', '09', '12', '15', '18', '21', '24'];
-  const yAxis = () => { let yc = `<div class="toh-yaxis" style="height:${H}px;">`; for (let i = 0; i < 9; i++) yc += `<span class="toh-ylabel" style="top:${i * R - 6}px;">${ylab[i]}</span>`; return yc + '</div>'; };
-  const cell = (avg) => heatCell(Math.min(avg / 180, 1));
-  const one = (cap, cols, colW, avgOf, labelOf) => {
-    let cells = `<div class="toh-grid" style="grid-template-columns:repeat(${cols},minmax(0,${colW}px));grid-auto-rows:${R}px;">`;
-    for (let b = 0; b < 8; b++) for (let c = 0; c < cols; c++) cells += cell(avgOf(b, c));
-    cells += '</div>';
-    let xa = `<div class="toh-xaxis" style="grid-template-columns:repeat(${cols},minmax(0,${colW}px));">`;
-    for (let c = 0; c < cols; c++) { const [txt, color] = labelOf(c); xa += `<div class="toh-xlabel" style="color:${color};">${txt}</div>`; }
-    xa += '</div>';
-    const w = cols * colW;   // 격자 본래 폭 — 늘어나는 몫(flex-grow)이자, 기준 폭 = 세로 눈금 칸(.toh-yaxis 22) + 가장 줄인 격자
-    return `<div class="toh-year-one" style="flex:${w} 1 ${22 + w * MIN}px"><div class="toh-cap">${cap}</div><div class="toh-body">${yAxis()}<div class="toh-right">${cells}${xa}</div></div></div>`;
-  };
-  const DOW = ['일', '월', '화', '수', '목', '금', '토'];
-  return `<div class="toh-year">${one('월별', 12, 24, (b, c) => yt.monthAvg[b][c], c => [String(c + 1), 'var(--muted)'])}${one('요일별', 7, 28, (b, c) => yt.dowAvg[b][c], c => [DOW[c], c === 0 ? 'var(--day-sun)' : c === 6 ? 'var(--day-sat)' : 'var(--muted)'])}</div>`;
+  const stats = n ? { startMin: circularMeanMinutes(starts), endMin: circularMeanMinutes(ends), avgMin: Math.round(durMs / n / 60000), bands: pctRound(bands), days: pctRound(dayMin.map((v, g) => dayN[g] ? v / dayN[g] : 0)), n } : null;
+  return { stats, monthAvg, dowAvg };
 }
 // 날짜 줄 두 줄 전환(2026-09-24 Crenop, CSS 곁 주석): 한 줄 모양으로 재서, 날짜가 있는 줄 중 하나라도 꺾이면 .d2(전부 두 줄).
 function fitCrewDates() {
@@ -16589,81 +16643,6 @@ if (typeof ResizeObserver === 'function') new ResizeObserver(entries => {
   fitCrewW = w;
   clearTimeout(fitCrewTimer); fitCrewTimer = setTimeout(fitCrewDates, 120);
 }).observe(document.getElementById('profileBody'));
-// 모양은 기간마다 하나(2026-09-25 Crenop F '나'): 다섯 값 줄의 접기는 보이는 멤버가 아니라 그 기간(이번 달·XX년 전체) 13명 중 줄이 가장 많이 필요한
-// 멤버로 정한다 — 숫자 길이가 멤버마다 달라 같은 폭에서도 모양이 갈렸고, 멤버를 바꿀 때마다 아래 격자·목록이 47px씩 오르내렸다(820·1151 실측). 대가: 더 짧게 들어갈
-// 멤버도 줄이 많은 모양을 쓴다. 재는 법은 종전 실측 그대로 — 보이는 상자와 같은 부모·같은 폭의 보이지 않는 복제 상자에 13명(statsFitAll — renderStats가 받아 둔 그 기간
-// 자료로 만든다, 요청 없음)을 그려 모양마다 한 번씩 재고 곧바로 치운다(한 번의 계산 안이라 화면에 그려지지 않는다). 폭이 바뀌면·글꼴이 오면 아래 두 청취가 다시 잰다.
-// 같은 재료·폭·글꼴이면 다시 재지 않고 잰 모양을 그대로 붙인다(statsFitSame 곁 주석 — 멤버만 바꾼 renderStats).
-function statsFitProbes(real, htmls) {
-  const w = real.getBoundingClientRect().width, t = document.createElement('div');
-  t.innerHTML = htmls.join('');
-  const probes = [...t.children];
-  probes.forEach(p => { p.style.cssText = `position:absolute;left:0;top:0;width:${w}px;visibility:hidden;pointer-events:none`; real.parentNode.appendChild(p); });
-  return probes;
-}
-// 시간 통계 줄 접기(2026-09-18 6차 Crenop): 한 줄에 다 들어가면 한 줄. 넘치면 3/2(시작·종료·시간 | 분포·주중/주말), 그래도 넘치면 3/1/1 — 13명 모두 서는 첫 모양(위 곁 주석).
-// 접힘은 폭 추정이 아니라 그린 뒤 실측(항목들의 세로 위치가 갈리는가). 폭 0(숨은 탭)에선 재지 않는다 — 탭에 들어오면 renderStats가 다시 잰다.
-function fitTimeRow() {
-  const row = document.querySelector('#statsTopBox .stats-time-row');
-  if (!row || !row.clientWidth) return;
-  const at = row.getBoundingClientRect().width + '|' + statsFontGen;   // 같은 재료(statsFitAll)·폭·글꼴이면 잰 모양 그대로(statsFitSame 곁 주석)
-  let cls = statsFitAll.timeAt === at ? statsFitAll.timeCls : null;
-  if (cls === null) {
-    const probes = statsFitProbes(row, statsFitAll.time);
-    const tops = p => [...p.querySelectorAll('.stats-kv')].map(el => el.offsetTop);
-    cls = '';
-    // 한 줄 = 다섯 항목이 한 줄에 서는가(8항목과 같은 기준, 2026-09-25). 종전 폭 비교(scrollWidth)는 항목의 보이지 않는 가리키기 테두리(좌우 7px, .stats-kv 음수 여백)까지 세어
-    // 1024 기둥 폄에서 들어가는 나나문을 2.8px 모자라다고 접었다 — 기간 규칙이 그 한 명을 13명 모두로 번지게 해 바로잡았다. 테두리는 상자 안쪽 여백(16) 안에 그려진다
-    probes.forEach(p => { p.style.flexWrap = 'wrap'; });
-    const oneLine = probes.every(p => { const t = tops(p); return t.every(v => v === t[0]); });
-    if (!oneLine) {
-      probes.forEach(p => { p.style.flexWrap = ''; p.classList.add('rows-2'); });
-      const rowsOk = probes.every(p => { const t = tops(p); return t[0] === t[1] && t[1] === t[2] && t[3] === t[4]; });   // [3][2]가 각각 한 줄인가
-      cls = rowsOk ? 'rows-2' : 'rows-3';
-    }
-    probes.forEach(p => p.remove());
-    statsFitAll.timeAt = at; statsFitAll.timeCls = cls;
-  }
-  row.classList.remove('rows-2', 'rows-3');
-  if (cls) row.classList.add(cls);
-}
-// 지표 8항목 줄 수(2026-09-25 Crenop): 끊는 자리만 바꿔 그려 보고 한 줄 8 → 5/3 → 2/3/3(기본) 중 가장 긴 값의 항목이 모두 제 줄에 서는 첫 모양.
-// 항목 안 글은 줄바꿈 금지(nowrap)라 줄에 못 들면 통째로 다음 줄로 밀린다 — 폭 추정이 아니라 실측(fitTimeRow와 같은 태도).
-// 재는 글은 멤버·기간의 실제 값이 아니라 두 기간의 가장 긴 꼴이다(2026-12-22o Crenop — 1920에서 월간 2-3-3, 연간 5-3으로 갈렸다): 폭이 같으면 월간·연간·멤버와 상관없이 늘 같은 모양.
-//   자릿수는 2026-12-22 실제 자료의 최댓값(월 450시간 · 해 3344시간 · 애청자 70863 · 최고 시청자 12870). 한 자리 더 길어지면 여기 글도 늘린다
-const STATS_NUM_FIT = [['28일 / 28일', '888시간 88분', '88개'], ['888일', '8888시간 88분', '888개']].map(([days, time, n]) => {
-  const medal = `<span style="margin-right:3px;line-height:1">${MEDAL_ICONS[0]}</span>`;
-  return statsNumRowHtml({ broadcastDays: medal + days, broadcastTime: medal + time, fan: '88888명', peakViewer: '88888명', avgViewer: '8888명', post: medal + n, cafe: medal + n, youtube: medal + n });
-});
-const statsNumFit = { at: '', cls: '' };
-function fitNumRow() {
-  const box = document.querySelector('#statsTopBox .stats-num-box');
-  if (!box || !box.clientWidth) return;   // 안 보이는 탭(폭 0)에선 재지 않는다 — 탭에 들어와 폭이 생기면 아래 ResizeObserver·renderStats가 다시 잰다
-  const at = box.getBoundingClientRect().width + '|' + statsFontGen;   // 같은 폭·글꼴이면 잰 모양 그대로
-  let cls = statsNumFit.at === at ? statsNumFit.cls : null;
-  if (cls === null) {
-    const probes = statsFitProbes(box, STATS_NUM_FIT.map(h => `<div class="stats-num-box">${h}</div>`));
-    const sameLine = (p, a, b) => { const c = [...p.querySelectorAll('.stats-kv')].slice(a, b).map(el => el.offsetTop + el.offsetHeight / 2); return c.every(v => Math.abs(v - c[0]) < 2); };   // 세로 가운데 맞춤이라 같은 줄 = 같은 중심(메달 그림으로 항목 높이가 달라도)
-    const allFit = (c, test) => { probes.forEach(p => { p.classList.remove('rows-1', 'rows-2'); p.classList.add(c); }); return probes.every(test); };   // 한꺼번에 바꾸고 읽는다(배치 계산 두 번)
-    cls = allFit('rows-1', p => sameLine(p, 0, 8)) ? 'rows-1' : allFit('rows-2', p => sameLine(p, 0, 5) && sameLine(p, 5, 8)) ? 'rows-2' : '';
-    probes.forEach(p => p.remove());
-    statsNumFit.at = at; statsNumFit.cls = cls;
-  }
-  box.classList.remove('rows-1', 'rows-2');
-  if (cls) box.classList.add(cls);
-}
-// 두 줄 접기는 통계 위 상자 폭이 바뀌면 다시 잰다 — 창 크기(resize)만 들으면 태블릿 기둥 여닫기(본문만 바뀜)를 놓친다(CLAUDE.md §6). 폭 변화만·폭 0 무시·120ms 묶음(프로필 fitCrew와 같은 틀)
-let fitStatsTopTimer = 0, fitStatsTopW = 0;
-if (typeof ResizeObserver === 'function') new ResizeObserver(entries => {
-  const w = Math.round(entries[0].contentRect.width);
-  if (!w || w === fitStatsTopW) return;
-  fitStatsTopW = w;
-  clearTimeout(fitStatsTopTimer); fitStatsTopTimer = setTimeout(() => { fitTimeRow(); fitNumRow(); }, 120);
-}).observe(document.getElementById('statsTopBox'));
-// 글꼴이 잰 뒤에 도착하면 항목 폭이 바뀌어 두 줄 접기가 빗나간다 — 도착할 때마다 다시 잰다(fitEventTimes·케미와 같은 방식. 2026-09-25 검토: '#stats'로 바로 열고 글꼴을
-// 1.5초 늦추면 1180px 8칸이 5/3으로, 546px 시간 통계 줄이 세 줄로 남았다). 안 보이는 탭(폭 0)이면 재지 않는다 — 탭에 들어오면 renderStats가 다시 잰다(도착 횟수 statsFontGen이
-// 바뀌어 잰 모양 기억을 쓰지 않는다 — 횟수는 숨은 탭에서도 센다)
-if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { statsFontGen++; clearTimeout(fitStatsTopTimer); fitStatsTopTimer = setTimeout(() => { if (!document.getElementById('statsTopBox').clientWidth) return; fitTimeRow(); fitNumRow(); }, 120); });
 // ── 명전 탭(2026-09-18 독립) — 기둥: 2·3위 토글 + 기간(통산·상/하반기). 본문은 renderHall이 그린다. ──
 function renderHallTab() {
   // 보고 있는 기간 한 줄(2026-10-22 Crenop '1 고칩시다' — 기둥이 서랍에 들어가는 폭에서 통계·달력은 '누구 · 언제'가 보이는데 명전만 기간이 서랍 안에만 있었다).

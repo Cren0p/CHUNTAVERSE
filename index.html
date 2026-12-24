@@ -68,7 +68,7 @@
     --vs-up: #34d399;    /* 통계 시청자 표 — 전체보다 많은 시간대 · 요일 */
     --vs-down: #f87171;
     --rk-cut: #fb923c;              /* 합격선 줄의 글자 — 등수에는 쓰지 않는다(등수는 합격 초록 · 탈락 빨강) */
-    --rk-cut-line: rgba(251,146,60,0.5);     /* 합격선 줄의 위아래 점선 */   /* 좋아요 순위 — 컷 아래. 모달 배경(--surface) 대비 6.50으로 묻히지 않는 빨강(사이트 빨간점과 동일 색) */
+    --rk-cut-band: rgba(251,146,60,0.13);    /* 합격선 줄의 바탕 띠 */   /* 좋아요 순위 — 컷 아래. 모달 배경(--surface) 대비 6.50으로 묻히지 않는 빨강(사이트 빨간점과 동일 색) */
     --ev-start: #60a5fa;
     --ev-end: #f87171;
     --ev-yellow: #fbbf24;
@@ -886,8 +886,8 @@
      color:inherit이 필요한 이유 — .rk-like/.rk-gap은 지정색이 없어 a의 기본 링크색을 물려받는다. */
   a.rk-row { text-decoration: none; color: inherit; }
   a.rk-row:hover { border-color: var(--accent); }
-  /* 팀 병합(2026-08-20): 이어지는 팀 행은 위 간격을 붙여 한 덩어리로 — 행 사이 구분감 제거. 숫자 칸은 렌더러가 비운다 */
-  .rk-row.rk-teamcont { padding-top: 0; border-top-color: transparent; }
+  /* 팀 신청(같은 댓글)은 줄 하나 — 이름만 쌓고 숫자는 팀 가운데에 한 번(2026-12-25c Crenop '한덩어리로 보이게') */
+  .rk-team { display: grid; gap: 4px; width: 100%; min-width: 0; }
   .rk-grp { color: var(--muted); font-size: 12px; }
   .rk-rank, .rk-like, .rk-gap { font-variant-numeric: tabular-nums; text-align:center; white-space:nowrap; }
   /* 순위·컷은 고정 의미색 — '안정권이냐 탈락권이냐'가 한눈에 보여야 한다. */
@@ -902,8 +902,7 @@
   /* 합격과 탈락은 N위와 N+1위 사이에서 갈린다 — 전형마다 N위 줄 아래에 '합격선' 줄 하나(.rk-line — 2026-12-24c Crenop '한행을 할애'), 등수는 합격 초록 · 탈락 빨강 두 색만(2026-12-24b Crenop).
      N위가 남이면 그 줄을, 우리 멤버면 같은 숫자가 두 번 나오므로 대신 N+1위 줄을 끼운다(.rk-cut-row — 이름 없는 남의 줄). N+1위도 우리 멤버면 끼우지 않는다.
      높이·글씨 크기는 멤버 행과 동일하게 맞춘다(2026-08-04 지적) — 눈금이 어긋나면 표로 안 읽힌다. 높이는 위 .rk-wide 줄이 맡는다. */
-  .rk-line { color: var(--rk-cut); font-weight: 700; border-block: 1px dashed var(--rk-cut-line); }
-  .rk-line:last-child { border-bottom-color: transparent; }
+  .rk-line { color: var(--rk-cut); font-weight: 700; background: var(--rk-cut-band); border-color: transparent; }   /* 선이 아니라 띠로 가른다 — 줄마다 실선이 있어 점선은 안 맞는다(2026-12-25d Crenop) */
   .rk-line span { grid-column: 1 / -1; }
   .rk-cut-row .rk-grp { grid-column:3; }
   .rk-cut-row .rk-like { grid-column:4; }
@@ -4613,7 +4612,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-25b';
+const BUILD = '2026-12-25d';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -7557,7 +7556,13 @@ function renderRankEvent(ev) {
       return g.next == null || ours(g.next) ? [] : [{ _cut: true, group: g.name, like: g.next, rank: ev.quota + 1, zone: 'out' }];   // next = N+1위의 좋아요(worker 2026-12-24a). 없으면(지원자가 정원만큼 · 옛 워커) 합격선만
     });
   const cutOf = name => (ev.groups || []).find(g => g.name === name && g.cut !== null);
-  const merged = [...sorted, ...cutRows]
+  // 팀 신청은 대표 댓글 하나를 여럿이 함께 쓴다 — 댓글 링크가 같으면 한 줄로. 좋아요가 같은 것으로 묶지 않는다(남남끼리도 실제로 같아진다, 특히 초반 0·1개 구간).
+  const units = [];
+  for (const m of sorted) {
+    const t = m.url && units.find(u => u.url === m.url);
+    if (t) t.team.push(m); else units.push({ ...m, team: [m] });
+  }
+  const merged = [...units, ...cutRows]
     .sort((a, b) => ((b.like ?? -1) - (a.like ?? -1)) || ((a._cut ? 1 : 0) - (b._cut ? 1 : 0)));
   const rows = merged.map((m, mi, arr) => {
     const g = cutOf(m.group);
@@ -7571,9 +7576,12 @@ function renderRankEvent(ev) {
         + (grouped && m.group ? `<span class="rk-grp">${escapeHtml(m.group)}</span>` : '')
         + `<span class="rk-like">${m.like}</span></div>` + line;
     }
-    const mem = findMember(m.member_id);
-    const av = mem ? `<img class="rk-av" src="${mem.img}" alt="">` : '';   // 사진 없는 줄(비멤버 대표 — 시트 G열 팀 신청)은 이름이 사진 칸까지(.rk-wide, 2026-09-29 Crenop D29 C5 가 — 얼굴과 같은 세로선에서 시작, 줄 높이는 사진과 같은 28). 줄 전체가 그 댓글 링크라 잘린 이름은 숲에서 전문 · 그림은 alt="" — 이름 글(rk-name)이 같은 링크 안에 있다(N32와 같은 까닭 — 2026-11-04 고친 판 화면 읽기에서 '문모모 문모모 7위')
-    const nm = `<span class="rk-name${mem ? '' : ' rk-wide'}" style="color:${mem ? mem.color + memberGlow(mem.color) : 'var(--name-fallback)'}">${escapeHtml(m.name)}</span>`;
+    const owners = m.team.map(x => {
+      const mem = findMember(x.member_id);
+      const av = mem ? `<img class="rk-av" src="${mem.img}" alt="">` : '';   // 사진 없는 줄(비멤버 대표 — 시트 G열 팀 신청)은 이름이 사진 칸까지(.rk-wide, 2026-09-29 Crenop D29 C5 가 — 얼굴과 같은 세로선에서 시작, 줄 높이는 사진과 같은 28). 줄 전체가 그 댓글 링크라 잘린 이름은 숲에서 전문 · 그림은 alt="" — 이름 글(rk-name)이 같은 링크 안에 있다(N32와 같은 까닭 — 2026-11-04 고친 판 화면 읽기에서 '문모모 문모모 7위')
+      const nm = `<span class="rk-name${mem ? '' : ' rk-wide'}" style="color:${mem ? mem.color + memberGlow(mem.color) : 'var(--name-fallback)'}">${escapeHtml(x.name)}</span>`;
+      return `<span class="rk-owner">${av}${nm}</span>`;
+    }).join('');
     // [상태 분기 제거 · 2026-08-07] '시트 이름 확인 필요'·'댓글 미확인' 두 줄이 있던 자리.
     //   워커가 시트 구 F열(참여멤버)이 아니라 실제 댓글에서 멤버를 찾게 바뀌어(computeLikeRanking) 두 상태가 발생하지 않는다
     //   — 목록에 있다는 것 자체가 댓글이 있다는 뜻이다. 미신청 멤버는 아예 행이 안 생긴다.
@@ -7585,22 +7593,11 @@ function renderRankEvent(ev) {
     const gapN = vsNext && g && g.next != null ? m.like - g.next : (m.gap || null);
     const gap = gapN === null ? '' : `${gapN > 0 ? '+' : ''}${gapN}`;
     // 워커가 그 멤버의 댓글 앵커(pCommentNo)를 실어 보내면 행 전체를 링크로. 못 실었으면 div 그대로.
-    // [팀 병합 표시 · 2026-08-20 Crenop] 같은 팀의 연속 행(판정: 직전 행과 같은 대표 댓글 링크)은 한 덩어리로 —
-    //   이어지는 행은 아바타·이름만 남기고 전형·순위·좋아요·컷차이를 비운다(숫자는 팀당 한 번, 첫 행에만).
-    //   좋아요 동률로 묶지 않는 이유: 남남끼리도 동률이 실제로 난다(특히 초반 0·1개 구간) — 링크 동일성이 팀의 확정 신호다.
-    //   빈 span은 grid 열 자리 유지용(빼면 칸이 밀린다). 동점 컷 행은 정렬 규칙상 팀 아래에 서므로 사이에 끼지 않는다.
-    const prevM = arr[mi - 1];
-    const teamCont = !!m.url && !!prevM && !prevM._cut && prevM.url === m.url;
-    const owner = `<span class="rk-owner">${av}${nm}</span>`;
-    const inner = teamCont
-      ? `<span class="rk-rank"></span>` + owner
-        + (grouped ? `<span class="rk-grp"></span>` : '')
-        + `<span class="rk-like"></span>${ev.quota ? '<span class="rk-gap"></span>' : ''}`
-      : `<span class="rk-rank">${m.rank}위</span>` + owner
-        + (grouped ? `<span class="rk-grp">${m.group ? escapeHtml(m.group) : ''}</span>` : '')
-        + `<span class="rk-like">${m.like}</span>`
-        + (ev.quota ? `<span class="rk-gap">${gap}</span>` : '');   // 정원 없으면 열째 뺀다(.no-quota)
-    const rowCls = `rk-row${zone}${teamCont ? ' rk-teamcont' : ''}`;
+    const inner = `<span class="rk-rank">${m.rank}위</span>` + (m.team.length > 1 ? `<span class="rk-team">${owners}</span>` : owners)
+      + (grouped ? `<span class="rk-grp">${m.group ? escapeHtml(m.group) : ''}</span>` : '')
+      + `<span class="rk-like">${m.like}</span>`
+      + (ev.quota ? `<span class="rk-gap">${gap}</span>` : '');   // 정원 없으면 열째 뺀다(.no-quota)
+    const rowCls = `rk-row${zone}`;
     return m.url
       ? `<a class="${rowCls}" href="${escapeHtml(m.url)}" target="_blank" rel="noopener">${inner}</a>${line}`
       : `<div class="${rowCls}">${inner}</div>${line}`;

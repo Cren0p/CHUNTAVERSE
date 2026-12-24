@@ -65,8 +65,8 @@
     --muted: #A6A6A6;
     --rk-in: #34d399;    /* 좋아요 순위 — 컷 위(안정권) */
     --rk-out: #f87171;
-    --rk-cut: #fb923c;              /* 컷 경계 — 탈락(빨강)과 구분되는 주황. '기준선'이지 '결과'가 아니므로 색을 나눈다 */
-    --rk-cut-line: rgba(251,146,60,0.5);     /* 경계선은 글자보다 옅게 — 값이 아니라 기준선이라는 신호 */   /* 좋아요 순위 — 컷 아래. 모달 배경(--surface) 대비 6.50으로 묻히지 않는 빨강(사이트 빨간점과 동일 색) */
+    --rk-cut: #fb923c;              /* 합격선 줄의 글자 — 등수에는 쓰지 않는다(등수는 합격 초록 · 탈락 빨강) */
+    --rk-cut-line: rgba(251,146,60,0.5);     /* 합격선 줄의 위아래 점선 */   /* 좋아요 순위 — 컷 아래. 모달 배경(--surface) 대비 6.50으로 묻히지 않는 빨강(사이트 빨간점과 동일 색) */
     --ev-start: #60a5fa;
     --ev-end: #f87171;
     --ev-yellow: #fbbf24;
@@ -859,7 +859,7 @@
   .rk-ev.no-group .rk-row { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .rk-ev.no-quota .rk-row { grid-template-columns: repeat(2,minmax(0,1fr)) 26px minmax(0,1fr); }
   .rk-ev.no-group.no-quota .rk-row { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  :is(.rk-ev-head, .rk-cut-row) + .rk-row { border-top-color: transparent; }
+  :is(.rk-ev-head, .rk-line) + .rk-row { border-top-color: transparent; }
   /* 얼굴을 줄마다 같은 자리에 세운다(2026-12-22 Crenop) — 세 글자 이름(얼굴 28 + 틈 5 + 이름 약 37 = 70)이 칸 가운데에 오는 자리에서 왼쪽 정렬. 이름이 길면 앞 여백부터 줄인다 */
   .rk-owner { display:flex; align-items:center; gap:5px; width:100%; min-width:0; }
   .rk-owner::before { content:''; flex:0 1000 calc(50% - 35px); margin-right:-5px; }
@@ -872,8 +872,8 @@
   }
   .rk-av { width: 28px; height: 28px; object-fit: cover; }
   .rk-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .rk-name.rk-wide, .rk-cut-row .rk-rank { line-height: 28px; }   /* 사진이 없는 줄(비멤버 대표 · 커트라인)도 사진 높이로 — 아래 좁은 칸의 23과 짝 */
-  @container ranking (max-width:342px) { .rk-name.rk-wide, .rk-cut-row .rk-rank { line-height: 23px; } }
+  .rk-name.rk-wide, .rk-cut-row .rk-rank, .rk-line span { line-height: 28px; }   /* 사진이 없는 줄(비멤버 대표 · 남의 등수 · 합격선)도 사진 높이로 — 아래 좁은 칸의 23과 짝 */
+  @container ranking (max-width:342px) { .rk-name.rk-wide, .rk-cut-row .rk-rank, .rk-line span { line-height: 23px; } }
   /* 댓글 바로가기: 행 전체가 링크. 호버 표시는 글씨색이 아니라 강조 테두리(2026-08-05 Crenop) —
      이름색은 멤버 정체성이라 호버가 갈아치우지 않는다. 외부링크 아이콘도 넣지 않는다(열 폭 고정 → 이름 칸이 잘림).
      [2026-08-05 재수정] 처음엔 box-shadow + border-radius:4px로 그렸는데 사이트에서 유일한 둥근 모서리였고,
@@ -895,17 +895,15 @@
      헤더 밑줄은 기본 --border 유지(색이 두 겹으로 겹치면 과해짐). 대회 색은 아이콘·제목 글자에만 남긴다. */
   .rk-like { color: var(--text); }
   .rk-gap { font-size: 12px; }
-  /* 컷 경계 행 — 좋아요 내림차순 목록에서 그 전형의 컷 값이 놓일 자리에 끼워 넣는다.
-     전형마다 컷이 다르므로 경계선 하나로는 표현할 수 없다(남자 1,424 / 여자 2,239) → 전형별로 각자의 자리에 한 줄씩.
+  /* 합격과 탈락은 N위와 N+1위 사이에서 갈린다 — 전형마다 N위 줄 아래에 '합격선' 줄 하나(.rk-line — 2026-12-24c Crenop '한행을 할애'), 등수는 합격 초록 · 탈락 빨강 두 색만(2026-12-24b Crenop).
+     N위가 남이면 그 줄을, 우리 멤버면 같은 숫자가 두 번 나오므로 대신 N+1위 줄을 끼운다(.rk-cut-row — 이름 없는 남의 줄). N+1위도 우리 멤버면 끼우지 않는다.
      높이·글씨 크기는 멤버 행과 동일하게 맞춘다(2026-08-04 지적) — 눈금이 어긋나면 표로 안 읽힌다. 높이는 위 .rk-wide 줄이 맡는다. */
-  .rk-cut-row { color:var(--rk-cut); border-block:1px dashed var(--rk-cut-line); }
+  .rk-line { color: var(--rk-cut); font-weight: 700; border-block: 1px dashed var(--rk-cut-line); }
+  .rk-line:last-child { border-bottom-color: transparent; }
+  .rk-line span { grid-column: 1 / -1; }
   .rk-cut-row .rk-grp { grid-column:3; }
   .rk-cut-row .rk-like { grid-column:4; }
   .rk-ev.no-group .rk-cut-row .rk-like { grid-column:3; }
-  /* 색은 등수에만. 멤버 행도 색이 들어가는 곳은 등수·컷차이 두 군데뿐이고, 전형은 회색·좋아요는 흰색이다.
-     컷값을 흰색으로 두면 위아래 좋아요 숫자와 같은 축이 되어 바로 비교된다(이 행의 본래 목적).
-     컷 행에서 색이 들어가는 두 번째 자리는 경계선이 맡는다 — 멤버 행의 컷차이에 대응. */
-  .rk-cut-row .rk-rank { color: var(--rk-cut); }
   .rk-in { color: var(--rk-in); }
   .rk-out { color: var(--rk-out); }
   .rk-note { font-size: 13px; color: var(--muted); padding: 8px 16px; border-top: 1px solid var(--border); }
@@ -4595,7 +4593,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-24a';
+const BUILD = '2026-12-24c';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -7535,17 +7533,25 @@ function renderRankEvent(ev) {
   const usedGroups = new Set(sorted.map(m => m.group));
   const cutRows = (ev.groups || [])
     .filter(g => g.cut !== null && usedGroups.has(g.name))
-    .map(g => ({ _cut: true, group: g.name, cut: g.cut, like: g.cut }));
+    .flatMap(g => {
+      const ours = v => sorted.some(m => m.group === g.name && m.like === v);
+      if (!ours(g.cut)) return [{ _cut: true, group: g.name, like: g.cut, rank: ev.quota, zone: 'in' }];
+      return g.next == null || ours(g.next) ? [] : [{ _cut: true, group: g.name, like: g.next, rank: ev.quota + 1, zone: 'out' }];   // next = N+1위의 좋아요(worker 2026-12-24a). 없으면(지원자가 정원만큼 · 옛 워커) 합격선만
+    });
+  const cutOf = name => (ev.groups || []).find(g => g.name === name && g.cut !== null);
   const merged = [...sorted, ...cutRows]
     .sort((a, b) => ((b.like ?? -1) - (a.like ?? -1)) || ((a._cut ? 1 : 0) - (b._cut ? 1 : 0)));
   const rows = merged.map((m, mi, arr) => {
+    const g = cutOf(m.group);
+    const line = g && m.like === g.cut && m.zone !== 'out' && !arr.slice(mi + 1).some(x => x.group === m.group && x.like === g.cut && x.zone !== 'out')
+      ? `<div class="rk-row rk-line"><span>${grouped && m.group ? escapeHtml(m.group) + ' ' : ''}합격선</span></div>` : '';   // N위 줄 바로 다음 — 팀 · 동점으로 여럿이면 마지막 줄 다음
     if (m._cut) {
       // 멤버 행과 같은 클래스를 써서 열이 자동으로 맞는다. '컷'이라는 단어는 넣지 않는다 —
       // 상단에 "33위 컷 기준"이 있고 색·경계선이 이미 그 뜻이라, 넣으면 등수 칸의 좌우 정렬만 깨진다.
-      return `<div class="rk-row rk-cut-row">`
-        + `<span class="rk-rank">${ev.quota ? ev.quota + '위' : '컷'}</span>`
+      return `<div class="rk-row rk-cut-row ${m.zone}">`
+        + `<span class="rk-rank">${m.rank}위</span>`
         + (grouped && m.group ? `<span class="rk-grp">${escapeHtml(m.group)}</span>` : '')
-        + `<span class="rk-like">${m.cut}</span></div>`;
+        + `<span class="rk-like">${m.like}</span></div>` + line;
     }
     const mem = findMember(m.member_id);
     const av = mem ? `<img class="rk-av" src="${mem.img}" alt="">` : '';   // 사진 없는 줄(비멤버 대표 — 시트 G열 팀 신청)은 이름이 사진 칸까지(.rk-wide, 2026-09-29 Crenop D29 C5 가 — 얼굴과 같은 세로선에서 시작, 줄 높이는 사진과 같은 28). 줄 전체가 그 댓글 링크라 잘린 이름은 숲에서 전문 · 그림은 alt="" — 이름 글(rk-name)이 같은 링크 안에 있다(N32와 같은 까닭 — 2026-11-04 고친 판 화면 읽기에서 '문모모 문모모 7위')
@@ -7556,7 +7562,10 @@ function renderRankEvent(ev) {
     // 안정/탈락은 행 단위 클래스로 — 순위와 컷이 같은 의미색을 공유해야 한 눈에 읽힌다
     const zone = m.gap === null ? '' : (m.gap >= 0 ? ' in' : ' out');
     // 컷 차이는 부호 숫자만(2026-09-27 D11 Q3 '나' — 종전 '컷 +1,114'는 휴대폰에서 두 줄로 꺾여 행 밖으로 11px). 뜻은 위 'N위 컷 기준'과 안정·탈락 색이 말한다 — 컷 경계 줄에 '컷'을 안 쓰는 것과 같은 이유
-    const gap = m.gap === null ? '' : `${m.gap >= 0 ? '+' : ''}${m.gap}`;
+    // 합격한 멤버는 N위가 우리 멤버면 N+1위와 견준다 — N위와 견주면 그 멤버는 늘 +0이다(2026-12-24b). 견줄 N+1위가 없으면 N위 멤버의 칸은 비운다
+    const vsNext = m.gap !== null && m.gap >= 0 && sorted.some(x => x.group === m.group && x.gap === 0);
+    const gapN = vsNext && g && g.next != null ? m.like - g.next : (m.gap || null);
+    const gap = gapN === null ? '' : `${gapN > 0 ? '+' : ''}${gapN}`;
     // 워커가 그 멤버의 댓글 앵커(pCommentNo)를 실어 보내면 행 전체를 링크로. 못 실었으면 div 그대로.
     // [팀 병합 표시 · 2026-08-20 Crenop] 같은 팀의 연속 행(판정: 직전 행과 같은 대표 댓글 링크)은 한 덩어리로 —
     //   이어지는 행은 아바타·이름만 남기고 전형·순위·좋아요·컷차이를 비운다(숫자는 팀당 한 번, 첫 행에만).
@@ -7575,8 +7584,8 @@ function renderRankEvent(ev) {
         + (ev.quota ? `<span class="rk-gap">${gap}</span>` : '');   // 정원 없으면 열째 뺀다(.no-quota)
     const rowCls = `rk-row${zone}${teamCont ? ' rk-teamcont' : ''}`;
     return m.url
-      ? `<a class="${rowCls}" href="${escapeHtml(m.url)}" target="_blank" rel="noopener">${inner}</a>`
-      : `<div class="${rowCls}">${inner}</div>`;
+      ? `<a class="${rowCls}" href="${escapeHtml(m.url)}" target="_blank" rel="noopener">${inner}</a>${line}`
+      : `<div class="${rowCls}">${inner}</div>${line}`;
   }).join('');
   // 상단에는 기준(몇 위까지 뽑는지)만. 전형별 컷 숫자는 각 멤버 행으로 내려갔다.
   const sub = ev.quota ? `${ev.quota}위 컷 기준` : '';

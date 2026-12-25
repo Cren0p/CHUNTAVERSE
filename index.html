@@ -1234,7 +1234,7 @@
   }
   .card-go:focus-visible { outline: none; }
   .card-go:focus-visible::after { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
-  .last-act { position: relative; z-index: 1; display: flex; align-items: center; gap: 5px; min-width: 0; height: 24px; margin: -3px 0 -2px; padding: 0 7px; border: 1px solid transparent; color: var(--text3); font-size: 13px; line-height: 22px; text-decoration: none; }
+  .last-act { position: relative; z-index: 1; display: flex; align-items: center; gap: 5px; min-width: 0; height: 20px; margin: 0 0 -1px; padding: 0 5px; border: 1px solid transparent; color: var(--text3); font-size: 13px; line-height: 18px; text-decoration: none; }   /* 이름과 글자 가운데가 같은 높이 · 테두리는 글에 붙게(2026-12-25 Crenop — 24px 상자를 줄 높이 19에 맞추느라 글이 1px 위로 떴다) */
   .last-act:hover { border-color: var(--accent); }
   .last-act .event-icon, .last-act .event-icon svg { width: 14px; height: 14px; flex: none; }
   .la-tx { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1901,13 +1901,13 @@
   .cal-tab:hover { border-color: var(--accent); }
   @media (min-width: 1151px) { :is(.side-pick, .filter-panel, .chem-filter-panel) { --pill: var(--raised); } }   /* PC 기둥은 바탕 위 — 안 고른 버튼 흰색(라이트, D10 Q2 '나'). 서랍(≤1150)·모달은 --pill-panel */
 
-  /* 통계 상단(2026-12-25 Crenop '네묶음으로 하더라도 상자는 하나로' · '두줄 베이스로' · '왜 멀리가 지금 프론트처럼'): 상자 하나에 네 묶음 — 방송 5 | 시청자 3 | 글 3 | 분포 2(차례는 STATS_ROWS).
-     항목은 제 글자 폭 · 간격 20 · 가운데 모음, 줄은 묶음 사이에서만 끊는다: 담는 칸 790부터 8 / 5(두 줄일 때만 위아래 여백 18) · 540부터 5 / 6 / 2 · 그 아래 3 / 2 / 3 / 3 / 1 / 1.
+  /* 통계 상단(2026-12-25 Crenop '네묶음으로 하더라도 상자는 하나로' · '두줄 베이스로' · '왜 멀리가 지금 프론트처럼'): 상자 하나에 네 묶음 — 방송 5 | 분포 2 | 시청자 3 | 글 3(차례는 STATS_ROWS).
+     항목은 제 글자 폭 · 간격 20 · 가운데 모음, 담는 칸 980부터 7 / 6(두 줄일 때만 위아래 여백 18) · 540부터 5 / 2 / 6 · 그 아래 2 / 3 / 1 / 1 / 3 / 3.
      잰 폭은 13명 × 달 · 해의 실제 값(2026-12-25, 169화면 × 아홉 폭)에서 항목이 제 줄에 다 드는 자리 — 모양이 멤버 · 기간과 상관없이 폭마다 하나다. 값의 자릿수가 늘거나 항목을 더하면 다시 잰다 */
   .stats-num-box { background: var(--surface); border: 1px solid var(--border); padding: 12px 16px; min-width: 0; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px min(20px, 5%); }
   .kv-brk { display: none; flex-basis: 100%; height: 0; }   /* 줄 끊는 자리 — 숫자 = 앞에 선 항목 수 */
-  @container stats (min-width: 790px) { .stats-num-box { padding-block: 18px; } .kv-brk-8 { display: block; } }
-  @container stats (min-width: 540px) and (max-width: 789.9px) { .kv-brk:is(.kv-brk-5, .kv-brk-11) { display: block; } }
+  @container stats (min-width: 980px) { .stats-num-box { padding-block: 18px; } .kv-brk-7 { display: block; } }
+  @container stats (min-width: 540px) and (max-width: 979.9px) { .kv-brk:is(.kv-brk-5, .kv-brk-7) { display: block; } }
   @container stats (max-width: 539.9px) { .kv-brk { display: block; } }
   /* 항목/값 부품(2026-09-18 4차): 항목 위·값 아래, 클릭 = 추이 모달, hover 강조 테두리 */
   .stats-kv { display: flex; flex-direction: column; gap: 2px; min-width: 0; cursor: pointer; padding: 2px 6px; margin: -3px -7px; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s; }
@@ -3616,7 +3616,19 @@
   .crew-event > :last-child { grid-area:1/3; }
   .crew-event .d { grid-area:1/1; justify-self:end; font-size:13px; color:var(--text2); font-weight:400; word-break:keep-all; text-align:right; }   /* 글자를 키운 휴대폰에서는 두 줄로 꺾인다 — 한 줄로 묶으면 연도가 화면 밖으로 잘린다 */
   .crew-event:not(:last-child)::before { content:''; position:absolute; left:123px; top:25px; bottom:1px; border-left:2px solid var(--border); }
-  .crew-event .crew-act-link { min-width:0; }
+  /* 누르는 자리 = 글부터 선 건너편 날짜까지(2026-12-25 Crenop). 칠 · 테두리는 ::after가 맡아 글 · 선 · 날짜 뒤에 깔린다. --far = 버튼 끝에서 날짜 칸 끝(+ 6)까지 */
+  .crew-event { isolation:isolate; --far:-144px; }
+  .crew-event .crew-act-link { position:relative; min-width:0; }
+  .crew-event .crew-act-link::after { content:''; position:absolute; inset:0; left:var(--far); z-index:-1; transition:background 0.15s, box-shadow 0.15s; }
+  .crew-event:has(> .crew-act-link) > :not(.crew-act-link) { pointer-events:none; }
+  .crew-event .crew-act-link:hover { background:none; box-shadow:none; }
+  .crew-event .crew-act-link:hover::after { background:var(--row-hover); box-shadow:inset 0 0 0 1px var(--accent); }
+  .crew-event .crew-act-link:focus-visible { outline:none; }
+  .crew-event .crew-act-link:focus-visible::after { outline:2px solid var(--focus-ring); outline-offset:-2px; }
+  .crew-event .crew-act-link.celeb-flash { background:none; outline:none; }   /* 기념일 도착 강조도 같은 자리에 두른다 */
+  .crew-event .crew-act-link.celeb-flash::after { background:var(--row-hover); outline:1.5px solid var(--fav-color, var(--accent)); outline-offset:-1.5px; }
+  .crew-act-link .lk-l { display:none; }
+  .crew-act-link .lk-l svg { margin:0 3px 0 0; }
   .crew-vs b { margin-right:4px; }
   .crew-vs small { display:inline-block; font-size:14px; font-weight:400; color:var(--text2); }   /* 종목은 되도록 통째로 다음 줄로 */
   @container profile (min-width:621px) {
@@ -3624,9 +3636,12 @@
     .crew-event:not(:last-child)::before { left:calc(50% - 1px); }
     .crew-event[data-kind=star] > :last-child { grid-area:1/1; justify-self:end; text-align:right; }
     .crew-event[data-kind=star] .d { grid-area:1/3; justify-self:start; text-align:left; }
+    .crew-event[data-kind=star] .crew-act-link::after { left:0; right:var(--far); }
+    .crew-event[data-kind=star] .lk { display:none; }   /* 글이 선 왼쪽이면 링크 그림도 글 왼쪽(바깥쪽) — 크루대전과 좌우가 맞는다 */
+    .crew-event[data-kind=star] .lk-l { display:inline; }
   }
   @container profile (min-width:810px) {
-    .crew-event { gap:0 14px; min-height:52px; padding-bottom:12px; font-size:16px; }
+    .crew-event { --far:-164px; gap:0 14px; min-height:52px; padding-bottom:12px; font-size:16px; }
     .crew-event .d { font-size:14px; }
     /* 상대 · 결과 · 종목을 세로로 맞춘다. 176 = 크루 셋('로이세끼, 조적단, 진드기'), 46 = '준우승' */
     .crew-vs { display:grid; grid-template-columns:176px 46px minmax(0,auto); column-gap:12px; }
@@ -3750,7 +3765,7 @@
   /* 기념일 도착 강조(2026-10-04b Crenop '기념일 버튼을 눌렀을때 어떤게 기념일인지 강조 — 케미탭 관련 케미와 비슷한 방식' · 04c '색은 민트로 일괄통일하지 말고 각각의 고유색 …
      라이트/다크 모드에 따라 네온효과가 필요할수도 · 결성일 테두리는 다른 줄을 침범하지 않게'): 기념일 버튼을 눌러 온 프로필에서 그 줄에 1.4초(celebFlash).
      테두리 = 최애 도착 표시(.fav-flash)를 그대로 쓴다 — 그 멤버의 색(크루는 강조색), 라이트 모드의 옅은 색 멤버는 테두리 둘레에 번짐. 여기는 바탕(줄의 hover 바탕)만 보탠다.
-     크루 연혁의 결성 줄은 줄째가 아니라 그 글(링크 버튼 — 없으면 글 조각)에 두른다: 연혁 줄의 hover 자리(글 둘레 2·6, 음수 여백으로 줄 간격 그대로)라 위아래 줄에 닿지 않는다 */
+     크루 연혁의 결성 줄은 그 줄의 hover 자리(글부터 날짜까지 — 링크가 없으면 글 조각)에 두른다: 글 둘레 2·6, 음수 여백으로 줄 간격 그대로라 위아래 줄에 닿지 않는다 */
   .celeb-flash { background: var(--row-hover); }
   .crew-event > span.celeb-flash { padding: 2px 6px; margin: -2px -6px; }
   .mi-collect-row { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
@@ -4007,23 +4022,23 @@
   .vf-pane { padding: 0 24px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
   .vf-pane[hidden], .graph-modal-panel :is(.sg-chart, .sg-rail)[hidden] { display: none; }
   .vf-big, .vf-wrap { background: var(--surface); border: 1px solid var(--border); padding: 18px 16px; box-sizing: border-box; }
-  .vf-big { display: flex; justify-content: center; width: 100%; margin: auto 0; }
+  .vf-big { display: flex; flex-direction: column; justify-content: center; gap: 10px; width: 100%; flex: 1; }
+  .toh-part { display: flex; justify-content: center; }
+  .graph-modal-panel .vf-pane .sg-rail { display: flex; flex: none; }   /* 추이가 다 보여 막대를 접은 창(.sg-all)에서도 */
   .vf-svg { display: block; width: 100%; }
   .vf-svg text { font-size: 13px; fill: var(--muted); font-variant-numeric: tabular-nums; }
   .vf-svg .vf-strong { fill: var(--text); font-weight: 700; }
   .vf-wrap { width: 100%; max-width: 620px; margin: 0 auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-  .vf-key { display: flex; justify-content: center; gap: 16px; font-size: 13px; font-weight: 600; color: var(--muted); }
-  .vf-key span { display: inline-flex; align-items: center; gap: 4px; }
-  :is(.vf-key, .vf-c) svg { width: 12px; height: 12px; color: var(--ic-orange); flex: none; }
-  .vf-grid { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)) 6px minmax(0, 1.05fr); grid-template-rows: auto repeat(4, minmax(46px, 1fr)) 6px minmax(46px, 1fr); flex: 1; gap: 2px; }
+  .vf-grid { display: grid; grid-template-columns: auto repeat(5, minmax(0, 1fr)); grid-template-rows: auto repeat(5, minmax(46px, 1fr)); flex: 1; gap: 2px; }
   .vf-grid > div { min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
   .vf-grid > .vf-h { min-height: 24px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-  .vf-grid > .vf-r { align-items: flex-start; padding-right: 10px; font-size: 13px; font-weight: 700; line-height: 1.3; }
+  .vf-grid > .vf-r { padding: 0 10px; font-size: 13px; font-weight: 700; line-height: 1.3; }
   .vf-r span { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
   .vf-c { background: rgba(var(--heat-rgb), calc(.07 + .34 * var(--hv))); }   /* --hv = 표 안에서 0(가장 적음)~1(가장 많음) */
   :root[data-theme="light"] .vf-c { background: rgba(var(--heat-rgb), calc(.14 + .68 * var(--hv))); }
-  :is(.vf-c, .vf-t) b { font-size: 15px; font-weight: 700; }
-  .vf-c i { font-style: normal; font-size: 12px; font-weight: 600; color: var(--text2); display: inline-flex; align-items: center; gap: 2px; }
+  :is(.vf-c, .vf-t, .vf-k) b { font-size: 15px; font-weight: 700; }
+  :is(.vf-c, .vf-k) i { font-style: normal; font-size: 12px; font-weight: 600; color: var(--text2); }
+  .vf-grid > .vf-k { padding: 4px 10px; }   /* 왼쪽 위 칸이 읽는 법 — 칸과 같은 두 줄(굵은 글 = 평균, 작은 글 = 최고) */
   .vf-grid > .vf-c.none { background: transparent; color: var(--muted); }
   .vf-t { background: var(--graph-empty); }
   .vf-t i { font-style: normal; font-size: 13px; font-weight: 700; color: var(--muted); }
@@ -4040,15 +4055,25 @@
   :root[data-theme="light"] .vf-bar i[style*="--nl:"] { box-shadow: inset 0 0 0 1px var(--nl); }
   @media (max-width: 580px) {
     .vf-tabs { margin: -8px 14px 14px; }
-    .vf-pane { padding: 0 12px 10px; }
-    .vf-big, .vf-wrap { padding: 12px 4px 8px; }
-    .vf-grid { grid-template-columns: auto repeat(3, minmax(0, 1fr)) minmax(0, 1.12fr) 4px minmax(0, 1fr); }
+    .vf-pane { padding: 0 14px 10px; }
+    .vf-big, .vf-wrap { width: auto; max-width: none; flex: 1; margin: 0 -14px -16px; padding: 14px; border-width: 1px 0 0; }   /* 창 안에 상자를 또 두지 않고 창 양 끝 · 바닥까지 편다(16 = 칸 10 + 창 6) */
+    .vf-pane > .vf-run { margin: 0 -14px; }
+    .graph-modal-panel .vf-pane > .sg-rail { margin: 0 0 -10px; }
+    .vf-run > div { box-sizing: content-box; padding: 0 14px; }
+    .vf-big.run { gap: 0; padding-bottom: 6px; }   /* 막대가 추이의 막대와 같은 높이에 선다 */
+    .vf-big.run .toh-part { flex: 1; align-items: center; margin-right: -14px; }
+    .vf-big.run .toh-yaxis { margin-bottom: 19px; }   /* 날짜 줄(6 + 13)만큼 */
+    .vf-big .vf-run { flex: 1; min-width: 0; }
+    .vf-big .vf-run > div { padding-left: 0; }
+    .graph-modal-panel .vf-big .sg-rail { margin: 0; }
+    .vf-big .toh-yaxis { width: 22px; }
+    .vf-big .toh-ylabel { right: 6px; }
+    .vf-grid { flex: none; margin: auto 0; grid-template-columns: auto repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto repeat(5, 46px); }
     .vf-grid > .vf-h { font-size: 12px; }
-    .vf-grid > .vf-r { padding-right: 2px; }
-    :is(.vf-c, .vf-t) b { font-size: 14px; }
-    .vf-c svg { display: none; }
+    .vf-grid > :is(.vf-r, .vf-k) { padding: 4px 6px 4px 0; }
+    :is(.vf-c, .vf-t, .vf-k) b { font-size: 14px; }
     .vf-t i { font-size: 12px; }
-    .vf-wrap .vf-cats { gap: 20px; padding: 24px 4px 0; }
+    .vf-wrap .vf-cats { gap: 20px; padding: 24px 0 0; }
   }
   @media (max-width: 580px) { .graph-modal-panel .lr-body { padding: 18px 0 6px; } .graph-modal-panel .sg-rail { margin: 0 14px; height: 44px; } }
   /* ── 라이트 모드 전용 규칙(2026-09-24h · 2026-09-25c · 2026-09-26 D6 · 2026-12-19) — 토큰만으로 안 되는 것. 어두운 화면에는 하나도 걸리지 않는다(전부 :root[data-theme="light"] 아래) ──
@@ -4612,7 +4637,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-25d';
+const BUILD = '2026-12-25g';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -4983,6 +5008,9 @@ window.addEventListener('popstate', onOvHistPop);
 //   같은 이름으로 가려서 아래 코드가 그냥 innerWidth라고 쓰면 이 값이다. 다른 resize 처리기보다 먼저 듣는다(capture)
 let innerWidth = window.innerWidth;
 window.addEventListener('resize', () => { innerWidth = window.innerWidth; }, true);
+// 휴대폰 서랍 · 본문에 스크립트로 건 미끄러짐(손짓을 놓은 뒤 · 탭을 바꾼 뒤). 다음에 여닫기 전에 걷는다 — 끝난 것도 남아 있으면 크롬이 그 요소의 CSS 전환을 화면 쪽(합성)에서 돌리지 않아,
+//   폰이 바쁠 때 그 요소만 멈칫하고 나머지는 먼저 가서 서랍과 본문이 겹쳤다(2026-12-25 Crenop '좌측서랍이 뒤늦게 사라지면서 본문이랑 겹치는 경우')
+const drawerRuns = [];
 
 // ══ 드로어 (2026-08-31 탐색 UI 맞바꾸기) ═══════════════════════════════════════════
 // 1100px 이하에서 탭 목록은 좌측 서랍, 탭 내부 조작(필터)은 우측 서랍이 된다.
@@ -5068,6 +5096,7 @@ window.addEventListener('resize', () => { innerWidth = window.innerWidth; }, tru
     // 지정한 쪽만 건드린다. 종전엔 부를 때마다 양쪽을 다시 칠해서, 조작부 버튼 동기화가 부르는
     // setDrawer('r', false) 한 번에 열려 있던 좌측 서랍까지 닫혔다(모바일에서 스크롤로 주소창이
     // 접힐 때 resize가 나 '아무 것도 안 했는데' 닫히던 실사고 — 2026-09-02).
+    if (wasSide !== !!on) drawerRuns.splice(0).forEach(a => a.cancel());   // 실제로 여닫을 때만 — 상태가 그대로인 부름(조작부 단추 맞추기)이 미끄러지는 본문을 끊지 않게
     body.classList.toggle('drawer-' + side, !!on);
     // 한 번에 하나만 — 양쪽이 동시에 열리면 가림막을 눌러도 무엇이 닫히는지 알 수 없다
     if (on) body.classList.remove(side === 'l' ? 'drawer-r' : 'drawer-l');
@@ -5313,7 +5342,7 @@ window.addEventListener('resize', () => { innerWidth = window.innerWidth; }, tru
     queueMicrotask(() => {   // 손을 뗀 뒤 여닫을지 정해진 다음 — 놓은 자리에서 그 자리까지 미끄러진다
       const to = body.classList.contains('drawer-l') ? drawerHi() : body.classList.contains('drawer-r') ? drawerLo() : 0;
       const still = innerWidth > 700 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      els.forEach(([el, at, move]) => { move.cancel(); if (!still) el.animate([{ transform: at(x) }, { transform: at(to) }], { duration: 220, easing: 'ease' }); });
+      els.forEach(([el, at, move]) => { move.cancel(); if (!still) drawerRuns.push(el.animate([{ transform: at(x) }, { transform: at(to) }], { duration: 220, easing: 'ease' })); });
     });
   }
   window.addEventListener('orientationchange', endDrag);
@@ -7699,7 +7728,7 @@ document.addEventListener('keydown', (e) => {
     const graph = e.target.closest('.graph-modal-panel');
     if (graph) {
       e.preventDefault();
-      graph.querySelector('.sg-chart')?.sgStep?.(e.key === 'ArrowLeft' ? -1 : 1);
+      graph.querySelector('.sg-chart:not([hidden])')?.sgStep?.(e.key === 'ArrowLeft' ? -1 : 1);
     }
   }
   if (e.key === 'Tab') {
@@ -10760,7 +10789,7 @@ function slideNewBody() {
   if (innerWidth > 700 || document.body.classList.contains('drawer-l')) return;
   const side = document.getElementById('sidebar'), shut = side.getAnimations().find(a => a.transitionProperty === 'transform');
   if (!shut) return;
-  const run = (el, transform) => { const a = el.animate({ transform }, shut.effect.getTiming()); if (shut.startTime !== null) a.startTime = shut.startTime; };
+  const run = (el, transform) => { const a = el.animate({ transform }, shut.effect.getTiming()); if (shut.startTime !== null) a.startTime = shut.startTime; drawerRuns.push(a); };
   document.querySelectorAll('.page.active .slide-body').forEach(el => { if (!el.getAnimations().length) run(el, [`translateX(${side.offsetWidth}px)`, 'none']); });
   document.querySelectorAll('.page.active :is(.cal-bar, .spinner, .cc-collect-empty > .spinner-s)').forEach(el => run(el, ['scaleY(0)', 'scaleY(0)']));
 }
@@ -12523,7 +12552,7 @@ const FAN_ICON = SVG_ICONS.fan;   // 실물은 SVG_ICONS.fan으로 통합(산포
 //   시간대 넷은 켠 직후 1시간을 뺀 시각별 시청자 차이가 가장 잘 갈리는 자리(2026-12-24 실측). 격자는 2시간 열두 줄 — 08 · 16 · 20 · 00시에 선이 맞는다.
 //   요일은 월~목 · 금 · 토 · 일과 공휴일. HOLIDAYS는 worker.js와 한 벌(일요일은 없어도 된다) — 해마다 12월에 다음 다음 해를 더한다
 const STATS_DAY_MS = 1 * 3600 * 1000;   // UTC + 1시간 = KST에서 8시간 앞당긴 시계 — 이 시계의 0시가 KST 08시
-const STATS_BANDS = ['낮', '저녁', '밤', '새벽'], STATS_BAND_HOURS = ['8~16시', '16~20시', '20~24시', '0~8시'];
+const STATS_BANDS = ['낮', '저녁', '밤', '새벽'], STATS_BAND_HOURS = ['8~16', '16~20', '20~24', '0~8'];
 const STATS_DAYS = ['월~목', '금', '토', '일·공휴일'];
 const HOLIDAYS = new Set('2025-12-25 2026-01-01 2026-02-16 2026-02-17 2026-02-18 2026-03-01 2026-03-02 2026-05-01 2026-05-05 2026-05-24 2026-05-25 2026-06-03 2026-06-06 2026-07-17 2026-08-15 2026-08-17 2026-09-24 2026-09-25 2026-09-26 2026-10-03 2026-10-05 2026-10-09 2026-12-25 2027-01-01 2027-02-06 2027-02-07 2027-02-08 2027-02-09 2027-03-01 2027-05-01 2027-05-03 2027-05-05 2027-05-13 2027-06-06 2027-07-17 2027-07-19 2027-08-15 2027-08-16 2027-09-14 2027-09-15 2027-09-16 2027-10-03 2027-10-04 2027-10-09 2027-10-11 2027-12-25 2027-12-27'.split(' '));
 function statsBandOf(b) { return b < 4 ? 0 : b < 6 ? 1 : b < 8 ? 2 : 3; }   // 2시간 줄(0 = 08~10시) → 시간대
@@ -13243,6 +13272,33 @@ function drawGraphChart(wrap, memberId, range, metric, view) {
 // 카드 지표 행·멤버탭 요약 항목 클릭 → 그 멤버 × 그 지표의 월별 추이 모달. 연 단위로 자르지 않음(2026-07-06 확정).
 // 모든 달을 한 장에 길게 그려 놓고 창은 그 위를 민다(2026-12-23f Crenop '뚝뚝끊기는게 아니라 연속되게끔') — 세로 눈금도 모든 달에 하나라 밀어도 선이 출렁이지 않는다.
 // 한 번에 보이는 달 수 n = 화면 폭에서 산정(점 간격이 값 라벨 최악 폭 이상). 처음 자리 = 월 선택 상태면 그 달 중심 / '전체'(통합탭 연간 뷰)면 그 연도 마지막 가용 달이 오른쪽 끝.
+// 가로로 미는 칸(.sg-chart)과 아래 막대 — 추이 · 방송 흐름 · 격자가 함께 쓴다. o = { max(끝까지 민 거리), step(방향키 한 번 · 줄 단위 휠), sync(민 자리에 맞춰 막대 · 흐림), box(세로로 구르는 창) }
+function bindRail(chart, bar, o) {
+  chart.addEventListener('scroll', () => { if (o.max()) o.sync(); }, { passive: true });
+  bar.addEventListener('input', () => { chart.scrollLeft = +bar.value; });
+  // 휠 · 방향키는 부드럽게 — 이어서 누르면 가던 자리에 더한다
+  let goal = 0, goalAt = -Infinity;
+  const glide = d => {
+    const now = performance.now();
+    goal = Math.max(0, Math.min(o.max(), (now - goalAt < 300 ? goal : chart.scrollLeft) + d)); goalAt = now;
+    chart.scrollTo({ left: goal, behavior: Math.abs(d) < 40 ? 'auto' : smoothOrAuto() });
+  };
+  chart.sgStep = d => glide(d * o.step());   // 방향키(전역 keydown)
+  // 손가락은 브라우저의 스크롤 그대로, 마우스만 잡아서 끈다
+  let drag = null;
+  chart.onpointerdown = e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !o.max()) return;
+    drag = { x: e.clientX, left: chart.scrollLeft };
+    chart.setPointerCapture(e.pointerId);
+  };
+  chart.onpointermove = e => { if (drag) chart.scrollLeft = drag.left + drag.x - e.clientX; };
+  chart.onpointerup = chart.onpointercancel = chart.onlostpointercapture = () => { drag = null; };
+  chart.addEventListener('wheel', e => {   // 세로 휠도 가로로 — 창이 세로로 넘칠 때(눕힌 휴대폰)만 창이 받는다
+    if (e.ctrlKey || e.metaKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || o.box.scrollHeight > o.box.clientHeight + 1) return;
+    e.preventDefault();
+    glide(e.deltaMode ? e.deltaY / 3 * o.step() : e.deltaY);
+  }, { passive: false });
+}
 function openStatGraphModal(memberId, metricKey) {
   const m = MEMBER_BY_ID[memberId];
   const metric = GRAPH_METRICS.find(g => g.key === metricKey) || TIME_GRAPHS.find(g => g.key === metricKey);   // 시간대 다섯 값도 같은 틀(2026-09-07)
@@ -13347,30 +13403,7 @@ function openStatGraphModal(memberId, metricKey) {
     });
     ro.observe(chart);
   }
-  chart.addEventListener('scroll', () => { if (max) sync(); }, { passive: true });
-  bar.addEventListener('input', () => { chart.scrollLeft = +bar.value; });
-  // 휠 · 방향키는 부드럽게 — 이어서 누르면 가던 자리에 더한다
-  let goal = 0, goalAt = -Infinity;
-  const glide = d => {
-    const now = performance.now();
-    goal = Math.max(0, Math.min(max, (now - goalAt < 300 ? goal : chart.scrollLeft) + d)); goalAt = now;
-    chart.scrollTo({ left: goal, behavior: Math.abs(d) < 40 ? 'auto' : smoothOrAuto() });
-  };
-  chart.sgStep = d => glide(d * step);   // 방향키 = 한 달(전역 keydown)
-  // 손가락은 브라우저의 스크롤 그대로, 마우스만 잡아서 끈다
-  let drag = null;
-  chart.onpointerdown = e => {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || !max) return;
-    drag = { x: e.clientX, left: chart.scrollLeft };
-    chart.setPointerCapture(e.pointerId);
-  };
-  chart.onpointermove = e => { if (drag) chart.scrollLeft = drag.left + drag.x - e.clientX; };
-  chart.onpointerup = chart.onpointercancel = chart.onlostpointercapture = () => { drag = null; };
-  chart.addEventListener('wheel', e => {   // 세로 휠도 가로로 — 창이 세로로 넘칠 때(눕힌 휴대폰)만 창이 받는다
-    if (e.ctrlKey || e.metaKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || body.scrollHeight > body.clientHeight + 1) return;
-    e.preventDefault();
-    glide(e.deltaMode ? Math.sign(e.deltaY) * step : e.deltaY);
-  }, { passive: false });
+  bindRail(chart, bar, { max: () => max, step: () => step, sync, box: body });
   draw();
   mountStatViews(memberId, metric.key, body, per, perText, () => { if (stale) paint(); });
 }
@@ -13580,26 +13613,29 @@ function loadVflow(id) {
   return vflowGot[id] = vflowGot[id] || fetch(`${WORKER_URL}/vflow?member=${id}`).then(r => { if (!r.ok) throw new Error('vflow'); return r.json(); }).catch(() => { delete vflowGot[id]; return null; });
 }
 function durText(m) { return m < 60 ? m + '분' : Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + m % 60 + '분' : ''); }
+// 휴대폰에서 다 안 들어가는 보기는 추이처럼 옆으로 민다 — run = 미는 그림의 폭, step = 방향키 한 번, at = 처음에 오른쪽 끝까지 보일 자리(0이면 처음부터)
+const railRun = (html, run, step, at = 0) => `<div class="sg-chart vf-run" tabindex="-1" data-step="${step}" data-at="${at}"><div style="width:${run}px">${html}</div></div>`;
+const railBar = '<div class="cc-rail sg-rail"><input type="range" min="0" step="any" aria-label="보는 자리"></div>';
 // 방송 흐름 — 가로 = 그 멤버의 평균 방송 시간, 선 = 그동안의 평균적인 시청자, 오른쪽 띠 = 마지막 1시간
-function flowSvg(m, d, w, h) {
-  const H = Math.max(230, h), L = 10, R = 10, T = 14, B = 30, base = H - B;
+function flowSvg(m, d, view, h) {
+  const phone = matchMedia('(max-width: 580px)').matches, run = phone && view < (h - 34) * 1.4, H = run ? h - 34 : Math.min(h, Math.round(view * .62)), w = run ? Math.round(H * 1.6) : view, L = w > 520 ? 10 : 2, R = L, T = 14, B = 30, base = H - B;
   const mx = Math.max(...d.v, d.avg) * 1.06, x = t => L + t / d.len * (w - L - R), y = v => T + (1 - v / mx) * (base - T);
   const pts = d.v.map((v, i) => [5 + i * 10, v]); pts.push([d.len, d.v[d.v.length - 1]]);
   const line = `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${m.color}" stroke-width="2.5" stroke-linejoin="round"/>`;
   const at = t => { let i = 1; while (i < pts.length - 1 && pts[i][0] < t) i++; const [a, b] = [pts[i - 1], pts[i]]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0] || 1); };
-  const rx = x(d.reach), ry = y(at(d.reach)), kx = x(d.len - 60), step = (w - L - R) / (d.len / 60) < 34 ? 2 : 1;
+  const rx = x(d.reach), ry = y(at(d.reach)), kx = x(d.len - 60), step = (w - L - R) / (d.len / 60) < 40 ? 2 : 1, endW = [...durText(d.len)].reduce((n, c) => n + (c === ' ' ? 4 : c < 'A' ? 8 : 13), 0);
   // '평균 시청자' 글이 선에 닿지 않는 자리: 평균선 위 · 아래, 도달과 마지막 1시간 사이에서 선과 가장 먼 곳
   let best = null;
   for (const dy of [19, -10]) for (let c = rx + 70; c <= kx - 66; c += 6) {
     const ty = y(d.avg) + dy; let g = 14;
     for (let q = c - 70; q <= c + 70; q += 7) { const cy = y(at((q - L) / (w - L - R) * d.len)); g = Math.min(g, cy < ty - 12 ? ty - 12 - cy : cy > ty + 4 ? cy - ty - 4 : -1); }
-    g -= Math.abs(c - w / 2) / 1000;
+    g -= Math.abs(c - view / 2) / 1000;
     if (!best || g > best.g) best = { g, c, ty };
   }
   if (!best || best.g < 2) best = { c: (rx + kx) / 2, ty: y(d.avg) + 46 };
   let ticks = '';
-  for (let t = 0; x(t * 60) < w - R - (w > 520 ? 116 : 98); t += step) ticks += `<text x="${x(t * 60)}" y="${base + 20}" text-anchor="${t ? 'middle' : 'start'}">${t ? t + (w > 520 ? '시간' : '') : '시작'}</text>`;
-  return `<svg class="vf-svg" viewBox="0 0 ${w} ${H}" height="${H}" role="img" aria-label="방송 흐름 — 평균 시청자 ${d.avg}명, 평균 도달 ${durText(d.reach)}, 평균 방어 ${d.keep}%, 평균 방송 시간 ${durText(d.len)}">
+  for (let t = 0; x(t * 60) < w - R - endW - (w > 520 ? 34 : 14); t += step) ticks += `<text x="${x(t * 60)}" y="${base + 20}" text-anchor="${t ? 'middle' : 'start'}">${t ? t + (w > 520 ? '시간' : '') : '시작'}</text>`;
+  const svg = `<svg class="vf-svg" viewBox="0 0 ${w} ${H}" height="${H}" role="img" aria-label="방송 흐름 — 평균 시청자 ${d.avg}명, 평균 도달 ${durText(d.reach)}, 평균 방어 ${d.keep}%, 평균 방송 시간 ${durText(d.len)}">
     <rect x="${kx}" y="${T}" width="${w - R - kx}" height="${base - T}" style="fill:var(--graph-empty)"/>
     <line x1="${L}" x2="${w - R}" y1="${base}" y2="${base}" class="g-grid"/>
     <line x1="${L}" x2="${w - R}" y1="${y(d.avg)}" y2="${y(d.avg)}" stroke="var(--muted)" stroke-dasharray="4 3"/>
@@ -13610,36 +13646,41 @@ function flowSvg(m, d, w, h) {
     <text x="${w - R - 6}" y="${base - 28}" text-anchor="end">평균 방어</text><text x="${w - R - 6}" y="${base - 11}" text-anchor="end" class="vf-strong">${d.keep}%</text>
     <text x="${best.c}" y="${best.ty}" text-anchor="middle">평균 시청자 <tspan class="vf-strong">${d.avg}명</tspan></text>
     ${ticks}<text x="${w - R}" y="${base + 20}" text-anchor="end" class="vf-strong">${durText(d.len)}</text></svg>`;
+  return run ? railRun(svg, w, x(60) - x(0)) + railBar : svg;
 }
-// 시간대 × 요일 시청자 — 칸 = 보통 · 최고. 합 칸 = 보통과 전체의 차이: 색은 10% 이상 다르고 방송이 전체의 10분의 1 이상일 때만(방송을 반씩 갈라 잰 흔들림이 시간대 6.6 · 요일 10.3%p — 2026-12-25)
+// 시간대 × 요일 시청자 — 칸 = 평균(잰 분을 모두 더해 나눈 값, 켠 뒤 1시간은 뺌 — worker viewerFlow) · 최고. 합 칸 = 전체와의 차이: 색은 10% 이상 다르고 방송이 전체의 10분의 1 이상일 때만(방송을 반씩 갈라 잰 흔들림의 가운데값이 시간대 4.8 · 요일 9.3%p — 2026-12-25)
 function viewerTableHtml(d) {
   const all = d.grid.flat().filter(v => v !== null), lo = Math.min(...all), hi = Math.max(...all), [avg, , n] = d.al;
   const tot = ([v, , cnt]) => { const p = Math.round((v / avg - 1) * 100), on = Math.abs(p) >= 10 && cnt >= n / 10; return `<div class="vf-t${on ? p > 0 ? ' up' : ' dn' : ''}"><b>${v}</b><i>${p > 0 ? '+' + p : p < 0 ? '−' + -p : 0}%</i></div>`; };
-  const cell = (v, top) => v === null ? '<div class="vf-c none">-</div>' : `<div class="vf-c" style="--hv:${(hi > lo ? (v - lo) / (hi - lo) : 0).toFixed(3)}"><b>${v}</b><i>${SVG_ICONS.arrowUp}${top}</i></div>`;
+  const cell = (v, top) => v === null ? '<div class="vf-c none">-</div>' : `<div class="vf-c" style="--hv:${(hi > lo ? (v - lo) / (hi - lo) : 0).toFixed(3)}"><b>${v}</b><i>${top}</i></div>`;
   const dayColor = ['', '', ' style="color:var(--day-sat)"', ' style="color:var(--day-sun)"'];
-  return `<div class="vf-wrap"><div class="vf-key"><span>${SVG_ICONS.barChart}보통</span><span>${SVG_ICONS.arrowUp}최고</span></div><div class="vf-grid"><div class="vf-h"></div>${
-    STATS_DAYS.map((t, i) => `<div class="vf-h"${dayColor[i]}>${t}</div>`).join('')}<span></span><div class="vf-h">전체</div>${
-    d.grid.map((row, k) => `<div class="vf-r">${STATS_BANDS[k]}<span>${STATS_BAND_HOURS[k]}</span></div>${row.map((v, q) => cell(v, d.max[k][q])).join('')}<span></span>${tot(d.zt[k])}`).join('')}<span style="grid-column:1/-1"></span><div class="vf-r">전체</div>${
-    d.wt.map(tot).join('')}<span></span><div class="vf-t"><b>${avg}</b></div></div></div>`;
+  return `<div class="vf-wrap"><div class="vf-grid"><div class="vf-k"><b>평균</b><i>최고</i></div>${
+    STATS_DAYS.map((t, i) => `<div class="vf-h"${dayColor[i]}>${t}</div>`).join('')}<div class="vf-h">전체</div>${
+    d.grid.map((row, k) => `<div class="vf-r">${STATS_BANDS[k]}<span>${STATS_BAND_HOURS[k]}</span></div>${row.map((v, q) => cell(v, d.max[k][q])).join('')}${tot(d.zt[k])}`).join('')}<div class="vf-r">전체</div>${
+    d.wt.map(tot).join('')}<div class="vf-t"><b>${avg}</b></div></div></div>`;
 }
-// 카테고리 — 보통 시청자가 많은 여섯(버추얼은 늘 넣는다 — 견줄 바탕), 세로 줄 = 같은 기간의 보통
+// 카테고리 — 평균 시청자가 많은 여섯(버추얼은 늘 넣는다 — 견줄 바탕), 세로 줄 = 같은 기간의 평균(셈은 위와 같다)
 function viewerCatsHtml(m, d) {
   const vt = d.cat.find(c => c[0] === '버추얼'); let l = d.cat.slice(0, 6); if (vt && !l.includes(vt)) l = [...l.slice(0, 5), vt];
   const mx = Math.max(d.cref * 1.15, ...l.map(c => c[1])), p = d.cref / mx * 100;
-  return `<div class="vf-wrap"><div class="vf-cats"><span class="vf-ref" style="left:clamp(40px, ${p}%, calc(100% - 40px))">전체 보통 ${d.cref}명</span>${
+  return `<div class="vf-wrap"><div class="vf-cats"><span class="vf-ref" style="left:clamp(40px, ${p}%, calc(100% - 40px))">전체 평균 ${d.cref}명</span>${
     l.map(([name, v]) => `<div class="vf-cat"><div class="n">${escapeHtml(name)}</div><div class="v">${v}명</div><div class="vf-bar"><i style="width:${v / mx * 100}%;background:${m.color}${memberLine(m.color)}"></i><u style="left:${p}%"></u></div></div>`).join('')}</div></div>`;
 }
-// 시간대 격자 — 세로 = 08시부터 다음 날 08시까지 2시간 열두 줄, 칸의 진하기 = 하루 평균 몇 분 방송했는가(120분 = 최대). 칸 폭은 maxW까지, 좁으면 준다
-function statGrid(w, cols, maxW, minutesOf, labels) {
-  const rh = w > 520 ? 24 : 21, col = `grid-template-columns:repeat(${cols},minmax(0,${maxW}px))`;
+// 시간대 격자 — 세로 = 08시부터 다음 날 08시까지 2시간 열두 줄, 칸의 진하기 = 하루 평균 몇 분 방송했는가(120분 = 최대). 칸은 정사각형 ~ 가로 1.4배.
+// 휴대폰은 양옆 16을 비우고 정사각형으로 다 들어가면 그대로, 아니면 옆으로 민다(at = 처음에 보일 마지막 열)
+function statGrid(w, h, cols, minutesOf, labels, at = 0) {
+  const phone = matchMedia('(max-width: 580px)').matches, room = w - (phone ? 22 : 60), rows = Math.floor((h - (phone ? 68 : 59)) / 12);
+  const cw0 = (room - (phone ? 32 : 0)) / cols, rh = Math.min(phone ? 24 : 30, rows, phone ? 99 : Math.floor(cw0 * 1.15)), run = phone && cw0 < rh;
+  const cw = run ? cols > 12 ? rh : Math.round(rh * 1.4) : Math.floor(Math.min(cw0, rh * 1.4)), col = `grid-template-columns:repeat(${cols},${cw}px)`;
   const ys = [[0, '08'], [4, '16'], [6, '20'], [8, '00'], [12, '08']].map(([k, t]) => `<span class="toh-ylabel" style="top:${k * rh - 6}px">${t}</span>`).join('');
   let cells = '';
   for (let b = 0; b < 12; b++) for (let c = 0; c < cols; c++) cells += heatCell(Math.min(minutesOf(b, c) / 120, 1));
-  return `<div class="vf-big"><div class="toh-yaxis" style="height:${rh * 12}px">${ys}</div><div class="toh-right"><div class="toh-grid" style="${col};grid-auto-rows:${rh}px">${cells}</div><div class="toh-xaxis" style="${col}">${labels}</div></div></div>`;
+  const grid = `<div class="toh-grid" style="${col};grid-auto-rows:${rh}px">${cells}</div><div class="toh-xaxis" style="${col}">${labels}</div>`;
+  return `<div class="vf-big${run ? ' run' : ''}"><div class="toh-part"><div class="toh-yaxis" style="height:${rh * 12}px">${ys}</div>${run ? railRun(grid, cw * cols, cw, at * cw) : `<div class="toh-right">${grid}</div>`}</div>${run ? railBar : ''}</div>`;
 }
 function statGridLabel(text, color, style) { return `<div class="toh-xlabel" style="color:${color || 'var(--muted)'};${style || ''}">${text}</div>`; }
 function statYearTime(id, year) { const n = kstNow(); return computeYearTime(id, year, year === n.getUTCFullYear() ? n.getUTCMonth() + 1 : 12); }
-function statDayGrid(id, w, year, month) {   // 날짜별 — 주말만 날짜를 적는다(토 파랑 · 일 빨강). 토·일이 붙어 있으면 두 칸을 합친 눈금 하나(2026-09-24 Crenop — 칸마다 적으면 휴대폰에서 이웃과 겹친다)
+function statDayGrid(id, w, h, year, month) {   // 날짜별 — 주말만 날짜를 적는다(토 파랑 · 일 빨강). 토·일이 붙어 있으면 두 칸을 합친 눈금 하나(2026-09-24 Crenop — 칸마다 적으면 휴대폰에서 이웃과 겹친다)
   const ym = `${year}-${String(month).padStart(2, '0')}`, isCur = isCurrentMonth(ym), lead = timeGridLead(year, month);
   const sum = computeMonthSummary((statsState.data[ym] || {})[id], year, month), g = computeTimeOfDayMinutes(sum.sessionsByDate, year, month, isCur, statsNear(id, year, month));
   let labels = '';
@@ -13649,12 +13690,12 @@ function statDayGrid(id, w, year, month) {   // 날짜별 — 주말만 날짜�
     else if (w7 === 6 && d < g.length) { labels += statGridLabel(`<span style="color:var(--day-sat)">${dn}</span><span class="toh-xsep">·</span><span style="color:var(--day-sun)">${dn + 1}</span>`, '', 'grid-column:span 2'); d++; }
     else labels += statGridLabel(w7 === 0 || w7 === 6 ? dn : '', w7 === 0 ? 'var(--day-sun)' : 'var(--day-sat)');
   }
-  return statGrid(w, g.length, 20, (b, c) => g[c][b], labels);
+  return statGrid(w, h, g.length, (b, c) => g[c][b], labels, isCur ? kstNow().getUTCDate() + lead : 0);
 }
-function statMonthGrid(id, w, year) { const yt = statYearTime(id, year); return statGrid(w, 12, 44, (b, c) => yt.monthAvg[b][c], Array.from({ length: 12 }, (_, c) => statGridLabel(c + 1)).join('')); }
-function statDowGrid(id, w, year) {
+function statMonthGrid(id, w, h, year) { const yt = statYearTime(id, year); return statGrid(w, h, 12, (b, c) => yt.monthAvg[b][c], Array.from({ length: 12 }, (_, c) => statGridLabel(c + 1)).join(''), year === kstNow().getUTCFullYear() ? kstNow().getUTCMonth() + 1 : 0); }
+function statDowGrid(id, w, h, year) {
   const yt = statYearTime(id, year), D = [1, 2, 3, 4, 5, 6, 0];   // 월요일부터
-  return statGrid(w, 7, 76, (b, c) => yt.dowAvg[b][D[c]], D.map(d => statGridLabel('일월화수목금토'[d], d === 0 ? 'var(--day-sun)' : d === 6 ? 'var(--day-sat)' : '')).join(''));
+  return statGrid(w, h, 7, (b, c) => yt.dowAvg[b][D[c]], D.map(d => statGridLabel('일월화수목금토'[d], d === 0 ? 'var(--day-sun)' : d === 6 ? 'var(--day-sat)' : '')).join(''));
 }
 // 보기 = { name, per(기간 글), get(자료 약속 — null이면 실패), html(칸 폭, 자료, 잡아 둔 높이) }. 추이뿐이면 null
 function statViews(id, key) {
@@ -13668,10 +13709,23 @@ function statViews(id, key) {
   };
   if (key === 'avgViewer') return [flow('방송 흐름', all, (w, d, h) => flowSvg(m, d, w, h)), flow('카테고리', `${dot(VFLOW_CAT_FROM)} ~ ${dot(last)}`, (w, d) => d.cat.length ? viewerCatsHtml(m, d) : '')];
   if (key === 'tBands') return [
-    statsState.periodAll ? { name: '월별', per: yearPer, get: months, html: w => statMonthGrid(id, w, year) } : { name: '날짜별', per: dot(currentViewYm()), get: months, html: w => statDayGrid(id, w, year, month) },
+    statsState.periodAll ? { name: '월별', per: yearPer, get: months, html: (w, j, h) => statMonthGrid(id, w, h, year) } : { name: '날짜별', per: dot(currentViewYm()), get: months, html: (w, j, h) => statDayGrid(id, w, h, year, month) },
     flow('시청자', all, (w, d) => viewerTableHtml(d))];
-  if (key === 'tWdWe') return [{ name: '요일별', per: yearPer, get: months, html: w => statDowGrid(id, w, year) }];
+  if (key === 'tWdWe') return [{ name: '요일별', per: yearPer, get: months, html: (w, j, h) => statDowGrid(id, w, h, year) }];
   return null;
+}
+function mountRun(chart, bar, box) {
+  const max = () => chart.scrollWidth - chart.clientWidth;
+  const sync = () => {
+    const x = chart.scrollLeft, m = max();
+    if (!chart.clientWidth) return;   // 창이 닫히며 온 스크롤 신호
+    bar.value = x; bar.style.setProperty('--cc-pct', x / m * 100 + '%');
+    chart.classList.toggle('fade-l', x > 1); chart.classList.toggle('fade-r', x < m - 1);
+  };
+  bar.max = max();
+  bindRail(chart, bar, { max, step: () => +chart.dataset.step, sync, box });
+  chart.scrollLeft = Math.max(0, +chart.dataset.at - chart.clientWidth + 14);
+  sync();
 }
 function mountStatViews(id, key, body, per, perText, back) {
   const views = statViews(id, key);
@@ -13693,7 +13747,10 @@ function mountStatViews(id, key, body, per, perText, back) {
       const cs = getComputedStyle(pane), w = pane.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       if (!(w > 0)) return;   // 창이 닫히는 중
       const html = v.html(w, got, high - parseFloat(cs.paddingBottom));
-      if (html) pane.innerHTML = html; else msg('방송 기록이 없습니다.');
+      if (!html) { msg('방송 기록이 없습니다.'); return; }
+      pane.innerHTML = html;
+      const run = pane.querySelector('.vf-run');
+      if (run) mountRun(run, pane.querySelector('.sg-rail input'), body);
     });
   };
   const show = i => {
@@ -15279,8 +15336,9 @@ function renderCcDeck(tab, body, items, media = null) {
     range.style.setProperty('--cc-pct', 100 * index / Math.max(1,cards.length-1) + '%');
     range.setAttribute('aria-valuetext', (index+1) + ' / ' + cards.length + ' ' + items[index].title);
     output.innerHTML = `<strong>${index+1}</strong> / ${cards.length}`;
+    if (instant || matchMedia('(prefers-reduced-motion: reduce)').matches) pos = index;
+    else pos = Math.max(index-3, Math.min(index+3, pos));   // 멀리 뛰면 마지막 세 장만 지나간다
     const start = performance.now(), from = pos;
-    if (instant || Math.abs(from-index)>3 || matchMedia('(prefers-reduced-motion: reduce)').matches) pos = index;
     function animate(t) {
       const k = Math.min(1, (t-start)/335);
       pos = from + (index-from)*(1-(1-k)**3);
@@ -15294,14 +15352,19 @@ function renderCcDeck(tab, body, items, media = null) {
   state.move = delta => select(index + delta);
   steps.forEach(b => b.onclick = () => state.move(Number(b.dataset.step)));
   range.oninput = () => select(Number(range.value), true);
-  let wheel = 0;
+  // 휠 한 칸 = 한 장 — 빨리 굴린 만큼 넘어간다(2026-12-25 Crenop). 칸 수는 wheelDelta로 센다(120 = 한 칸 — deltaY는 화면 배율 · 확대에 따라 달라진다). 잘게 와도 120이라고 적히는 휠(트랙패드)은 deltaY 50을 한 장으로 모아 센다
+  let wheelAt = 0, turned = 0, turnFrom = 0;
   stage.addEventListener('wheel', e => {
     if (e.ctrlKey || cards.length < 2) return;
-    const delta = Math.abs(e.deltaX)>Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    const side = Math.abs(e.deltaX)>Math.abs(e.deltaY), delta = side ? e.deltaX : e.deltaY;
     if (!delta) return;
     e.preventDefault();
-    if ((Math.abs(delta)<5 && !e.deltaMode) || Date.now()-wheel<320) return;
-    wheel = Date.now(); state.move(Math.sign(delta));
+    const turn = Math.sign(delta) * Math.min(Math.abs(side ? e.wheelDeltaX : e.wheelDeltaY)/120 || 1/0, Math.abs(delta)/(e.deltaMode ? 3 : 50));
+    if (e.timeStamp-wheelAt > 250 || turn*turned < 0) { turned = 0; turnFrom = index; }
+    wheelAt = e.timeStamp; turned += turn;
+    if (Math.abs(turned) < .2) return;
+    const to = limit(turnFrom + Math.sign(turned)*Math.max(1, Math.round(Math.abs(turned))));
+    if (to !== index) select(to);
   }, {passive:false});
   let pointer = null, startX, startY, base, distance, dragging;
   stage.addEventListener('pointerdown', e => {
@@ -16431,7 +16494,7 @@ function statsNumValues(memberId, sum, md, mode, year, month) {
   return values;
 }
 // 항목의 차례(2026-12-25 — CSS .stats-num-box 곁 주석): 방송 5 | 시청자 3 | 글 3 | 분포 2. 수 = 그 항목 뒤의 줄 끊는 자리(.kv-brk-N). 글 · 아이콘 · 색은 창의 표(GRAPH_METRICS · TIME_GRAPHS)에서, 누르면 창
-const STATS_ROWS = ['broadcastDays', 'broadcastTime', 'tAvg', 3, 'tStart', 'tEnd', 5, 'fan', 'peakViewer', 'avgViewer', 8, 'post', 'cafe', 'youtube', 11, 'tBands', 12, 'tWdWe'];
+const STATS_ROWS = ['broadcastDays', 'broadcastTime', 2, 'tAvg', 'tStart', 'tEnd', 5, 'tBands', 6, 'tWdWe', 7, 'fan', 'peakViewer', 'avgViewer', 10, 'post', 'cafe', 'youtube'];
 function statsBoxHtml(values) {
   return `<div class="stats-num-box">${STATS_ROWS.map(k => {
     if (typeof k === 'number') return `<span class="kv-brk kv-brk-${k}" aria-hidden="true"></span>`;
@@ -17185,7 +17248,7 @@ function crewHistoryHtml(events) {
     const end = crewTagHtml(a.tag) + (a.key ? `<span class="lk">&nbsp;${SVG_ICONS.link}</span>` : '');
     const label = m
       ? `<span class="crew-vs"><b>${escapeHtml(m[1])}</b> <b class="${{승리:'rk-in',우승:'rk-in',패배:'rk-out'}[m[2]] || ''}">${m[2]}</b> <small>${escapeHtml(m[3] || '')}${end}</small></span>`
-      : `<span>${escapeHtml(t)}${end}</span>`;
+      : `<span>${a.key && !vs ? `<span class="lk lk-l">${SVG_ICONS.link}&nbsp;</span>` : ''}${escapeHtml(t)}${end}</span>`;
     const text = a.key ? `<button class="crew-act-link" type="button" data-key="${escapeHtml(a.key)}">${label}</button>` : label;
     return `<div class="crew-event" data-kind="${vs ? 'vs' : 'star'}">
       <span role="img" aria-label="${vs ? '크루대전' : '주요 사건'}">${vs ? SVG_ICONS.crewVs : SVG_ICONS.crewStar}</span>

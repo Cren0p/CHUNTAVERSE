@@ -213,7 +213,6 @@
     --graph-empty: rgba(255,255,255,0.04);  /* 방송 없는 달 막대 틀 */
     --graph-bar-text: #ffffff;              /* 쌓은 막대 안 숫자 */
     --heat-empty: #1F1F1F;
-    --heat-rgb: 97,255,236;                 /* 시간대 격자 칸(진하기는 값에 비례 — JS) */
     /* 깊이(2026-11-15 Crenop 디자인 컨셉 '(다2) 깊이 + 유리' — 모서리는 각진 채, 그라데이션 없이 단색 칸 + 테두리 + 그림자 + 유리).
        그림자는 층마다 하나: 바탕 위 내용 칸 → 조작부 → 붙는 머리 줄 · 보조바 → 서랍 → 창 차례로 크다. 값은 Crenop이 고른 그림(목업 C2)의 값.
        유리 = 내용 위를 지나가는 층(상단바 · 보조바 · 목록 머리 줄 · 창 · 휴대폰 서랍)만 — 뒤를 흐리고 그 층의 칸 색(--surface)을 옅게 얹는다. 겹 색의 세 값은 --surface 값(바꾸면 같이) */
@@ -397,7 +396,7 @@
   /* 글자 크기 하한(2026-09-23 Crenop — 100%에서 읽는 데 문제없게, 사용 가이드의 '배율을 맞춰 쓰라'는 안내를 안 읽는 사람이 더 많다):
      모든 글자 12px 이상, 읽는 글(내용·이름 — 방송·영상 제목, 최근 활동 세부·채팅, 케미 설명·구성원 이름, 명전 설명 등) 13px 이상.
      일괄 확대(+1·+2px)는 기각 — 이미 괜찮은 제목까지 커져 배치가 깨졌다. 13px 이상 제목급과 12px 조작 라벨(탭 이름·버튼·필터·정렬·표 머리·차트 눈금)은 그대로.
-     예외: 글자가 아닌 11px(.day-kind-icon — 아이콘 상자). 시간대 격자의 가로 날짜 눈금(.toh-xlabel)은 2026-09-24 토·일 합친 눈금으로 겹칠 까닭이 없어져 하한을 지킨다.
+     예외: 글자가 아닌 11px(.day-kind-icon — 아이콘 상자). 시간대 격자의 가로 날짜 눈금(.toh-xlabel)은 칸이 18px보다 좁아지면 옆으로 밀어(statGrid) 하한을 지킨다.
      보조바 버튼·기념일·알림 종은 2026-09-24 보조바 개선 때 12px로 올렸다. 새 글자도 이 하한을 따른다(verify_legibility_20260923). */
   /* 배경은 단색(--bg). 화면에 고정된 별 점 6개(body::before의 radial-gradient)는 2026-09-03 Crenop 지정으로 제거 — 지저분해 보였다. */
 
@@ -2093,11 +2092,11 @@
   .toh-ylabel { position: absolute; right: 4px; font-size: 13px; line-height: 13px; color: var(--text2); }   /* 축 숫자 = 2차 */
   .toh-right { flex: 0 1 auto; min-width: 0; }   /* 열이 minmax(0, 본래 폭)이라 좁으면 칸이 줄어든다 */
   .toh-grid { display: grid; gap: 0; }
-  .toh-grid > div { background: rgba(var(--heat-rgb), var(--ha)); }
+  .toh-grid > div { background: rgba(var(--heat-rgb), calc(.14 + .68 * var(--hv))); }   /* --heat-rgb = 멤버 색(heatTone) · --hv = 0~1(2시간 가운데 방송한 몫) */
+  :root[data-theme="light"] .toh-grid { background: var(--heat-empty); }   /* 옅은 칸이 빈칸보다 하얘지지 않게 빈칸 색 위에 얹는다 */
+  :root[data-theme="light"] .toh-grid > div { background: rgba(var(--heat-rgb), calc(.2 + .8 * var(--hv))); }
   .toh-xaxis { display: grid; gap: 0; margin-top: 6px; }
-  .toh-xlabel { font-size: 13px; line-height: 13px; display: flex; justify-content: center; white-space: nowrap; }   /* 두 자리(20·26)가 세로로 쪼개지던 것 — 칸보다 넓어도 넘치게 두고 줄만 안 바꾼다. 넘칠 땐 양옆으로 고르게(flex 가운데 — text-align: center는 넘치는 줄을 왼쪽에 붙여 눈금이 칸 오른쪽으로 쏠렸다).
-     달을 볼 때의 토·일은 두 칸 합친 눈금 하나라(statDayGrid) 이웃이 7칸 떨어져 12px 하한을 지켜도 안 겹친다(2026-09-24, 종전 11px 예외). 크기·줄 간격 = 세로 눈금 */
-  .toh-xsep { color: var(--muted); }
+  .toh-xlabel { font-size: 13px; line-height: 13px; display: flex; justify-content: center; white-space: nowrap; }   /* 두 자리(20·26)가 세로로 쪼개지던 것 — 칸보다 넓어도 넘치게 두고 줄만 안 바꾼다. 넘칠 땐 양옆으로 고르게(flex 가운데 — text-align: center는 넘치는 줄을 왼쪽에 붙여 눈금이 칸 오른쪽으로 쏠렸다). 크기·줄 간격 = 세로 눈금 */
 
   .day-kind-icon {
     width: 18px;
@@ -4024,6 +4023,12 @@
   .vf-big, .vf-wrap { background: var(--surface); border: 1px solid var(--border); padding: 18px 16px; box-sizing: border-box; }
   .vf-big { display: flex; flex-direction: column; justify-content: center; gap: 10px; width: 100%; flex: 1; }
   .toh-part { display: flex; justify-content: center; }
+  .vf-big.run { gap: 0; padding-bottom: 6px; }   /* 옆으로 미는 격자(statGrid) — 상자 오른쪽 끝까지 */
+  .vf-big.run .toh-part { flex: 1; align-items: center; margin-right: -16px; }
+  .vf-big.run .toh-yaxis { margin-bottom: 19px; }   /* 날짜 줄(6 + 13)만큼 */
+  .vf-big .vf-run { flex: 1; min-width: 0; }
+  .vf-big .vf-run > div { box-sizing: content-box; padding-right: 16px; }
+  .graph-modal-panel .vf-big .sg-rail { margin: 0; }
   .graph-modal-panel .vf-pane .sg-rail { display: flex; flex: none; }   /* 추이가 다 보여 막대를 접은 창(.sg-all)에서도 */
   .vf-svg { display: block; width: 100%; }
   .vf-svg text { font-size: 13px; fill: var(--muted); font-variant-numeric: tabular-nums; }
@@ -4034,8 +4039,8 @@
   .vf-grid > .vf-h { min-height: 24px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
   .vf-grid > .vf-r { padding: 0 10px; font-size: 13px; font-weight: 700; line-height: 1.3; }
   .vf-r span { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-  .vf-c { background: rgba(var(--heat-rgb), calc(.07 + .34 * var(--hv))); }   /* --hv = 표 안에서 0(가장 적음)~1(가장 많음) */
-  :root[data-theme="light"] .vf-c { background: rgba(var(--heat-rgb), calc(.14 + .68 * var(--hv))); }
+  .vf-c { background: rgba(var(--heat-rgb), calc(.07 + (var(--heat-top) - .07) * var(--hv))); }   /* --hv = 표 안에서 0(가장 적음)~1(가장 많음) · --heat-top = 칸 위 작은 숫자가 읽히는 끝(heatTone) */
+  :root[data-theme="light"] .vf-c { background: rgba(var(--heat-rgb), calc(.14 + (var(--heat-top) - .14) * var(--hv))); }
   :is(.vf-c, .vf-t, .vf-k) b { font-size: 15px; font-weight: 700; }
   :is(.vf-c, .vf-k) i { font-style: normal; font-size: 12px; font-weight: 600; color: var(--text2); }
   .vf-grid > .vf-k { padding: 4px 10px; }   /* 왼쪽 위 칸이 읽는 법 — 칸과 같은 두 줄(굵은 글 = 평균, 작은 글 = 최고) */
@@ -4060,12 +4065,9 @@
     .vf-pane > .vf-run { margin: 0 -14px; }
     .graph-modal-panel .vf-pane > .sg-rail { margin: 0 0 -10px; }
     .vf-run > div { box-sizing: content-box; padding: 0 14px; }
-    .vf-big.run { gap: 0; padding-bottom: 6px; }   /* 막대가 추이의 막대와 같은 높이에 선다 */
-    .vf-big.run .toh-part { flex: 1; align-items: center; margin-right: -14px; }
-    .vf-big.run .toh-yaxis { margin-bottom: 19px; }   /* 날짜 줄(6 + 13)만큼 */
-    .vf-big .vf-run { flex: 1; min-width: 0; }
-    .vf-big .vf-run > div { padding-left: 0; }
-    .graph-modal-panel .vf-big .sg-rail { margin: 0; }
+    .vf-big.run { padding-bottom: 6px; }   /* 막대가 추이의 막대와 같은 높이에 선다 */
+    .vf-big.run .toh-part { margin-right: -14px; }
+    .vf-big .vf-run > div { padding: 0 14px 0 0; }
     .vf-big .toh-yaxis { width: 22px; }
     .vf-big .toh-ylabel { right: 6px; }
     .vf-grid { flex: none; margin: auto 0; grid-template-columns: auto repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto repeat(5, 46px); }
@@ -4637,7 +4639,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-25g';
+const BUILD = '2026-12-25h';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -4715,10 +4717,8 @@ const LIGHT_STEPS = {
   'plincess':    ['#A9D7FF', '#74ABDA', '#4A7FAC', '#205681'],
   'tleod1818':   ['#68E8E7', '#2FBAB9', '#008C8C', '#005F5F'],
 };
-// 2026-12-21 시간대 격자는 두 화면 모두 같은 민트 투명도(.14~.82). 빈 칸은 별색.
-function heatCell(v) {   // v = 0~1(2시간 칸의 분 ÷ 120)
-  if (v <= 0) return '<div style="background:var(--heat-empty);"></div>';
-  return `<div style="--ha:${(0.14 + 0.68 * v).toFixed(3)}"></div>`;
+function heatCell(v) {   // v = 0~1(2시간 칸의 분 ÷ 120) — 칠하는 것은 CSS(.toh-grid)
+  return v > 0 ? `<div style="--hv:${v.toFixed(3)}"></div>` : '<div style="background:var(--heat-empty);"></div>';
 }
 let memberByColor = null;   // 멤버 색(대문자 hex) → 멤버 — MEMBERS가 선언된 뒤 첫 호출에서 만든다
 function memberOfColor(color) {
@@ -4744,25 +4744,35 @@ function toneForText(hex) { return isLightTheme() ? hex : lightenForText(hex); }
 //   창은 열린 채로는 전환 버튼을 못 누른다 — 모드를 바꿔도 다시 그릴 곳이 없다.
 const HEAD_FLOOR = 1.64;   // 올릴지 가르는 값 — 밝은 화면 이름 칩의 달타 흰 글씨(Crenop '흰색은 무리로 보임')의 대비. 2026-12-19 Crenop '안읽힌다고 했던 수치보다 낮으면 올리자'
 const HEAD_CONTRAST = 1.64;   // 올려 닿는 값 — 2026-12-20 Crenop이 원래 색과 세 값을 견준 그림을 보고 정함('목업은 모두 읽힘'). 1.64로 읽은 것은 세션이라 가르는 값과 같다. 써 보다 안 읽히는 색이 나오면 이 값을 올린다
-function headTone(hex) {
+//   cell = 통계 격자의 빈칸 색(heatTone) — 그 위에서 같은 값까지 올린다(2026-12-25 Crenop '내가 읽힌다고 했던 1.6X 까지'). 멤버 색이라 색상은 옮기지 않고, 노랑은 대신 채도를 지켜(0.12 이상) 카키색을 피한다(같은 날 '마다옴이 원본과 좀 다른 느낌이라'). 흰색(체비)도 회색으로 올린다.
+function headTone(hex, cell) {
   if (!isLightTheme()) return lightenForText(hex);
-  const bg = cssVar('--head-glass');
-  if (isWhite(hex) || contrastRatio(hex, bg) >= HEAD_FLOOR) return hex;
+  const bg = cell || cssVar('--head-glass');
+  if (!cell && isWhite(hex) || contrastRatio(hex, bg) >= HEAD_FLOOR) return hex;
   const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(hex.substr(i, 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
   const A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
   const L0 = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, C0 = Math.hypot(A, B), h0 = Math.atan2(B, A) * 180 / Math.PI;   // OKLab(Björn Ottosson) → 밝기 · 채도 · 색상
-  const shift = C0 < 0.04 ? 0 : 90 * Math.max(0, 1 - Math.abs(h0 - 90) / 35);   // 무채색에 가까우면 색상이 뜻이 없다
+  const yellow = C0 < 0.04 ? 0 : Math.max(0, 1 - Math.abs(h0 - 90) / 35), shift = cell ? 0 : 90 * yellow, C1 = cell && yellow ? Math.max(C0, 0.12) : C0;   // 무채색에 가까우면 색상이 뜻이 없다
   const rgb = (L, C, h) => { const a = C * Math.cos(h), b = C * Math.sin(h), p = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, q = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, t = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
     return [4.0767416621 * p - 3.3077115913 * q + 0.2309699292 * t, -1.2684380046 * p + 2.6097574011 * q - 0.3413193965 * t, -0.0041960863 * p - 0.7034186147 * q + 1.7076147010 * t]; };
   const most = (ok, hi) => { let lo = 0; for (let i = 0; i < 24; i++) { const x = (lo + hi) / 2; if (ok(x)) lo = x; else hi = x; } return lo; };   // ok인 가장 큰 값(반씩 좁힌다)
   const at = L => {   // 밝기 L에서의 색 — 화면이 낼 수 없으면 채도만 줄인다
     const h = (h0 - shift * (L0 - L)) * Math.PI / 180, can = C => rgb(L, C, h).every(v => v > -1e-4 && v < 1 + 1e-4);
-    return '#' + rgb(L, can(C0) ? C0 : most(can, C0), h).map(v => { v = Math.max(0, Math.min(1, v)); v = v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055; return Math.round(v * 255).toString(16).padStart(2, '0'); }).join('').toUpperCase();
+    return '#' + rgb(L, can(C1) ? C1 : most(can, C1), h).map(v => { v = Math.max(0, Math.min(1, v)); v = v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055; return Math.round(v * 255).toString(16).padStart(2, '0'); }).join('').toUpperCase();
   };
   return at(most(L => contrastRatio(at(L), bg) >= HEAD_CONTRAST, L0));
 }
 function isWhite(hex) { return /^#ffffff$/i.test(hex || ''); }
+// 통계 창의 격자 · 시청자 표를 칠하는 멤버 색(2026-12-25 Crenop — 종전 민트): 어두운 화면 = 고유색, 밝은 화면 = 빈칸과 HEAD_FLOOR보다 덜 갈리는 색만 올린 것(headTone).
+// top = 표에서 가장 진한 칸의 투명도 — 칸 위 작은 숫자(--text2)의 대비가 4.5 아래로 내려가지 않는 데까지
+function heatTone(hex) {
+  const light = isLightTheme(), c = light ? headTone(hex, cssVar('--heat-empty')) : hex, ch = (h, i) => parseInt(h.slice(i, i + 2), 16), base = cssVar('--surface'), ink = cssVar('--text2');
+  const mix = a => '#' + [1, 3, 5].map(i => Math.round(ch(base, i) + (ch(c, i) - ch(base, i)) * a).toString(16).padStart(2, '0')).join('');
+  let top = light ? 1 : .41;
+  while (contrastRatio(mix(top), ink) < 4.5) top -= .01;
+  return { rgb: hexToRgb(c), top: top.toFixed(2) };
+}
 
 // 필터 정의(생일 로고의 번짐 · 그림 테두리) — 라이트 모드에 처음 들어갈 때 한 번(어두운 화면만 보는 방문자에겐 만들지 않는다).
 //  #bdglow-<영문>  생일 로고 라이트 판(-L): 회색 글자(#5B5B5B)는 빼고 밝은 부분(멤버 색 · 체비의 흰 별과 이름)만 — 휘도 0.4~0.45 문턱으로 가른 뒤 번짐 색(LIGHT_GLOW) 세 겹.
@@ -13667,28 +13677,26 @@ function viewerCatsHtml(m, d) {
     l.map(([name, v]) => `<div class="vf-cat"><div class="n">${escapeHtml(name)}</div><div class="v">${v}명</div><div class="vf-bar"><i style="width:${v / mx * 100}%;background:${m.color}${memberLine(m.color)}"></i><u style="left:${p}%"></u></div></div>`).join('')}</div></div>`;
 }
 // 시간대 격자 — 세로 = 08시부터 다음 날 08시까지 2시간 열두 줄, 칸의 진하기 = 하루 평균 몇 분 방송했는가(120분 = 최대). 칸은 정사각형 ~ 가로 1.4배.
-// 휴대폰은 양옆 16을 비우고 정사각형으로 다 들어가면 그대로, 아니면 옆으로 민다(at = 처음에 보일 마지막 열)
+// 휴대폰은 양옆 16을 비우고 정사각형으로 다 들어가면 그대로, 아니면 옆으로 민다(at = 처음에 보일 마지막 열). 넓은 창은 칸이 18px보다 좁아질 때만 — 두 자리 날짜(13px 글, 약 16px)가 이웃과 붙는다. 그래서 낮은 창(눕힌 휴대폰)에서도 날짜 칸은 18 × 13 아래로 줄이지 않고 창이 세로로 구른다
 function statGrid(w, h, cols, minutesOf, labels, at = 0) {
-  const phone = matchMedia('(max-width: 580px)').matches, room = w - (phone ? 22 : 60), rows = Math.floor((h - (phone ? 68 : 59)) / 12);
-  const cw0 = (room - (phone ? 32 : 0)) / cols, rh = Math.min(phone ? 24 : 30, rows, phone ? 99 : Math.floor(cw0 * 1.15)), run = phone && cw0 < rh;
-  const cw = run ? cols > 12 ? rh : Math.round(rh * 1.4) : Math.floor(Math.min(cw0, rh * 1.4)), col = `grid-template-columns:repeat(${cols},${cw}px)`;
+  const phone = matchMedia('(max-width: 580px)').matches, room = w - (phone ? 22 : 60), days = cols > 12, rows = Math.max(days ? 13 : 0, Math.floor((h - (phone ? 68 : 59)) / 12));
+  const cw0 = (room - (phone ? 32 : 0)) / cols, run = cw0 < Math.max(days ? 18 : 0, phone ? Math.min(24, rows) : 0), rh = phone || run ? Math.min(24, rows) : Math.min(30, rows, Math.floor(cw0 * 1.15));
+  const cw = run ? days ? Math.max(18, rh) : Math.round(rh * 1.4) : Math.floor(Math.min(cw0, rh * 1.4)), col = `grid-template-columns:repeat(${cols},${cw}px)`;
   const ys = [[0, '08'], [4, '16'], [6, '20'], [8, '00'], [12, '08']].map(([k, t]) => `<span class="toh-ylabel" style="top:${k * rh - 6}px">${t}</span>`).join('');
   let cells = '';
   for (let b = 0; b < 12; b++) for (let c = 0; c < cols; c++) cells += heatCell(Math.min(minutesOf(b, c) / 120, 1));
   const grid = `<div class="toh-grid" style="${col};grid-auto-rows:${rh}px">${cells}</div><div class="toh-xaxis" style="${col}">${labels}</div>`;
   return `<div class="vf-big${run ? ' run' : ''}"><div class="toh-part"><div class="toh-yaxis" style="height:${rh * 12}px">${ys}</div>${run ? railRun(grid, cw * cols, cw, at * cw) : `<div class="toh-right">${grid}</div>`}</div>${run ? railBar : ''}</div>`;
 }
-function statGridLabel(text, color, style) { return `<div class="toh-xlabel" style="color:${color || 'var(--muted)'};${style || ''}">${text}</div>`; }
+function statGridLabel(text, color) { return `<div class="toh-xlabel" style="color:${color || 'var(--muted)'}">${text}</div>`; }
 function statYearTime(id, year) { const n = kstNow(); return computeYearTime(id, year, year === n.getUTCFullYear() ? n.getUTCMonth() + 1 : 12); }
-function statDayGrid(id, w, h, year, month) {   // 날짜별 — 주말만 날짜를 적는다(토 파랑 · 일 빨강). 토·일이 붙어 있으면 두 칸을 합친 눈금 하나(2026-09-24 Crenop — 칸마다 적으면 휴대폰에서 이웃과 겹친다)
+function statDayGrid(id, w, h, year, month) {   // 날짜별 — 모든 날짜를 적는다(토 파랑 · 일 빨강, 2026-12-25 Crenop — 종전 주말만)
   const ym = `${year}-${String(month).padStart(2, '0')}`, isCur = isCurrentMonth(ym), lead = timeGridLead(year, month);
   const sum = computeMonthSummary((statsState.data[ym] || {})[id], year, month), g = computeTimeOfDayMinutes(sum.sessionsByDate, year, month, isCur, statsNear(id, year, month));
   let labels = '';
   for (let d = 1; d <= g.length; d++) {
     const dn = d - lead, w7 = new Date(year, month - 1, dn).getDay();   // 첫 달의 앞 칸은 0일 = 결성일 11/30(timeGridLead)
-    if (dn < 1) labels += statGridLabel(`${Number(CREW_START_DAY.slice(5, 7))}/${Number(CREW_START_DAY.slice(8, 10))}`, 'var(--day-sun)', 'justify-content:flex-start');   // 칸보다 넓어 왼쪽 끝에서 시작(가운데 두면 세로 눈금과 겹친다)
-    else if (w7 === 6 && d < g.length) { labels += statGridLabel(`<span style="color:var(--day-sat)">${dn}</span><span class="toh-xsep">·</span><span style="color:var(--day-sun)">${dn + 1}</span>`, '', 'grid-column:span 2'); d++; }
-    else labels += statGridLabel(w7 === 0 || w7 === 6 ? dn : '', w7 === 0 ? 'var(--day-sun)' : 'var(--day-sat)');
+    labels += statGridLabel(dn < 1 ? Number(CREW_START_DAY.slice(8, 10)) : dn, w7 === 0 ? 'var(--day-sun)' : w7 === 6 ? 'var(--day-sat)' : '');
   }
   return statGrid(w, h, g.length, (b, c) => g[c][b], labels, isCur ? kstNow().getUTCDate() + lead : 0);
 }
@@ -13748,6 +13756,8 @@ function mountStatViews(id, key, body, per, perText, back) {
       if (!(w > 0)) return;   // 창이 닫히는 중
       const html = v.html(w, got, high - parseFloat(cs.paddingBottom));
       if (!html) { msg('방송 기록이 없습니다.'); return; }
+      const tone = heatTone(MEMBER_BY_ID[id].color);
+      pane.style.setProperty('--heat-rgb', tone.rgb); pane.style.setProperty('--heat-top', tone.top);
       pane.innerHTML = html;
       const run = pane.querySelector('.vf-run');
       if (run) mountRun(run, pane.querySelector('.sg-rail input'), body);

@@ -1101,7 +1101,7 @@
     font-size: 12px;
     opacity: 0.75;
   }
-  .hc-stale { color: var(--warn); }   /* 감지 지연 경고 — 기존 팔레트의 경고 주황(cbr-sanction과 동일 계열) */
+  .hc-stale { color: var(--warn); }   /* 감지 지연 경고 — 기존 팔레트의 경고 주황(제재 그림 --ev-sanction과 동일 계열) */
   /* 갱신 줄 자리(.hc-slot — updateHeaderCenter): 보이는 것은 갱신 글뿐이다. 지금 탭 · 고른 것(.hc-state)은 좁은 화면의 읽어 주는 1단계 제목으로만 남는다(아래 '세로형 배치' 묶음 — 보이는 글은 좌우 단추가 맡는다) */
   .hc-slot { display: contents; }
   .hc-refresh:empty, .header-center-line.hc-state { display: none; }
@@ -1652,13 +1652,9 @@
   .cbr-msg { color: var(--text3); min-width: 0; overflow-wrap: anywhere; }
   /* 아이콘+텍스트 뱃지: align-items가 center면 baseline 참여 아이템이 없어 박스 하단이 기준선으로 합성 →
      행(baseline 정렬)에서 텍스트가 디센더만큼 위로 뜸. baseline+아이콘만 center로 채팅 행과 기준선 일치 */
-  .cbr-don { display: inline-flex; align-items: baseline; gap: 4px; color: var(--ev-chat); font-weight: 700; }   /* 후원 계열 보라 — 노란색 비선호(Crenop) */
-  .cbr-don svg { width: 12px; height: 12px; align-self: center; }
-  .cbr-sanction { display: inline-flex; align-items: baseline; gap: 4px; color: var(--ev-sanction); font-weight: 700; }
-  .cbr-sanction svg { width: 12px; height: 12px; align-self: center; }
-  .cbr-mission { display: inline-flex; align-items: baseline; gap: 4px; color: var(--ev-chat); font-weight: 700; }
-  .cbr-mission svg { width: 12px; height: 12px; align-self: center; }
-  .cbr-mtitle { color: var(--muted); }
+  /* 후원·제재 줄의 종류 그림 — 글은 채팅과 같은 자리에서 시작하고 그림만 왼쪽으로 내어 쓴다. 색도 그림만, 글은 혼자 있는 줄과 같다 */
+  .cbr-kind svg { width: 12px; height: 12px; margin: 0 4px 0 -16px; vertical-align: -1px; color: var(--ev-chat); }
+  .cbr-kind.sanction svg { color: var(--ev-sanction); }
   .cbr-chan { text-decoration: none; }
   .cbr-chan:hover { text-decoration: underline; }
   .event.chat-bundle { align-items: flex-start; }   /* 다행 묶음: center면 아이콘·아바타·시간이 세로 중앙에 떠 헤더와 분리돼 보임 */
@@ -1721,6 +1717,9 @@
     /* 시간 꼬리는 걸친 글줄만 비킨다. 이름은 왼쪽에 띄우고 긴 이름이 다음 사람 줄까지 흐르지 않게 왼쪽만 비운다. */
     .event.cb-multi:not(.folded) .cbr-who { display: block; float: left; width: 41px; }
     .event.cb-multi:not(.folded) .cbr-msg { display: block; margin-left: 49px; }
+    /* 좁으면 왼쪽에 그림을 내어 쓸 틈이 없다. 후원·제재가 든 묶음은 모든 줄을 그림 자리만큼 들여 글 시작을 맞춘다. */
+    .event.chat-bundle:not(.cb-multi):has(.cbr-kind) .cbr-msg, .event.cb-multi.folded:has(.cbr-kind) .cbr-msg { display: block; margin-left: 16px; }
+    .event.cb-multi:not(.folded):has(.cbr-kind) .cbr-msg { margin-left: 61px; }
     .event.cb-multi:not(.folded) .chat-bundle-row::after { content: ''; display: block; clear: left; }
     .event :is(.event-icon, .event-avatar), .event.chat-bundle .chat-bundle-avatars, .event .event-body > div:first-child { align-self: start; }
     .event .event-avatar, .event.chat-bundle .chat-bundle-avatars { grid-column: 3; grid-row: 1; justify-self: start; }
@@ -1736,17 +1735,17 @@
     .event.chat-bundle .chat-bundle-row + .chat-bundle-row { margin-top: 3px; }   /* 종전 세로 flex의 간격 3 */
     .tl-date { padding: 0 14px 0 11px; }
   }
-  /* 채팅은 방송 위치까지 한 줄로 읽는다. 후원·제재는 긴 종류 이름 아래에 둔다. */
+  /* 채팅·후원·제재는 방송 위치까지 한 줄로 읽는다. */
   @container timeline (min-width: 315px) {
-    .event:has(.event-icon:is(.chat,.chat_emoticon)) .ev-what:has(.ev-where2) {
+    .event .ev-what:has(.ev-where2) {
       display: flex; align-items: center; gap: 3px; height: 33.6px; white-space: nowrap;
     }
-    .event:has(.ev-where2) .event-icon:is(.chat,.chat_emoticon) { height: 33.6px; }
-    .event:has(.event-icon:is(.chat,.chat_emoticon)) :is(.event-action-label,.ev-where2) { white-space: nowrap; }
+    .event:has(.ev-where2) .event-icon { height: 33.6px; }
+    .event:has(.ev-where2) :is(.event-action-label,.ev-where2) { white-space: nowrap; }
   }
   @container timeline (315px <= width < 640px) {
     .event { --wa: 96px; }   /* 세 글자 방송명과 접힌 묶음의 얼굴 사이에도 틈을 남긴다. */
-    .event:has(.ev-where2):has(.event-icon:is(.chat,.chat_emoticon)) :is(.event-detail, .chat-bundle-rows) { margin-bottom: 3px; }   /* 머리가 시간 두 줄의 가운데라 얼굴 위가 16.8 — 마지막 글자 아래도 같게 */
+    .event:has(.ev-where2) :is(.event-detail, .chat-bundle-rows) { margin-bottom: 3px; }   /* 머리가 시간 두 줄의 가운데라 얼굴 위가 16.8 — 마지막 글자 아래도 같게 */
   }
   /* 날짜는 목록 자리 1253px부터 왼쪽 바깥 열에 붙인다. */
   .tl-col { min-width: 0; container: tlcol / inline-size; }
@@ -4639,7 +4638,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-25h';
+const BUILD = '2026-12-26a';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -11758,7 +11757,7 @@ function renderEvent(e, allEvents) {
     post: SVG_ICONS.board, comment_recommend: SVG_ICONS.thumbsup,
     youtube: SVG_ICONS.youtube, cafe_post: SVG_ICONS.coffee,
     chat: SVG_ICONS.chatBubble, chat_emoticon: SVG_ICONS.chatBubble,
-    donation: SVG_ICONS.starBalloon, mission_gift: e.mission === 'battle' ? SVG_ICONS.swords : SVG_ICONS.flame,
+    donation: chatKindIcon(e), mission_gift: chatKindIcon(e), sanction: chatKindIcon(e),
   };
   const actionMap = {
     start: '방송 시작', end: '방송 종료',
@@ -11766,12 +11765,9 @@ function renderEvent(e, allEvents) {
     post: '숲 게시글', comment_recommend: '좋아요 요청',
     youtube: '유튜브 업로드', cafe_post: '카페 게시글',
     chat: '채팅', chat_emoticon: '채팅',
-    donation: '후원',
+    donation: '후원', mission_gift: '후원', sanction: '제재',   // 무슨 후원·제재인지는 내용 줄이 말한다(chatKindHtml)
   };
-  // 제재·미션은 kind/필드에 따라 라벨이 달라 정적 맵 대신 계산 — 문구는 "내용 (XX 방송)" 확정 문법
-  let actionLabel = actionMap[e.type] || e.type;
-  if (e.type === 'sanction') actionLabel = e.kind === 'kick' ? '강제퇴장' : `채팅금지 ${Number(e.seconds) || 0}초`;   // 숫자 칸은 Number()로 — 받은 그대로 마크업에 넣지 않는다(2026-11-04 점검 N10)
-  else if (e.type === 'mission_gift') actionLabel = `${e.mission === 'battle' ? '대결' : '도전'}미션 후원`;
+  const actionLabel = actionMap[e.type] || e.type;
   const member = findMember(e.member_id);
   const avatarSrc = member ? member.img : '';
   const memberColor = member ? member.color : 'var(--name-fallback)';
@@ -11830,18 +11826,16 @@ function renderEvent(e, allEvents) {
     detail = `<div class="event-detail"><span class="hv">${escapeHtml(e.message)}</span></div>`;
   } else if (e.type === 'chat_emoticon') {
     detail = `<div class="event-detail"><span class="hv">${chatEmoHtml(e)}</span></div>`;
-  } else if (e.type === 'donation' && e.amount) {
-    detail = `<div class="event-detail"><span class="hv">${e.kind === 'ad' ? '애드벌룬' : '별풍선'} <span class="ev-amt">${Number(e.amount) || 0}개</span></span></div>`;   // kind 'ad' = 애드벌룬(수집기 2026-10-19c부터)
-  } else if (e.type === 'mission_gift') {
-    detail = `<div class="event-detail"><span class="hv"><span class="ev-amt">${Number(e.amount) || 0}개</span>${e.title ? ` “${escapeHtml(e.title)}”` : ''}</span></div>`;
+  } else if (['donation', 'mission_gift', 'sanction'].includes(e.type)) {
+    detail = `<div class="event-detail"><span class="hv">${chatKindHtml(e)}</span></div>`;
   }
   // 말줄임 없이 꺾는 세부 줄(CSS .ev-wrap 곁 주석) — 변경 셋과 채팅 묶음에 들어가는 채팅류(단건일 때 여기로 온다)
-  if (['title', 'category', 'mode_change', 'chat', 'chat_emoticon', 'donation', 'mission_gift'].includes(e.type)) detail = detail.replace('class="event-detail"', 'class="event-detail ev-wrap"');
+  if (['title', 'category', 'mode_change', 'chat', 'chat_emoticon', 'donation', 'mission_gift', 'sanction'].includes(e.type)) detail = detail.replace('class="event-detail"', 'class="event-detail ev-wrap"');
   if (e.type === 'end' && !e.url && e.member_id) {
     e = { ...e, url: `https://www.sooplive.com/station/${e.member_id}/vod` };
   }
   const eventTime = new Date(e.time).getTime() || 0;
-  const iconHtml = e.type === 'sanction' ? (e.kind === 'kick' ? SVG_ICONS.kickOut : SVG_ICONS.ban) : (iconMap[e.type] || '•');
+  const iconHtml = iconMap[e.type] || '•';
   const inner = `
     <div class="event-icon ${e.type}">${iconHtml}</div>
     ${avatarSrc ? `<img class="event-avatar" src="${avatarSrc}" alt="">` : ''}
@@ -11952,7 +11946,7 @@ function buildTimelineItems(filtered, all) {
 }
 
 // 채팅 묶음 아이템 — 클릭 펼침 없이 내용 전체를 인라인 노출, 내부는 과거→최신 고정(확정 사양).
-// 헤더는 개별 이벤트와 같은 골격: [채팅 아이콘][발화자 아바타들][발화자들 채팅 (⏱) (채널 방송)][시간]. 라벨은 "채팅"만(건수 없음 — 확정).
+// 헤더는 개별 이벤트와 같은 골격: [채팅 아이콘][발화자 아바타들][발화자들 채팅 (⏱) (채널 방송)][시간]. 라벨은 "채팅"(건수 없음 — 확정), 후원만 · 제재만 모이면 그 이름과 그림.
 // 채팅 이모티콘(OGQ — 2026-10-19 Crenop D57 "이모티콘만이면 이모티콘 보여주고 이모티콘+글이면 둘다"): 같이 쓴 글 + '(이모티콘)'. 그림은 띄우지 않는다(2026-10-19f — Crenop
 //   'SOOP 서비스 내 개인 용도로만 사용 가능이면 우리 사이트에서 노출시키지 않는게': 숲 OGQ 마켓 사용안내가 이모티콘은 SOOP 서비스(LIVE·VOD·방송국·e스포츠)에서만 개인 용도로. 19b~19e는 숲 그림 서버의 그림을 띄웠다).
 //   '(이모티콘)'을 누르면 그 이모티콘의 숲 OGQ 마켓 페이지(Crenop '이모티콘 클릭시에는 해당방송 말고 해당 숲 OGQ 이모티콘 링크로') — 주소 꼴은 숲 채팅창과 같다(LiveView.js
@@ -11966,6 +11960,18 @@ function chatEmoHtml(e) {
   const ogq = em && em.id && !/gem/i.test(em.id) ? `https://ogqmarket.sooplive.com/?m=detail&productId=${encodeURIComponent(em.id)}` : '';
   const label = chatEmoLabel(em), tag = ogq ? `<span data-ogq="${escapeHtml(ogq)}">${label}</span>` : label;
   return text ? `${text} ${tag}` : tag;
+}
+// 후원·제재 한 건의 내용 글 — 혼자 있는 줄과 섞인 묶음의 줄이 같이 쓴다
+function chatKindHtml(e) {
+  if (e.type === 'donation') return `${e.kind === 'ad' ? '애드벌룬' : '별풍선'} <span class="ev-amt">${Number(e.amount) || 0}개</span>`;   // kind 'ad' = 애드벌룬(수집기 2026-10-19c부터)
+  if (e.type === 'mission_gift') return `${e.mission === 'battle' ? '대결' : '도전'}미션 <span class="ev-amt">${Number(e.amount) || 0}개</span>${e.title ? ` “${escapeHtml(e.title)}”` : ''}`;
+  return e.kind === 'kick' ? `강제퇴장` : `채팅금지 <span class="ev-amt">${Number(e.seconds) || 0}초</span>`;
+}
+function chatKindIcon(e) {
+  if (e.type === 'donation') return SVG_ICONS.starBalloon;
+  if (e.type === 'mission_gift') return e.mission === 'battle' ? SVG_ICONS.swords : SVG_ICONS.flame;
+  if (e.type === 'sanction') return e.kind === 'kick' ? SVG_ICONS.kickOut : SVG_ICONS.ban;
+  return SVG_ICONS.chatBubble;
 }
 function renderChatBundle(items, allEvents) {
   const first = items[0], last = items[items.length - 1];
@@ -11992,11 +11998,7 @@ function renderChatBundle(items, allEvents) {
     const same = k > 0 && items[k - 1].member_id === i.member_id;   // 이어 말한 줄 — 이름은 자리만 남긴다(.cbr-same, 2026-12-19 Crenop '이어말하면 첫줄만')
     const who = multi ? `<span class="cbr-who"><span class="cbr-name${same ? ' cbr-same' : ''}" style="color: ${m ? m.color + memberGlow(m.color) : 'var(--name-fallback)'}">${escapeHtml(i.member_name || '')}</span></span>` : '';
     let msg, rowUrl = liveUrl;   // 개별 채팅과 동일 동선: 행 전체가 방송으로 이동, 메시지가 http 링크로 시작하면 그 링크로
-    if (i.type === 'donation') msg = `<span class="cbr-don">${SVG_ICONS.starBalloon}${i.kind === 'ad' ? '애드벌룬' : '별풍선'} ${Number(i.amount) || ''}개</span>`;
-    else if (i.type === 'sanction') msg = i.kind === 'kick'
-      ? `<span class="cbr-sanction">${SVG_ICONS.kickOut}강제퇴장</span>`
-      : `<span class="cbr-sanction">${SVG_ICONS.ban}채팅금지 ${Number(i.seconds) || 0}초</span>`;
-    else if (i.type === 'mission_gift') msg = `<span class="cbr-mission">${i.mission === 'battle' ? SVG_ICONS.swords : SVG_ICONS.flame}${i.mission === 'battle' ? '대결' : '도전'}미션 후원 ${Number(i.amount) || 0}개</span>${i.title ? ` <span class="cbr-mtitle">“${escapeHtml(i.title)}”</span>` : ''}`;
+    if (['donation', 'sanction', 'mission_gift'].includes(i.type)) msg = `<span class="cbr-kind ${i.type}">${chatKindIcon(i)}${chatKindHtml(i)}</span>`;
     else if (i.type === 'chat_emoticon') msg = chatEmoHtml(i);
     else {
       msg = escapeHtml(i.message || '');
@@ -12011,14 +12013,18 @@ function renderChatBundle(items, allEvents) {
     }
     return `<a class="chat-bundle-row" href="${escapeHtml(rowUrl)}" target="_blank" rel="noopener">${who}<span class="cbr-msg"><span class="hv">${msg}</span></span></a>`;
   }).join('');
+  // 머리: 후원만 · 제재만 모인 묶음은 그 이름과 그림, 채팅이 섞이면 채팅
+  const label = i => i.type === 'sanction' ? '제재' : i.type === 'donation' || i.type === 'mission_gift' ? '후원' : '채팅';
+  const headLabel = items.every(i => label(i) === label(first)) ? label(first) : '채팅';
+  const head = headLabel === '채팅' ? { type: 'chat' } : items.find(i => i.type === 'donation') || first;
   const solo = multi ? null : findMember(senderIds[0]);   // 한 명이면 사진 칸에 말한 사람(단건 채팅과 같은 뜻) — 장소(채널)는 머리의 '(X 방송)' 링크가 맡는다
   const inner = `
-    <div class="event-icon chat">${SVG_ICONS.chatBubble}</div>
+    <div class="event-icon ${head.type}">${chatKindIcon(head)}</div>
     ${solo ? `<div class="chat-bundle-avatars"><img class="event-avatar" src="${solo.img}" alt="${escapeHtml(solo.name)}"></div>` : ''}
     <div class="event-body">
       <div>
         <span class="event-member">${senderHtml}</span>
-        <span class="ev-what"><span class="event-action"><span class="event-action-label">채팅</span></span><span class="event-target ev-where2">(<a class="cbr-chan" href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener" style="color: ${own ? 'inherit' : channelColor + memberGlow(channelColor)}">${own ? '본인' : escapeHtml(first.channel_name || '')}</a> 방송)</span></span>
+        <span class="ev-what"><span class="event-action"><span class="event-action-label">${headLabel}</span></span><span class="event-target ev-where2">(<a class="cbr-chan" href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener" style="color: ${own ? 'inherit' : channelColor + memberGlow(channelColor)}">${own ? '본인' : escapeHtml(first.channel_name || '')}</a> 방송)</span></span>
       </div>
       <div class="chat-bundle-rows">${rows}</div>
     </div>
@@ -12069,7 +12075,7 @@ function applyChatFold(tl) {
 }
 function chatFoldLabel(el, folded) {
   const who = el.querySelectorAll('.cb-name').length;
-  return `채팅 ${el.querySelectorAll('.chat-bundle-row').length}줄${who > 1 ? ` · ${who}명` : ''} ${folded ? '펴기' : '접기'}`;
+  return `${el.querySelector('.event-action-label').textContent} ${el.querySelectorAll('.chat-bundle-row').length}줄${who > 1 ? ` · ${who}명` : ''} ${folded ? '펴기' : '접기'}`;
 }
 function setChatFold(el, folded) {
   el.classList.toggle('folded', folded);

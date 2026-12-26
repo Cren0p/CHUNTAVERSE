@@ -3017,7 +3017,7 @@
   .cal-tag[data-tag="wow"] { color: var(--tag-wow); }                   /* WoW 노랑 */
   .cal-tag[data-tag="lol"] { color: var(--tag-lol); }                   /* 리그 오브 레전드 금색 */
   .cal-tag[data-tag="switch"] { color: var(--tag-switch); }                /* 닌텐도 빨강 */
-  .cal-tag[data-tag="vrchat"], .cal-tag[data-tag="mocap"], .cal-tag[data-tag="fulltrack"] { color: var(--tag-white); }
+  .cal-tag[data-tag="vrchat"], .cal-tag[data-tag="mocap"], .cal-tag[data-tag="fulltrack"], .cal-tag[data-tag="talk"], .cal-tag[data-tag="quiz"] { color: var(--tag-white); }
   .cal-tag[data-tag="starcraft"] { color: var(--tag-starcraft); }             /* 스타크래프트 — 주신 파일의 색 그대로(Crenop 지정 2026-09-04) */
   .cal-tag[data-tag="roblox"] { color: var(--tag-white); }                /* 로블록스 — 로고가 무채색(검정/하양)이라 어두운 바탕에서는 하양 */
   .cal-tag[data-tag="gta"] { color: var(--tag-white); }                   /* GTA 글자 — 하양. 로고의 테두리는 14px에서 못 살리므로 몸통만(Crenop 지정) */
@@ -3174,6 +3174,7 @@
     flex: 1;
     display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start;
   }
+  .cc-hosts { margin: 0 44px; }   /* 주최 줄에는 '모두 해제'가 없다 — 그 단추(38 + 틈 6)만큼 비워 종류 칸과 세로줄을 맞춘다. 오른쪽 44는 .filter-row와 같은 자리 */
   .filter-type .cal-tag { display: contents; }   /* 종류 칸의 그림 = 카드 제목 앞 종류 그림(태그 고유색은 물려받고 크기는 칸 규격 20px — 일정 버튼 .sch-btn .cal-tag와 같은 수법) */
   /* 가로 보기 — 손짓은 포스터 안에서만, 나머지 영역은 기존 서랍 손짓을 쓴다. */
   .cc-view { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 44px; }
@@ -4104,11 +4105,11 @@
   :root[data-theme="light"] .chem-chat-ico[style*="--nl:"] svg { filter: url(#edge-bubble); }
   :root[data-theme="light"] .profile-fan[style*="--nl:"] { position: relative; }
   :root[data-theme="light"] .profile-fan[style*="--nl:"]::before { content: ''; position: absolute; inset: 0 auto 0 -6px; width: 6px; box-sizing: border-box; border: 1px solid var(--nl); }   /* 팬네임 앞 흰 띠의 둘레 */
-  /* 종류 그림의 테두리(2026-12-19 Crenop '사이트에서 번짐을 뺐으니 여기도 번짐 없이 테두리 … 마크의 다이아몬드부분, 와우, 스타도 테두리 없으면 구분감이 부족함') — 흰 바탕에 묻히는 밝은 그림 아홉에
+  /* 종류 그림의 테두리(2026-12-19 Crenop '사이트에서 번짐을 뺐으니 여기도 번짐 없이 테두리 … 마크의 다이아몬드부분, 와우, 스타도 테두리 없으면 구분감이 부족함') — 흰 바탕에 묻히는 밝은 그림에
      같은 필터 하나(ensureGlowDefs의 #edge-pic — 밝은 부분만 두르므로 마크의 나무 자루에는 선이 없다). 새 종류 그림이 흰색이거나 이만큼 옅으면 이 목록과
      스크립트의 EDGE_TAGS에 더한다(수십 개씩 놓이는 자리에서는 bakeEdges가 이 필터 대신 미리 구운 테두리를 깐다).
      일정 단추에도 적용하되, 목록에 구운 선이 있으면 그 규칙이 이기도록 :where로 우선순위를 유지한다. */
-  :root[data-theme="light"] .cal-tag:is([data-tag="soccer"], [data-tag="vrchat"], [data-tag="mocap"], [data-tag="fulltrack"], [data-tag="gta"], [data-tag="roblox"], [data-tag="minecraft"], [data-tag="wow"], [data-tag="starcraft"]):not(:is(.page-title-link:where(:not(.sch-btn)), .celebration-box) *) svg { filter: url(#edge-pic); }
+  :root[data-theme="light"] .cal-tag:is([data-tag="soccer"], [data-tag="vrchat"], [data-tag="mocap"], [data-tag="fulltrack"], [data-tag="gta"], [data-tag="roblox"], [data-tag="minecraft"], [data-tag="wow"], [data-tag="starcraft"], [data-tag="talk"], [data-tag="quiz"]):not(:is(.page-title-link:where(:not(.sch-btn)), .celebration-box) *) svg { filter: url(#edge-pic); }
   :root[data-theme="light"] .tbm-modal .lr-head:has(.lr-chip) svg { filter: url(#edge-pic); }   /* 흰 시트 단추(색을 안 적은 단추)의 창 — 글씨는 흰 상자, 앞 그림은 흰 그림 + 테두리(2026-12-19 Crenop) */
   :root[data-theme="light"] .fav-flash[style*="--fav-glow"] { box-shadow: 0 0 1px var(--fav-glow), 0 0 2px var(--fav-glow), 0 0 3px var(--fav-glow); }
   /* 키보드 초점선은 --focus-ring을 쓴다. */
@@ -4638,7 +4639,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-26b';
+const BUILD = '2026-12-26c';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -5649,6 +5650,9 @@ const SVG_ICONS = {
   // 로블록스(2026-12-05 Crenop '컨텐츠쪽 종류에 로블록스를 추가해야할것같아, 관련 아이콘도 필요하겠고'): 공개 아이콘 모음 Simple Icons 16.39.0의 roblox 마크(기울인 네모 + 네모 구멍) 그대로 —
   // 원본은 24칸을 꽉 채워 다른 종류 그림처럼 22 크기로 가운데 맞춘 것 말고는 형태 무수정. 색은 태그 규칙(.cal-tag[data-tag=…])이 정하므로 currentColor.
   roblox: `<svg viewBox="0 0 24 24" width="16" height="16"><path d="M18.35 23 L1 18.32 L5.65 1 L23 5.68Z M15.07 10.25 L10.23 8.92 L8.93 13.75 L13.77 15.08Z" fill="currentColor" fill-rule="evenodd"/></svg>`,
+  // 토크 · 퀴즈(2026-12-26 Crenop이 비교 그림에서 고름): 토크 = 각진 따옴표(직접 그림), 퀴즈 = 공개 아이콘 모음 Material Design Icons의 school(학사모) 그대로
+  talk: `<svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 19.5H7.5L10.5 13.5V4.5H1.5V13.5H6ZM15 19.5H19.5L22.5 13.5V4.5H13.5V13.5H18Z" fill="currentColor"/></svg>`,
+  quiz: `<svg viewBox="0 0 24 24" width="16" height="16"><path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z" fill="currentColor"/></svg>`,
   // 스타크래프트 SC 마크 · GTA 글자(2026-09-04 Crenop 제공 파일). 색은 태그 규칙(.cal-tag[data-tag=…])이 정하므로 currentColor.
   starcraft: `<svg viewBox="0 0 512 512"><path d="M58 180.7h129.3l17.1 15.7c.7.7.7.7 1.4.7s1.4 0 1.4-.7l45.7-50c.7-.7.7-1.4.7-2.9-.7-.7-1.4-1.4-2.1-1.4H83.7c-7.1-.7-13.6 1.4-19.3 5-5 4.3-9.3 11.4-9.3 24.3v5.7c.1 2.2 1.5 3.6 2.9 3.6zm429.3-36.4H303l-1.4.7-33.6 31.4c-.7.7-.7 2.9 0 3.6s1.4.7 1.4.7h147.8l7.9 10.7c.7.7 2.1 1.4 3.6.7l60-42.9c.7-.7 1.4-2.1 0-3.6 0-.6-.7-1.3-1.4-1.3zm-61.5 196.4c-5 .7-10 1.4-15 1.4-43.6-1.4-79.3-35-82.9-78.6-.7-5.7-.7-10.7-.7-16.4 0-14.3.7-29.3 3.6-43.6 0-.7 0-1.4-.7-2.1-.7-.7-1.4-.7-2.1-.7h-65.7c-.7 0-2.1.7-2.1 1.4-5.7 16.4-8.6 34.3-8.6 52.1 0 14.3 2.1 21.4 7.1 38.6 12.9 39.3 60 77.1 97.9 77.1 57.1 0 71.4-20 72.1-26.4 0-1.4-.7-2.8-2.9-2.8zM148.7 202.9l-2.1-.7H72.3c-1.4 0-2.1 1.4-2.1 2.1 0 .7 0 1.4.7 1.4 0 0 100.7 116.4 102.9 119.3 0 0 0 .7.7.7l-.7.7h-59.3c-8.6 0-17.1-2.9-24.3-7.9-2.9-2.1-5-5-7.1-7.9H81c-.7 0-1.4 0-2.1.7L23 362.8c-.7.7-.7 2.9 0 3.6.7.7.7.7 1.4.7h207.8c12.1 0 20-12.9 20.7-25 0-5-1.4-10-4.3-13.6-8.5-10.6-99.9-125.6-99.9-125.6z" fill="currentColor"/></svg>`,
   // 주신 가로 워드마크에서 g(9.2~52.8)·t('auto'의 t, 616.5~664.4)·a(522.1~565.2) 흰 몸통 경로만 뽑아 나란히 세운 것 — 다시 그린 것이 아니라 그 파일의 경로 그대로다.
@@ -5662,7 +5666,7 @@ const SVG_ICONS = {
 //  필터가 그대로 그리는 것: 그 밖의 자리(종류 칸 · 큰 카드 · 흰 시트 단추 창), 굽기 전 · 못 구운 때.
 //  종류 그림은 #edge-pic 필터(edgeFilter)의 테두리를 그대로 굽는다. 말풍선은 네 변이 곧아서 화면 점 사이에 걸리면 변마다 선의 굵기 · 진하기가 달라 보인다(2026-12-19 Crenop '테두리의 굵기가 일정해보이지 않는것 같아서 배율에 따라서도') —
 //  네 변을 화면 점에 맞춰 옮기고(아래 snap — 구운 그림을 못 까는 브라우저에서도 건다), 선은 흐림이 아니라 같은 그림의 획을 화면 점 단위로 넓혀 그린다.
-const EDGE_TAGS = ['soccer', 'vrchat', 'mocap', 'fulltrack', 'gta', 'roblox', 'minecraft', 'wow', 'starcraft'];
+const EDGE_TAGS = ['soccer', 'vrchat', 'mocap', 'fulltrack', 'gta', 'roblox', 'minecraft', 'wow', 'starcraft', 'talk', 'quiz'];
 let edgeDpr = 0, edgeCss;   // 마지막으로 구운 배율 — 밝은 화면을 켤 때와 배율이 바뀔 때(watchDpr) 다르면 다시 굽는다 · 구운 그림을 까는 규칙의 <style>
 function bakeEdges() {
   const r = window.devicePixelRatio || 1, pad = Math.ceil(2 * r), dots = px => Math.round(px * r);   // pad = 상자 밖으로 나가는 테두리 자리(화면 점)
@@ -6271,9 +6275,10 @@ const saveChemFilters = () => {
 };
 // 컨텐츠·현수막 필터(2026-09-24 Crenop): 저장은 최근 활동·케미와 같은 '제외 목록', 탭마다 제 키(한 키면 한 탭에서 끈 것이 다른 탭에도 꺼진다).
 // 멤버는 id, 종류는 별칭표(CAL_TAG_ICON)의 키로 적는다 — 시트 표기('VRC'·'브챗')가 달라도 같은 그림이면 같은 종류.
+// 주최(천타 · 왁타 · 숲)는 셋째 키(2026-12-26). 종류 키에 남은 옛 주최 값은 읽지 않는다 — 옛 '모두 해제'에 섞여 꺼진 것이라, 따로 거르는 지금 규칙에 그대로 쓰면 카드가 거의 다 사라진다.
 const LS_CC_FILTER = {
-  content: ['chuntaverse_content_filter_members_off', 'chuntaverse_content_filter_types_off'],
-  banner: ['chuntaverse_banner_filter_members_off', 'chuntaverse_banner_filter_types_off'],
+  content: ['chuntaverse_content_filter_members_off', 'chuntaverse_content_filter_types_off', 'chuntaverse_content_filter_hosts_off'],
+  banner: ['chuntaverse_banner_filter_members_off', 'chuntaverse_banner_filter_types_off', 'chuntaverse_banner_filter_hosts_off'],
 };
 const ccView = {};
 for (const tab of [...Object.keys(LS_CC_FILTER), 'profile', 'music']) {
@@ -6291,7 +6296,7 @@ document.addEventListener('keydown', e => {
   move(e.key === 'ArrowLeft' ? -1 : 1);
 });
 const ccFilter = {};
-for (const tab in LS_CC_FILTER) ccFilter[tab] = { mOff: lsGetSet(LS_CC_FILTER[tab][0], []), kOff: lsGetSet(LS_CC_FILTER[tab][1], []) };
+for (const tab in LS_CC_FILTER) ccFilter[tab] = { mOff: lsGetSet(LS_CC_FILTER[tab][0], []), kOff: lsGetSet(LS_CC_FILTER[tab][1], []), hOff: lsGetSet(LS_CC_FILTER[tab][2], []) };
 const LS_CHEM_CACHE = 'chuntaverse_chem_counts';
 let lastChemText = null;   // 케미 60초 폴링의 직전 응답 원문 — 동일하면 재구축 스킵(lastTimelineSig와 동일 취지)
 
@@ -8710,7 +8715,7 @@ function hcPick(page, parts) { pickSel[page] = parts || []; hcStateRender(); }
 //   묶음마다: 전부 켬 = 적지 않는다 · 하나만 켬 = 그 이름(멤버는 멤버 색) · 그 밖 = '멤버 3/13'(켠 수/전체). 2026-12-02 Claude가 목업에 채운 규칙(Crenop '목업대로')
 function hcFilterSel(pg) {
   const out = [];
-  [['button.filter-member', '멤버', b => MEMBER_BY_ID[b.dataset.id] || b.title || (b.querySelector('img') || {}).alt || ''], ['button.filter-type', '종류', b => (b.querySelector('.filter-lbl') || b).textContent.trim()]].forEach(([sel, word, one]) => {
+  [['button.filter-member', '멤버', b => MEMBER_BY_ID[b.dataset.id] || b.title || (b.querySelector('img') || {}).alt || ''], ['button.filter-type[data-host]', '주최', b => b.textContent.trim()], ['button.filter-type:not([data-host])', '종류', b => (b.querySelector('.filter-lbl') || b).textContent.trim()]].forEach(([sel, word, one]) => {
     const all = [...pg.querySelectorAll(sel)], on = all.filter(b => b.classList.contains('on'));
     if (all.length && on.length < all.length) out.push(on.length === 1 ? one(on[0]) : `${word} ${on.length}/${all.length}`);
   });
@@ -8893,13 +8898,14 @@ const CAL_TAG_ICON = {
   roblox: ['로블', '로블록스', 'roblox'],   // 칸 이름은 첫 표기 — '로블록스' 네 글자는 60px 칸에서 1.5px만 남아 '로블'(2026-12-05 Crenop '로블로 합시다')
   starcraft: ['스타', '스타크래프트', 'sc', 'starcraft'], gta: ['gta', '지티에이'],
   soop: ['숲', 'soop'],   // 다시보기 칩과 같은 ∞ 마크 — 칩은 개수, 태그는 종류라 뜻이 다르고 색도 다르다
+  talk: ['토크'], quiz: ['퀴즈'],   // 2026-12-26 Crenop '카테고리로써 부족해보이는건 토크 컨텐츠랑 퀴즈 컨텐츠'
   music: ['음악', '노래'],   // 음악 탭과 같은 그림(2026-09-02 추가 — 첫 별칭표에서 빠졌던 것)
   tagFilled: ['기타'],       // 이름표 그림은 시트에 '기타'라고 적었을 때만(2026-09-02 Crenop 지정). 표에 없는 태그는 그림 없이 무시한다
 };
 // 종류 그림 색은 태그마다 고유색(2026-09-02 Crenop 지정 — 묶음 색은 철회). 값은 CSS .cal-tag[data-tag=…]에 있다:
 // 축구공 하양 · 마크 손잡이 나무/날 다이아(경로를 둘로 나눠 칠함) · 스팀 파랑 · 배그 주황 · 옵치 위 고리 주황/몸통 하양 ·
 // 와우 노랑 · 스위치 빨강 · VRC·모캡·풀트 하양 · 왁타 #00C6A7 · 천타 민트 · 음악 노랑 · 롤 금색 · '기타'는 이름표(무채색) ·
-// 스타 #CCE1FF · GTA 하양 · 숲 #0388FF(2026-09-04 Crenop 지정) · 로블록스 하양(로고가 검정/하양 무채색 — 2026-12-05 Claude가 정함).
+// 스타 #CCE1FF · GTA · 토크 · 퀴즈 하양 · 숲 #0388FF(2026-09-04 Crenop 지정) · 로블록스 하양(로고가 검정/하양 무채색 — 2026-12-05 Claude가 정함).
 const CAL_TAG_LOOKUP = (() => { const o = {}; for (const [k, names] of Object.entries(CAL_TAG_ICON)) for (const n of names) o[n.toLowerCase()] = k; return o; })();
 function tagIconsHtml(tags) {
   return (tags || []).map(t => {
@@ -15706,42 +15712,45 @@ function renderContent() {
 }
 
 // ── 컨텐츠·현수막 필터 기둥(2026-09-24 Crenop) — 최근 활동 필터(.filter-panel)의 복제: 멤버 13칸 + 종류(카드 제목 앞 종류 그림).
-// 종류 칸은 그 탭 자료에 실제로 있는 종류만, 탭마다 정한 차례(CC_KIND_ORDER)로 — 목록에 없는 종류가 자료에 새로 생기면 그 뒤에 별칭표(CAL_TAG_ICON) 차례로 붙는다.
+// 주최 칸(CC_HOSTS — 누가 열었나)과 종류 칸(CC_KIND_ORDER — 무엇을 했나)은 따로 거른다(2026-12-26 Crenop '세개끼리 묶고 나머지끼리 묶고'). 주최 셋은 자료에 없어도 늘 보인다.
+// 종류 칸은 그 탭 자료에 실제로 있는 종류만 보이고, 없는 종류의 자리는 빈칸으로 남는다 — 목록에 없는 종류가 자료에 새로 생기면 그 뒤에 별칭표(CAL_TAG_ICON) 차례로 붙는다.
 // 별칭표에 없는 종류(그림 없음)는 칸이 생기지 않고 그 카드는 늘 보인다 — 새 종류를 칸으로 쓰려면 그림과 별칭표 줄을 먼저 만든다. 이름표는 별칭표의 첫 표기(영문은 대문자 — VRC).
 // 카드 판정(ccVisible): 등록 멤버 중 하나라도 켜져 있으면 보인다(케미 N인·최근 활동 채팅의 '말한 사람 또는 방송 주인'과 같은 '하나라도').
-//   종류도 아는 종류 중 하나라도 켜져 있으면. 등록 멤버가 없는 카드·아는 종류가 없는 카드는 그 필터와 무관하게 보인다(걸러낼 근거가 없다).
+//   주최 · 종류도 각각 하나라도 켜져 있으면. 등록 멤버가 없는 카드 · 주최를 안 적은 카드 · 아는 종류가 없는 카드는 그 필터와 무관하게 보인다(걸러낼 근거가 없다).
 // 누르면 탭을 통째로 다시 그린다(케미 필터와 같은 방식) — 기둥의 켬/끔·'모두 선택/해제' 글자가 카드와 한 번에 맞는다.
 function ccCardKinds(c) { return [...new Set((c.tags || []).map(t => CAL_TAG_LOOKUP[String(t).toLowerCase()]).filter(Boolean))]; }
 function ccVisible(tab, c) {
   const f = ccFilter[tab];
   const ids = (c.members || []).map(n => MEMBERS.find(m => m.name === n)).filter(Boolean).map(m => m.id);
-  const ks = ccCardKinds(c);
-  return (!ids.length || ids.some(id => !f.mOff.has(id))) && (!ks.length || ks.some(k => !f.kOff.has(k)));
+  const all = ccCardKinds(c), hs = all.filter(k => CC_HOSTS.includes(k)), ks = all.filter(k => !CC_HOSTS.includes(k));
+  return (!ids.length || ids.some(id => !f.mOff.has(id))) && (!hs.length || hs.some(k => !f.hOff.has(k))) && (!ks.length || ks.some(k => !f.kOff.has(k)));
 }
-// 탭별 종류 칸 차례(2026-09-24 Crenop 지정 — 기둥 3칸씩 한 줄): 현수막 VRC 풀트 음악 / 천타 왁타 스팀 / 마크 잔디 옵치 / 롤 배그 와우, 컨텐츠 VRC 풀트 모캡 / 천타 마크 스팀 / 롤 배그 음악
-//   → 2026-10-30 Crenop 다시 지정(null = 줄 바꿈 — renderCcFilter): 현수막 천타 왁타 와우 / VRC 풀트 옵치 / 마크 롤 배그 / 잔디 스팀 음악, 컨텐츠 천타 왁타 / VRC 풀트 모캡 / 마크 롤 배그 / 잔디 스팀 음악
-//   → 2026-11-28 컨텐츠 첫 줄에 와우(현수막과 같은 자리 — Crenop '컨텐츠탭에 와우가 추가되었는데 위치가 현수막탭이랑 달라서': 차례표에 없어 맨 끝 새 줄에 섰다)
-const CC_KIND_ORDER = {
-  banner: ['chuntaverse', 'wak', 'wow', null, 'vrchat', 'fulltrack', 'overwatch', null, 'minecraft', 'lol', 'pubg', null, 'soccer', 'steam', 'music'],
-  content: ['chuntaverse', 'wak', 'wow', null, 'vrchat', 'fulltrack', 'mocap', null, 'minecraft', 'lol', 'pubg', null, 'soccer', 'steam', 'music'],
-};
-function ccFilterKey(tab) { const f = ccFilter[tab]; return [...f.mOff].sort().join(',') + '|' + [...f.kOff].sort().join(','); }
+const CC_HOSTS = ['chuntaverse', 'wak', 'soop'];
+// 종류 칸 차례(2026-12-26 Crenop이 직접 놓음 — 3칸씩 한 줄, 두 탭이 한 표를 쓴다). 그 탭 자료에 없는 종류는 자리를 비워 두 탭에서 같은 종류가 같은 자리에 선다('빈칸은 빈칸대로 두면 양쪽 탭에서 위치가 같게 유지됨').
+const CC_KIND_ORDER = [
+  'vrchat', 'fulltrack', 'mocap',
+  'music', 'quiz', 'talk',
+  'minecraft', 'lol', 'pubg',
+  'wow', 'soccer', 'steam',
+  'overwatch', 'roblox', 'switch',
+  'starcraft', 'gta', 'tagFilled',
+];
+function ccFilterKey(tab) { const f = ccFilter[tab]; return [f.mOff, f.hOff, f.kOff].map(x => [...x].sort().join(',')).join('|'); }
 function renderCcFilter(tab, items) {
   const panel = document.getElementById(tab + 'Filter');
   if (!panel) return;
   const f = ccFilter[tab];
   const present = new Set(items.flatMap(ccCardKinds));
-  const order = CC_KIND_ORDER[tab] || [];
-  // 차례표의 null = 줄 바꿈(2026-10-30): 그 줄의 남은 칸을 빈칸(달력 종류 격자와 같은 cal-kind-spacer)으로 채워 다음 종류가 새 줄 첫 칸에 선다 — 격자는 3열(.filter-types).
-  //   자료에 없는 종류는 빠진다(그 줄만 짧아지고 빈 줄은 생기지 않는다). 차례표에 없는 종류가 자료에 생기면 마지막 줄 다음 새 줄부터 별칭표 차례로
-  const cells = [], brk = () => { while (cells.length % 3) cells.push(null); };
-  order.forEach(k => { if (k === null) brk(); else if (present.has(k)) cells.push(k); });
-  brk();
-  Object.keys(CAL_TAG_ICON).filter(k => !order.includes(k) && present.has(k)).forEach(k => cells.push(k));
-  while (cells.length && cells[cells.length - 1] === null) cells.pop();
+  const cells = CC_KIND_ORDER.map(k => present.has(k) ? k : null);
+  const trim = () => { while (cells.length && cells[cells.length - 1] === null) cells.pop(); };   // 끝의 빈칸은 자리를 지킬 것이 없다
+  trim();
+  while (cells.length % 3) cells.push(null);
+  Object.keys(CAL_TAG_ICON).filter(k => !CC_HOSTS.includes(k) && !CC_KIND_ORDER.includes(k) && present.has(k)).forEach(k => cells.push(k));
+  trim();
   const kinds = cells.filter(Boolean);
   const kindLabel = k => { const n = CAL_TAG_ICON[k][0]; return /^[a-z]+$/.test(n) ? n.toUpperCase() : n; };
   const mAll = MEMBERS.every(m => !f.mOff.has(m.id)), kAll = kinds.every(k => !f.kOff.has(k));
+  const kindBtn = (k, off, attr) => `<button class="filter-type${off.has(k) ? '' : ' on'}" type="button" ${attr}="${k}"><span class="filter-icon"><span class="cal-tag" data-tag="${k}">${SVG_ICONS[k]}</span></span><span class="filter-lbl">${escapeHtml(kindLabel(k))}</span></button>`;
   const grid = ccView[tab].grid;
   panel.innerHTML = `
     <div class="filter-section cc-view-section">
@@ -15757,11 +15766,14 @@ function renderCcFilter(tab, items) {
         <div class="filter-members mgrid">${memberGridHtml(m => `<button class="filter-member${f.mOff.has(m.id) ? '' : ' on'}" type="button" data-id="${m.id}" title="${escapeHtml(m.name)}"><img src="${m.img}" alt="${escapeHtml(m.name)}"></button>`, null)}</div>
       </div>
     </div>
+    ${present.size ? `<div class="filter-section">
+      <div role="group" aria-label="주최" class="filter-types cc-hosts">${CC_HOSTS.map(k => kindBtn(k, f.hOff, 'data-host')).join('')}</div>
+    </div>` : ''}
     ${kinds.length ? `<div class="filter-section">
       
       <div role="group" aria-label="종류" class="filter-row">
         <button class="filter-toggle-all" type="button" data-all="k">${kAll ? '모두 해제' : '모두 선택'}</button>
-        <div class="filter-types">${cells.map(k => !k ? '<span class="filter-type cal-kind-spacer" aria-hidden="true"></span>' : `<button class="filter-type${f.kOff.has(k) ? '' : ' on'}" type="button" data-kind="${k}"><span class="filter-icon"><span class="cal-tag" data-tag="${k}">${SVG_ICONS[k]}</span></span><span class="filter-lbl">${escapeHtml(kindLabel(k))}</span></button>`).join('')}</div>
+        <div class="filter-types">${cells.map(k => k ? kindBtn(k, f.kOff, 'data-kind') : '<span class="filter-type cal-kind-spacer" aria-hidden="true"></span>').join('')}</div>
       </div>
     </div>` : ''}`;
   if (panel.dataset.inited) return;
@@ -15773,12 +15785,14 @@ function renderCcFilter(tab, items) {
     const f = ccFilter[tab];
     const flip = (set, v) => { if (set.has(v)) set.delete(v); else set.add(v); };
     if (b.dataset.id) flip(f.mOff, b.dataset.id);
+    else if (b.dataset.host) flip(f.hOff, b.dataset.host);
     else if (b.dataset.kind) flip(f.kOff, b.dataset.kind);
     else if (b.dataset.all === 'm') f.mOff = MEMBERS.every(m => !f.mOff.has(m.id)) ? new Set(MEMBERS.map(m => m.id)) : new Set();
     else if (b.dataset.all === 'k') { const ks = [...panel.querySelectorAll('[data-kind]')].map(x => x.dataset.kind); f.kOff = ks.every(k => !f.kOff.has(k)) ? new Set(ks) : new Set(); }
     else return;
     lsSetSet(LS_CC_FILTER[tab][0], f.mOff);
     lsSetSet(LS_CC_FILTER[tab][1], f.kOff);
+    lsSetSet(LS_CC_FILTER[tab][2], f.hOff);
     if (tab === 'banner') renderBanners(); else renderContent();
   });
 }

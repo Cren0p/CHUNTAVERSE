@@ -3589,12 +3589,12 @@
      일부만 두 줄이면 같은 목록 안에서 모양이 갈리므로 전부 같이 바꾼다. 구분 '—'는 두 줄일 땐 뺀다. */
   .crew-act-body.d2 .crew-act-li .d { display: block; }
   .crew-act-body.d2 .crew-act-li .d-sep { display: none; }
-  /* 컨텐츠 모아보기 링크 행(E열 검색어 보유 행): [data-mi] 행 처방 그대로 — 평상시 무장식, hover에서 surface2 + 강조색 인셋 링.
-     상시 표지는 무채색 link SVG 하나. */
+  /* 누르는 행(E열에 검색어나 주소가 있는 행 — crewActLink): [data-mi] 행 처방 그대로 — 평상시 무장식, hover에서 surface2 + 강조색 인셋 링.
+     상시 표지는 무채색 링크 그림 하나(crewActIcon). */
   .crew-act-link {
     display: inline-flex; align-items: center; gap: 7px;
     font: inherit; line-height: inherit; text-align: left;
-    color: inherit; cursor: pointer;
+    color: inherit; text-decoration: none; cursor: pointer;
     background: none; border: none;
     padding: 2px 6px; margin: -2px -6px;   /* hover 링이 글자를 살짝 감싸도록 — 음수 마진으로 행 리듬은 그대로([data-mi] 기법) */
     transition: background 0.15s, box-shadow 0.15s;
@@ -4638,7 +4638,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-26a';
+const BUILD = '2026-12-26b';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -5883,32 +5883,37 @@ function titleBadgeStyle(t) {
   const base = t.replace(/^(?:천타버스 )?긴급소집\d* (1등|꼴등|노쇼)$/, '천타버스 긴급소집 $1');
   return TITLE_BADGE_STYLES[base] || ['wing', TITLE_BADGE_FALLBACK];
 }
+// 시트의 연결 칸 하나 → 여는 방법. 멤버 정보의 칭호 연결 칸과 크루 활동 E열이 같이 쓴다(2026-12-26 Crenop '그거랑 같이 만들어주면 좋겠다').
+//   그림 주소 = img(그림 창) · 그 밖의 주소 = url(새 탭) · 글과 사진 파일 이름(260929-1) = key(컨텐츠 모아보기 — openSheetKey) · 빈칸, X, 쓸 수 없는 주소 = ''(누를 수 없음)
+function sheetTarget(cell) {
+  const u = String(cell || '').trim();
+  if (/^https?:\/\//i.test(u)) {
+    const url = u.split(/\s/)[0];
+    let path;
+    try { path = new URL(url).pathname; } catch { return { kind: '' }; }
+    return { kind: PHOTO_URL_RE.test(path) || /\.svg$/i.test(path) ? 'img' : 'url', value: url };
+  }
+  if (!u || /^x$/i.test(u) || /^(?:[a-z][\w+.-]*:\S|\/\/)/i.test(u)) return { kind: '' };
+  return { kind: 'key', value: u };
+}
+function openSheetKey(key) { openContentCollect(/^\d{6}-\d+$/.test(key) ? { photo:key } : key); }
 // 명패에 넣을 수 없는 글자가 있으면 해당 명패만 건너뛴다. 다른 칭호의 연결 순서는 유지한다.
 function titleBadgeHtml(title, target) {
   const t = (title || '').trim();
   if (!t || ![...t].every(ch => BADGE_GLYPHS.g[ch])) return '';
   const [fam, color] = titleBadgeStyle(t);
   const svg = TITLE_BADGE_DRAW[fam](t, cssVar(color), isLightTheme() ? cssVar('--title-ink') : '');
-  const u = String(target || '').trim(), name = escapeHtml(t);
-  const plain = `<span class="profile-member-title" role="img" data-tname="${name}" aria-label="${name}">${svg}</span>`;
-  if (!u || /^x$/i.test(u)) return plain;
-  if (/^https?:\/\//i.test(u)) {
-    let path;
-    try { path = new URL(u).pathname; } catch { return plain; }
-    if (PHOTO_URL_RE.test(path) || /\.svg$/i.test(path)) return `<button class="profile-member-title has-img" type="button" data-timg="${escapeHtml(u)}" data-tname="${name}" aria-label="${name} — 이미지 보기">${svg}</button>`;
-    return `<a class="profile-member-title" href="${escapeHtml(u)}" target="_blank" rel="noopener" data-tname="${name}" aria-label="${name} — 새 탭에서 열기">${svg}</a>`;
-  }
-  if (/^(?:[a-z][\w+.-]*:|\/\/)/i.test(u)) return plain;
-  return `<button class="profile-member-title" type="button" data-tkey="${escapeHtml(u)}" data-tname="${name}" aria-label="${name} — 컨텐츠 보기">${svg}</button>`;
+  const { kind, value } = sheetTarget(target), name = escapeHtml(t);
+  if (kind === 'img') return `<button class="profile-member-title has-img" type="button" data-timg="${escapeHtml(value)}" data-tname="${name}" aria-label="${name} — 이미지 보기">${svg}</button>`;
+  if (kind === 'url') return `<a class="profile-member-title" href="${escapeHtml(value)}" target="_blank" rel="noopener" data-tname="${name}" aria-label="${name} — 새 탭에서 열기">${svg}</a>`;
+  if (kind === 'key') return `<button class="profile-member-title" type="button" data-tkey="${escapeHtml(value)}" data-tname="${name}" aria-label="${name} — 컨텐츠 보기">${svg}</button>`;
+  return `<span class="profile-member-title" role="img" data-tname="${name}" aria-label="${name}">${svg}</span>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button.profile-member-title');
   if (!b) return;
   if (b.dataset.timg) openTitleImageModal(b.dataset.tname, b.dataset.timg);
-  else if (b.dataset.tkey) {
-    const key = b.dataset.tkey;
-    openContentCollect(/^\d{6}-\d+$/.test(key) ? { photo:key } : key);
-  }
+  else if (b.dataset.tkey) openSheetKey(b.dataset.tkey);
 });
 // 기존 쉼표·세로줄 구분도 허용한다. 연결이 없는 자리는 X로 남긴다.
 function titleBadgesHtml(titleCell, imgCell) {
@@ -6431,7 +6436,7 @@ const LS_MEMBERINFO_CACHE = 'chuntaverse_memberinfo_cache_v2';   // v2: I열(숲
 const LS_VACATION_CACHE = 'chuntaverse_vacation_cache_v2';   // v2: 시작 칸을 끝 앞에 끼워 끝이 C에서 D로 밀림(2026-11-03b) — 옛 캐시를 새 파서로 읽으면 어긋난다
 try { localStorage.removeItem('chuntaverse_vacation_cache_v1'); } catch (e) {}   // 버린 옛 키 청소(chem_names v1과 같은 관례)
 const LS_LINKS_CACHE = 'chuntaverse_links_cache_v1';
-let crewActs = [];       // [{section, date, text, tag, key}] — 시트 행 순서 = 표시 순서. key(E열)는 컨텐츠 모아보기 검색어
+let crewActs = [];       // [{section, date, text, tag, key}] — 시트 행 순서 = 표시 순서. key(E열)는 누르면 열 것(sheetTarget)
 // 음악 목록. 시트 행 순서 = 표시 순서(정렬 안 함), 연속된 같은 목록제목이 한 덩어리.
 // 목록 개수를 2개로 고정하지 않는 이유: 제목이 시트에 있으므로 3개든 1개든 시트가 정한다.
 let profileVideos = [];   // [{target, section, title, url, img}]
@@ -6597,7 +6602,7 @@ function youtubeVideoId(url) {
 }
 
 function parseCrewActRows(rows) {
-  // E열(2026-08-24 신설) = 컨텐츠 모아보기 검색어(줄바꿈·쉼표·| 다중 — 줄바꿈은 2026-11-06b 구분자 통일). 값 있는 행은 클릭 가능 — 컨텐츠 제목 부분일치 수집 모달(openContentCollect).
+  // E열(2026-08-24 신설) = 누르면 열 것 하나 — 주소면 그 주소, 글이면 컨텐츠 모아보기 검색어(줄바꿈·쉼표·| 다중 — 줄바꿈은 2026-11-06b 구분자 통일). 가르는 법은 sheetTarget.
   return rows.filter(r => r[0] && r[2] && r[0] !== '섹션').map(r => ({ section: r[0], date: r[1] || '', text: r[2], tag: r[3] || '', key: (r[4] || '').trim() }));
 }
 function parseMemberInfoRows(rows) {
@@ -17253,6 +17258,14 @@ function peekRow(row) {
   fit(); row.peek();
   if (window.ResizeObserver) new ResizeObserver(() => { if (row.isConnected && row.parentNode.clientWidth && row.parentNode.clientWidth !== lastW) { fit(); row.peek(); } }).observe(row.parentNode);
 }
+// 크루 활동 한 줄 — E열이 연결이면 누르는 글로 감싼다(sheetTarget). 표지는 케미 탭과 같다: 바깥 주소 = externalLink, 사이트 안에서 열림 = link
+function crewActIcon(a) { const k = sheetTarget(a.key).kind; return k && SVG_ICONS[k === 'url' ? 'externalLink' : 'link']; }
+function crewActLink(a, label) {
+  const { kind, value } = sheetTarget(a.key), v = escapeHtml(value || '');
+  if (kind === 'url') return `<a class="crew-act-link" href="${v}" target="_blank" rel="noopener">${label}</a>`;
+  if (kind) return `<button class="crew-act-link" type="button" data-${kind}="${v}"${kind === 'img' ? ` data-name="${escapeHtml(a.text)}"` : ''}>${label}</button>`;
+  return label;
+}
 function crewHistoryHtml(events) {
   if (!events.length) return '';
   const legend = (kind, title) => `<span>${SVG_ICONS[kind]} ${title}</span>`;
@@ -17261,11 +17274,11 @@ function crewHistoryHtml(events) {
     const t = vs ? a.text.replace(/^vs\.?\s+/i, '') : a.text;
     // 대전은 시트의 'vs 상대 결과 (종목)'을 셋으로 나눈다. 이 꼴이 아니면 글 그대로 보인다
     const m = vs && t.match(/^(.+?)\s+(승리|패배|우승|준우승|무승부|\d+위)(?:\s*\((.+)\))?$/);
-    const end = crewTagHtml(a.tag) + (a.key ? `<span class="lk">&nbsp;${SVG_ICONS.link}</span>` : '');
+    const icon = crewActIcon(a), end = crewTagHtml(a.tag) + (icon ? `<span class="lk">&nbsp;${icon}</span>` : '');
     const label = m
       ? `<span class="crew-vs"><b>${escapeHtml(m[1])}</b> <b class="${{승리:'rk-in',우승:'rk-in',패배:'rk-out'}[m[2]] || ''}">${m[2]}</b> <small>${escapeHtml(m[3] || '')}${end}</small></span>`
-      : `<span>${a.key && !vs ? `<span class="lk lk-l">${SVG_ICONS.link}&nbsp;</span>` : ''}${escapeHtml(t)}${end}</span>`;
-    const text = a.key ? `<button class="crew-act-link" type="button" data-key="${escapeHtml(a.key)}">${label}</button>` : label;
+      : `<span>${icon && !vs ? `<span class="lk lk-l">${icon}&nbsp;</span>` : ''}${escapeHtml(t)}${end}</span>`;
+    const text = crewActLink(a, label);
     return `<div class="crew-event" data-kind="${vs ? 'vs' : 'star'}">
       <span role="img" aria-label="${vs ? '크루대전' : '주요 사건'}">${vs ? SVG_ICONS.crewVs : SVG_ICONS.crewStar}</span>
       <span class="d">${escapeHtml(a.date)}</span>${text}
@@ -17313,9 +17326,9 @@ function renderProfileCrew(body) {
       if (/연혁|대전/.test(a.section)) { history.push(a); return; }
       if (!secs.length || secs[secs.length - 1].title !== a.section) secs.push({ title: a.section, items: [] });
       const inner = `${a.date ? `<span class="d">${escapeHtml(a.date)}</span><span class="d-sep"> — </span>` : ''}${escapeHtml(a.text)}${crewTagHtml(a.tag)}`;
-      // key(E열) 있는 행 = 컨텐츠 모아보기 링크(2026-08-24 Crenop 확정: 민트 박스 + link SVG — 사이트 내 링크 표지)
-      secs[secs.length - 1].items.push(a.key
-        ? `<div class="crew-act-li"><span class="dot">•</span><button class="crew-act-link" type="button" data-key="${escapeHtml(a.key)}"><span>${inner}<span class="lk">&nbsp;${SVG_ICONS.link}</span></span></button></div>`   // 글은 한 덩어리(span) — 버튼이 flex라 날짜·본문·기간이 제각각 칸이 돼 좁은 폭에서 기간이 '(2026년 1월 / ~)'로 꺾였다(2026-09-23d). 아이콘도 글 흐름 안 마지막 낱말 뒤(2026-09-24 Crenop — 글이 꺾이면 줄 오른쪽 끝으로 떨어져 나갔다). 그림 앞은 붙임 공백만으로는 꺾일 수 있어 공백+그림을 한 덩어리(.lk, 줄바꿈 금지)로 앞 글자에 붙인다
+      const icon = crewActIcon(a);   // E열이 연결인 행(2026-08-24 Crenop 확정: 민트 박스 + 링크 그림)
+      secs[secs.length - 1].items.push(icon
+        ? `<div class="crew-act-li"><span class="dot">•</span>${crewActLink(a, `<span>${inner}<span class="lk">&nbsp;${icon}</span></span>`)}</div>`   // 글은 한 덩어리(span) — 버튼이 flex라 날짜·본문·기간이 제각각 칸이 돼 좁은 폭에서 기간이 '(2026년 1월 / ~)'로 꺾였다(2026-09-23d). 아이콘도 글 흐름 안 마지막 낱말 뒤(2026-09-24 Crenop — 글이 꺾이면 줄 오른쪽 끝으로 떨어져 나갔다). 그림 앞은 붙임 공백만으로는 꺾일 수 있어 공백+그림을 한 덩어리(.lk, 줄바꿈 금지)로 앞 글자에 붙인다
         : `<div class="crew-act-li"><span class="dot">•</span><span>${inner}</span></div>`);
     });
     actsGrid = secs.map(sec => `<div class="crew-act-sec"><div class="crew-act-sub" role="heading" aria-level="2">${escapeHtml(sec.title)}</div>${sec.items.join('')}</div>`).join('');
@@ -17334,7 +17347,7 @@ function renderProfileCrew(body) {
   linkCrewPhoto(body.querySelector('.crew-photo'));
   fitCrewDates();   // 날짜 줄 두 줄 전환(2026-09-24)
   mediaShelf(body, 'profile', crewStripItems(), 'Favicon.webp' + SITE_IMG_V, 'crew');
-  body.querySelectorAll('.crew-act-link').forEach(btn => btn.addEventListener('click', () => openContentCollect(btn.dataset.key)));
+  body.querySelectorAll('button.crew-act-link').forEach(btn => btn.addEventListener('click', () => btn.dataset.img ? openTitleImageModal(btn.dataset.name, btn.dataset.img) : openSheetKey(btn.dataset.key)));
 }
 
 // ── 프로필 항목 모아보기: 행(data-mi) 클릭 → 전 멤버의 해당 항목을 lrOverlay(좋아요·일정 공용)에 정렬 표시 ──

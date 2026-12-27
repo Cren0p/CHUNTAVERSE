@@ -239,6 +239,7 @@
     --glass-bar: rgba(22,22,22,.62);        /* 상단바 · 보조바(1150 이하) */
     --glass-top: rgba(34,34,34,.8);         /* PC의 상단바 — 보조바보다 진해 한 층 위로 보인다 */
     --glass-sub: rgba(10,10,10,.42);        /* PC의 보조바 */
+    --sub-fill: #0A0A0A;                    /* PC 보조바의 비치는 단추 밑에 까는 색 — 그림자 없는 보조바와 같은 값 */
     --sh-top: 0 6px 16px rgba(0,0,0,.6);    /* PC의 상단바가 보조바에 드리우는 그림자 */
     --glass-head: rgba(22,22,22,.7);
     --glass-panel: rgba(22,22,22,.78);
@@ -314,6 +315,7 @@
     --glass-bar: rgba(255,255,255,.7);
     --glass-top: rgba(255,255,255,.86);
     --glass-sub: rgba(255,255,255,.58);
+    --sub-fill: #F2F2F2;
     --sh-top: 0 5px 14px rgba(0,0,0,.2);
     --glass-head: rgba(255,255,255,0.76);
     --glass-panel: rgba(255,255,255,0.8);
@@ -1961,9 +1963,9 @@
   /* 멤버를 하나 고르는 탭(통계 · 달력 · 음악)의 맨 뒤 바탕(2026-12-27 Crenop '나. 멤버 색이 번짐' · '배경색에 멤버/천타버스 색을 깔아주면'): 고른 멤버의 색이 번진다. 천타버스는 민트.
      밝은 화면의 체비 · 나나문은 회색 바탕에 묻혀 바닥을 격자 색으로, 빛은 제 색 그대로('나. 바닥은 격자 색, 빛은 멤버 색'). 색은 pageTone이 준다.
      화면에 고정한 한 장이고 흐림 필터를 쓰지 않는다. body 바탕을 비워야 보인다(z-index -1). background-attachment: fixed는 쓰지 않는다 — 내릴 때마다 다시 칠한다 */
-  .page-tone { --tone-bg: radial-gradient(circle 42vmax at 0 0, rgba(var(--mc-rgb), var(--ga, .36)), transparent), radial-gradient(circle 42vmax at 100% 0, rgba(var(--mc-rgb), var(--gb, .3)), transparent), radial-gradient(circle 42vmax at 0 100%, rgba(var(--mc-rgb), var(--gb, .3)), transparent), radial-gradient(circle 42vmax at 100% 100%, rgba(var(--mc-rgb), var(--ga, .36)), transparent), var(--floor, var(--bg)); }   /* 네 모서리(2026-12-27 Crenop '가) 정도로 티나지 않게') */
-  :root[data-theme="light"] .page-tone { --ga: .6; --gb: .6; --lit: 1; }
-  :root[data-theme="light"] .page-tone[data-gray] { --ga: 1; --gb: 1; }
+  .page-tone { --ga: .18; --gb: .15; --tone-bg: radial-gradient(circle 45vmax at 15vmax 5vmax, rgba(var(--glow-rgb), var(--ga)) var(--core, 0%), transparent), radial-gradient(circle 45vmax at calc(100% - 10vmax) 100%, rgba(var(--glow-rgb), var(--gb)) var(--core, 0%), transparent), var(--floor, var(--bg)); }   /* 11시 · 5시(2026-12-27 Crenop — 네 모서리는 가운데 빈 곳을 본문이 덮어 색판처럼 보였다). 밝은 화면의 진하기는 멤버 색마다 pageTone이 준다 */
+  :root[data-theme="light"] .page-tone { --lit: 1; }
+  .page-tone[data-gray] { --core: 40%; }
   body:has(.page-tone.active) { background: none; }
   .page-glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--tone-bg); }
   .page-glow.veil { z-index: 3; clip-path: inset(var(--head-h, 0px) 0 calc(100% - var(--head-h, 0px) - 20px) 0); }   /* 통계 — 붙은 목록 머리 줄 위 20px 틈: 지나가는 줄을 같은 그림으로 가린다. 위 상자(4)는 이 위로 지나가고, 머리 줄(3)은 문서에서 뒤라 이긴다 */
@@ -4355,7 +4357,12 @@
   }
   .calendar-day.cal-cell.today { box-shadow: inset 0 0 0 1.5px var(--cal-today), var(--sh-box); }   /* 오늘 칸의 노란 테두리(.calendar-day.today)가 그림자를 덮지 않게 */
   .main-header { box-shadow: var(--sh-bar); }
-  @media (min-width: 1151px) { .topbar { box-shadow: var(--sh-top); } }
+  /* PC의 상단바가 보조바에 드리우는 그림자 — 상단바에 걸면 한 층 아래인 보조바의 단추까지 덮어 어둡게 보인다(2026-12-27 Crenop). 보조바 안쪽, 바탕 위 · 단추 밑에 깐다 */
+  @media (min-width: 1151px) { .main-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 40px; z-index: -1; box-shadow: var(--sh-top); pointer-events: none; }
+    /* 바탕이 옅은 겹 색인 단추는 뒤의 그림자가 비친다 — 보조바 색을 밑에 깐다. :where는 흰 단추 · 최애 단추의 제 바탕 규칙이 이기게 */
+    .main-header :where(.page-title-link, .celebration-box), .main-header .nav-notify-bell.on { background: linear-gradient(rgba(var(--btn-rgb), var(--btn-a-bg)) 0 0), var(--sub-fill); }
+    .main-header :where(.page-title-link, .celebration-box):hover, .main-header .nav-notify-bell.on:hover { background: linear-gradient(rgba(var(--btn-rgb), var(--btn-a-bg-hover)) 0 0), var(--sub-fill); }
+    .main-header .nav-live-badge.on { background: linear-gradient(var(--live-bg) 0 0), var(--sub-fill); } }
   .timeline-header { box-shadow: var(--sh-head); }
   #timeline > .timeline-header { box-shadow: -1px 0 0 var(--border), calc(-1 * var(--tl-date-col, 15px) - 1px) 0 0 var(--bg), var(--sh-head); }
   /* 관련 링크 표의 얼굴 줄(붙는 머리 줄)도 같은 그림자 — 바탕은 단추와 같은 칸 색 그대로(2026-12-10 Crenop '최상단 얼굴쪽도 흰색배경 흰색채움 + 그림자로'). 칸(th)마다 그림자를 걸면 칸 사이에
@@ -4722,7 +4729,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-27g';
+const BUILD = '2026-12-27i';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -16642,11 +16649,22 @@ function memberTone(hex) {
   const v = hexToRgb(hex).split(',').map(Number);
   return isLightTheme() && Math.max(...v) - Math.min(...v) < 24 ? headTone(hex, cssVar('--heat-empty')) : hex;
 }
+// 색의 채도(OKLab의 색 두 축) — 회색이면 0
+function hexChroma(hex) {
+  const [r, g, b] = hexToRgb(hex).split(',').map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return Math.hypot(1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s);
+}
+// 밝은 화면의 바탕 빛은 멤버마다 비슷하게 보이도록 채도가 낮은 색일수록 진하게 깐다(2026-12-27 Crenop '밝은화면 체비/마다옴은 티가 잘 안난다' — 모두 24%면 마다옴 · 임하밍 · 카푸가 묻혔다).
+//   0.045 = 고른 그림의 값(캬앙 22% · 마다옴 49% · 카푸 71%). 색기가 없는 둘은 빛을 끝까지, 가장 밝은 칸이 255가 되게 올린다(나나문이 제 색 그대로면 회색 바닥과 가까워 은은했다)
 function pageTone(tab, hex = cssVar('--accent-solid')) {   // 색을 안 주면 천타버스
-  const page = document.getElementById('page-' + tab), tone = memberTone(hex), gray = tone !== hex;
+  const page = document.getElementById('page-' + tab), tone = memberTone(hex), gray = tone !== hex, rgb = hexToRgb(hex);
   page.toggleAttribute('data-gray', gray);
-  page.style.setProperty('--mc-rgb', hexToRgb(hex)); page.style.setProperty('--mb', tone);
+  page.style.setProperty('--mc-rgb', rgb); page.style.setProperty('--mb', tone);
+  const v = rgb.split(',').map(Number);
+  page.style.setProperty('--glow-rgb', gray ? v.map(x => Math.round(x * 255 / Math.max(...v))).join(',') : rgb);
   if (gray) page.style.setProperty('--floor', tone); else page.style.removeProperty('--floor');
+  for (const k of ['--ga', '--gb']) if (isLightTheme()) page.style.setProperty(k, gray ? 1 : Math.min(1, 0.045 / hexChroma(hex)).toFixed(2)); else page.style.removeProperty(k);
 }
 function timeStatsValues(ts) {   // 방송이 없거나(ts = null) 정할 수 없는 평균(끝난 방송 없음 · 방향 상쇄)은 '-' — 옆의 시청자 칸과 같다
   const hm = min => min === null ? '-' : `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;

@@ -1,5 +1,6 @@
 # 생방송 카드 얼굴 사본(faces/) — 하루 한 번, 숲 방송국 사진이 바뀐 멤버만 108px webp로 다시 만든다(2026-10-28 점검 F21,
 # Crenop '지금상태로 저장해두고 하루에 한번 변경여부를 체크하는 방식'). 숲 원본은 한 장 최대 약 1.9MB, 13장이 첫 방문 내려받기의 약 80%였다.
+# 숲 사진이 움짤이면 사본도 원본의 장 수·속도 그대로 움직이는 webp로 만든다(2026-12-27 Crenop '계속 움직임 … 원본 그대로를 반영'). 종전엔 첫 장만 담았다.
 # 바뀌었는지는 사진을 받지 않고 머리(Last-Modified·Content-Length)로 본다 — 기록은 faces/faces.json. 멤버 목록은 index.html의 MEMBERS에서 읽는다.
 # 사진 하나를 못 받으면 그 멤버는 옛 사본을 둔다. 13명 모두 못 받으면 실패로 끝낸다(숲이 이 서버를 막았는지 알 수 있게).
 # 파일 하나로 둔다 — GitHub 웹 화면은 폴더째 올리기가 안 되어 'Create new file'로 이 파일만 만든다(2026-10-28 Crenop).
@@ -28,10 +29,11 @@ jobs:
           python - <<'PY'
           import io, json, os, re, sys, urllib.request
           from email.utils import parsedate_to_datetime
-          from PIL import Image
+          from PIL import Image, ImageSequence
 
           OUT = 'faces'   # 레포 맨 위에서 돈다
           SIZE = 108      # 카드 얼굴 36px × 휴대폰 화면 배율 3(S25 — 360 폭이 1080 화소)
+          MADE = 2        # 사본 만드는 법의 판 — 아래 만드는 줄을 고치면 하나 올린다(사진이 그대로여도 13장을 한 번 다시 만든다)
           UA = 'chuntaverse-faces/1.0 (+https://chuntaverse.com)'
 
           html = open('index.html', encoding='utf-8').read()
@@ -46,7 +48,7 @@ jobs:
           # 숲 사진 서버는 지역마다 Last-Modified가 1초 다를 수 있다(2026-10-28 실측 — 체비 사진이 이 작업에선 :39, 한국에선 늘 :40).
           # 크기가 같고 1분 안이면 같은 사진으로 본다(안 그러면 사진은 그대로인데 기록 파일만 다시 올라간다)
           def same(a, b):
-              if not a or a.get('len') != b['len']:
+              if not a or a.get('len') != b['len'] or a.get('made') != b['made']:
                   return False
               try:
                   return abs((parsedate_to_datetime(a['lm']) - parsedate_to_datetime(b['lm'])).total_seconds()) <= 60
@@ -62,14 +64,22 @@ jobs:
               out = os.path.join(OUT, uid + '.webp')
               try:
                   with req(url, 'HEAD') as r:
-                      head = {'lm': r.headers.get('Last-Modified', ''), 'len': r.headers.get('Content-Length', '')}
+                      head = {'lm': r.headers.get('Last-Modified', ''), 'len': r.headers.get('Content-Length', ''), 'made': MADE}
                   if same(rec.get(uid), head) and os.path.exists(out):
                       continue
                   with req(url, 'GET') as r:
-                      im = Image.open(io.BytesIO(r.read())).convert('RGB')
+                      im = Image.open(io.BytesIO(r.read()))
                   s = min(im.size)   # 카드는 object-fit: cover — 가운데 정사각으로 자른다
                   x, y = (im.width - s) // 2, (im.height - s) // 2
-                  im.crop((x, y, x + s, y + s)).resize((SIZE, SIZE), Image.LANCZOS).save(out, 'WEBP', quality=88, method=6)
+                  frames, times = [], []   # RGBA — 배경이 투명한 사진은 투명한 채로(원본 그대로)
+                  for f in ImageSequence.Iterator(im):
+                      frames.append(f.convert('RGBA').crop((x, y, x + s, y + s)).resize((SIZE, SIZE), Image.LANCZOS))
+                      t = f.info.get('duration', 0)
+                      times.append(t if t > 10 else 100)   # 브라우저는 10ms 이하로 적힌 움짤을 한 장 100ms로 돌린다
+                  if len(frames) > 1:
+                      frames[0].save(out, 'WEBP', save_all=True, append_images=frames[1:], duration=times, loop=0, quality=60, method=6)
+                  else:
+                      frames[0].save(out, 'WEBP', quality=88, method=6)
                   rec[uid] = head
                   changed.append(uid)
               except Exception as e:

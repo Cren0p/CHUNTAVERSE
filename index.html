@@ -4722,7 +4722,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-27f';
+const BUILD = '2026-12-27g';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -6003,9 +6003,10 @@ function sheetTarget(cell) {
 }
 function openSheetKey(key) { openContentCollect(/^\d{6}-\d+$/.test(key) ? { photo:key } : key); }
 // 명패에 넣을 수 없는 글자가 있으면 해당 명패만 건너뛴다. 다른 칭호의 연결 순서는 유지한다.
+function canDrawTitle(t) { return [...t].every(ch => BADGE_GLYPHS.g[ch]); }
 function titleBadgeHtml(title, target) {
   const t = (title || '').trim();
-  if (!t || ![...t].every(ch => BADGE_GLYPHS.g[ch])) return '';
+  if (!t || !canDrawTitle(t)) return '';
   const [fam, color] = titleBadgeStyle(t);
   const svg = TITLE_BADGE_DRAW[fam](titleLabel(t), cssVar(color), isLightTheme() ? cssVar('--title-ink') : '');
   const { kind, value } = sheetTarget(target), name = escapeHtml(t);
@@ -6021,39 +6022,41 @@ document.addEventListener('click', e => {
   else if (b.dataset.tkey) openSheetKey(b.dataset.tkey);
 });
 // 기존 쉼표·세로줄 구분도 허용한다. 연결이 없는 자리는 X로 남긴다.
+function splitTitles(cell) { return String(cell || '').split(/[,|/\n]/).map(x => x.trim()).filter(Boolean); }
 function titleBadgesHtml(titleCell, imgCell) {
-  const titles = String(titleCell || '').split(/[,|/\n]/).map(x => x.trim()).filter(Boolean);
+  const titles = splitTitles(titleCell);
   const targets = String(imgCell || '').split(/[,|\n]/).map(x => x.trim());
   return titles.map((t, i) => titleBadgeHtml(t, targets[i] || '')).join('');
+}
+// 명패 폭은 사이트 전체에서 하나 — 멤버들이 받은 칭호 가운데 가장 긴 명패에 맞춘다(2026-12-27 Crenop '멤버별로 칭호 폭이 일치되는게 아니라 전 탭에서 일치되는걸 생각했는데').
+//   좁은 폭에서 멤버마다 폭을 줄여 두 열로 넣던 것은 뺐다 — 같은 날 정한 폭이 깨진다
+function titleSlot() {
+  const all = Object.values(MEMBER_INFO).flatMap(info => splitTitles(info.title)).filter(canDrawTitle);
+  return Math.ceil(Math.max(...all.map(t => {
+    const [fam, color] = titleBadgeStyle(t);
+    return Number(TITLE_BADGE_DRAW[fam](titleLabel(t), color, '').match(/ width="([\d.]+)"/)[1]);
+  })));
 }
 let titleGridObserver;
 function fitTitleGrid(box) {
   titleGridObserver?.disconnect();
   if (!box || !box.children.length) return;
-  const badges = [...box.children].map(el => {
+  const badges = [...box.children], n = badges.length, gap = 7, slot = titleSlot();
+  for (const el of badges) {
     const t = titleLabel(el.dataset.tname), [fam, color] = titleBadgeStyle(el.dataset.tname);
-    const ink = badgeTextLayout(t, 0, 0).W;
-    return { el, t, fam, color, ink, width: Number(el.firstElementChild.getAttribute('width')),
-      min: ink + 2 * ({ wing:16, sun:24, tag:8, award:28 }[fam]) };
-  });
-  const normal = Math.ceil(Math.max(...badges.map(b => b.width)));
-  let previous = 0;
+    el.innerHTML = TITLE_BADGE_DRAW[fam](t, cssVar(color), isLightTheme() ? cssVar('--title-ink') : '', (slot - badgeTextLayout(t, 0, 0).W) / 2);
+  }
   function layout(width) {
     if (width <= 0) return;
-    const gap = 7, half = Math.floor((width - gap) / 2);
-    const pair = width < 350 && badges.length > 1 && normal > half && badges.every(b => b.min <= half);
-    const slot = pair ? half : normal;
     const capacity = Math.max(1, Math.floor((width + gap) / (slot + gap)));
-    const n = badges.length, rows = Math.ceil(n / capacity), cols = Math.ceil(n / rows);
+    const rows = Math.ceil(n / capacity), cols = Math.ceil(n / rows);
     box.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0,' + slot + 'px))';
     // 각 줄의 개수 차이는 최대 하나. 마지막 줄도 첫 열에서 시작한다.
     let start = 0, row = 0;
-    badges.forEach(({ el, t, fam, color, ink }, i) => {
+    badges.forEach((el, i) => {
       el.style.gridColumn = i === start ? '1' : '';
       if (i === start) start += Math.floor(n / rows) + (row++ < n % rows ? 1 : 0);
-      if (slot !== previous) el.innerHTML = TITLE_BADGE_DRAW[fam](t, cssVar(color), isLightTheme() ? cssVar('--title-ink') : '', (slot - ink) / 2);
     });
-    previous = slot;
   }
   layout(box.getBoundingClientRect().width);
   if (window.ResizeObserver) {
@@ -11772,7 +11775,7 @@ function buildCard(m, info) {
     modeBadge = parts.length > 1 ? `<span class="badge-mode-wrap">${spans}</span>` : spans;
   }
   // 얼굴 = 사이트의 사본 faces/{아이디}.webp(108px — 레포의 하루 한 번 작업 .github/workflows/faces.yml이 숲 방송국 사진이 바뀐 멤버만 다시 만든다.
-  //   2026-10-28 점검 F21 Crenop '지금상태로 저장해두고 하루에 한번 변경여부를 체크하는 방식' — 종전엔 숲 원본(한 장 최대 약 1.9MB, 13장이 첫 방문의 약 80%)).
+  //   2026-10-28 점검 F21 Crenop '지금상태로 저장해두고 하루에 한번 변경여부를 체크하는 방식' — 종전엔 숲 원본(한 장 최대 약 1.9MB, 13장이 첫 방문의 약 80%)). 숲 사진이 움짤이면 사본도 원본의 장 수·속도 그대로 계속 움직인다(2026-12-27 Crenop '계속 움직임 … 원본 그대로를 반영').
   //   사본을 못 받으면 숲 원본 → 사이트 멤버 그림
   const avatarHtml = `<img class="card-avatar" src="faces/${m.id}.webp" alt="" onerror="this.dataset.f ? (this.onerror = null, this.src = '${m.img}') : (this.dataset.f = 1, this.src = '${soopProfileUrl(m.id)}')">`;
   let titleText;

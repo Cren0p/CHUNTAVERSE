@@ -106,6 +106,8 @@
     --warn: #FFA94D;                        /* 감지 지연 경고 */
     --focus-ring: #FFFFFF;
     /* 칸 바탕은 그 위에 올라갈 내용과 위치에 따라 구분한다. */
+    --pane: rgba(18,18,18,.66);
+    --pane-row: rgba(26,26,26,.62);   /* 통계의 판 · 방송 줄 — 멤버 색 번짐이 비치는 반투명 면 */
     --raised: var(--surface2);              /* 바탕 위에 바로 놓인 행·칸(통계 방송 목록·클립 방송 머리·달력 칸) — 라이트 흰 카드 */
     --cell: var(--surface2);                /* 흰 판(카드·띠·모달) 안의 칸·버튼(관련 링크 이름 칸·버튼, 목록 머리 버튼, 좋아요 순위 버튼, 종·방송 수 칩, 서랍 버튼, 하루 모달 행) — 라이트 흰색, 선으로만 가른다.
                                                테두리 없는 칸(방송 0일 때 방송 수 칩)은 모양이 사라지는 것을 알고 골랐다(D10 다의 대가) */
@@ -168,6 +170,16 @@
     --title-first: #61ffec;                 /* 긴급소집 1등 */
     --title-last: #94a3b8;                  /* 긴급소집 꼴등 */
     --title-noshow: #ef4444;                /* 긴급소집 노쇼 */
+    --award-grand: #fbbf24;                 /* 시상식 대상 */
+    --award-merit: #cbd5e1;                 /* 시상식 우수상 */
+    --award-service: #4ade80;               /* 시상식 공로상 */
+    --award-icon: #a78bfa;                  /* 시상식 아이콘상 */
+    --award-popular: #e879f9;               /* 시상식 인기상 */
+    --award-issue: #ff7061;                 /* 시상식 핫이슈상 */
+    --award-couple: #ff9cc8;                /* 시상식 베스트 커플상 */
+    --award-rising: #6b8cff;                /* 시상식 라이징 스타상 */
+    --award-content: #38bdf8;               /* 시상식 올해의 컨텐츠상 */
+    --award-echo: #61ffec;                  /* 시상식 잔상 */
     --title-ink: var(--text);
     /* 브랜드 — 프로필 링크 버튼·관련 링크 표 */
     --brand-soop: #0388FF;
@@ -224,7 +236,10 @@
     --sh-head: 0 8px 18px rgba(0,0,0,0.38);                               /* 붙는 목록 머리 줄 */
     --sh-bar: 0 10px 28px rgba(0,0,0,0.55);                               /* 보조바(머리 맨 아래 띠) */
     --sh-panel: 0 30px 80px rgba(0,0,0,0.75), 0 4px 14px rgba(0,0,0,0.5);   /* 창(.lr-panel) */
-    --glass-bar: rgba(22,22,22,.62);
+    --glass-bar: rgba(22,22,22,.62);        /* 상단바 · 보조바(1150 이하) */
+    --glass-top: rgba(34,34,34,.8);         /* PC의 상단바 — 보조바보다 진해 한 층 위로 보인다 */
+    --glass-sub: rgba(10,10,10,.42);        /* PC의 보조바 */
+    --sh-top: 0 6px 16px rgba(0,0,0,.6);    /* PC의 상단바가 보조바에 드리우는 그림자 */
     --glass-head: rgba(22,22,22,.7);
     --glass-panel: rgba(22,22,22,.78);
     --glass-sat: 1.7;                       /* 유리 뒤 색을 살리는 정도 — 밝은 화면은 글자가 어두워 낮게 */
@@ -259,6 +274,8 @@
 
     --surface: #FFFFFF;
     --surface2: #D2D2D2;
+    --pane: rgba(255,255,255,.74);
+    --pane-row: rgba(255,255,255,.7);
     --raised: #FFFFFF;          /* = --surface: 바탕 위 행·칸은 흰 카드(D10 Q1 '다') */
     --cell: #FFFFFF;            /* 흰 판 안 칸·버튼도 흰색 — 선(--border)으로만 가른다 */
     --row-hover: #F0F0F0;
@@ -294,7 +311,10 @@
     --sh-head: 0 6px 14px rgba(0,0,0,0.11);
     --sh-bar: 0 8px 22px rgba(0,0,0,0.16);
     --sh-panel: 0 30px 80px rgba(0,0,0,0.37), 0 4px 14px rgba(0,0,0,0.21);
-    --glass-bar: var(--strip);
+    --glass-bar: rgba(255,255,255,.7);
+    --glass-top: rgba(255,255,255,.86);
+    --glass-sub: rgba(255,255,255,.58);
+    --sh-top: 0 5px 14px rgba(0,0,0,.2);
     --glass-head: rgba(255,255,255,0.76);
     --glass-panel: rgba(255,255,255,0.8);
     --glass-sat: 1.3;
@@ -849,10 +869,8 @@
   /* 좋아요 순위 모달 — lr-panel 골격 재사용. 행은 grid로 열을 고정(flex는 값 길이에 따라 열이 흔들려 눈금이 안 맞음) */
   .rk-ev { border-bottom: 1px solid var(--border); }
   .rk-ev:last-child { border-bottom: none; }
-  /* 제목 + 컷라인 한 줄. 좁은 폭에서만 컷이 다음 줄로 접힘 */
-  .rk-ev-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .rk-ev-head { display: flex; align-items: baseline; margin-bottom: 8px; }
   .rk-ev-title { font-size: 13px; font-weight: 700; color: var(--text); min-width: 0; overflow-wrap: anywhere; }   /* 띄어쓰기 없는 긴 제목은 칸 안에서 꺾는다(2026-11-04 점검 N26) */
-  .rk-ev-sub { font-size: 12px; color: var(--muted); }
   /* 열 = 등수 · 이름 · (전형) · 좋아요 · (컷 차이). 등수가 맨 앞이고 줄마다 구분선(2026-12-22 Crenop ‘2다’), 폭은 고르게 나누고 전형만 글자 폭. */
   .rk-ev { container: ranking / inline-size; }
   .rk-row {
@@ -1899,14 +1917,57 @@
   .cal-tab:hover { border-color: var(--accent); }
   @media (min-width: 1151px) { :is(.side-pick, .filter-panel, .chem-filter-panel) { --pill: var(--raised); } }   /* PC 기둥은 바탕 위 — 안 고른 버튼 흰색(라이트, D10 Q2 '나'). 서랍(≤1150)·모달은 --pill-panel */
 
-  /* 통계 상단(2026-12-25 Crenop '네묶음으로 하더라도 상자는 하나로' · '두줄 베이스로' · '왜 멀리가 지금 프론트처럼'): 상자 하나에 네 묶음 — 방송 5 | 분포 2 | 시청자 3 | 글 3(차례는 STATS_ROWS).
-     항목은 제 글자 폭 · 간격 20 · 가운데 모음, 담는 칸 980부터 7 / 6(두 줄일 때만 위아래 여백 18) · 540부터 5 / 2 / 6 · 그 아래 2 / 3 / 1 / 1 / 3 / 3.
-     잰 폭은 13명 × 달 · 해의 실제 값(2026-12-25, 169화면 × 아홉 폭)에서 항목이 제 줄에 다 드는 자리 — 모양이 멤버 · 기간과 상관없이 폭마다 하나다. 값의 자릿수가 늘거나 항목을 더하면 다시 잰다 */
-  .stats-num-box { background: var(--surface); border: 1px solid var(--border); padding: 12px 16px; min-width: 0; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px min(20px, 5%); }
-  .kv-brk { display: none; flex-basis: 100%; height: 0; }   /* 줄 끊는 자리 — 숫자 = 앞에 선 항목 수 */
-  @container stats (min-width: 980px) { .stats-num-box { padding-block: 18px; } .kv-brk-7 { display: block; } }
-  @container stats (min-width: 540px) and (max-width: 979.9px) { .kv-brk:is(.kv-brk-5, .kv-brk-7) { display: block; } }
-  @container stats (max-width: 539.9px) { .kv-brk { display: block; } }
+  /* 통계 첫 화면(2026-12-27 Crenop '2안 프로필과 같은 판' · '기존 형식은 정렬 문제도 다 해결되어 있는데' · 왼쪽 맞춤): 왼쪽 증명사진, 오른쪽에 이름 · 기간 한 줄과 항목 열셋. 열셋은 크기가 모두 같다('데이터간에 차등을 주지 않았는데').
+     네 묶음 — 방송 5 | 분포 2 | 시청자 3 | 글 3(차례는 STATS_ROWS)을 묶음 사이에서만 끊는다: 담는 칸 1300부터 7 / 6 · 870부터 5 / 2 / 6 · 그 아래 2 / 3 / 1 / 1 / 3 / 3. 560 이하는 사진 옆에 이름을 두고 항목은 아래로.
+     잰 폭은 13명 × 달 · 해의 실제 값(2026-12-27, 26화면 × 아홉 폭)에서 항목이 제 줄에 다 드는 자리 — 여섯 항목 줄에 595가 든다. 모양은 멤버 · 기간과 상관없이 폭마다 하나다. 값의 자릿수가 늘거나 항목을 더하면 다시 잰다.
+     --mc-rgb(멤버 색) · --mb(사진 칸 아래 띠) · --floor(바닥)는 pageTone이 탭에 준다 */
+  .stats-num-box { position: relative; display: grid; grid-template-columns: 224px minmax(0, 1fr); background: var(--pane); border: 1px solid var(--border); min-width: 0; box-sizing: border-box; }
+  .stats-pic { position: relative; overflow: hidden; min-height: 224px; box-sizing: border-box; border-right: 1px solid var(--border); border-bottom: 8px solid var(--mb); background: var(--floor, transparent); }
+  .stats-pic::before { content: ''; position: absolute; inset: -14% -22%; background: radial-gradient(closest-side at 50% 54%, rgba(var(--mc-rgb), var(--lit, .55)), transparent); }
+  .stats-pic img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 95%; width: auto; max-width: none; }
+  .stats-info { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 16px 10px 16px 26px; min-width: 0; }
+  .stats-who { display: flex; align-items: baseline; gap: 9px; white-space: nowrap; }
+  .stats-name { font-size: 24px; font-weight: 800; line-height: 1.2; }
+  .stats-when { font-size: 14px; font-weight: 650; color: var(--text2); }
+  .stats-rest { display: flex; flex-wrap: wrap; align-items: center; gap: 9px min(20px, 5%); }
+  .stats-rest .stats-kv-value { font-size: 16px; line-height: 1.3; }
+  .kv-brk { flex-basis: 100%; height: 0; }   /* 줄 끊는 자리 — 숫자 = 앞에 선 항목 수 */
+  .kv-go { display: inline-flex; line-height: 0; }   /* 누르면 안에서 창이 열린다는 표식(케미 · 크루 활동의 사슬과 같은 문법) */
+  .kv-go svg { width: 12px; height: 12px; }
+  .stats-kv:hover .kv-go { color: var(--accent); }
+  @container stats (min-width: 1300px) {
+    .stats-num-box { grid-template-columns: 200px minmax(0, 1fr); }
+    .stats-pic { min-height: 200px; }
+    .stats-info { gap: 22px; }
+    .stats-rest { row-gap: 11px; }
+    .kv-brk:not(.kv-brk-7) { display: none; }
+  }
+  @container stats (min-width: 870px) and (max-width: 1299.9px) { .kv-brk:not(.kv-brk-5, .kv-brk-7) { display: none; } }
+  @container stats (max-width: 869.9px) {
+    .stats-num-box { grid-template-columns: minmax(0, 1fr) minmax(334px, 56%); }
+    .stats-pic { min-height: 0; }
+    .stats-info { gap: 14px; padding: 14px 6px 14px 20px; }
+    .stats-rest { row-gap: 7px; }
+    .stats-rest .stats-kv-value { font-size: 13px; line-height: inherit; }
+  }
+  @container stats (max-width: 560px) {
+    .stats-num-box { grid-template-columns: minmax(0, 1fr); }
+    .stats-pic { height: 112px; border-right: 0; border-bottom-width: 6px; }
+    .stats-pic::before { inset: -40% 40% -40% -20%; }
+    .stats-pic img { left: 4px; translate: none; height: 96%; }
+    .stats-who { position: absolute; left: 126px; top: 0; height: 106px; align-items: center; }
+    .stats-info { padding: 14px 2px 14px 14px; }
+  }
+  /* 멤버를 하나 고르는 탭(통계 · 달력 · 음악)의 맨 뒤 바탕(2026-12-27 Crenop '나. 멤버 색이 번짐' · '배경색에 멤버/천타버스 색을 깔아주면'): 고른 멤버의 색이 번진다. 천타버스는 민트.
+     밝은 화면의 체비 · 나나문은 회색 바탕에 묻혀 바닥을 격자 색으로, 빛은 제 색 그대로('나. 바닥은 격자 색, 빛은 멤버 색'). 색은 pageTone이 준다.
+     화면에 고정한 한 장이고 흐림 필터를 쓰지 않는다. body 바탕을 비워야 보인다(z-index -1). background-attachment: fixed는 쓰지 않는다 — 내릴 때마다 다시 칠한다 */
+  .page-tone { --tone-bg: radial-gradient(circle 42vmax at 0 0, rgba(var(--mc-rgb), var(--ga, .36)), transparent), radial-gradient(circle 42vmax at 100% 0, rgba(var(--mc-rgb), var(--gb, .3)), transparent), radial-gradient(circle 42vmax at 0 100%, rgba(var(--mc-rgb), var(--gb, .3)), transparent), radial-gradient(circle 42vmax at 100% 100%, rgba(var(--mc-rgb), var(--ga, .36)), transparent), var(--floor, var(--bg)); }   /* 네 모서리(2026-12-27 Crenop '가) 정도로 티나지 않게') */
+  :root[data-theme="light"] .page-tone { --ga: .6; --gb: .6; --lit: 1; }
+  :root[data-theme="light"] .page-tone[data-gray] { --ga: 1; --gb: 1; }
+  body:has(.page-tone.active) { background: none; }
+  .page-glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--tone-bg); }
+  .page-glow.veil { z-index: 3; clip-path: inset(var(--head-h, 0px) 0 calc(100% - var(--head-h, 0px) - 20px) 0); }   /* 통계 — 붙은 목록 머리 줄 위 20px 틈: 지나가는 줄을 같은 그림으로 가린다. 위 상자(4)는 이 위로 지나가고, 머리 줄(3)은 문서에서 뒤라 이긴다 */
+  #page-stats .timeline-header::before { content: none; }
   /* 항목/값 부품(2026-09-18 4차): 항목 위·값 아래, 클릭 = 추이 모달, hover 강조 테두리 */
   .stats-kv { display: flex; flex-direction: column; gap: 2px; min-width: 0; cursor: pointer; padding: 2px 6px; margin: -3px -7px; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s; }
   .stats-kv:hover { background: var(--row-hover); border-color: var(--accent); }
@@ -1945,7 +2006,7 @@
   /* [요약 | 종류 필터] 한 행(.ss-filter-row)은 2026-08-31 폐지 — 필터가 없어져 요약만 남으므로 래퍼가 필요 없다. */
 
 
-  .calendar { background: var(--surface); border: 1px solid var(--border); padding: 12px; }
+  .calendar { background: var(--pane); border: 1px solid var(--border); padding: 12px; }
   .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }   /* minmax(0,·): 칸이 내용 폭으로 벌어지지 않게(2026-08-31) */
   .calendar-weekday {
     text-align: center; font-size: 12px;
@@ -2167,7 +2228,7 @@
     padding: 10px 12px; margin-bottom: 8px;
     display: block; text-decoration: none; color: inherit;
   }
-  .stats-sessions .day-session { background: var(--raised); }   /* 바탕 위 방송 행 — 흰 판(하루 모달) 속 행은 위 --cell(D10) */
+  .stats-sessions .day-session { background: var(--pane-row); }   /* 바탕 위 방송 행 — 흰 판(하루 모달) 속 행은 위 --cell(D10) */
   :is(a, button).day-session:hover { border-color: var(--accent); }   /* 누를 수 있는 행만(div 머리는 반응 없음 — 강조색 = 누를 수 있음, 2026-09-27 점검) */
   button.day-session { width: 100%; font: inherit; text-align: left; color: inherit; cursor: pointer; }   /* 2개↑ 다시보기 → 선택 모달(2026-09-06) — <a> 행과 같은 모양 */
   .day-session-time {
@@ -2465,7 +2526,7 @@
   .links-table th:last-child, .links-table td:last-child { border-right: none; }
   .links-table tr:last-child td { border-bottom: none; }
   .links-table th {
-    background: var(--cell);
+    background: linear-gradient(rgba(var(--c), var(--lh)), rgba(var(--c), var(--lh))), var(--cell);
     font-size: 12px;
     font-weight: 700;
     padding: 10px 6px;
@@ -2473,6 +2534,10 @@
     top: var(--head-h, 0px);   /* 사이트 머리(띠 + 보조바) 바로 아래에 붙는다 */
     z-index: 2;
   }
+  /* 멤버 색(2026-12-27 Crenop '다. 위에서 아래로 옅어짐'): 열(좁으면 칸)마다 머리가 가장 진하고 아래로 사라진다. 표는 열 폭이 같아 바탕 한 장에 열 수만큼 겹쳐 깐다(linksTone). 머리 칸은 화면에 붙어 지나가는 줄을 가려야 해 불투명하다 */
+  .links-section { --la: .34; --lh: .3; }
+  :root[data-theme="light"] .links-section { --la: .6; --lh: .55; }
+  .links-table { background-repeat: no-repeat; }
   .links-th-avatar {
     width: 56px;
     height: 56px;
@@ -2563,6 +2628,7 @@
   .links-m-block {
     padding: 14px 14px;
     border-bottom: 1px solid var(--border);
+    background: linear-gradient(rgba(var(--c), var(--la)), rgba(var(--c), 0) 62%);
   }
   .links-m-block:last-child { border-bottom: none; }
   .links-m-head {
@@ -3050,11 +3116,8 @@
        안 골랐을 때 뜨던 '고르면 나옵니다' 상자도 이 규칙으로 같이 사라진다. */
     body .like-side { display: none; }   /* 뒤에 오는 기본 규칙의 display:flex를 이겨야 한다(같은 특이도면 나중 선언이 이긴다) */
     .like-rank.like-rank-slot { border: 0; }   /* 묶음 폭 그대로 줄로 잇는다 — 안쪽에 상자를 하나 더 그리지 않는다(2026-12-22o Crenop 'pc처럼') */
-    /* 여기선 순위가 그 글 묶음 머리 바로 아래라, 머리와 같은 글인 순위 칸 제목(likeRankTitleOf)은 빼고 'N위 컷 기준'만 둔다(2026-09-28 Crenop '나').
-       정원이 없는 글은 남는 게 없어 머리 줄째 뺀다 */
-    .like-rank-slot .rk-ev-title { display: none; }
-    .like-rank-slot .rk-ev-head { margin: 0; padding: 10px 16px 6px; }
-    .like-rank-slot .rk-ev-head:not(:has(.rk-ev-sub)) { display: none; }
+    /* 여기선 순위가 그 글 묶음 머리 바로 아래라, 머리와 같은 글인 순위 칸 제목(likeRankTitleOf)은 줄째 뺀다(2026-09-28 Crenop '나') */
+    .like-rank-slot .rk-ev-head { display: none; }
   }
 
   /* 열 수 = 격자 실제 폭에 카드 하한 280 + 간격 16이 몇 번 드느냐 — 식 하나(2026-09-24: 필터 기둥이 생겨 격자가 좁아진 만큼 하한 300 → 280).
@@ -3535,7 +3598,7 @@
     .media-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   }
   /* 왼쪽 종류 칸 200 = 제일 긴 종류 이름(달타 '한 겨울밤의 VRC 화본 콘서트' — 단추 189)과 민트 선 자리(왼쪽 4 · 오른쪽 2)가 한 줄에 드는 폭(2026-12-22 Crenop). 화면이 좁아도 줄이지 않는다 — 줄이면 그 이름만 두 줄이 된다. 종류와 곡 목록 모두 공통 스크롤바를 쓴다. */
-  .music-main .media-shelf { margin:0; }
+  .music-main .media-shelf { margin:0; background:var(--pane); }
   .music-main .media-tools { min-width:0; margin-bottom:12px; }
   .music-main .media-tools .cc-view { min-width:0; flex-wrap:nowrap; overflow:auto; overscroll-behavior-x:contain; gap:6px; padding:2px 2px 8px 4px; margin:0 0 -6px -2px; }   /* 왼쪽 4 · 아래 8 = 고른 칸의 민트 선(4)과 가로로 밀 때 뜨는 스크롤 막대(4)가 겹치지 않고 설 자리. 더한 만큼 당겨 단추 자리는 그대로 */
   .music-main .media-tools .stats-period-btn { flex:none; height:auto; min-height:36px; padding:7px var(--kp, 12px); line-height:1.35; }
@@ -3544,6 +3607,17 @@
   .music-main .cc-view.row-over::-webkit-scrollbar { display:none; }
   .music-main .cc-view.row-over.fade-l { --fl:24px; }
   .music-main .cc-view.row-over.fade-r { --fr:24px; }
+  /* 얼굴과 이름(2026-12-27 Crenop '목록 맨위 or 맨왼쪽에 (배치에 따라)'): 종류가 가로 줄이면 맨 왼쪽, 세로 목록(836부터)이면 맨 위 */
+  .music-main .media-tools { flex-wrap:nowrap; gap:12px; }
+  .music-main .media-tools .cc-view, .music-main .cc-view.row-over { flex:1 1 0; }
+  .music-main .cc-view.row-over { margin-left:-2px; padding-left:4px; }
+  .music-who { display:flex; align-items:center; gap:8px; flex:none; }
+  .music-pic { position:relative; overflow:hidden; box-sizing:border-box; width:40px; height:40px; border-bottom:3px solid var(--mb); background:var(--floor, transparent); }
+  .music-pic::before { content:''; position:absolute; inset:-14% -22%; background:radial-gradient(closest-side at 50% 54%, rgba(var(--mc-rgb), var(--lit, .55)), transparent); }
+  .music-pic img { position:absolute; left:50%; bottom:0; translate:-50% 0; height:95%; width:auto; max-width:none; }
+  .music-pic.crew img { height:62%; bottom:19%; }
+  :root[data-theme="light"] .music-pic.crew::before { display:none; }   /* 민트 빛 위의 민트 로고는 묻힌다 — 상단바 로고처럼 흰 바탕에 */
+  .music-name { font-size:15px; font-weight:800; white-space:nowrap; }
   .music-main .media-pair { min-width:0; align-items:start; }
   @container music (min-width:621px) {
     .music-main .media-pair { grid-template-columns:minmax(0,1fr) 192px; }
@@ -3552,8 +3626,11 @@
     .music-main .media-shelf { display:grid; grid-template-columns:200px minmax(0,1fr) clamp(232px,21cqw,300px); gap:16px; align-items:start; }
     .music-main .media-pair { display:contents; }
     .music-main .media-grid { grid-column:2 / -1; }
-    .music-main .media-tools { margin:0; }
-    .music-main .media-tools .cc-view { width:100%; flex-direction:column; max-height:clamp(390px,42cqw,630px); }
+    .music-main .media-tools { margin:0; flex-direction:column; align-items:stretch; }
+    .music-main .media-tools .cc-view { flex:none; width:100%; flex-direction:column; max-height:calc(clamp(390px,42cqw,630px) - 206px); }   /* 206 = 얼굴 · 이름(194)과 간격(12) */
+    .music-who { display:block; margin:2px 2px 0; }
+    .music-pic { width:100%; height:150px; border:1px solid var(--border); border-bottom:6px solid var(--mb); }
+    .music-name { font-size:18px; line-height:27px; padding:9px 2px 6px; }
     .music-main .media-tools .stats-period-btn { min-height:42px; justify-content:flex-start; text-align:left; }
     :root .music-main .media-tools .cc-view .stats-period-btn.active { --choice-side:0 0 0 1 / 0 0 0 3px / 0 0 0 4px; }
   }
@@ -4114,7 +4191,8 @@
   :root[data-theme="light"] .fav-flash[style*="--fav-glow"] { box-shadow: 0 0 1px var(--fav-glow), 0 0 2px var(--fav-glow), 0 0 3px var(--fav-glow); }
   /* 키보드 초점선은 --focus-ring을 쓴다. */
   /* 밝은 화면의 빈칸과 묶음 머리. 날짜가 왼쪽 열로 빠지면 띠를 거둔다. */
-  :root[data-theme="light"] :is(.links-table td, .links-m-block, .clip-win-list, .lr-panel .lr-body, .content-card-img) { background: var(--blank); }
+  :root[data-theme="light"] :is(.clip-win-list, .lr-panel .lr-body, .content-card-img) { background: var(--blank); }
+  :root[data-theme="light"] :is(.links-table, .links-m-block) { background-color: var(--blank); }   /* 멤버 색(배경 그림)은 두고 밑색만 */
   :root[data-theme="light"] :is(.timeline > .timeline-header, .tl-date, .stats-sessions .timeline-header, .clip-win .timeline-header) { background: var(--band);  }
   /* 2026-12-21 날짜 띠와 바닥 각각에서 주말 글자가 대비 4.5를 넘도록 한다. */
   :root[data-theme="light"] .timeline .tl-date { --day-sat: var(--tl-sat); --day-sun: var(--tl-sun); }
@@ -4277,6 +4355,7 @@
   }
   .calendar-day.cal-cell.today { box-shadow: inset 0 0 0 1.5px var(--cal-today), var(--sh-box); }   /* 오늘 칸의 노란 테두리(.calendar-day.today)가 그림자를 덮지 않게 */
   .main-header { box-shadow: var(--sh-bar); }
+  @media (min-width: 1151px) { .topbar { box-shadow: var(--sh-top); } }
   .timeline-header { box-shadow: var(--sh-head); }
   #timeline > .timeline-header { box-shadow: -1px 0 0 var(--border), calc(-1 * var(--tl-date-col, 15px) - 1px) 0 0 var(--bg), var(--sh-head); }
   /* 관련 링크 표의 얼굴 줄(붙는 머리 줄)도 같은 그림자 — 바탕은 단추와 같은 칸 색 그대로(2026-12-10 Crenop '최상단 얼굴쪽도 흰색배경 흰색채움 + 그림자로'). 칸(th)마다 그림자를 걸면 칸 사이에
@@ -4293,6 +4372,7 @@
     .topbar, .main-header { background: transparent; }
     .topbar::before, .main-header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glass-bar);
       -webkit-backdrop-filter: blur(20px) saturate(var(--glass-sat)); backdrop-filter: blur(20px) saturate(var(--glass-sat)); }
+    @media (min-width: 1151px) { .topbar::before { background: var(--glass-top); } .main-header::before { background: var(--glass-sub); } }
     .timeline-header { background: var(--glass-head); -webkit-backdrop-filter: blur(16px) saturate(var(--glass-sat)); backdrop-filter: blur(16px) saturate(var(--glass-sat)); }
     .lr-panel { background: var(--glass-panel); -webkit-backdrop-filter: blur(30px) saturate(var(--glass-sat)); backdrop-filter: blur(30px) saturate(var(--glass-sat)); }
     /* 창 안의 붙는 머리 줄(클립 창)은 유리를 끄고 막힌 면 — 유리 창 안에 겹친 흐림은 밑으로 지나가는 글자를 흐리지 못한다(2026-12-03 창 없는 Chrome 실측: 썸네일만 흐려지고
@@ -4530,7 +4610,8 @@
 
   <!-- 달력 탭(2026-09-18, 구 썸네일 — 지난 활동 탭을 흡수): 한 멤버의 한 달을 날짜로. 종류(생방송·유튜브·게시글·카페) 하나를 골라 칸을 채우고,
        칸 상단 칩은 그날 있는 종류 전부(고른 종류만 개수). 날짜를 누르면 고른 종류의 그날 항목만(1개 직행·2개 이상 모달). -->
-  <div class="page" id="page-calendar">
+  <div class="page page-tone" id="page-calendar">
+    <div class="page-glow" aria-hidden="true"></div>
     <div class="cal-bar" id="calBar" aria-hidden="true"></div>
     <div class="cal-wrap">
       <div class="cal-main slide-body" id="calendarBody">
@@ -4588,7 +4669,8 @@
     </div>
   </div>
 
-  <div class="page" id="page-music">
+  <div class="page page-tone" id="page-music">
+    <div class="page-glow" aria-hidden="true"></div>
     <!-- 우측 기둥(2026-09-06 Crenop): 멤버 고르기 — 크루 + 곡이 있는 멤버(시트에 행이 있는 사람만, 사이트 멤버 순서). 스트립은 달력 탭 문법(.member-strip·.cal-tab). -->
     <div class="music-wrap">
       <div class="music-main slide-body" id="musicBody">
@@ -4604,9 +4686,10 @@
     </div>
   </div>
 
-  <!-- 통계 탭(2026-09-18 재편): 멤버 한 명의 기간 수치. 위 = 숫자 열셋(메달 유지, 누르면 창), 아래 = 방송별 지표 목록(행 클릭 = 그 방송 다시보기).
+  <!-- 통계 탭(2026-09-18 재편): 멤버 한 명의 기간 수치. 위 = 증명사진 · 이름 · 숫자 열셋(메달 유지, 누르면 창), 아래 = 방송별 지표 목록(행 클릭 = 그 방송 다시보기).
        크루 뷰(13명 카드표·13명 시간대 격자)는 폐지 — 멤버 간 직접 비교는 사이트 안에서 권장하지 않는다(Crenop 방침). 비교의 여지는 명전과 메달뿐. -->
-  <div class="page" id="page-stats">
+  <div class="page page-tone" id="page-stats">
+    <div class="page-glow" aria-hidden="true"></div><div class="page-glow veil" aria-hidden="true"></div>
     <div class="stats-wrap">
       <div class="stats-main slide-body">
         <div class="stats-top" id="statsTopBox"></div>
@@ -4639,7 +4722,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-26e';
+const BUILD = '2026-12-27f';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -4938,6 +5021,8 @@ function applyTheme(t, save) {
 }
 function rerenderForTheme() {
   if (currentPage === 'profile') rethemeProfile();
+  for (const [tab, id] of [['stats', statsState.selectedTab], ['calendar', calState.member], ['music', musicState.member]]) pageTone(tab, MEMBER_BY_ID[id]?.color);
+  linksTone();
 }
 // 프로필은 본문을 다시 쓰지 않고 모드로 달라지는 두 곳만 바꾼다 — 명패(cssVar로 구운 그라데이션)·크루 소개 로고(crewLogoSrc).
 // 본문을 통째로 다시 쓰면 스크롤이 맨 위로 튀었다(2026-09-25 검토: 360px 크루 화면 700 → 0).
@@ -5438,7 +5523,7 @@ const drawerRuns = [];
 //  ② 시트 '관련 링크' 탭에 행 추가(2026-09-19 이관 — 코드 아님): 멤버·줄·라벨·주소·순서(·OGQ 플랫폼)
 //  ③ ‘멤버정보’에 행 추가. 이름·영문명·팬네임·나이·키·MBTI·[별명]·다른 소속·첫 방송일·숲 기준일·면접 득표·2026 반장선거·칭호·연결 순서. 별명은 14열일 때만 G열.
 //  ④ MEMBER_BIRTHDAYS: month·day·display·file(birthday/NAME.webp) — 단일 소스(로고 교체·프로필·기념일 공용). 로고는 file의 -D·-L 짝을 쓰고 file은 못 받을 때의 대체
-//  ⑤ 이미지 3종 레포 업로드: members/NN.webp(아바타) · profile/NN.webp(전신) · birthday/NAME.webp + NAME-D.webp · NAME-L.webp(생일 로고 — -L은 흰 글자를 #5B5B5B로)
+//  ⑤ 이미지 4종 레포 업로드: members/NN.webp(아바타) · members/0NN.webp(통계의 증명사진 — 900×790 투명, 아래 끝까지 몸이 닿게) · profile/NN.webp(전신) · birthday/NAME.webp + NAME-D.webp · NAME-L.webp(생일 로고 — -L은 흰 글자를 #5B5B5B로)
 //  ⑥ 문서 상단 meta description 멤버 명단
 //  ⑦ CSS 열수: 기둥 멤버 격자 .mgrid(6열 — 윗줄 천양·천타버스, 둘째 줄부터 3명씩. 새 멤버는 MEMBERS 끝이면 마지막 줄 다음 칸 — 할 일 없음)
 //     + 1100px 미디어쿼리의 repeat(7) 배치 확인 · .links-table min-width(멤버수×60px)와 관련 링크의 표 전환 폭(13명 기준 본문 1000px 초과)
@@ -5448,7 +5533,7 @@ const drawerRuns = [];
 // [데이터]    과거 통계가 있으면 /seed-stats(방송 일수는 '날짜 수' 기준)·/seed-fancnt로 시딩
 // img의 ?v=N = 캐시 버스터(2026-08-26): 같은 파일명으로 사진을 갈아끼우면 브라우저·엣지가 TTL까지 구본을 물고 있어
 // 강제 새로고침 전엔 안 바뀐다. 사진 교체 시 그 멤버의 v만 +1 — 새 URL = 새 캐시 키라 전 캐시 층이 한 번에 무효.
-// 전신 사진(profile/NN.webp)은 이 경로에서 파생(replace)이라 v가 함께 따라간다 — 전신만 갈아도 같은 v를 올리면 됨.
+// 전신 사진(profile/NN.webp)과 통계의 증명사진(members/0NN.webp — 아바타 번호 앞에 0)은 이 경로에서 파생(replace)이라 v가 함께 따라간다 — 그것만 갈아도 같은 v를 올리면 됨.
 // en = 주소 표기용 영문명(2026-08-31 신설). id(숲 아이디)는 워커 API·숲 링크의 키라 내부 식별자로 그대로 두고,
 // 주소창에 노출되는 값만 이 필드로 바꾼다. 같은 표기가 MEMBER_BIRTHDAYS의 파일명에도 쓰이지만 그쪽은 실제 파일
 // 이름이라 서버에 그 파일이 있어야 한다 — 값이 같아도 역할이 달라 일부러 묶지 않았다(en만 바꾸면 이미지가 깨짐).
@@ -5742,8 +5827,9 @@ function chipHtml(cls, iconKey, n) {
 // 2026-09-10 추가: 의·태·양·앙·긴·급·소·집·등·꼴·노·쇼(칭호 '천타버스의 태양/태앙'·'천타버스 긴급소집 1등/꼴등/노쇼') — 같은 폰트(GitHub 릴리스 1.3.9)·같은 인스턴스(wght 700)·같은 추출로, 기존 글자 재추출 대조 일치 확인.
 // 2026-09-29 추가: N·e·w(클립 '방금 불러온' 배지 'New' — D24') — 같은 인스턴스·같은 추출(숫자 0~9 재추출 대조 10/10 일치).
 // 2026-10-02p: 배지를 NEW로(D45) — E·W 추가, e·w 삭제(쓰는 곳이 없어졌다). 같은 글꼴 조각·같은 추출(숫자 10/10 일치, N은 9/29 것과 같은 값).
+// 2026-12-27 추가: 연말 시상식 칭호 열 가지의 글자(아·이·콘·상·인 … 우·수·잔) — 같은 글꼴·같은 추출(기존 44자를 다시 뽑아 40자 일치 · 장 · 천 · 스는 좌표 1단위 = 0.006px 차이).
 // 폰트 파일 교체 시(사실상 없음) 재추출 필요. 라벨 추가 시 해당 글자 추출 추가 필요.
-const BADGE_GLYPHS = {"upem":2048,"g":{"0":{"d":"M95 724Q95 959 165 1126Q234 1293 365 1381Q496 1468 676 1468Q856 1468 987 1381Q1118 1293 1188 1126Q1258 958 1258 724Q1258 488 1188 321Q1119 154 988 67Q857 -20 676 -20Q495 -20 365 67Q234 154 165 322Q95 489 95 724ZM950 724Q950 886 917 998Q884 1109 822 1165Q760 1221 676 1221Q592 1221 530 1165Q469 1109 435 998Q401 886 401 724Q401 561 435 449Q468 338 530 283Q592 228 676 228Q760 228 823 283Q885 338 918 449Q951 561 950 724Z","a":1352,"x0":95,"x1":1258,"y0":-20,"y1":1468},"1":{"d":"M737 0H435V1162H427L96 952V1220L454 1448H737Z","a":960,"x0":96,"x1":737,"y0":0,"y1":1448},"2":{"d":"M112 217 633 696Q710 770 753 818Q796 867 819 917Q841 966 841 1022Q841 1084 811 1131Q781 1179 729 1204Q677 1229 611 1229Q544 1229 492 1202Q441 1175 413 1124Q386 1072 386 1004H100Q100 1143 165 1249Q229 1354 346 1411Q462 1468 614 1468Q767 1468 884 1414Q1001 1360 1066 1263Q1130 1166 1130 1041Q1130 956 1098 877Q1065 798 983 702Q902 606 752 470L531 257V247H1151V0H113Z","a":1251,"x0":100,"x1":1151,"y0":0,"y1":1468},"3":{"d":"M99 408H402Q405 357 438 316Q471 275 527 252Q583 229 651 229Q722 229 780 255Q837 280 868 324Q899 369 898 426Q899 485 866 531Q833 577 771 602Q708 628 624 628H489V850H624Q695 850 751 875Q807 899 837 943Q867 987 866 1043Q867 1098 841 1140Q815 1183 766 1206Q717 1229 654 1229Q590 1229 537 1206Q484 1184 451 1142Q419 1101 416 1046H128Q132 1169 201 1265Q270 1361 388 1414Q507 1468 654 1468Q803 1468 917 1415Q1031 1362 1094 1269Q1157 1176 1155 1061Q1157 982 1123 917Q1088 852 1025 811Q963 769 881 754V743Q987 730 1062 685Q1136 639 1174 568Q1212 497 1210 406Q1212 285 1140 188Q1068 90 940 35Q812 -20 651 -20Q493 -20 368 34Q243 88 172 186Q102 284 99 408Z","a":1309,"x0":99,"x1":1210,"y0":-20,"y1":1468},"4":{"d":"M90 494 702 1448H906V1118H784L394 510V498H1263V256H90ZM793 329 797 434V1448H1080V0H793Z","a":1346,"x0":90,"x1":1263,"y0":0,"y1":1448},"5":{"d":"M118 408H409Q414 352 446 309Q479 266 532 242Q584 217 646 217Q720 217 779 250Q837 283 870 341Q903 400 903 474Q903 551 869 610Q836 668 776 702Q717 735 641 735Q560 736 504 706Q448 676 415 614H142L221 1448H1112V1201H469L429 836H440Q482 891 560 925Q638 959 731 959Q862 959 969 898Q1075 838 1134 729Q1194 620 1193 482Q1194 338 1125 223Q1055 109 931 44Q807 -20 646 -20Q498 -20 378 35Q258 90 190 188Q121 286 118 408Z","a":1284,"x0":118,"x1":1193,"y0":-20,"y1":1448},"6":{"d":"M90 691Q90 932 164 1108Q237 1283 371 1376Q506 1468 686 1468Q829 1468 941 1413Q1054 1358 1123 1262Q1192 1166 1207 1046H910Q898 1097 867 1134Q837 1172 791 1191Q745 1210 686 1210Q589 1210 522 1154Q456 1099 421 996Q386 893 385 749H397Q431 813 488 858Q544 904 617 928Q689 953 768 953Q897 953 1001 893Q1105 833 1164 726Q1222 620 1222 485Q1222 339 1153 224Q1085 109 960 45Q836 -20 675 -20Q514 -19 383 51Q252 121 171 280Q90 439 90 691ZM930 476Q930 549 897 608Q864 667 806 700Q748 733 675 733Q603 733 544 699Q485 665 451 606Q417 547 415 475Q416 406 450 347Q483 288 542 252Q600 217 673 217Q746 217 804 252Q863 286 897 346Q930 405 930 476Z","a":1317,"x0":90,"x1":1222,"y0":-20,"y1":1468},"7":{"d":"M780 1192V1201H70V1448H1092V1197L481 0H171Z","a":1179,"x0":70,"x1":1092,"y0":0,"y1":1448},"8":{"d":"M91 390Q91 479 133 557Q175 634 248 684Q320 734 409 747V758Q333 773 273 819Q213 864 179 932Q145 1000 145 1078Q145 1189 212 1279Q279 1368 396 1418Q513 1468 658 1468Q804 1468 922 1418Q1039 1368 1105 1279Q1172 1189 1172 1078Q1172 1000 1137 932Q1103 864 1043 819Q984 773 907 758V747Q996 734 1068 684Q1141 634 1184 557Q1227 479 1227 390Q1227 274 1153 180Q1080 86 950 33Q821 -20 658 -20Q496 -20 367 33Q237 86 164 180Q91 274 91 390ZM913 419Q913 482 880 532Q847 582 789 610Q731 638 658 638Q586 638 528 610Q470 582 437 532Q404 482 405 419Q404 359 436 311Q468 263 526 236Q584 209 658 209Q733 209 791 236Q849 263 881 311Q913 359 913 419ZM878 1047Q878 1104 850 1148Q823 1192 772 1216Q722 1241 658 1241Q595 1241 545 1216Q494 1192 467 1148Q439 1104 439 1047Q439 991 468 947Q496 902 546 877Q596 851 658 851Q721 851 772 877Q822 902 850 947Q878 991 878 1047Z","a":1317,"x0":91,"x1":1227,"y0":-20,"y1":1468},"9":{"d":"M1227 762Q1228 519 1155 343Q1082 167 947 73Q813 -20 631 -20Q489 -20 376 36Q263 92 194 188Q125 285 110 407H406Q419 354 449 316Q480 278 526 258Q573 238 631 238Q728 238 796 294Q864 350 898 455Q933 559 933 704H920Q886 642 830 596Q774 550 702 525Q629 501 549 501Q421 501 317 561Q214 621 155 727Q96 834 95 966Q95 1111 164 1226Q232 1340 357 1404Q482 1469 643 1468Q804 1468 935 1398Q1066 1329 1147 1171Q1227 1012 1227 762ZM388 975Q389 904 422 846Q455 788 512 754Q570 720 641 720Q714 720 774 755Q833 790 868 849Q903 909 902 977Q902 1046 868 1105Q834 1163 776 1198Q718 1232 644 1232Q572 1232 513 1198Q454 1163 421 1105Q388 1046 388 975Z","a":1317,"x0":95,"x1":1227,"y0":-20,"y1":1468},"+":{"d":"M544 1078H793V80H544ZM169 703H1169V454H169Z","a":1338,"x0":169,"x1":1169,"y0":80,"y1":1078},"일":{"d":"M1058 1167Q1058 1049 995 954Q932 859 820 806Q709 753 571 753Q433 753 321 806Q209 859 146 954Q82 1049 82 1167Q82 1287 146 1382Q209 1476 321 1529Q433 1583 571 1583Q709 1583 820 1529Q932 1476 995 1382Q1058 1287 1058 1167ZM330 1167Q330 1104 361 1056Q392 1009 447 984Q502 959 571 958Q641 959 696 984Q750 1009 781 1056Q812 1104 812 1167Q812 1231 781 1278Q750 1325 696 1349Q641 1374 571 1374Q502 1374 447 1349Q392 1325 361 1278Q330 1231 330 1167ZM1577 724H1322V1638H1577ZM1577 154H610V-68H361V340H1323V452H357V649H1577ZM1627 -164H361V37H1627Z","a":1770,"x0":82,"x1":1627,"y0":-164,"y1":1638},"반":{"d":"M1498 293H1243V1634H1498ZM1744 912H1424V1121H1744ZM1563 -153H317V53H1563ZM572 9H317V431H572ZM361 1241H734V1505H990V584H108V1505H361ZM734 785V1046H361V785Z","a":1770,"x0":108,"x1":1744,"y0":-153,"y1":1634},"구":{"d":"M1398 1327H244V1529H1398ZM1715 549H55V755H1715ZM1004 -186H748V612H1004ZM1447 632 1195 660Q1228 802 1244 926Q1259 1049 1262 1144Q1265 1239 1265 1366V1529H1520V1367Q1520 1229 1516 1133Q1513 1037 1497 909Q1480 782 1447 632Z","a":1770,"x0":55,"x1":1715,"y0":-186,"y1":1529},"독":{"d":"M1715 551H55V755H1715ZM1011 688H755V1050H1011ZM1517 -190H1266V226H238V426H1517ZM1536 917H256V1120H1536ZM1518 1362H510V1009H256V1563H1518Z","a":1770,"x0":55,"x1":1715,"y0":-190,"y1":1563},"저":{"d":"M1592 -189H1336V1638H1592ZM1399 794H1009V1001H1399ZM177 154 25 355Q174 425 276 553Q378 681 429 843Q480 1004 480 1180V1353H683V1180Q683 954 626 752Q570 550 456 393Q342 236 177 154ZM1196 393 1047 191Q881 269 767 420Q653 571 597 765Q540 960 540 1180V1353H741V1180Q741 1013 792 858Q843 704 946 580Q1048 456 1196 393ZM1120 1256H102V1460H1120Z","a":1770,"x0":25,"x1":1592,"y0":-189,"y1":1638},"작":{"d":"M162 571 28 768Q173 816 272 905Q371 993 420 1104Q468 1214 468 1332V1450H677V1332Q677 1158 619 1005Q562 853 446 740Q331 628 162 571ZM1149 799 1021 602Q855 656 743 765Q630 875 574 1019Q518 1164 518 1330V1450H726V1330Q726 1219 771 1115Q817 1012 912 929Q1007 846 1149 799ZM1089 1326H97V1530H1089ZM1498 538H1243V1638H1498ZM1744 983H1426V1195H1744ZM1498 -184H1243V257H273V460H1498Z","a":1770,"x0":28,"x1":1744,"y0":-184,"y1":1638},"권":{"d":"M781 379H527V792H781ZM1611 263H1351V1634H1611ZM1651 -153H294V53H1651ZM551 1H294V405H551ZM1222 1006 1240 826Q971 778 678 762Q385 745 73 745L43 945Q297 948 466 952Q635 956 839 969Q1042 982 1222 1006ZM1409 465H995V665H1409ZM987 1343H206V1546H987ZM1033 906 784 924Q813 1099 820 1227Q828 1356 828 1478V1546H1082V1478Q1082 1352 1074 1218Q1066 1083 1033 906Z","a":1770,"x0":43,"x1":1651,"y0":-153,"y1":1634},"비":{"d":"M1578 -189H1319V1638H1578ZM400 1048H793V1491H1044V237H145V1491H400ZM793 445V850H400V445Z","a":1770,"x0":145,"x1":1578,"y0":-189,"y1":1638},"번":{"d":"M1396 947H922V1152H1396ZM1588 292H1334V1634H1588ZM1627 -153H376V53H1627ZM634 -64H376V426H634ZM388 1237H746V1515H999V579H131V1515H388ZM746 781V1042H388V781Z","a":1770,"x0":131,"x1":1627,"y0":-153,"y1":1634},"기":{"d":"M1584 -184H1325V1638H1584ZM194 128 60 332Q323 456 482 611Q641 766 713 959Q785 1152 785 1401V1446H1039Q1039 1153 960 915Q882 676 695 477Q508 277 194 128ZM902 1245H157V1446H902Z","a":1770,"x0":60,"x1":1584,"y0":-184,"y1":1638},"타":{"d":"M1101 486 1124 281Q932 252 741 242Q550 231 280 229H126V433H280Q531 433 718 445Q905 456 1101 486ZM989 1278H384V369H126V1486H989ZM961 777H322V978H961ZM1490 -184H1234V1638H1490ZM1760 733H1434V945H1760Z","a":1770,"x0":126,"x1":1760,"y0":-184,"y1":1638},"장":{"d":"M156 547 28 748Q173 796 272 884Q371 972 420 1083Q468 1194 468 1315V1434H677V1315Q677 1138 620 984Q562 831 445 717Q328 603 156 547ZM1145 807 1025 608Q857 659 744 764Q631 869 574 1011Q518 1153 518 1316V1434H726V1316Q726 1206 771 1106Q816 1006 910 928Q1004 850 1145 807ZM1089 1311H97V1515H1089ZM1498 557H1243V1638H1498ZM1744 1006H1426V1214H1744ZM1515 170Q1515 60 1441 -20Q1367 -99 1228 -142Q1090 -184 901 -184Q710 -184 570 -142Q429 -99 353 -20Q277 60 277 170Q277 280 352 359Q428 438 569 480Q710 521 901 521Q1090 521 1228 480Q1367 438 1441 359Q1515 280 1515 170ZM534 170Q534 119 576 84Q618 49 700 32Q782 14 901 14Q1021 14 1102 32Q1182 49 1223 84Q1264 119 1264 170Q1264 222 1223 256Q1182 290 1101 306Q1020 323 901 323Q783 323 700 306Q618 290 576 256Q534 222 534 170Z","a":1770,"x0":28,"x1":1744,"y0":-184,"y1":1638},"부":{"d":"M1717 386H53V586H1717ZM1006 -184H753V488H1006ZM499 1357H1264V1566H1520V762H247V1566H499ZM1264 966V1157H499V966Z","a":1770,"x0":53,"x1":1717,"y0":-184,"y1":1566},"천":{"d":"M165 476 42 675Q184 719 281 802Q378 884 424 988Q471 1093 471 1207V1282H679V1207Q679 1038 621 892Q563 745 448 636Q333 528 165 476ZM1154 704 1032 505Q864 554 748 658Q633 763 575 904Q517 1045 517 1207V1282H724V1207Q724 1101 772 1004Q819 906 916 827Q1012 748 1154 704ZM1091 1221H104V1421H1091ZM727 1344H471V1624H727ZM1461 899H1032V1103H1461ZM1588 285H1334V1634H1588ZM1632 -153H380V53H1632ZM636 -80H380V400H636Z","a":1770,"x0":42,"x1":1632,"y0":-153,"y1":1634},"버":{"d":"M1590 -189H1337V1638H1590ZM1409 788H917V995H1409ZM376 1054H749V1495H999V244H121V1495H376ZM749 448V854H376V448Z","a":1770,"x0":121,"x1":1590,"y0":-189,"y1":1638},"스":{"d":"M205 562 96 774Q292 811 438 907Q585 1003 662 1132Q740 1261 740 1397V1527H964V1397Q964 1199 871 1026Q778 853 606 730Q435 608 205 562ZM1659 774 1547 562Q1319 608 1148 729Q976 850 884 1023Q792 1196 792 1397V1527H1011V1397Q1011 1260 1088 1130Q1166 1000 1314 904Q1461 809 1659 774ZM1719 39H55V248H1719Z","a":1770,"x0":55,"x1":1719,"y0":39,"y1":1527},"대":{"d":"M1627 -184H1387V1638H1627ZM1445 729H1136V933H1445ZM1211 -96H977V1605H1211ZM870 486 888 279Q735 250 587 240Q439 229 233 228H105V441H233Q432 441 576 450Q720 459 870 486ZM785 1220H361V338H105V1425H785Z","a":1770,"x0":105,"x1":1627,"y0":-184,"y1":1638},"의":{"d":"M1148 1068Q1148 939 1082 837Q1017 736 903 678Q788 621 644 621Q502 621 386 678Q270 736 204 837Q138 939 138 1068Q138 1197 204 1299Q270 1400 386 1458Q502 1515 644 1515Q787 1515 902 1458Q1017 1400 1082 1299Q1148 1197 1148 1068ZM391 1068Q391 997 424 947Q457 896 514 869Q571 841 644 841Q717 841 776 869Q834 896 866 947Q899 997 899 1068Q899 1138 866 1189Q834 1241 776 1268Q717 1295 644 1295Q571 1295 514 1268Q457 1241 424 1189Q391 1138 391 1068ZM1583 -189H1330V1638H1583ZM1227 449 1245 266Q1060 230 859 212Q658 194 481 189Q305 184 92 184L62 391Q282 392 462 396Q642 400 845 412Q1047 425 1227 449Z","a":1770,"x0":62,"x1":1583,"y0":-189,"y1":1638},"태":{"d":"M892 481 911 272Q763 248 616 240Q470 233 243 233H116V445H243Q474 446 611 453Q747 459 892 481ZM857 1245H359V359H116V1445H857ZM822 773H290V969H822ZM1632 -184H1387V1638H1632ZM1468 726H1160V931H1468ZM1231 -100H989V1610H1231Z","a":1770,"x0":116,"x1":1632,"y0":-184,"y1":1638},"양":{"d":"M1735 1201H1419V1409H1735ZM1735 804H1419V1014H1735ZM1063 1096Q1063 969 997 869Q932 770 818 713Q705 656 565 655Q426 656 312 713Q198 770 132 869Q66 969 66 1096Q66 1223 132 1324Q198 1424 311 1481Q424 1537 565 1536Q706 1537 819 1481Q933 1424 998 1324Q1063 1223 1063 1096ZM317 1096Q317 1027 349 976Q381 924 437 897Q494 871 565 870Q636 871 693 897Q749 924 781 976Q814 1027 814 1096Q814 1165 781 1216Q749 1268 693 1295Q636 1323 565 1322Q494 1323 437 1295Q381 1268 349 1216Q317 1165 317 1096ZM1498 572H1243V1638H1498ZM1515 174Q1515 63 1440 -18Q1365 -99 1227 -142Q1088 -184 901 -184Q712 -184 571 -142Q430 -99 354 -18Q277 63 277 174Q277 287 354 368Q430 449 571 492Q711 535 901 535Q1089 535 1228 492Q1366 449 1441 368Q1515 287 1515 174ZM534 174Q534 122 576 88Q618 53 700 35Q782 18 901 18Q1021 18 1102 35Q1182 53 1223 88Q1264 122 1264 174Q1264 227 1222 263Q1181 299 1101 317Q1020 334 901 334Q782 334 700 316Q618 298 576 263Q534 227 534 174Z","a":1770,"x0":66,"x1":1735,"y0":-184,"y1":1638},"앙":{"d":"M1063 1096Q1063 969 997 869Q932 770 818 713Q705 656 565 655Q426 656 312 713Q198 770 132 869Q66 969 66 1096Q66 1223 132 1324Q198 1424 311 1481Q424 1537 565 1536Q706 1537 819 1481Q933 1424 998 1324Q1063 1223 1063 1096ZM317 1096Q317 1027 349 976Q381 924 437 897Q494 871 565 870Q636 871 693 897Q749 924 781 976Q814 1027 814 1096Q814 1165 781 1216Q749 1268 693 1295Q636 1323 565 1322Q494 1323 437 1295Q381 1268 349 1216Q317 1165 317 1096ZM1498 572H1243V1638H1498ZM1744 1014H1426V1220H1744ZM1515 174Q1515 63 1440 -18Q1365 -99 1227 -142Q1088 -184 901 -184Q712 -184 571 -142Q430 -99 354 -18Q277 63 277 174Q277 287 354 368Q430 449 571 492Q711 535 901 535Q1089 535 1228 492Q1366 449 1441 368Q1515 287 1515 174ZM534 174Q534 122 576 88Q618 53 700 35Q782 18 901 18Q1021 18 1102 35Q1182 53 1223 88Q1264 122 1264 174Q1264 227 1222 263Q1181 299 1101 317Q1020 334 901 334Q782 334 700 316Q618 298 576 263Q534 227 534 174Z","a":1770,"x0":66,"x1":1744,"y0":-184,"y1":1638},"긴":{"d":"M1574 312H1317V1634H1574ZM180 501 80 705Q304 769 459 871Q615 972 694 1103Q773 1233 773 1383V1502H1044Q1044 1256 943 1060Q842 864 649 723Q456 582 180 501ZM932 1293H184V1502H932ZM1612 -153H357V53H1612ZM612 -27H357V428H612Z","a":1770,"x0":80,"x1":1612,"y0":-153,"y1":1634},"급":{"d":"M505 406H1262V600H1515V-164H253V600H505ZM1262 42V211H505V42ZM1422 1359H258V1563H1422ZM1719 721H55V923H1719ZM1469 876 1213 860Q1238 971 1250 1068Q1262 1164 1265 1237Q1268 1311 1268 1418V1563H1522V1418Q1522 1266 1513 1149Q1504 1032 1469 876Z","a":1770,"x0":55,"x1":1719,"y0":-164,"y1":1563},"소":{"d":"M1719 33H55V237H1719ZM1004 183H750V650H1004ZM203 591 93 804Q293 835 440 927Q586 1020 663 1144Q740 1269 740 1402V1531H964V1402Q964 1209 871 1039Q779 870 606 752Q433 634 203 591ZM1662 804 1553 591Q1320 635 1148 751Q975 867 883 1036Q790 1204 790 1402V1531H1011V1402Q1011 1268 1089 1143Q1166 1019 1314 927Q1461 835 1662 804Z","a":1770,"x0":55,"x1":1719,"y0":33,"y1":1531},"집":{"d":"M190 641 59 841Q206 883 307 964Q407 1044 455 1147Q504 1251 504 1363V1480H713V1363Q713 1197 653 1053Q594 908 476 801Q359 694 190 641ZM1199 871 1072 671Q904 720 787 823Q671 925 613 1064Q555 1203 555 1363V1480H763V1363Q763 1258 811 1160Q859 1062 958 987Q1056 911 1199 871ZM1130 1333H129V1536H1130ZM1577 648H1322V1638H1577ZM612 402H1323V573H1577V-164H361V573H612ZM1323 41V205H612V41Z","a":1770,"x0":59,"x1":1577,"y0":-164,"y1":1638},"등":{"d":"M1718 596H55V804H1718ZM1528 931H256V1135H1528ZM1518 1383H509V1032H256V1587H1518ZM1516 153Q1516 46 1440 -30Q1365 -106 1222 -145Q1080 -184 882 -184Q684 -184 541 -145Q397 -106 321 -30Q244 46 244 153Q244 259 321 334Q397 409 540 448Q683 487 882 487Q1080 487 1222 448Q1365 409 1440 334Q1516 259 1516 153ZM504 153Q504 105 546 73Q588 41 671 26Q755 10 882 10Q1008 10 1091 26Q1175 41 1217 73Q1259 105 1259 153Q1259 199 1217 230Q1175 261 1090 277Q1006 293 882 293Q756 293 672 277Q588 261 546 230Q504 199 504 153Z","a":1770,"x0":55,"x1":1718,"y0":-184,"y1":1587},"꼴":{"d":"M1405 1385H898V1586H1405ZM1711 732H58V933H1711ZM1037 798H787V1194H1037ZM1495 1011 1249 1041Q1274 1136 1285 1216Q1297 1296 1299 1354Q1302 1411 1302 1489V1586H1550V1489Q1550 1364 1541 1254Q1532 1144 1495 1011ZM630 1385H190V1586H630ZM662 1003 419 1041Q460 1144 480 1226Q499 1308 503 1366Q508 1423 508 1494V1586H758V1494Q758 1414 754 1346Q749 1278 728 1188Q706 1099 662 1003ZM1501 144H524V-67H271V328H1246V432H269V630H1501ZM1562 -171H271V29H1562Z","a":1770,"x0":58,"x1":1711,"y0":-171,"y1":1586},"노":{"d":"M1538 646H240V851H1538ZM1719 24H55V228H1719ZM1013 171H758V732H1013ZM501 764H240V1497H501Z","a":1770,"x0":55,"x1":1719,"y0":24,"y1":1497},"쇼":{"d":"M720 123H468V605H720ZM1303 123H1050V605H1303ZM1719 29H55V233H1719ZM197 620 94 831Q292 863 439 951Q586 1040 663 1159Q740 1277 740 1403V1536H964V1403Q964 1214 870 1050Q777 887 603 773Q430 659 197 620ZM1659 831 1558 620Q1324 660 1150 773Q975 886 883 1049Q790 1211 790 1403V1536H1011V1403Q1011 1276 1089 1157Q1166 1037 1313 949Q1461 862 1659 831Z","a":1770,"x0":55,"x1":1719,"y0":29,"y1":1536}," ":{"d":"","a":473,"x0":0,"x1":0,"y0":0,"y1":0},"N":{"d":"M1330 0H1070L434 920H423V0H123V1448H387L1018 529H1031V1448H1330Z","a":1453,"x0":123,"x1":1330,"y0":0,"y1":1448},"E":{"d":"M123 1448H1095V1200H423V848H1044V601H423V248H1097V0H123Z","a":1205,"x0":123,"x1":1097,"y0":0,"y1":1448},"W":{"d":"M33 1448H360L603 436H616L881 1448H1165L1431 433H1443L1686 1448H2013L1600 0H1305L1029 956H1018L741 0H447Z","a":2046,"x0":33,"x1":2013,"y0":0,"y1":1448}}};
+const BADGE_GLYPHS = {"upem":2048,"g":{"0":{"d":"M95 724Q95 959 165 1126Q234 1293 365 1381Q496 1468 676 1468Q856 1468 987 1381Q1118 1293 1188 1126Q1258 958 1258 724Q1258 488 1188 321Q1119 154 988 67Q857 -20 676 -20Q495 -20 365 67Q234 154 165 322Q95 489 95 724ZM950 724Q950 886 917 998Q884 1109 822 1165Q760 1221 676 1221Q592 1221 530 1165Q469 1109 435 998Q401 886 401 724Q401 561 435 449Q468 338 530 283Q592 228 676 228Q760 228 823 283Q885 338 918 449Q951 561 950 724Z","a":1352,"x0":95,"x1":1258,"y0":-20,"y1":1468},"1":{"d":"M737 0H435V1162H427L96 952V1220L454 1448H737Z","a":960,"x0":96,"x1":737,"y0":0,"y1":1448},"2":{"d":"M112 217 633 696Q710 770 753 818Q796 867 819 917Q841 966 841 1022Q841 1084 811 1131Q781 1179 729 1204Q677 1229 611 1229Q544 1229 492 1202Q441 1175 413 1124Q386 1072 386 1004H100Q100 1143 165 1249Q229 1354 346 1411Q462 1468 614 1468Q767 1468 884 1414Q1001 1360 1066 1263Q1130 1166 1130 1041Q1130 956 1098 877Q1065 798 983 702Q902 606 752 470L531 257V247H1151V0H113Z","a":1251,"x0":100,"x1":1151,"y0":0,"y1":1468},"3":{"d":"M99 408H402Q405 357 438 316Q471 275 527 252Q583 229 651 229Q722 229 780 255Q837 280 868 324Q899 369 898 426Q899 485 866 531Q833 577 771 602Q708 628 624 628H489V850H624Q695 850 751 875Q807 899 837 943Q867 987 866 1043Q867 1098 841 1140Q815 1183 766 1206Q717 1229 654 1229Q590 1229 537 1206Q484 1184 451 1142Q419 1101 416 1046H128Q132 1169 201 1265Q270 1361 388 1414Q507 1468 654 1468Q803 1468 917 1415Q1031 1362 1094 1269Q1157 1176 1155 1061Q1157 982 1123 917Q1088 852 1025 811Q963 769 881 754V743Q987 730 1062 685Q1136 639 1174 568Q1212 497 1210 406Q1212 285 1140 188Q1068 90 940 35Q812 -20 651 -20Q493 -20 368 34Q243 88 172 186Q102 284 99 408Z","a":1309,"x0":99,"x1":1210,"y0":-20,"y1":1468},"4":{"d":"M90 494 702 1448H906V1118H784L394 510V498H1263V256H90ZM793 329 797 434V1448H1080V0H793Z","a":1346,"x0":90,"x1":1263,"y0":0,"y1":1448},"5":{"d":"M118 408H409Q414 352 446 309Q479 266 532 242Q584 217 646 217Q720 217 779 250Q837 283 870 341Q903 400 903 474Q903 551 869 610Q836 668 776 702Q717 735 641 735Q560 736 504 706Q448 676 415 614H142L221 1448H1112V1201H469L429 836H440Q482 891 560 925Q638 959 731 959Q862 959 969 898Q1075 838 1134 729Q1194 620 1193 482Q1194 338 1125 223Q1055 109 931 44Q807 -20 646 -20Q498 -20 378 35Q258 90 190 188Q121 286 118 408Z","a":1284,"x0":118,"x1":1193,"y0":-20,"y1":1448},"6":{"d":"M90 691Q90 932 164 1108Q237 1283 371 1376Q506 1468 686 1468Q829 1468 941 1413Q1054 1358 1123 1262Q1192 1166 1207 1046H910Q898 1097 867 1134Q837 1172 791 1191Q745 1210 686 1210Q589 1210 522 1154Q456 1099 421 996Q386 893 385 749H397Q431 813 488 858Q544 904 617 928Q689 953 768 953Q897 953 1001 893Q1105 833 1164 726Q1222 620 1222 485Q1222 339 1153 224Q1085 109 960 45Q836 -20 675 -20Q514 -19 383 51Q252 121 171 280Q90 439 90 691ZM930 476Q930 549 897 608Q864 667 806 700Q748 733 675 733Q603 733 544 699Q485 665 451 606Q417 547 415 475Q416 406 450 347Q483 288 542 252Q600 217 673 217Q746 217 804 252Q863 286 897 346Q930 405 930 476Z","a":1317,"x0":90,"x1":1222,"y0":-20,"y1":1468},"7":{"d":"M780 1192V1201H70V1448H1092V1197L481 0H171Z","a":1179,"x0":70,"x1":1092,"y0":0,"y1":1448},"8":{"d":"M91 390Q91 479 133 557Q175 634 248 684Q320 734 409 747V758Q333 773 273 819Q213 864 179 932Q145 1000 145 1078Q145 1189 212 1279Q279 1368 396 1418Q513 1468 658 1468Q804 1468 922 1418Q1039 1368 1105 1279Q1172 1189 1172 1078Q1172 1000 1137 932Q1103 864 1043 819Q984 773 907 758V747Q996 734 1068 684Q1141 634 1184 557Q1227 479 1227 390Q1227 274 1153 180Q1080 86 950 33Q821 -20 658 -20Q496 -20 367 33Q237 86 164 180Q91 274 91 390ZM913 419Q913 482 880 532Q847 582 789 610Q731 638 658 638Q586 638 528 610Q470 582 437 532Q404 482 405 419Q404 359 436 311Q468 263 526 236Q584 209 658 209Q733 209 791 236Q849 263 881 311Q913 359 913 419ZM878 1047Q878 1104 850 1148Q823 1192 772 1216Q722 1241 658 1241Q595 1241 545 1216Q494 1192 467 1148Q439 1104 439 1047Q439 991 468 947Q496 902 546 877Q596 851 658 851Q721 851 772 877Q822 902 850 947Q878 991 878 1047Z","a":1317,"x0":91,"x1":1227,"y0":-20,"y1":1468},"9":{"d":"M1227 762Q1228 519 1155 343Q1082 167 947 73Q813 -20 631 -20Q489 -20 376 36Q263 92 194 188Q125 285 110 407H406Q419 354 449 316Q480 278 526 258Q573 238 631 238Q728 238 796 294Q864 350 898 455Q933 559 933 704H920Q886 642 830 596Q774 550 702 525Q629 501 549 501Q421 501 317 561Q214 621 155 727Q96 834 95 966Q95 1111 164 1226Q232 1340 357 1404Q482 1469 643 1468Q804 1468 935 1398Q1066 1329 1147 1171Q1227 1012 1227 762ZM388 975Q389 904 422 846Q455 788 512 754Q570 720 641 720Q714 720 774 755Q833 790 868 849Q903 909 902 977Q902 1046 868 1105Q834 1163 776 1198Q718 1232 644 1232Q572 1232 513 1198Q454 1163 421 1105Q388 1046 388 975Z","a":1317,"x0":95,"x1":1227,"y0":-20,"y1":1468},"+":{"d":"M544 1078H793V80H544ZM169 703H1169V454H169Z","a":1338,"x0":169,"x1":1169,"y0":80,"y1":1078},"일":{"d":"M1058 1167Q1058 1049 995 954Q932 859 820 806Q709 753 571 753Q433 753 321 806Q209 859 146 954Q82 1049 82 1167Q82 1287 146 1382Q209 1476 321 1529Q433 1583 571 1583Q709 1583 820 1529Q932 1476 995 1382Q1058 1287 1058 1167ZM330 1167Q330 1104 361 1056Q392 1009 447 984Q502 959 571 958Q641 959 696 984Q750 1009 781 1056Q812 1104 812 1167Q812 1231 781 1278Q750 1325 696 1349Q641 1374 571 1374Q502 1374 447 1349Q392 1325 361 1278Q330 1231 330 1167ZM1577 724H1322V1638H1577ZM1577 154H610V-68H361V340H1323V452H357V649H1577ZM1627 -164H361V37H1627Z","a":1770,"x0":82,"x1":1627,"y0":-164,"y1":1638},"반":{"d":"M1498 293H1243V1634H1498ZM1744 912H1424V1121H1744ZM1563 -153H317V53H1563ZM572 9H317V431H572ZM361 1241H734V1505H990V584H108V1505H361ZM734 785V1046H361V785Z","a":1770,"x0":108,"x1":1744,"y0":-153,"y1":1634},"구":{"d":"M1398 1327H244V1529H1398ZM1715 549H55V755H1715ZM1004 -186H748V612H1004ZM1447 632 1195 660Q1228 802 1244 926Q1259 1049 1262 1144Q1265 1239 1265 1366V1529H1520V1367Q1520 1229 1516 1133Q1513 1037 1497 909Q1480 782 1447 632Z","a":1770,"x0":55,"x1":1715,"y0":-186,"y1":1529},"독":{"d":"M1715 551H55V755H1715ZM1011 688H755V1050H1011ZM1517 -190H1266V226H238V426H1517ZM1536 917H256V1120H1536ZM1518 1362H510V1009H256V1563H1518Z","a":1770,"x0":55,"x1":1715,"y0":-190,"y1":1563},"저":{"d":"M1592 -189H1336V1638H1592ZM1399 794H1009V1001H1399ZM177 154 25 355Q174 425 276 553Q378 681 429 843Q480 1004 480 1180V1353H683V1180Q683 954 626 752Q570 550 456 393Q342 236 177 154ZM1196 393 1047 191Q881 269 767 420Q653 571 597 765Q540 960 540 1180V1353H741V1180Q741 1013 792 858Q843 704 946 580Q1048 456 1196 393ZM1120 1256H102V1460H1120Z","a":1770,"x0":25,"x1":1592,"y0":-189,"y1":1638},"작":{"d":"M162 571 28 768Q173 816 272 905Q371 993 420 1104Q468 1214 468 1332V1450H677V1332Q677 1158 619 1005Q562 853 446 740Q331 628 162 571ZM1149 799 1021 602Q855 656 743 765Q630 875 574 1019Q518 1164 518 1330V1450H726V1330Q726 1219 771 1115Q817 1012 912 929Q1007 846 1149 799ZM1089 1326H97V1530H1089ZM1498 538H1243V1638H1498ZM1744 983H1426V1195H1744ZM1498 -184H1243V257H273V460H1498Z","a":1770,"x0":28,"x1":1744,"y0":-184,"y1":1638},"권":{"d":"M781 379H527V792H781ZM1611 263H1351V1634H1611ZM1651 -153H294V53H1651ZM551 1H294V405H551ZM1222 1006 1240 826Q971 778 678 762Q385 745 73 745L43 945Q297 948 466 952Q635 956 839 969Q1042 982 1222 1006ZM1409 465H995V665H1409ZM987 1343H206V1546H987ZM1033 906 784 924Q813 1099 820 1227Q828 1356 828 1478V1546H1082V1478Q1082 1352 1074 1218Q1066 1083 1033 906Z","a":1770,"x0":43,"x1":1651,"y0":-153,"y1":1634},"비":{"d":"M1578 -189H1319V1638H1578ZM400 1048H793V1491H1044V237H145V1491H400ZM793 445V850H400V445Z","a":1770,"x0":145,"x1":1578,"y0":-189,"y1":1638},"번":{"d":"M1396 947H922V1152H1396ZM1588 292H1334V1634H1588ZM1627 -153H376V53H1627ZM634 -64H376V426H634ZM388 1237H746V1515H999V579H131V1515H388ZM746 781V1042H388V781Z","a":1770,"x0":131,"x1":1627,"y0":-153,"y1":1634},"기":{"d":"M1584 -184H1325V1638H1584ZM194 128 60 332Q323 456 482 611Q641 766 713 959Q785 1152 785 1401V1446H1039Q1039 1153 960 915Q882 676 695 477Q508 277 194 128ZM902 1245H157V1446H902Z","a":1770,"x0":60,"x1":1584,"y0":-184,"y1":1638},"타":{"d":"M1101 486 1124 281Q932 252 741 242Q550 231 280 229H126V433H280Q531 433 718 445Q905 456 1101 486ZM989 1278H384V369H126V1486H989ZM961 777H322V978H961ZM1490 -184H1234V1638H1490ZM1760 733H1434V945H1760Z","a":1770,"x0":126,"x1":1760,"y0":-184,"y1":1638},"장":{"d":"M156 547 28 748Q173 796 272 884Q371 972 420 1083Q468 1194 468 1315V1434H677V1315Q677 1138 620 984Q562 831 445 717Q328 603 156 547ZM1145 807 1025 608Q857 659 744 764Q631 869 574 1011Q518 1153 518 1316V1434H726V1316Q726 1206 771 1106Q816 1006 910 928Q1004 850 1145 807ZM1089 1311H97V1515H1089ZM1498 557H1243V1638H1498ZM1744 1006H1426V1214H1744ZM1515 170Q1515 60 1441 -20Q1367 -99 1228 -142Q1090 -184 901 -184Q710 -184 570 -142Q429 -99 353 -20Q277 60 277 170Q277 280 352 359Q428 438 569 480Q710 521 901 521Q1090 521 1228 480Q1367 438 1441 359Q1515 280 1515 170ZM534 170Q534 119 576 84Q618 49 700 32Q782 14 901 14Q1021 14 1102 32Q1182 49 1223 84Q1264 119 1264 170Q1264 222 1223 256Q1182 290 1101 306Q1020 323 901 323Q783 323 700 306Q618 290 576 256Q534 222 534 170Z","a":1770,"x0":28,"x1":1744,"y0":-184,"y1":1638},"부":{"d":"M1717 386H53V586H1717ZM1006 -184H753V488H1006ZM499 1357H1264V1566H1520V762H247V1566H499ZM1264 966V1157H499V966Z","a":1770,"x0":53,"x1":1717,"y0":-184,"y1":1566},"천":{"d":"M165 476 42 675Q184 719 281 802Q378 884 424 988Q471 1093 471 1207V1282H679V1207Q679 1038 621 892Q563 745 448 636Q333 528 165 476ZM1154 704 1032 505Q864 554 748 658Q633 763 575 904Q517 1045 517 1207V1282H724V1207Q724 1101 772 1004Q819 906 916 827Q1012 748 1154 704ZM1091 1221H104V1421H1091ZM727 1344H471V1624H727ZM1461 899H1032V1103H1461ZM1588 285H1334V1634H1588ZM1632 -153H380V53H1632ZM636 -80H380V400H636Z","a":1770,"x0":42,"x1":1632,"y0":-153,"y1":1634},"버":{"d":"M1590 -189H1337V1638H1590ZM1409 788H917V995H1409ZM376 1054H749V1495H999V244H121V1495H376ZM749 448V854H376V448Z","a":1770,"x0":121,"x1":1590,"y0":-189,"y1":1638},"스":{"d":"M205 562 96 774Q292 811 438 907Q585 1003 662 1132Q740 1261 740 1397V1527H964V1397Q964 1199 871 1026Q778 853 606 730Q435 608 205 562ZM1659 774 1547 562Q1319 608 1148 729Q976 850 884 1023Q792 1196 792 1397V1527H1011V1397Q1011 1260 1088 1130Q1166 1000 1314 904Q1461 809 1659 774ZM1719 39H55V248H1719Z","a":1770,"x0":55,"x1":1719,"y0":39,"y1":1527},"대":{"d":"M1627 -184H1387V1638H1627ZM1445 729H1136V933H1445ZM1211 -96H977V1605H1211ZM870 486 888 279Q735 250 587 240Q439 229 233 228H105V441H233Q432 441 576 450Q720 459 870 486ZM785 1220H361V338H105V1425H785Z","a":1770,"x0":105,"x1":1627,"y0":-184,"y1":1638},"의":{"d":"M1148 1068Q1148 939 1082 837Q1017 736 903 678Q788 621 644 621Q502 621 386 678Q270 736 204 837Q138 939 138 1068Q138 1197 204 1299Q270 1400 386 1458Q502 1515 644 1515Q787 1515 902 1458Q1017 1400 1082 1299Q1148 1197 1148 1068ZM391 1068Q391 997 424 947Q457 896 514 869Q571 841 644 841Q717 841 776 869Q834 896 866 947Q899 997 899 1068Q899 1138 866 1189Q834 1241 776 1268Q717 1295 644 1295Q571 1295 514 1268Q457 1241 424 1189Q391 1138 391 1068ZM1583 -189H1330V1638H1583ZM1227 449 1245 266Q1060 230 859 212Q658 194 481 189Q305 184 92 184L62 391Q282 392 462 396Q642 400 845 412Q1047 425 1227 449Z","a":1770,"x0":62,"x1":1583,"y0":-189,"y1":1638},"태":{"d":"M892 481 911 272Q763 248 616 240Q470 233 243 233H116V445H243Q474 446 611 453Q747 459 892 481ZM857 1245H359V359H116V1445H857ZM822 773H290V969H822ZM1632 -184H1387V1638H1632ZM1468 726H1160V931H1468ZM1231 -100H989V1610H1231Z","a":1770,"x0":116,"x1":1632,"y0":-184,"y1":1638},"양":{"d":"M1735 1201H1419V1409H1735ZM1735 804H1419V1014H1735ZM1063 1096Q1063 969 997 869Q932 770 818 713Q705 656 565 655Q426 656 312 713Q198 770 132 869Q66 969 66 1096Q66 1223 132 1324Q198 1424 311 1481Q424 1537 565 1536Q706 1537 819 1481Q933 1424 998 1324Q1063 1223 1063 1096ZM317 1096Q317 1027 349 976Q381 924 437 897Q494 871 565 870Q636 871 693 897Q749 924 781 976Q814 1027 814 1096Q814 1165 781 1216Q749 1268 693 1295Q636 1323 565 1322Q494 1323 437 1295Q381 1268 349 1216Q317 1165 317 1096ZM1498 572H1243V1638H1498ZM1515 174Q1515 63 1440 -18Q1365 -99 1227 -142Q1088 -184 901 -184Q712 -184 571 -142Q430 -99 354 -18Q277 63 277 174Q277 287 354 368Q430 449 571 492Q711 535 901 535Q1089 535 1228 492Q1366 449 1441 368Q1515 287 1515 174ZM534 174Q534 122 576 88Q618 53 700 35Q782 18 901 18Q1021 18 1102 35Q1182 53 1223 88Q1264 122 1264 174Q1264 227 1222 263Q1181 299 1101 317Q1020 334 901 334Q782 334 700 316Q618 298 576 263Q534 227 534 174Z","a":1770,"x0":66,"x1":1735,"y0":-184,"y1":1638},"앙":{"d":"M1063 1096Q1063 969 997 869Q932 770 818 713Q705 656 565 655Q426 656 312 713Q198 770 132 869Q66 969 66 1096Q66 1223 132 1324Q198 1424 311 1481Q424 1537 565 1536Q706 1537 819 1481Q933 1424 998 1324Q1063 1223 1063 1096ZM317 1096Q317 1027 349 976Q381 924 437 897Q494 871 565 870Q636 871 693 897Q749 924 781 976Q814 1027 814 1096Q814 1165 781 1216Q749 1268 693 1295Q636 1323 565 1322Q494 1323 437 1295Q381 1268 349 1216Q317 1165 317 1096ZM1498 572H1243V1638H1498ZM1744 1014H1426V1220H1744ZM1515 174Q1515 63 1440 -18Q1365 -99 1227 -142Q1088 -184 901 -184Q712 -184 571 -142Q430 -99 354 -18Q277 63 277 174Q277 287 354 368Q430 449 571 492Q711 535 901 535Q1089 535 1228 492Q1366 449 1441 368Q1515 287 1515 174ZM534 174Q534 122 576 88Q618 53 700 35Q782 18 901 18Q1021 18 1102 35Q1182 53 1223 88Q1264 122 1264 174Q1264 227 1222 263Q1181 299 1101 317Q1020 334 901 334Q782 334 700 316Q618 298 576 263Q534 227 534 174Z","a":1770,"x0":66,"x1":1744,"y0":-184,"y1":1638},"긴":{"d":"M1574 312H1317V1634H1574ZM180 501 80 705Q304 769 459 871Q615 972 694 1103Q773 1233 773 1383V1502H1044Q1044 1256 943 1060Q842 864 649 723Q456 582 180 501ZM932 1293H184V1502H932ZM1612 -153H357V53H1612ZM612 -27H357V428H612Z","a":1770,"x0":80,"x1":1612,"y0":-153,"y1":1634},"급":{"d":"M505 406H1262V600H1515V-164H253V600H505ZM1262 42V211H505V42ZM1422 1359H258V1563H1422ZM1719 721H55V923H1719ZM1469 876 1213 860Q1238 971 1250 1068Q1262 1164 1265 1237Q1268 1311 1268 1418V1563H1522V1418Q1522 1266 1513 1149Q1504 1032 1469 876Z","a":1770,"x0":55,"x1":1719,"y0":-164,"y1":1563},"소":{"d":"M1719 33H55V237H1719ZM1004 183H750V650H1004ZM203 591 93 804Q293 835 440 927Q586 1020 663 1144Q740 1269 740 1402V1531H964V1402Q964 1209 871 1039Q779 870 606 752Q433 634 203 591ZM1662 804 1553 591Q1320 635 1148 751Q975 867 883 1036Q790 1204 790 1402V1531H1011V1402Q1011 1268 1089 1143Q1166 1019 1314 927Q1461 835 1662 804Z","a":1770,"x0":55,"x1":1719,"y0":33,"y1":1531},"집":{"d":"M190 641 59 841Q206 883 307 964Q407 1044 455 1147Q504 1251 504 1363V1480H713V1363Q713 1197 653 1053Q594 908 476 801Q359 694 190 641ZM1199 871 1072 671Q904 720 787 823Q671 925 613 1064Q555 1203 555 1363V1480H763V1363Q763 1258 811 1160Q859 1062 958 987Q1056 911 1199 871ZM1130 1333H129V1536H1130ZM1577 648H1322V1638H1577ZM612 402H1323V573H1577V-164H361V573H612ZM1323 41V205H612V41Z","a":1770,"x0":59,"x1":1577,"y0":-164,"y1":1638},"등":{"d":"M1718 596H55V804H1718ZM1528 931H256V1135H1528ZM1518 1383H509V1032H256V1587H1518ZM1516 153Q1516 46 1440 -30Q1365 -106 1222 -145Q1080 -184 882 -184Q684 -184 541 -145Q397 -106 321 -30Q244 46 244 153Q244 259 321 334Q397 409 540 448Q683 487 882 487Q1080 487 1222 448Q1365 409 1440 334Q1516 259 1516 153ZM504 153Q504 105 546 73Q588 41 671 26Q755 10 882 10Q1008 10 1091 26Q1175 41 1217 73Q1259 105 1259 153Q1259 199 1217 230Q1175 261 1090 277Q1006 293 882 293Q756 293 672 277Q588 261 546 230Q504 199 504 153Z","a":1770,"x0":55,"x1":1718,"y0":-184,"y1":1587},"꼴":{"d":"M1405 1385H898V1586H1405ZM1711 732H58V933H1711ZM1037 798H787V1194H1037ZM1495 1011 1249 1041Q1274 1136 1285 1216Q1297 1296 1299 1354Q1302 1411 1302 1489V1586H1550V1489Q1550 1364 1541 1254Q1532 1144 1495 1011ZM630 1385H190V1586H630ZM662 1003 419 1041Q460 1144 480 1226Q499 1308 503 1366Q508 1423 508 1494V1586H758V1494Q758 1414 754 1346Q749 1278 728 1188Q706 1099 662 1003ZM1501 144H524V-67H271V328H1246V432H269V630H1501ZM1562 -171H271V29H1562Z","a":1770,"x0":58,"x1":1711,"y0":-171,"y1":1586},"노":{"d":"M1538 646H240V851H1538ZM1719 24H55V228H1719ZM1013 171H758V732H1013ZM501 764H240V1497H501Z","a":1770,"x0":55,"x1":1719,"y0":24,"y1":1497},"쇼":{"d":"M720 123H468V605H720ZM1303 123H1050V605H1303ZM1719 29H55V233H1719ZM197 620 94 831Q292 863 439 951Q586 1040 663 1159Q740 1277 740 1403V1536H964V1403Q964 1214 870 1050Q777 887 603 773Q430 659 197 620ZM1659 831 1558 620Q1324 660 1150 773Q975 886 883 1049Q790 1211 790 1403V1536H1011V1403Q1011 1276 1089 1157Q1166 1037 1313 949Q1461 862 1659 831Z","a":1770,"x0":55,"x1":1719,"y0":29,"y1":1536}," ":{"d":"","a":473,"x0":0,"x1":0,"y0":0,"y1":0},"N":{"d":"M1330 0H1070L434 920H423V0H123V1448H387L1018 529H1031V1448H1330Z","a":1453,"x0":123,"x1":1330,"y0":0,"y1":1448},"E":{"d":"M123 1448H1095V1200H423V848H1044V601H423V248H1097V0H123Z","a":1205,"x0":123,"x1":1097,"y0":0,"y1":1448},"W":{"d":"M33 1448H360L603 436H616L881 1448H1165L1431 433H1443L1686 1448H2013L1600 0H1305L1029 956H1018L741 0H447Z","a":2046,"x0":33,"x1":2013,"y0":0,"y1":1448},"아":{"d":"M1025 860Q1025 664 963 517Q900 370 791 291Q683 211 545 211Q406 211 296 291Q187 370 125 517Q64 664 64 860Q64 1055 125 1202Q187 1349 296 1429Q406 1509 545 1509Q683 1509 792 1429Q900 1349 963 1202Q1025 1055 1025 860ZM310 860Q310 727 339 633Q368 539 422 491Q476 442 545 442Q616 442 669 491Q722 539 751 633Q779 727 779 860Q779 994 751 1088Q722 1182 669 1230Q616 1279 545 1278Q475 1279 421 1230Q368 1181 339 1087Q310 993 310 860ZM1490 -184H1234V1638H1490ZM1760 737H1434V950H1760Z","a":1770,"x0":64,"x1":1760,"y0":-184,"y1":1638},"이":{"d":"M1578 -189H1319V1638H1578ZM1068 860Q1068 664 1006 517Q945 370 835 291Q726 211 589 211Q450 211 341 291Q231 370 169 517Q107 664 107 860Q107 1055 169 1202Q231 1349 341 1429Q450 1509 589 1509Q726 1509 835 1429Q945 1349 1006 1202Q1068 1055 1068 860ZM355 860Q355 727 383 633Q412 539 466 491Q519 442 589 442Q658 442 711 491Q764 539 793 633Q822 727 822 860Q822 993 793 1087Q764 1182 712 1230Q659 1279 589 1278Q519 1279 466 1230Q412 1182 383 1087Q355 993 355 860Z","a":1770,"x0":107,"x1":1578,"y0":-189,"y1":1638},"콘":{"d":"M1406 1364H244V1566H1406ZM1473 793 1221 814Q1244 922 1255 1019Q1266 1115 1269 1194Q1271 1272 1271 1395V1566H1524V1395Q1524 1270 1521 1189Q1519 1108 1507 1008Q1496 907 1473 793ZM225 994 194 1204 1347 1229V1042ZM1711 501H58V702H1711ZM932 571H675V930H932ZM1555 -157H251V48H1555ZM506 -46H251V387H506Z","a":1770,"x0":58,"x1":1711,"y0":-157,"y1":1566},"상":{"d":"M165 579 28 779Q174 829 271 920Q368 1012 415 1129Q461 1246 461 1375V1540H669V1375Q669 1190 613 1031Q558 872 445 755Q332 637 165 579ZM1134 828 998 630Q839 684 729 790Q619 896 565 1039Q511 1183 511 1350V1540H717V1350Q717 1236 763 1134Q808 1031 902 952Q995 872 1134 828ZM1498 557H1243V1638H1498ZM1744 998H1426V1211H1744ZM1515 169Q1515 58 1441 -21Q1366 -101 1228 -143Q1090 -184 901 -184Q711 -184 570 -143Q429 -101 353 -21Q277 58 277 169Q277 279 353 358Q429 437 570 478Q711 520 901 520Q1089 520 1228 478Q1366 437 1441 358Q1515 279 1515 169ZM534 169Q534 118 576 84Q618 50 699 33Q781 17 901 16Q1022 17 1102 33Q1182 50 1223 84Q1264 118 1264 169Q1264 219 1222 253Q1181 287 1100 303Q1019 320 901 320Q783 320 700 303Q618 287 576 252Q534 218 534 169Z","a":1770,"x0":28,"x1":1744,"y0":-184,"y1":1638},"인":{"d":"M1577 326H1322V1634H1577ZM1627 -153H358V53H1627ZM616 -31H358V457H616ZM1078 1061Q1078 927 1013 822Q948 717 833 657Q719 598 580 598Q441 598 328 657Q214 717 148 822Q82 927 82 1061Q82 1191 148 1296Q214 1402 328 1460Q441 1519 580 1519Q719 1519 833 1460Q948 1402 1013 1296Q1078 1191 1078 1061ZM331 1061Q331 987 363 932Q396 878 452 849Q509 821 580 821Q650 821 706 849Q761 878 793 932Q825 987 825 1061Q825 1133 793 1187Q761 1241 706 1269Q650 1298 580 1297Q509 1298 452 1269Q396 1241 363 1187Q331 1133 331 1061Z","a":1770,"x0":82,"x1":1627,"y0":-153,"y1":1634},"베":{"d":"M346 1049H598V1471H830V248H105V1471H346ZM598 456V848H346V456ZM1632 -184H1387V1638H1632ZM1099 764H791V972H1099ZM1253 -103H1012V1605H1253Z","a":1770,"x0":105,"x1":1632,"y0":-184,"y1":1638},"트":{"d":"M1538 494H250V695H1538ZM1719 28H55V235H1719ZM1524 1295H510V641H250V1503H1524ZM1481 904H434V1103H1481Z","a":1770,"x0":55,"x1":1719,"y0":28,"y1":1503},"커":{"d":"M179 91 39 284Q306 424 460 590Q613 756 677 958Q740 1160 740 1429V1462H988Q988 1157 920 916Q851 674 673 465Q494 256 179 91ZM894 1257H147V1462H894ZM84 758 49 974 762 1015V820ZM1587 -184H1334V1638H1587ZM1467 728H985V936H1467Z","a":1770,"x0":39,"x1":1587,"y0":-184,"y1":1638},"플":{"d":"M1565 1395H200V1586H1565ZM1554 965H213V1157H1554ZM691 1032H436V1512H691ZM1329 1032H1073V1512H1329ZM1715 670H55V870H1715ZM1512 116H498V-56H247V290H1260V383H246V566H1512ZM1560 -171H247V16H1560Z","a":1770,"x0":55,"x1":1715,"y0":-171,"y1":1586},"핫":{"d":"M1134 1261H53V1462H1134ZM1043 864Q1043 766 986 690Q929 614 828 571Q726 528 595 528Q464 528 361 571Q258 614 200 690Q143 766 143 864Q143 962 200 1039Q258 1115 361 1158Q464 1201 595 1201Q726 1201 828 1159Q929 1116 986 1039Q1043 962 1043 864ZM391 864Q391 819 416 787Q441 756 487 740Q532 724 595 724Q656 724 703 740Q749 756 775 787Q801 819 801 864Q801 910 775 942Q749 974 703 991Q656 1007 595 1007Q534 1007 488 991Q441 974 416 942Q391 910 391 864ZM722 1353H467V1645H722ZM1498 362H1243V1638H1498ZM1744 937H1426V1149H1744ZM304 -176 213 16Q399 40 528 103Q658 167 723 253Q787 339 787 434V461H1004V434Q1004 277 922 150Q839 22 682 -62Q524 -146 304 -176ZM1621 16 1529 -176Q1309 -146 1151 -62Q992 22 909 150Q826 278 826 434V461H1041V434Q1041 339 1106 253Q1171 167 1302 103Q1433 40 1621 16Z","a":1770,"x0":53,"x1":1744,"y0":-176,"y1":1645},"슈":{"d":"M694 -190H438V566H694ZM1341 -190H1086V566H1341ZM1717 426H53V632H1717ZM217 774 118 982Q316 1009 459 1088Q602 1167 677 1275Q751 1382 751 1494V1583H975V1494Q975 1319 884 1168Q792 1017 621 914Q449 810 217 774ZM1654 982 1556 774Q1325 810 1152 914Q980 1018 888 1168Q796 1318 796 1494V1583H1019V1494Q1019 1382 1094 1275Q1169 1168 1313 1089Q1457 1009 1654 982Z","a":1770,"x0":53,"x1":1717,"y0":-190,"y1":1583},"공":{"d":"M1524 158Q1524 52 1444 -25Q1365 -102 1218 -143Q1072 -184 874 -184Q678 -184 532 -143Q386 -102 306 -25Q226 52 226 158Q226 266 305 344Q384 422 531 462Q677 502 874 502Q1074 502 1219 462Q1365 422 1444 344Q1524 267 1524 158ZM480 158Q480 109 526 76Q573 43 661 27Q748 10 874 10Q1001 10 1089 27Q1177 43 1224 77Q1270 111 1270 158Q1270 209 1224 243Q1177 278 1089 295Q1001 313 874 313Q748 313 661 295Q573 278 526 243Q480 209 480 158ZM1406 1354H244V1555H1406ZM1711 617H58V823H1711ZM930 768H677V1142H930ZM1463 918 1212 943Q1244 1069 1251 1166Q1259 1263 1260 1406V1555H1515V1406Q1515 1258 1507 1151Q1498 1043 1463 918Z","a":1770,"x0":58,"x1":1711,"y0":-184,"y1":1555},"로":{"d":"M1719 18H55V227H1719ZM1009 140H758V572H1009ZM1527 915H501V604H247V1115H1275V1313H244V1518H1527ZM1570 503H247V710H1570Z","a":1770,"x0":55,"x1":1719,"y0":18,"y1":1518},"라":{"d":"M1490 -189H1238V1638H1490ZM1760 738H1434V949H1760ZM1109 502 1132 298Q935 263 738 249Q541 235 283 236H130V448H283Q539 447 728 458Q918 469 1109 502ZM969 779H384V367H130V980H715V1278H128V1484H969Z","a":1770,"x0":128,"x1":1760,"y0":-189,"y1":1638},"징":{"d":"M1577 554H1322V1634H1577ZM1583 166Q1583 55 1507 -24Q1431 -104 1291 -145Q1151 -187 958 -187Q766 -187 624 -145Q483 -104 408 -24Q332 55 332 166Q332 278 408 357Q483 437 624 479Q766 520 958 519Q1150 520 1291 479Q1431 437 1507 357Q1583 278 1583 166ZM589 166Q589 115 631 80Q672 44 755 27Q837 9 958 9Q1079 9 1162 27Q1246 44 1289 80Q1332 116 1332 166Q1332 218 1289 252Q1246 287 1162 304Q1079 322 958 322Q837 322 755 304Q672 287 631 253Q589 218 589 166ZM193 565 62 767Q208 815 308 903Q408 991 456 1101Q504 1212 504 1331V1452H717V1331Q717 1157 658 1004Q599 852 481 737Q364 622 193 565ZM1197 812 1068 613Q902 664 786 771Q670 878 613 1022Q555 1166 555 1331V1452H763V1331Q763 1221 810 1119Q857 1018 955 938Q1053 857 1197 812ZM1130 1309H129V1514H1130Z","a":1770,"x0":62,"x1":1583,"y0":-187,"y1":1634},"올":{"d":"M1006 817H753V1060H1006ZM1545 1309Q1545 1210 1468 1140Q1390 1070 1242 1034Q1094 998 884 998Q674 998 525 1034Q377 1070 299 1140Q220 1210 220 1309Q220 1409 299 1478Q377 1548 525 1584Q674 1620 884 1620Q1094 1620 1242 1584Q1390 1548 1468 1478Q1545 1409 1545 1309ZM488 1309Q488 1266 531 1238Q573 1211 660 1198Q746 1185 884 1184Q1024 1185 1111 1198Q1197 1211 1240 1238Q1282 1266 1282 1309Q1282 1351 1239 1377Q1196 1404 1108 1418Q1021 1432 884 1432Q749 1432 662 1418Q575 1404 532 1377Q488 1351 488 1309ZM1715 694H55V895H1715ZM1512 131H498V-37H247V308H1260V405H246V595H1512ZM1560 -171H247V20H1560Z","a":1770,"x0":55,"x1":1715,"y0":-171,"y1":1620},"해":{"d":"M932 1156H51V1359H932ZM895 642Q895 516 844 418Q793 319 702 263Q611 207 495 207Q380 207 289 263Q198 319 146 418Q95 517 95 642Q95 766 146 865Q198 964 289 1019Q380 1074 495 1074Q611 1074 702 1019Q793 964 844 866Q895 768 895 642ZM320 642Q320 575 342 525Q364 476 404 450Q444 424 495 424Q547 424 586 450Q626 476 649 525Q672 575 672 642Q672 710 649 760Q626 810 586 837Q547 863 495 862Q444 863 404 837Q363 810 341 760Q320 710 320 642ZM1628 -184H1385V1638H1628ZM1466 692H1160V895H1466ZM1238 -106H999V1600H1238ZM620 1231H369V1586H620Z","a":1770,"x0":51,"x1":1628,"y0":-184,"y1":1638},"컨":{"d":"M1363 878H1004V1085H1363ZM183 447 84 645Q337 725 483 834Q629 944 690 1081Q750 1218 750 1394V1498H1015Q1015 1237 934 1038Q852 840 669 692Q485 544 183 447ZM914 1292H176V1498H914ZM121 918 84 1120 778 1143V973ZM1588 292H1334V1634H1588ZM1634 -153H390V53H1634ZM648 -79H390V421H648Z","a":1770,"x0":84,"x1":1634,"y0":-153,"y1":1634},"텐":{"d":"M1114 938H829V1139H1114ZM1618 275H1375V1634H1618ZM1256 318H1014V1602H1256ZM1664 -153H398V53H1664ZM656 -84H398V423H656ZM882 774 907 574Q760 548 618 540Q475 532 250 532H127V736H250Q488 736 617 743Q746 750 882 774ZM820 1293H371V667H127V1497H820ZM752 920H298V1114H752Z","a":1770,"x0":127,"x1":1664,"y0":-153,"y1":1634},"츠":{"d":"M1719 28H55V235H1719ZM209 474 112 678Q321 707 466 789Q610 871 683 982Q755 1093 755 1214V1253H979V1214Q979 1029 888 875Q798 721 624 617Q450 512 209 474ZM1661 678 1561 474Q1320 512 1145 617Q971 721 879 875Q788 1029 788 1214V1253H1016V1214Q1016 1093 1088 982Q1160 871 1306 789Q1452 707 1661 678ZM1575 1177H198V1382H1575ZM1011 1299H758V1608H1011Z","a":1770,"x0":55,"x1":1719,"y0":28,"y1":1608},"우":{"d":"M1717 411H53V619H1717ZM1006 -186H753V487H1006ZM1543 1162Q1543 1041 1460 949Q1376 857 1226 807Q1075 757 880 757Q686 757 536 807Q385 857 302 949Q219 1041 219 1162Q219 1288 302 1381Q385 1475 536 1525Q686 1576 880 1576Q1075 1576 1226 1525Q1376 1475 1460 1381Q1543 1288 1543 1162ZM483 1162Q483 1098 531 1052Q578 1006 668 982Q758 959 880 958Q1004 959 1094 982Q1184 1006 1232 1052Q1280 1098 1280 1162Q1280 1229 1232 1276Q1184 1324 1093 1348Q1003 1372 880 1372Q758 1372 668 1348Q578 1324 531 1276Q483 1229 483 1162Z","a":1770,"x0":53,"x1":1717,"y0":-186,"y1":1576},"수":{"d":"M219 785 119 990Q317 1014 461 1093Q605 1171 678 1277Q751 1382 751 1494V1583H975V1494Q975 1320 884 1171Q793 1021 622 920Q450 819 219 785ZM1655 990 1556 785Q1324 819 1152 920Q980 1021 888 1170Q796 1319 796 1494V1583H1019V1494Q1019 1382 1094 1276Q1168 1170 1312 1092Q1457 1014 1655 990ZM1006 -184H753V485H1006ZM1715 438H55V647H1715Z","a":1770,"x0":55,"x1":1715,"y0":-184,"y1":1583},"잔":{"d":"M160 516 26 719Q173 767 272 856Q371 945 420 1057Q468 1170 468 1289V1407H677V1289Q677 1113 619 959Q562 805 445 690Q329 575 160 516ZM1151 755 1012 564Q852 618 741 726Q630 834 574 979Q518 1125 518 1289V1407H726V1289Q726 1177 771 1072Q817 968 913 885Q1009 801 1151 755ZM1089 1297H103V1500H1089ZM1498 302H1243V1635H1498ZM1744 896H1424V1105H1744ZM1563 -153H317V53H1563ZM572 -56H317V435H572Z","a":1770,"x0":26,"x1":1744,"y0":-153,"y1":1635}}};
 // numStr을 advance 폭대로 나열한 <g>. s=CSSpx/upem, (x0,yBase)=SVG 좌표의 시작 x·베이스라인 y(SVG는 y-down이라 scale Y 반전)
 function navDigitsGroup(numStr, s, x0, yBase) {
   let x = 0;
@@ -5873,6 +5959,13 @@ function tagTitleBadgeSvg(label, color, ink, pad = 16) {
   const body = `M0.75 0.75H${(W - 0.75).toFixed(2)}L${(W - n).toFixed(2)} ${m}L${(W - 0.75).toFixed(2)} ${H - 0.75}H0.75L${n} ${m}Z`;
   return `<svg width="${W.toFixed(2)}" height="${H}" viewBox="0 0 ${W.toFixed(2)} ${H}" aria-hidden="true">${ink ? '' : badgeGradV(gid, color, 0.16, 0.03)}<path d="${body}" fill="${ink ? color : `url(#${gid})`}" stroke="${color}" stroke-width="${ink ? 1.25 : 1.5}" fill-opacity="${ink ? 0.12 : 1}" stroke-linejoin="miter"/>${badgeText(L, ink || color)}</svg>`;
 }
+// 가족 4 — 시상식(2026-12-27 Crenop '민트는 많이 쓰게될것같으니 금색/트로피+ <> 모양'): 반장의 윙 몸통에 다이아 대신 트로피(SVG_ICONS.trophy — 선까지 22 × 22, 가운데 12 · 12)를 14px로. 트로피는 늘 금색, 나머지는 상의 색(같은 날 Crenop '나. 트로피는 금색, 나머지를 상의 색으로'). 좌우 여백 31 = 트로피 왼쪽 끝 10 + 14 + 글자 사이 7
+function awardTitleBadgeSvg(label, color, ink, pad = 31) {
+  const L = badgeTextLayout(label, pad, pad), { W, H, m } = L, P = 8, gid = badgeGid(label, 'ta'), k = 14 / 22;
+  const body = `M${P} 0.75H${(W - P).toFixed(2)}L${(W - 0.75).toFixed(2)} ${m}L${(W - P).toFixed(2)} ${H - 0.75}H${P}L0.75 ${m}Z`;
+  const cup = SVG_ICONS.trophy.replace(/^<svg[^>]*>|<\/svg>$/g, ''), at = (x) => `<g transform="translate(${(x - 12 * k).toFixed(2)} ${(m - 12 * k).toFixed(2)}) scale(${k.toFixed(4)})">${cup}</g>`;
+  return `<svg width="${W.toFixed(2)}" height="${H}" viewBox="0 0 ${W.toFixed(2)} ${H}" aria-hidden="true">${ink ? '' : badgeGradV(gid, color, 0.16, 0.03)}<path d="${body}" fill="${ink ? color : `url(#${gid})`}" stroke="${color}" stroke-width="${ink ? 1.25 : 1.5}" fill-opacity="${ink ? 0.12 : 1}"/><g color="${cssVar('--title-gold')}">${at(17)}${at(W - 17)}</g>${badgeText(L, ink || color)}</svg>`;
+}
 // 칭호 표(2026-09-10): 문구 → [가족, 색 토큰]. 반장 금·부반장 은(선거 1·2위) / 태양 노랑·태앙 주황 / 긴급소집 1등 민트·꼴등 회색·노쇼 빨강(Crenop 확정).
 // 명패 그라데이션은 cssVar로 색을 읽어 그린다. 표 밖 문구의 기본색은 --accent-solid다.
 const TITLE_BADGE_STYLES = {
@@ -5880,10 +5973,18 @@ const TITLE_BADGE_STYLES = {
   '천타버스의 태양': ['sun', '--title-sun'], '천타버스의 태앙': ['sun', '--title-sun2'],
   '천타버스 긴급소집 1등': ['tag', '--title-first'], '천타버스 긴급소집 꼴등': ['tag', '--title-last'], '천타버스 긴급소집 노쇼': ['tag', '--title-noshow'],
 };
+const TITLE_AWARD_COLORS = {   // 시상식 상의 이름 → 색(해가 바뀌어도 같은 상은 같은 색). 표에 없는 상은 금
+  '대상': '--award-grand', '우수상': '--award-merit', '공로상': '--award-service', '아이콘상': '--award-icon', '인기상': '--award-popular',
+  '핫이슈상': '--award-issue', '베스트 커플상': '--award-couple', '라이징 스타상': '--award-rising', '올해의 컨텐츠상': '--award-content', '잔상': '--award-echo',
+};
 const TITLE_BADGE_FALLBACK = '--accent-solid';
-const TITLE_BADGE_DRAW = { wing: ornateTitleBadgeSvg, sun: sunTitleBadgeSvg, tag: tagTitleBadgeSvg };
+const TITLE_BADGE_DRAW = { wing: ornateTitleBadgeSvg, sun: sunTitleBadgeSvg, tag: tagTitleBadgeSvg, award: awardTitleBadgeSvg };
+// 명패에 적는 글 — 앞의 '천타버스 '는 뺀다(2026-12-27 Crenop '너무 길면 "천타버스"는 빼도 될듯? ~의 XX 쪽 빼고'). 읽어 주는 이름과 그림 창 제목은 시트 문구 그대로
+function titleLabel(t) { return t.replace(/^천타버스 /, ''); }
 // 회차 숫자는 명패 모양에만 영향을 준다. 누를 곳은 시트의 연결 칸이 정한다.
 function titleBadgeStyle(t) {
+  const award = t.match(/^(?:천타버스 )?20\d\d (.+상)$/);   // 시상식(천타버스 2026 대상)
+  if (award) return ['award', TITLE_AWARD_COLORS[award[1]] || '--title-gold'];
   const base = t.replace(/^(?:천타버스 )?긴급소집\d* (1등|꼴등|노쇼)$/, '천타버스 긴급소집 $1');
   return TITLE_BADGE_STYLES[base] || ['wing', TITLE_BADGE_FALLBACK];
 }
@@ -5906,7 +6007,7 @@ function titleBadgeHtml(title, target) {
   const t = (title || '').trim();
   if (!t || ![...t].every(ch => BADGE_GLYPHS.g[ch])) return '';
   const [fam, color] = titleBadgeStyle(t);
-  const svg = TITLE_BADGE_DRAW[fam](t, cssVar(color), isLightTheme() ? cssVar('--title-ink') : '');
+  const svg = TITLE_BADGE_DRAW[fam](titleLabel(t), cssVar(color), isLightTheme() ? cssVar('--title-ink') : '');
   const { kind, value } = sheetTarget(target), name = escapeHtml(t);
   if (kind === 'img') return `<button class="profile-member-title has-img" type="button" data-timg="${escapeHtml(value)}" data-tname="${name}" aria-label="${name} — 이미지 보기">${svg}</button>`;
   if (kind === 'url') return `<a class="profile-member-title" href="${escapeHtml(value)}" target="_blank" rel="noopener" data-tname="${name}" aria-label="${name} — 새 탭에서 열기">${svg}</a>`;
@@ -5930,10 +6031,10 @@ function fitTitleGrid(box) {
   titleGridObserver?.disconnect();
   if (!box || !box.children.length) return;
   const badges = [...box.children].map(el => {
-    const t = el.dataset.tname, [fam, color] = titleBadgeStyle(t);
+    const t = titleLabel(el.dataset.tname), [fam, color] = titleBadgeStyle(el.dataset.tname);
     const ink = badgeTextLayout(t, 0, 0).W;
     return { el, t, fam, color, ink, width: Number(el.firstElementChild.getAttribute('width')),
-      min: ink + 2 * ({ wing:16, sun:24, tag:8 }[fam]) };
+      min: ink + 2 * ({ wing:16, sun:24, tag:8, award:28 }[fam]) };
   });
   const normal = Math.ceil(Math.max(...badges.map(b => b.width)));
   let previous = 0;
@@ -7618,7 +7719,7 @@ function renderRankEvent(ev) {
       ? `<div class="rk-row rk-line"><span>${grouped && m.group ? escapeHtml(m.group) + ' ' : ''}합격선</span></div>` : '';   // N위 줄 바로 다음 — 팀 · 동점으로 여럿이면 마지막 줄 다음
     if (m._cut) {
       // 멤버 행과 같은 클래스를 써서 열이 자동으로 맞는다. '컷'이라는 단어는 넣지 않는다 —
-      // 상단에 "33위 컷 기준"이 있고 색·경계선이 이미 그 뜻이라, 넣으면 등수 칸의 좌우 정렬만 깨진다.
+      // 합격선 줄과 등수 색이 이미 그 뜻이라, 넣으면 등수 칸의 좌우 정렬만 깨진다.
       return `<div class="rk-row rk-cut-row ${m.zone}">`
         + `<span class="rk-rank">${m.rank}위</span>`
         + (grouped && m.group ? `<span class="rk-grp">${escapeHtml(m.group)}</span>` : '')
@@ -7635,7 +7736,7 @@ function renderRankEvent(ev) {
     //   — 목록에 있다는 것 자체가 댓글이 있다는 뜻이다. 미신청 멤버는 아예 행이 안 생긴다.
     // 안정/탈락은 행 단위 클래스로 — 순위와 컷이 같은 의미색을 공유해야 한 눈에 읽힌다
     const zone = m.gap === null ? '' : (m.gap >= 0 ? ' in' : ' out');
-    // 컷 차이는 부호 숫자만(2026-09-27 D11 Q3 '나' — 종전 '컷 +1,114'는 휴대폰에서 두 줄로 꺾여 행 밖으로 11px). 뜻은 위 'N위 컷 기준'과 안정·탈락 색이 말한다 — 컷 경계 줄에 '컷'을 안 쓰는 것과 같은 이유
+    // 컷 차이는 부호 숫자만(2026-09-27 D11 Q3 '나' — 종전 '컷 +1,114'는 휴대폰에서 두 줄로 꺾여 행 밖으로 11px). 뜻은 합격선 줄과 안정·탈락 색이 말한다 — 컷 경계 줄에 '컷'을 안 쓰는 것과 같은 이유
     // 합격한 멤버는 N위가 우리 멤버면 N+1위와 견준다 — N위와 견주면 그 멤버는 늘 +0이다(2026-12-24b). 견줄 N+1위가 없으면 N위 멤버의 칸은 비운다
     const vsNext = m.gap !== null && m.gap >= 0 && sorted.some(x => x.group === m.group && x.gap === 0);
     const gapN = vsNext && g && g.next != null ? m.like - g.next : (m.gap || null);
@@ -7650,11 +7751,9 @@ function renderRankEvent(ev) {
       ? `<a class="${rowCls}" href="${escapeHtml(m.url)}" target="_blank" rel="noopener">${inner}</a>${line}`
       : `<div class="${rowCls}">${inner}</div>${line}`;
   }).join('');
-  // 상단에는 기준(몇 위까지 뽑는지)만. 전형별 컷 숫자는 각 멤버 행으로 내려갔다.
-  const sub = ev.quota ? `${ev.quota}위 컷 기준` : '';
+  // 머리에는 제목만 — 몇 위까지 뽑는지는 합격선 줄이 말한다('N위 컷 기준'은 정원을 적은 글에만 보여 뺐다, 2026-12-26 Crenop)
   const note = ev.unclassified > 0 ? `<div class="rk-note">전형을 판별하지 못한 신청 ${ev.unclassified}건이 있어 실제 순위가 조금 더 낮을 수 있습니다.</div>` : '';
   return `<div class="rk-ev${grouped ? '' : ' no-group'}${ev.quota ? '' : ' no-quota'}"><div class="rk-ev-head"><span class="rk-ev-title">${escapeHtml(likeRankTitleOf(ev.titleNo))}</span>`
-    + (sub ? `<span class="rk-ev-sub">${escapeHtml(sub)}</span>` : '')
     + `</div>` + rows + note + `</div>`;
 }
 
@@ -8826,6 +8925,7 @@ function renderMusic() {
   const fav = favMemberId();
   if (profVideoOk && !targets.some(t => t.id === musicState.member)) { musicState.member = targets.some(t => t.id === fav) ? fav : (targets[0] ? targets[0].id : null); if (currentPage === 'music') syncHash(false); }   // 바꾼 멤버를 주소에도(칸을 쌓지 않고 바로잡기 — 2026-10-28 점검: #music:chunyang으로 열면 화면은 크루인데 주소는 그대로)   // 영상 시트를 아직 못 받았으면 고르지 않는다(2026-10-08c) — 종전엔 저장본 없는 브라우저에서 #music:멤버 로 열면 '곡이 없는 멤버'로 보고 지워, 주소가 #music으로 바뀌고 시트가 온 뒤엔 크루·최애가 나왔다
   renderMusicSide(targets);
+  pageTone('music', MEMBER_BY_ID[musicState.member]?.color);
   const none = profVideoOk ? '<div class="loading"><div>등록된 곡이 없습니다.</div></div>' : crewSheetsDone ? '<div class="loading"><div>음악을 불러오지 못했습니다.</div></div>' : '<div class="loading"><div class="spinner"></div><div>음악 불러오는 중...</div></div>';
   const selected = targets.find(t => t.id === musicState.member);
   el.innerHTML = selected ? '<div class="media-shelf"></div>' : none;
@@ -9399,6 +9499,7 @@ function renderCalendarTab(settle) {   // settle = 요청이 실패로 끝난 �
   const body = document.getElementById('calendarBody');
   if (!body) return;
   calRenderAt = Date.now();
+  pageTone('calendar', calCrew() ? undefined : calMember().color);
   if (!settle) ensureCalMonth();
   const items = calItemsByDate();
   const { year, month } = calState;
@@ -14532,6 +14633,16 @@ function ogqNameHtml(name) {
   else { const sx = /(티콘\d*|콘\d+)$/.exec(t); if (sx && sx.index >= 2) cut = sx.index; }
   return cut > 0 ? escapeHtml(t.slice(0, cut)) + '<wbr>' + escapeHtml(t.slice(cut)) : escapeHtml(t);
 }
+// 관련 링크의 멤버 색(CSS .links-section). 모드를 바꾸면 다시 부른다
+function linksTone() {
+  const rgb = Object.fromEntries(MEMBERS.map(m => [m.id, hexToRgb(memberTone(m.color))]));
+  document.querySelectorAll('.links-table th[data-member], .links-m-block').forEach(e => e.style.setProperty('--c', rgb[e.dataset.member]));
+  const table = document.querySelector('.links-table'), n = MEMBERS.length;
+  if (!table) return;
+  table.style.backgroundImage = MEMBERS.map(m => `linear-gradient(rgba(${rgb[m.id]}, var(--la)), rgba(${rgb[m.id]}, 0) 62%)`).join();
+  table.style.backgroundSize = `calc(100% / ${n}) 100%`;
+  table.style.backgroundPosition = MEMBERS.map((m, i) => `${i / (n - 1) * 100}% 0`).join();
+}
 function renderLinks() {
   const body = document.getElementById('linksBody');
   if (!body) return;
@@ -14703,6 +14814,7 @@ function renderLinks() {
     </div>
   `;
   applyFavMark(body);   // 세로 배치의 멤버 상자로 최애 도착(가로 표는 열이 한 화면에 다 보여 안 움직인다) — 세션 70
+  linksTone();
 }
 
 renderLinks();
@@ -16494,7 +16606,7 @@ function selectStatsMember(id, opts) {
 }
 // 지표 8항목의 값 — mode 'month'|'year'. 메달은 13명 가운데 1~3위.
 function statsKvHtml(key, label, icon, color, value, attr) {
-  return `<div class="stats-kv" ${attr} role="button" tabindex="0"><span class="stats-kv-label"><span class="stats-row-icon" style="color:${color}">${icon}</span>${label}</span><span class="stats-kv-value">${value}</span></div>`;
+  return `<div class="stats-kv" ${attr} role="button" tabindex="0"><span class="stats-kv-label"><span class="stats-row-icon" style="color:${color}">${icon}</span>${label}<span class="kv-go" aria-hidden="true">${SVG_ICONS.link}</span></span><span class="stats-kv-value">${value}</span></div>`;
 }
 function statsNumValues(memberId, sum, md, mode, year, month) {
   const mv = (k) => (md && md[k]) ? `<span style="margin-right:3px;line-height:1">${md[k]}</span>` : '';
@@ -16512,14 +16624,26 @@ function statsNumValues(memberId, sum, md, mode, year, month) {
   };
   return values;
 }
-// 항목의 차례(2026-12-25 — CSS .stats-num-box 곁 주석): 방송 5 | 시청자 3 | 글 3 | 분포 2. 수 = 그 항목 뒤의 줄 끊는 자리(.kv-brk-N). 글 · 아이콘 · 색은 창의 표(GRAPH_METRICS · TIME_GRAPHS)에서, 누르면 창
+// 항목의 차례(CSS .stats-num-box 곁 주석): 방송 5 | 분포 2 | 시청자 3 | 글 3. 수 = 그 항목 뒤의 줄 끊는 자리(.kv-brk-N). 글 · 아이콘 · 색은 창의 표(GRAPH_METRICS · TIME_GRAPHS)에서, 누르면 창
 const STATS_ROWS = ['broadcastDays', 'broadcastTime', 2, 'tAvg', 'tStart', 'tEnd', 5, 'tBands', 6, 'tWdWe', 7, 'fan', 'peakViewer', 'avgViewer', 10, 'post', 'cafe', 'youtube'];
-function statsBoxHtml(values) {
-  return `<div class="stats-num-box">${STATS_ROWS.map(k => {
+function statsBoxHtml(values, m, when) {
+  const rows = STATS_ROWS.map(k => {
     if (typeof k === 'number') return `<span class="kv-brk kv-brk-${k}" aria-hidden="true"></span>`;
     const t = TIME_GRAPHS.find(g => g.key === k), g = t || GRAPH_METRICS.find(x => x.key === k);
     return statsKvHtml(k, g.label, k === 'fan' ? FAN_ICON : SVG_ICONS[g.ic], g.icColor, values[k], t ? `data-tkey="${k}"` : `data-metric="${k}"`);
-  }).join('')}</div>`;
+  }).join('');
+  return `<div class="stats-num-box"><div class="stats-pic" data-id="${m.id}"><img src="${m.img.replace('members/', 'members/0')}" alt="" decoding="sync" onerror="this.remove()"></div><div class="stats-info"><div class="stats-who"><div class="stats-name">${m.name}</div><div class="stats-when">${when}</div></div><div class="stats-rest">${rows}</div></div></div>`;
+}
+// 멤버를 하나 고르는 탭의 색(CSS .page-tone · .stats-num-box · .music-who). 밝은 화면에서 색기가 없는 멤버(체비 · 나나문)는 바탕에 묻혀 바닥과 띠를 통계 격자의 색(headTone)으로 — 색기 = 빨강 · 초록 · 파랑 가운데 큰 값과 작은 값의 차(두 사람 10 이하, 나머지 43 이상)
+function memberTone(hex) {
+  const v = hexToRgb(hex).split(',').map(Number);
+  return isLightTheme() && Math.max(...v) - Math.min(...v) < 24 ? headTone(hex, cssVar('--heat-empty')) : hex;
+}
+function pageTone(tab, hex = cssVar('--accent-solid')) {   // 색을 안 주면 천타버스
+  const page = document.getElementById('page-' + tab), tone = memberTone(hex), gray = tone !== hex;
+  page.toggleAttribute('data-gray', gray);
+  page.style.setProperty('--mc-rgb', hexToRgb(hex)); page.style.setProperty('--mb', tone);
+  if (gray) page.style.setProperty('--floor', tone); else page.style.removeProperty('--floor');
 }
 function timeStatsValues(ts) {   // 방송이 없거나(ts = null) 정할 수 없는 평균(끝난 방송 없음 · 방향 상쇄)은 '-' — 옆의 시청자 칸과 같다
   const hm = min => min === null ? '-' : `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
@@ -16589,6 +16713,7 @@ function renderStats() {
   }
   const { year, month } = statsState.viewMonth;
   const m = MEMBER_BY_ID[memberId];
+  pageTone('stats', m.color);
   hcPick('stats', m && [m, `${String(year).slice(2)}년 ${statsState.periodAll ? '전체' : month + '월'}`]);   // 누구 · 언제 — 오른쪽 단추(1150 이하)
   let values = null, sessions = [];   // sessions: [{ s, ym, dk }]
   if (statsState.periodAll) {
@@ -16646,7 +16771,9 @@ function renderStats() {
     if (seen.has(key)) continue; seen.add(key);
     rows.push(sessionRowHtml(s, memberId, ym, calDateHtml(isoToKstDateKey(s.start))));
   }
-  top.innerHTML = statsBoxHtml(values);
+  const pic = top.querySelector('.stats-pic');
+  top.innerHTML = statsBoxHtml(values, m, `${year}년${statsState.periodAll ? '' : ` ${month}월`}`);
+  if (pic && pic.dataset.id === memberId) top.querySelector('.stats-pic').replaceWith(pic);   // 1분마다 다시 그려도 같은 멤버의 사진은 그대로 둔다
   // 목록 상단바(2026-09-18 3차, 최근 활동 문법 그대로 — sticky): 왼쪽 '방송 N회', 오른쪽 정렬 5종 + 맨 위로·맨 아래로
   const sortBtns = STATS_SORTS.map(o => `<button class="sort-toggle${o.key === statsState.sortKey ? ' active' : ''}" data-sort="${o.key}" type="button" data-tip="${o.label}" aria-label="${o.label}">${SVG_ICONS[o.ic]}<span>${o.label}</span>${sortDirSvg(o.key === statsState.sortKey && statsState.sortAsc)}</button>`);   // 고르지 않은 버튼의 화살표는 기본 방향(↑, 흐리게) — 폭이 안 흔들린다
   const sortPairs = [sortBtns.slice(0, 2), sortBtns.slice(2)].map(pr => `<div class="tl-pair">${pr.join('')}</div>`).join('');   // 정렬 4개 = 두 짝(날짜·방송 시간 | 최고·평균) — 접힐 때 2/2
@@ -17103,7 +17230,9 @@ function mediaShelf(root, tab, rows, fallback, owner) {
       : list ? `<button type="button" data-song="${i}" title="${escapeHtml(v.title)}"><img loading="lazy" src="${picture(v,'mqdefault')}" alt=""><span>${escapeHtml(v.title).replace(/[(\[][^()[\]]*[)\]]/g,m => `<i class="song-tok${[...m].reduce((w, c) => w + (c > '\u2e80' ? 10 : 6.5), 0) > 140 ? ' long' : ''}">${m}</i>`)}</span></button>` : '').join('');
     const views = groupButtons(['격자 보기','가로 보기'],Number(!state.grid),'layout');
     if (side) side.innerHTML = views;
-    host.innerHTML=`<div class="media-tools">${groupButtons(groups.map(g=>g.name),state.section,'section')}${side ? '' : views}</div>
+    const m = MEMBER_BY_ID[owner];
+    const who = side ? `<div class="music-who"><div class="music-pic${m ? '' : ' crew'}"><img src="${m ? m.img.replace('members/', 'members/0') : 'Favicon.webp' + SITE_IMG_V}" alt="" decoding="sync" onerror="this.remove()"></div><div class="music-name">${m ? m.name : '천타버스'}</div></div>` : '';
+    host.innerHTML=`<div class="media-tools">${who}${groupButtons(groups.map(g=>g.name),state.section,'section')}${side ? '' : views}</div>
       ${state.grid?'<div class="media-grid">'+grid+'</div>':'<div class="media-pair"><div class="media-show"></div>'+(list?'<div class="media-list">'+grid+'</div>':'')+'</div>'}`;
     if (side) {
       const current=host.querySelector('[data-section].active'), rail=current.parentElement;

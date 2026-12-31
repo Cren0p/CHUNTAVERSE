@@ -3342,11 +3342,11 @@
   @container (max-width: 660px) { .hall-grid { grid-template-columns: minmax(0, 1fr); } }
   /* 명전 카드(2026-12-28 Crenop '나-1이 좋네' — 목업 '명전_20261228'): 오른쪽에 1위의 증명사진, 멤버 색이 왼쪽 글로 번진다. 제목과 이름은 왼쪽 위에 한 문장, 기록과 그 설명은 왼쪽 아래.
      1위만 보이고 2 · 3위는 누르면 뜨는 창에(openHallGraph). 높이는 모든 카드가 같은 고정 값이라 재지 않는다 — 경합중 카드의 이름 세 줄(13명 모두)이 드는 값.
-     공동 1위는 기둥 버튼처럼 눈높이에 맞춘 가로 띠로 쌓고, HALL_CROWD명부터는 로고와 '경합중'. 색(--mc-rgb · --mb · --floor)과 사진 자리(--cx · --ey)는 hallPicStyle이 준다 */
-  .hall-card { position: relative; display: block; width: 100%; height: 158px; min-width: 0; padding: 0; box-sizing: border-box; overflow: hidden; background: var(--surface); border: 1px solid var(--border); color: var(--text); font: inherit; text-align: left; }
+     공동 1위는 기둥 버튼처럼 눈높이에 맞춘 가로 띠로 쌓고, HALL_CROWD명부터는 로고와 '경합중'. 색(--mc-rgb · --floor)과 사진 자리(--cx · --ey)는 hallPicStyle이 준다 */
+  .hall-card { position: relative; display: block; width: 100%; height: 152px; min-width: 0; padding: 0; box-sizing: border-box; overflow: hidden; background: var(--surface); border: 1px solid var(--border); color: var(--text); font: inherit; text-align: left; }
   button.hall-card { cursor: pointer; }
   button.hall-card:hover { border-color: var(--accent); }
-  .hall-pics { position: absolute; inset: 0 0 6px; display: grid; }
+  .hall-pics { position: absolute; inset: 0; display: grid; }
   .hall-p { position: relative; overflow: hidden; min-height: 0; background: linear-gradient(90deg, transparent 36%, var(--floor, transparent) 74%); }
   .hall-p::before { content: ''; position: absolute; inset: -30% -12% -30% 28%; background: radial-gradient(closest-side at 50% 54%, rgba(var(--mc-rgb), var(--lit, .55)), transparent); }
   :root[data-theme="light"] .hall-p { --lit: 1; }
@@ -3358,19 +3358,18 @@
   .hall-pics.co img { left: calc(50% - var(--cx) * var(--iw)); top: calc(50% - (var(--ey) + .05) * var(--iw) * .8778); bottom: auto; translate: none; width: var(--iw); height: calc(var(--iw) * .8778); mask-image: none; }   /* .8778 = 증명사진 790 ÷ 900 */
   .hall-pics.co[data-n="3"] .hall-p { --iw: 176px; }
   .hall-pics.co[data-n="4"] .hall-p { --iw: 160px; }
-  .hall-crowd { position: absolute; inset: 0 0 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding-left: 58%; font-size: 14px; font-weight: 800; }
+  .hall-crowd { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding-left: 58%; font-size: 14px; font-weight: 800; }
   .hall-crowd::before { content: ''; position: absolute; inset: -30% -12% -30% 40%; background: radial-gradient(closest-side at 50% 54%, rgba(var(--accent-rgb), .28), transparent); }
   .hall-crowd img { position: relative; width: 72px; height: 72px; }
   .hall-crowd span { position: relative; }
-  .hall-band { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; display: flex; }
-  .hall-band i { flex: 1; background: var(--mb); }
-  .hall-in { position: absolute; inset: 0; padding: 12px 14px 16px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .hall-in { position: absolute; inset: 0; padding: 12px 14px 10px 16px; display: flex; flex-direction: column; justify-content: space-between; }
   .hall-in > span { display: block; }
   .hall-cat { display: block; font-size: 14px; font-weight: 700; line-height: 20px; letter-spacing: 0; text-wrap: balance; }
   .hall-name { display: flex; flex-wrap: wrap; column-gap: 5px; font-size: 24px; font-weight: 800; line-height: 30px; }
   .hall-name > span { white-space: nowrap; }
   .hall-name i { margin-left: 5px; font-style: normal; color: var(--muted); }
   .hall-name[data-n="2"] { font-size: 20px; }
+  .hall-lead { display: block; width: max-content; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 18px; white-space: nowrap; }
   .hall-name:is([data-n="3"], [data-n="4"]) { max-width: 140px; font-size: 15px; line-height: 20px; }
   .hall-name.crowd { max-width: min(58%, 200px); column-gap: 8px; margin-top: 2px; font-size: 13px; font-weight: 700; line-height: 18px; }
   .hall-rec { display: block; color: var(--medal-gold); font-weight: 800; line-height: 28px; white-space: nowrap; }
@@ -3708,6 +3707,7 @@
   .title-img-panel { width: fit-content; max-width: min(960px, calc(100vw - 32px)); }
   .title-img-wrap img { display: block; max-width: 100%; max-height: calc(100vh - 91px); max-height: calc(100dvh - 91px); }   /* 91 = 가림막 위아래 여백 40 + 제목 줄 49 + 패널 테두리 2 — 패널 상한(.lr-panel — 가림막 안쪽)과 같은 높이가 아니면 그림 아래가 잘리고 본문이 스크롤됐다(1280×800에서 49px, 2026-09-29 모달 점검).
      dvh = 지금 보이는 창 높이(주소창이 오르내리는 휴대폰에서 vh보다 작을 수 있다 — 못 읽는 옛 브라우저는 앞의 vh) */
+  .title-img-wrap video { display: block; max-width: 100%; max-height: calc(100vh - 91px); max-height: calc(100dvh - 91px); }   /* 영상 파일(mp4 · webm)도 그림과 같은 상한 */
   .profile-member-eng { color:var(--muted); font-size:14px; font-weight:700; letter-spacing:.17em; }
   .profile-member-quick { display:grid; grid-template-columns:repeat(4,36px); flex:none; gap:6px; margin-left:auto; }
   @container personal (max-width:364px) {
@@ -4676,7 +4676,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-29g';
+const BUILD = '2026-12-31b';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -5944,14 +5944,14 @@ function titleBadgeStyle(t) {
   return TITLE_BADGE_STYLES[base] || ['wing', TITLE_BADGE_FALLBACK];
 }
 // 시트의 연결 칸 하나 → 여는 방법. 멤버 정보의 칭호 연결 칸과 크루 활동 E열이 같이 쓴다(2026-12-26 Crenop '그거랑 같이 만들어주면 좋겠다').
-//   그림 주소 = img(그림 창) · 그 밖의 주소 = url(새 탭) · 글과 사진 파일 이름(260929-1) = key(컨텐츠 모아보기 — openSheetKey) · 빈칸, X, 쓸 수 없는 주소 = ''(누를 수 없음)
+//   그림 · 영상 파일 주소 = img(그림 창 — 영상은 그 창에서 재생, 2026-12-30 Crenop '그것도 사이트 위에 떠야하는데') · 그 밖의 주소 = url(새 탭) · 글과 사진 파일 이름(260929-1) = key(컨텐츠 모아보기 — openSheetKey) · 빈칸, X, 쓸 수 없는 주소 = ''(누를 수 없음)
 function sheetTarget(cell) {
   const u = String(cell || '').trim();
   if (/^https?:\/\//i.test(u)) {
     const url = u.split(/\s/)[0];
     let path;
     try { path = new URL(url).pathname; } catch { return { kind: '' }; }
-    return { kind: PHOTO_URL_RE.test(path) || /\.svg$/i.test(path) ? 'img' : 'url', value: url };
+    return { kind: PHOTO_URL_RE.test(path) || VIDEO_URL_RE.test(path) || /\.svg$/i.test(path) ? 'img' : 'url', value: url };
   }
   if (!u || /^x$/i.test(u) || /^(?:[a-z][\w+.-]*:\S|\/\/)/i.test(u)) return { kind: '' };
   return { kind: 'key', value: u };
@@ -5965,7 +5965,7 @@ function titleBadgeHtml(title, target) {
   const [fam, color] = titleBadgeStyle(t);
   const svg = TITLE_BADGE_DRAW[fam](titleLabel(t), cssVar(color), isLightTheme() ? cssVar('--title-ink') : '');
   const { kind, value } = sheetTarget(target), name = escapeHtml(t);
-  if (kind === 'img') return `<button class="profile-member-title has-img" type="button" data-timg="${escapeHtml(value)}" data-tname="${name}" aria-label="${name} — 이미지 보기">${svg}</button>`;
+  if (kind === 'img') return `<button class="profile-member-title has-img" type="button" data-timg="${escapeHtml(value)}" data-tname="${name}" aria-label="${name} — ${VIDEO_URL_RE.test(value.split(/[?#]/)[0]) ? '영상' : '이미지'} 보기">${svg}</button>`;
   if (kind === 'url') return `<a class="profile-member-title" href="${escapeHtml(value)}" target="_blank" rel="noopener" data-tname="${name}" aria-label="${name} — 새 탭에서 열기">${svg}</a>`;
   if (kind === 'key') return `<button class="profile-member-title" type="button" data-tkey="${escapeHtml(value)}" data-tname="${name}" aria-label="${name} — 컨텐츠 보기">${svg}</button>`;
   return `<span class="profile-member-title" role="img" data-tname="${name}" aria-label="${name}">${svg}</span>`;
@@ -6019,7 +6019,7 @@ function fitTitleGrid(box) {
     titleGridObserver.observe(box);
   }
 }
-// 칭호 이미지 모달 — 사이트 공통 패널, 제목 자리에 칭호, 본문에 이미지 한 장(원본 비율, 패널 폭에 맞춤)
+// 칭호 이미지 모달 — 사이트 공통 패널, 제목 자리에 칭호, 본문에 이미지 한 장(원본 비율, 패널 폭에 맞춤). 영상 파일이면 같은 자리에서 재생한다
 function openTitleImageModal(name, url) {
   const head = document.getElementById('lrHead'), body = document.getElementById('lrBody');
   if (!head || !body) return;
@@ -6027,8 +6027,10 @@ function openTitleImageModal(name, url) {
   const hex = cssVar(titleBadgeStyle((name || '').trim())[1]);
   modalTone(hex);
   head.innerHTML = `<span>${escapeHtml(name)}</span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;
-  body.innerHTML = `<div class="title-img-wrap"><img src="${escapeHtml(sheetImgSrc(url))}" alt="${escapeHtml(name)}"></div>`;
-  showModal();
+  const video = VIDEO_URL_RE.test(url.split(/[?#]/)[0]);
+  body.innerHTML = video ? `<div class="title-img-wrap"><video src="${escapeHtml(url)}" controls autoplay playsinline aria-label="${escapeHtml(name)}"></video></div>`
+    : `<div class="title-img-wrap"><img src="${escapeHtml(sheetImgSrc(url))}" alt="${escapeHtml(name)}"></div>`;
+  showModal(video ? () => body.querySelector('video')?.pause() : null);   // 창을 닫아도 본문은 남는다 — 멈추지 않으면 소리가 계속 난다
 }
 
 // ── 말줄임 툴팁(2026-08-24) — 전수조사한 말줄임 클래스에서, 실제로 잘렸을 때만 hover 시 전체 텍스트를 네이티브 title로 ──
@@ -7172,7 +7174,20 @@ function syncLeadCeleb() {
   const cut = lead.scrollWidth > lead.clientWidth + 1 || [...lead.querySelectorAll('.sch-line-txt')].some(t => t.offsetParent && t.scrollWidth > t.clientWidth + 1);
   if (cut) wrap.classList.add('short');
 }
+// 갱신 직전의 조작 대상이 그대로 남았을 때만 초점을 잇는다. 등수나 줄 번호는 갱신 중 바뀔 수 있다.
+function focusOnRedraw(root, selector, keyOf) {
+  const old = document.activeElement;
+  if (!old || !root.contains(old) || !old.matches(selector)) return;
+  const key = keyOf(old);
+  return () => {
+    if (old.isConnected || document.activeElement !== document.body) return;
+    const next = [...root.querySelectorAll(selector)].find(el => keyOf(el) === key && el.getClientRects().length);
+    next?.focus({ preventScroll: true });
+  };
+}
 function updatePageTitle() {
+  const restore = focusOnRedraw(document, '#schBtn, .tb-sheet-btn, .celebration-box', el =>
+    el.id || (el.href ? el.href + '|' + (el.dataset.celeb || '') : el.getAttribute('onclick')));
   const scheduleBtn = scheduleBtnHTML();  // 가장 임박한 날짜의 일정 묶음(같은 날 2건+는 열 정렬, 데이터 전엔 셸)
   const celebrations = getTodayCelebrations();
   // 자리 규칙(2026-08-31, 2026-09-06 일정 이동, 2026-09-24 기념일 이동): 왼쪽 묶음 = 일정 → 상단바 왼쪽 링크(기념일 있는 PC에선 오른쪽 묶음으로) → 기념일(PC) · 화면 모드 버튼 → 맨 오른쪽(마크업 고정).
@@ -7202,6 +7217,7 @@ function updatePageTitle() {
   refreshLikeDot();   // 상단바 innerHTML 재생성으로 클래스가 날아가므로 점 상태 재적용
   fitBtnIcons();      // 새로 그린 버튼의 아이콘 여백을 그림 기준으로 맞춘다
   syncLeadSheet();    // 오른쪽 묶음을 다시 만들고 아이콘 여백을 맞춘 뒤에 — 먼저 옮기면 위 정리(오른쪽 묶음의 시트 버튼 지우기)가 옮긴 버튼까지 지우고, 여백 전에 재면 창 크기 신호 때와 판정이 1px 갈렸다
+  restore?.();
 }
 
 // ── 좋아요 요청 모아보기 모달 ──
@@ -7413,6 +7429,8 @@ function renderLikeReqBody() {
   if (likeRankPost) document.querySelectorAll('#likeRankBody .rk-ev-title').forEach(el => { el.textContent = likeRankTitleOf(likeRankPost); });
   // 순위 단추에 초점이 있었으면 다시 그린 뒤 같은 글의 단추로 되돌린다(2026-10-28 점검 — 키보드로 순위를 고르면 목록을 통째로 새로 써 초점이 페이지 처음으로 갔다)
   const ae = document.activeElement, focusPost = ae && body.contains(ae) && ae.matches('.lrg-rank-btn') ? ae.dataset.post : null;
+  const restore = focusOnRedraw(body, '.lrg-head-txt[href], .lrq-link, .lrq-check, a.rk-row', el =>
+    el.closest('.lrq-row') ? el.tagName + '|' + el.closest('.lrq-row').dataset.lrkey : (el.matches('.rk-row') ? 'rank|' : 'post|') + el.href);
   const checked = lsKeySet(LS_LIKE_CHECKED);
   const rankBtnOf = (titleNo) => `<button class="lrg-rank-btn${likeRankPost === titleNo ? ' on' : ''}" type="button" data-post="${escapeHtml(titleNo)}" title="좋아요 순위 보기">${SVG_ICONS.barChart}<span>순위</span></button>`;
   body.innerHTML = items.map(it => {
@@ -7454,6 +7472,8 @@ function renderLikeReqBody() {
     return head + (rankHere ? '<div class="like-rank like-rank-slot"></div>' : rows);
   }).join('');
   if (focusPost) { const b = [...body.querySelectorAll('.lrg-rank-btn')].find(x => x.dataset.post === focusPost); if (b) b.focus({ preventScroll: true }); }
+  if (restore && ae.matches('.rk-row')) placeLikeRank();   // 좁은 폭의 순위는 새 목록 안에 다시 채워야 초점을 받을 수 있다.
+  restore?.();
 }
 
 // ── 사이트 공용 모달 (2026-08-31 단일화) ──────────────────────────────────────
@@ -7628,7 +7648,9 @@ async function loadLikeRanking() {
     const events = data.events || [];
     if (likeRankTarget === 'likeRankBody') { lastLikeRankUpdate = new Date(); updateHeaderCenter(); }
     if (events.length === 0) { body.innerHTML = '<div class="lr-msg">진행 중인 순위 집계가 없습니다.</div>'; return; }
+    const restore = focusOnRedraw(body, 'a.rk-row', el => el.href);
     body.innerHTML = events.map(renderRankEvent).join('');
+    restore?.();
   } catch (err) {
     // 폴링 중 실패는 화면을 비우지 않는다 — 직전 값을 두고 다음 주기를 기다린다(깜빡임 방지)
     if (asked !== rankOpenPost) return;
@@ -8874,9 +8896,15 @@ function updateHeaderCenter() {
 // 음악 탭 멤버 고르기(2026-09-06 Crenop): 기둥의 버튼 = 크루 + 시트에 곡이 있는 멤버(곡이 없는 멤버는 버튼이 안 생긴다, 지금은 천양 — 2026-11-28부터 그 자리는 빈칸, memberGridHtml).
 // 화면엔 고른 한 사람의 구획만. 첫 선택 = 최애(곡이 있으면), 없으면 크루. 최애 규칙(세션 70)은 지난 활동·프로필·썸네일과 같다.
 const musicState = { member: null };   // 'all' = 크루, 그 밖엔 멤버 id. null = 아직 안 골랐다(그릴 때 정한다)
+// 프로필과 음악은 같은 시트 갱신으로 다시 그려진다. 종류 순서가 바뀌어도 같은 이름을 찾는다.
+function sheetFocusKey(el) {
+  const d = el.dataset;
+  return el.id || d.mi || d.tname || d.member || el.href || d.img || d.key || el.getAttribute('aria-label') || el.textContent;
+}
 function renderMusic() {
   const el = document.getElementById('musicBody');
   if (!el) return;
+  const restore = focusOnRedraw(document.getElementById('page-music'), 'a, button, input', sheetFocusKey);
   // 크루 칸은 Favicon.webp — 멤버 칸이 정사각 얼굴이라 가로형 로고(CHUNTAVERSE.webp)는 줄에서 혼자 튄다
   const targets = [{ id: 'all', name: '천타버스', img: 'Favicon.webp' + SITE_IMG_V }].concat(MEMBERS.map(m => ({ id: m.id, name: m.name, img: m.img })))
     .filter(t => profileVideos.some(v => v.target === t.name));
@@ -8892,6 +8920,7 @@ function renderMusic() {
     ccView.music.stop?.();
     document.getElementById('musicViewSide').hidden = true;
   }
+  restore?.();
   // 최애 자동 스크롤(세션 70)은 폐지 — 구획이 늘어서지 않고 기둥에서 고르므로, 최애는 '첫 선택'으로 반영된다(2026-09-06)
 }
 // 기둥 — 버튼은 자료(곡이 있는 멤버)가 바뀔 때만 다시 만들고 평소엔 켜짐만 바꾼다(썸네일 탭 멤버 스트립과 같은 태도)
@@ -9439,7 +9468,7 @@ function calCellHtml(key, label, dow, d, extraCls) {
   const nb = d && d.nbjBar, lcC = dow === 0 ? ' wl' : ' lc', rcC = dow === 6 ? ' wr' : ' rc';
   const bar = !nb ? '' : nb.lc && nb.rc && !nb.mid ? `<span class="cal-nbj-bar${lcC} brl"></span><span class="cal-nbj-bar${rcC} brr"></span>`
     : `<span class="cal-nbj-bar${nb.lc ? lcC : ''}${nb.rc ? rcC : ''}"></span>`;
-  const inner = `<span class="cd-top"><span class="calendar-daynum${label.includes(' ') ? '' : dow === 0 ? ' sun' : dow === 6 ? ' sat' : ''}">${label}</span><span class="cd-chips">${d ? calChips(d) : ''}</span></span><span class="cal-thumb">${d ? (d.schedShow ? calSchedBoxHtml(d) : rep + onAir) : ''}</span>${bar}`;
+  const inner = `<span class="cd-top"${d && (d.count || d.schedShow) ? ` data-day="${key}"` : ''}><span class="calendar-daynum${label.includes(' ') ? '' : dow === 0 ? ' sun' : dow === 6 ? ' sat' : ''}">${label}</span><span class="cd-chips">${d ? calChips(d) : ''}</span></span><span class="cal-thumb">${d ? (d.schedShow ? calSchedBoxHtml(d) : rep + onAir) : ''}</span>${bar}`;
   if (d && d.schedShow) {   // 일정 칸(D50): 하나이고 링크가 있으면 그 글로 직행, 그 밖은 그날 일정 창 — 사이트 공통 규칙(개수가 보이면 1개 직행)
     const one = d.sched.length === 1 && d.sched[0].link ? d.sched[0] : null;
     if (one) return `<a class="${cls}" href="${escapeHtml(one.link)}" target="_blank" rel="noopener" title="${escapeHtml(one.title)}">${inner}</a>`;
@@ -9500,7 +9529,11 @@ function renderCalendarTab(settle) {   // settle = 요청이 실패로 끝난 �
   const blank = busy && !tiles && (calState.type === 'clip' && calCrew() ? noClips : noStats || noClips);   // 받은 것이 없는 채 받는 중(목록 폼이 빈 문구도 못 내는 조건과 같다) — 7열 달력도 같은 규칙
   const html = blank ? CAL_LOADING : gridForm + listForm, same = body._calHtml === html;   // 늦게 온 자료가 이 화면을 안 바꾸는 일이 잦다 — 같으면 갈아 끼우지 않는다(다시 배치하는 값이 크다)
   body._calItems = items;   // 누른 칸은 늘 지금 자료로 연다
-  if (!same) { body.innerHTML = html; body._calHtml = html; }
+  if (!same) {
+    const restore = focusOnRedraw(body, 'button.cal-cell, a.cal-cell', el => el.querySelector('.cd-top').dataset.day);
+    body.innerHTML = html; body._calHtml = html;
+    restore?.();
+  }
   const bar = document.getElementById('calBar'); if (bar) bar.classList.toggle('on', busy && !blank);   // 진행 띠 — 내용이 그려진 채 더 받는 중일 때만
   if (!same) {
     body.querySelectorAll('button[data-caldate]').forEach(btn => btn.addEventListener('click', () => openDayPickModal(btn.dataset.caldate, body._calItems[btn.dataset.caldate])));
@@ -9667,6 +9700,7 @@ function findLoadedPost(postNo) {
 //   같은 자리(클립·다시보기 칸)에 끼워 넣는다(openLinkPickModal). 종전 '영상 선택' 제목은 달력 모달에서 가져온 이름이라 폐지 — 머리는 컨텐츠 제목만.
 const LINK_SEC_ORDER = ['photo', 'post', 'youtube', 'clip', 'vod', 'link'];
 const PHOTO_URL_RE = /\.(webp|png|jpe?g|gif|avif)(?:[?#].*)?$/i;
+const VIDEO_URL_RE = /\.(mp4|webm)$/i;   // 영상 파일 주소(물음표 · # 앞까지의 경로에 댄다) — 그림 창에서 재생한다
 function manualLinkSectionsHtml(links) { const sec = manualLinkSections(links); return LINK_SEC_ORDER.map(k => sec[k]).join(''); }
 function manualLinkSections(links) {   // 구획별 HTML(머리 포함, 비면 '') — 컨텐츠 모달이 자동 구획을 사이에 끼우려고 낱개로 받는다
   const groups = { photo: [], youtube: [], post: [], link: [], vod: [], clip: [] };   // vod·clip: 숲 플레이어 주소(2026-09-09)
@@ -10747,7 +10781,11 @@ function stopLikePoll() { if (likeTimer) { clearInterval(likeTimer); likeTimer =
 function placeLikeRank() {
   const src = document.getElementById('likeRankBody');
   const slot = document.querySelector('.like-rank-slot');
-  if (src && slot && slot.innerHTML !== src.innerHTML) slot.innerHTML = src.innerHTML;
+  if (src && slot && slot.innerHTML !== src.innerHTML) {
+    const restore = focusOnRedraw(slot, 'a.rk-row', el => el.href);
+    slot.innerHTML = src.innerHTML;
+    restore?.();
+  }
 }
 // 좁은 배치(조작부 위·순위는 묶음 아래 자리)는 창 폭이 아니라 좋아요 탭 칸 폭으로 정한다(2026-09-29 A23 — 1101~1150 태블릿에서 기둥을 펴면
 //   창은 넓은데 칸이 좁아 두 칸 배치가 377px로 눌렸다, §6 '100vw로 재면 태블릿 기둥을 빼먹는다'). 1085 = 창 1100(기둥 접음)일 때의 칸 폭(스크롤바 자리 15를 뺀 값) —
@@ -14076,6 +14114,7 @@ function renderLiveGrid(infoMap, sorted) {
   const previous = liveCardPositions();
   const active = document.activeElement;
   const focus = app.contains(active) && active.closest('.card')?.dataset.member;
+  const restore = focusOnRedraw(app, '.bv-tile', el => el.dataset.start + '|' + el.href);
   const grid = document.createElement('div');
   grid.className = 'grid';
   const stage = document.createElement('div'), roster = document.createElement('div');
@@ -14089,6 +14128,7 @@ function renderLiveGrid(infoMap, sorted) {
   app.replaceChildren(grid);
   if (stage.childElementCount) fitLiveGrid();
   else applyBlackout();
+  restore?.();
   if (focus) {
     const card = grid.querySelector('.card[data-member="' + focus + '"]');
     const link = active.classList.contains('last-act') && card?.querySelector('.last-act');
@@ -14446,7 +14486,7 @@ function blackoutVodsHtml() {
   blackoutVodsSig = rows.map(r => `${r.m.id}|${r.at}|${r.href}|${r.ms}|${r.title}`).join('||');
   const tiles = rows.map(r => {
     const thumb = r.thumb ? `<img src="${escapeHtml(r.thumb)}" alt="" loading="lazy">` : `<div class="placeholder"><img src="${escapeHtml(r.m.img)}" alt=""></div>`;   // 썸네일이 없으면 카드와 같은 아바타 자리
-    return `<a class="bv-tile" href="${escapeHtml(r.href)}" target="_blank" rel="noopener">`
+    return `<a class="bv-tile" href="${escapeHtml(r.href)}" data-start="${r.at}" target="_blank" rel="noopener">`
       + `<div class="card-thumb">${thumb}</div>`
       + tileTextHtml({ name: r.m.name, color: r.m.color, time: r.vod ? vodDurText(r.ms) : r.ms >= 60000 ? formatDuration(r.ms) : '', title: r.title }) + '</a>';   // 다시보기는 다른 타일과 같은 길이 글자(1분 미만은 초)   // 1분 미만은 시간을 안 적는다 — '0분'으로 읽히느니 비우는 게 낫다(제목만 바꾼 짧은 켜짐)
   }).join('');
@@ -14462,10 +14502,12 @@ function syncBlackoutTail(ov) {
   const sub = blackoutSubHtml(), vods = blackoutVodsHtml();
   const sig = sub + '||' + blackoutVodsSig;
   if (msg.dataset.tail === sig) return;
+  const restore = focusOnRedraw(msg, '.bv-tile', el => el.dataset.start + '|' + el.href);
   msg.querySelectorAll('.blackout-sub, .blackout-vods').forEach(n => n.remove());
   if (sub) msg.querySelector('.blackout-head').insertAdjacentHTML('beforeend', sub);   // 평균·최대는 제목 줄의 끝
   if (vods) msg.insertAdjacentHTML('beforeend', vods);
   msg.dataset.tail = sig;
+  restore?.();
   fitLiveGrid();   // 늦게 받은 다시보기까지 넣은 높이로 명단 위치도 다시 고른다.
 }
 // 현재 상태에 맞춰 정전 타이머와 다시보기를 붙이거나 뗀다. loadFeed 렌더 직후와 생방송 탭 진입 때 호출.
@@ -14758,6 +14800,8 @@ function renderLinks() {
       ${lb.ogq ? `<div class="links-m-ogq">${lb.ogq}</div>` : ''}
     </div>`;
   }).join('');
+  const restore = focusOnRedraw(body, 'a.link-btn', el =>
+    (el.closest('.links-m-block')?.dataset.member || el.closest('td')?.cellIndex) + '|' + el.href);
   body.innerHTML = `
     <div class="links-section">
       <div class="links-table-wrap">
@@ -14781,6 +14825,7 @@ function renderLinks() {
   `;
   applyFavMark(body);   // 세로 배치의 멤버 상자로 최애 도착(가로 표는 열이 한 화면에 다 보여 안 움직인다) — 세션 70
   linksTone();
+  restore?.();
 }
 
 renderLinks();
@@ -15880,6 +15925,9 @@ async function loadChemistry() {
 function renderChemistry() {
   const body = document.getElementById('chemistryBody');
   if (!body) return;
+  const restore = focusOnRedraw(body, 'button, .chem-name-part[tabindex]', el =>
+    el.matches('.chem-name-part') ? 'name|' + el.closest('[data-cname]').dataset.cname :
+        el.id || el.dataset.face || el.dataset.chemView || el.dataset.id || el.dataset.ctype || el.getAttribute('aria-label') || el.className);
   const viewBar = `<div class="filter-section cc-view-section">
     <div role="group" aria-label="보기 방식" class="cc-view">
       <button type="button" class="stats-period-btn${chemMapOn ? '' : ' active'}" data-chem-view="grid" aria-pressed="${!chemMapOn}">격자 보기</button>
@@ -15998,6 +16046,7 @@ function renderChemistry() {
     const root = body.querySelector('.chem-content');
     if (chemLoaded) renderChemMap(root, pairs, linkInfo, cardHtmlByName, pairBodyHtml);
     else root.innerHTML = loading;
+    restore?.();
     return;
   }
   // 링크 그림(2026-09-10 Crenop): 주소가 있으면 바깥 링크 그림, 연관 케미가 있으면 사슬 그림 — 둘 다 있으면 둘 다(종전엔 한쪽만 가능했다)
@@ -16124,6 +16173,7 @@ function renderChemistry() {
     </div>
   `;
   bindFilters();
+  restore?.();
 
   body.querySelectorAll('#chemFilterMembers .filter-member').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -16678,10 +16728,12 @@ function renderStats() {
     if (side.dataset.year === String(statsState.viewMonth.year) && side.dataset.now === nowYm) {
       side.querySelectorAll('.stats-period-btn[data-period]').forEach(b => b.classList.toggle('active', b.dataset.period === 'all' ? statsState.periodAll : (!statsState.periodAll && Number(b.dataset.period) === statsState.viewMonth.month)));
     } else {
+      const restorePeriod = focusOnRedraw(side, '[data-period], [data-ydir]', el => el.dataset.period || el.dataset.ydir);
       side.dataset.year = String(statsState.viewMonth.year);
       side.dataset.now = nowYm;
       side.innerHTML = `<div role="group" aria-label="기간">${periodSelectorHtml(true)}</div>`;   // 정렬은 목록 상단바(2026-09-18 3차: 기둥은 PC에서 아래가 잘린다)
       bindPeriodSelector(side, true, renderStats);
+      restorePeriod?.();
     }
   }
   const { year, month } = statsState.viewMonth;
@@ -16745,6 +16797,9 @@ function renderStats() {
     rows.push(sessionRowHtml(s, memberId, ym, calDateHtml(isoToKstDateKey(s.start))));
   }
   const pic = top.querySelector('.stats-pic');
+  const restore = focusOnRedraw(top.parentElement, '.stats-kv, .timeline-header button, a.day-session, button.day-session, .ds-clipn', el =>
+    el.id || el.dataset.metric || el.dataset.tkey || el.dataset.sort || el.dataset.clipn ||
+    '방송|' + (el.closest('.ds-wrap')?.querySelector('.ds-clipn')?.dataset.clipn || el.href));
   top.innerHTML = statsBoxHtml(values, m, `${year}년${statsState.periodAll ? '' : ` ${month}월`}`);
   if (pic && pic.dataset.id === memberId) top.querySelector('.stats-pic').replaceWith(pic);   // 1분마다 다시 그려도 같은 멤버의 사진은 그대로 둔다
   // 목록 상단바(2026-09-18 3차, 최근 활동 문법 그대로 — sticky): 왼쪽 '방송 N회', 오른쪽 정렬 5종 + 맨 위로·맨 아래로
@@ -16752,6 +16807,7 @@ function renderStats() {
   const sortPairs = [sortBtns.slice(0, 2), sortBtns.slice(2)].map(pr => `<div class="tl-pair">${pr.join('')}</div>`).join('');   // 정렬 4개 = 두 짝(날짜·방송 시간 | 최고·평균) — 접힐 때 2/2
   const bar = `<div class="timeline-header"><div class="timeline-bar-left"><span class="stats-sess-head">방송 ${rows.length}회</span></div><div class="timeline-bar-right"><div class="tl-group"><div class="tl-pair"><button class="timeline-scroll-btn" id="statsScrollTop" type="button" data-tip="맨 위로" aria-label="맨 위로">${SVG_ICONS.chevronsUp}<span>맨 위로</span></button><button class="timeline-scroll-btn" id="statsScrollBottom" type="button" data-tip="맨 아래로" aria-label="맨 아래로">${SVG_ICONS.chevronsDown}<span>맨 아래로</span></button></div></div><div class="tl-group">${sortPairs}</div></div></div>`;   // 순서 = 최근 활동 상단바(맨 위로·맨 아래로 → 정렬), 묶음·짝 단위 줄바꿈(2026-09-19)
   list.innerHTML = rows.length ? bar + `<div class="day-detail-list">${rows.join('')}</div>` : '';
+  restore?.();
   list.querySelectorAll('.sort-toggle[data-sort]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.sort === statsState.sortKey) statsState.sortAsc = !statsState.sortAsc;   // 같은 버튼 = 역정렬
     else { statsState.sortKey = b.dataset.sort; statsState.sortAsc = false; }
@@ -16870,19 +16926,28 @@ let hallCards = [];     // 그려 둔 카드 열둘의 { cat, ranks } — 누르
 const hallChatMonths = {};   // 달마다의 채팅 수(지난달만 간직한다)
 function hallPicStyle(m) {
   const t = memberTone(m.color);
-  return `--mc-rgb:${hexToRgb(m.color)};--mb:${t};${t !== m.color ? `--floor:${t};` : ''}--cx:${m.pic[0] / 100};--ey:${m.pic[1] / 100}`;
+  return `--mc-rgb:${hexToRgb(m.color)};${t !== m.color ? `--floor:${t};` : ''}--cx:${m.pic[0] / 100};--ey:${m.pic[1] / 100}`;
+}
+// 두 채팅 카드와 추이 창은 같은 달의 요청을 함께 기다린다. 이번 달은 요청이 끝나면 다음 조회에서 새로 받는다.
+const hallChatPending = {};
+async function hallChatRows(months) {
+  const cur = kstNow().toISOString().slice(0, 7);
+  return Promise.all(months.map(ym => {
+    if (hallChatMonths[ym]) return hallChatMonths[ym];
+    if (!hallChatPending[ym]) {
+      hallChatPending[ym] = fetch(WORKER_URL + '/chat-counts?month=' + ym).then(async r => {
+        if (!r.ok) throw new Error('chat-counts ' + r.status);
+        const j = await r.json();
+        if (ym < cur) hallChatMonths[ym] = j;
+        return j;
+      }).finally(() => { delete hallChatPending[ym]; });
+    }
+    return hallChatPending[ym];
+  }));
 }
 // 채팅은 날짜가 없고 달마다 쌓인 수뿐이라 달의 끝마다 한 점. field = 0 보낸 이 · 1 방송 주인
 async function hallChatPoints(field, months, hi) {
-  const cur = kstNow().toISOString().slice(0, 7);
-  const list = await Promise.all(months.map(async ym => {
-    if (hallChatMonths[ym]) return hallChatMonths[ym];
-    const r = await fetch(WORKER_URL + '/chat-counts?month=' + ym);
-    if (!r.ok) throw new Error('chat-counts ' + r.status);
-    const j = await r.json();
-    if (ym < cur) hallChatMonths[ym] = j;
-    return j;
-  }));
+  const list = await hallChatRows(months);
   const at = {};
   MEMBERS.forEach(m => { at[m.id] = []; });
   list.forEach((j, i) => {
@@ -16898,7 +16963,8 @@ function hallCurve(events, lo, hi, end, { best, coarse } = {}) {
   else for (let t = lo + 86400000; t < hi; t += 86400000) stops.push(t);
   let v = 0, i = 0;
   for (const t of stops) {
-    for (; i < ev.length && ev[i][0] <= t; i++) v = best ? Math.max(v, ev[i][1]) : v + ev[i][1];
+    // 날짜별 점은 다음 자정 직전까지다. 월별 채팅은 그 달의 합계를 다음 달 첫 시각에 붙여 둔다.
+    for (; i < ev.length && (coarse ? ev[i][0] <= t : ev[i][0] < t); i++) v = best ? Math.max(v, ev[i][1]) : v + ev[i][1];
     out.push([t, Math.min(v, end)]);   // 채팅은 달의 합과 통산을 따로 쌓아 몇 회 어긋난다
   }
   out.push([hi, end]);
@@ -16978,6 +17044,67 @@ function openHallGraph(i) {
 document.getElementById('hallBody').addEventListener('click', e => { const c = e.target.closest('button.hall-card'); if (c) openHallGraph(+c.dataset.i); });
 
 const hallIcons = cat => `<span class="hall-cat-icon" style="color:${cat.color}">${cat.icon}</span>${cat.icon2 ? `<span class="hall-cat-icon" style="color:${cat.color2}">${cat.icon2}</span>` : ''}`;
+// 지금의 1위 모두가 하루(채팅은 한 달) 끝에 공동으로라도 1위였으면 이어 센다.
+// 마지막 구간은 지금까지의 추이로 카드의 1위 명단이 정확히 재현될 때만 표시한다.
+// 추이 창은 끝 점을 카드 값에 맞추므로 여기서는 보정 전 기록을 쓴다.
+function hallLeadText(card, now, end, rows) {
+  const { cat, ranks, lo } = card, first = ranks[0];
+  if (cat.fail || !first) return '';
+  const leaders = new Set(first.members.map(m => m.id));
+  const empty = leaders.size >= HALL_CROWD ? '경합중' : '';
+  const chat = cat.chat !== undefined;
+  if (now < lo || now >= end || (chat && (!rows || rows.length !== card.months.length))) return empty;
+  const day = 86400000, length = chat ? rows.length : Math.floor((now - lo) / day) + 1;
+  const values = Object.fromEntries(MEMBERS.map(m => [m.id, new Float64Array(length)]));
+  if (chat) {
+    rows.forEach((row, i) => {
+      for (const [key, n] of Object.entries(row)) {
+        const a = values[key.split(':')[cat.chat]];
+        if (a) a[i] += n;
+      }
+    });
+  } else {
+    for (const m of MEMBERS) {
+      const a = values[m.id];
+      for (const [t, v] of cat.at(m.id)) {
+        if (t > now) continue;
+        const i = Math.max(0, Math.floor((t - lo) / day));
+        a[i] = cat.best ? Math.max(a[i], v) : a[i] + v;
+      }
+    }
+  }
+  let run = 0;
+  const totals = MEMBERS.map(() => 0);
+  for (let i = 0; i < length; i++) {
+    MEMBERS.forEach((m, k) => {
+      const v = values[m.id][i];
+      totals[k] = cat.best ? Math.max(totals[k], v) : totals[k] + v;
+    });
+    const max = Math.max(...totals);
+    const last = i === length - 1;
+    const held = max > 0 && MEMBERS.every((m, k) => leaders.has(m.id) ? totals[k] === max : !last || totals[k] < max);
+    run = held ? run + 1 : 0;
+  }
+  return run ? run + (chat ? '달째 ' : '일째 ') + (empty || '1위') : empty;
+}
+// 기간별 채팅 합계가 그대로인 동안 월별 결과를 재사용한다. 월이 바뀌면 합계가 같아도 다시 센다.
+const hallLeadChats = new WeakMap();
+async function fillHallChatLeads(body, shown, chem, history, now, end) {
+  try {
+    history.rows = await history.pending;
+  } catch {
+    if (hallLeadChats.get(chem) === history) hallLeadChats.delete(chem);
+    if (shown === hallCards) hallRetrySoon();
+    return;
+  }
+  if (shown !== hallCards) return;
+  shown.forEach((card, i) => {
+    if (card.cat.chat === undefined) return;
+    const line = body.querySelector(`[data-i="${i}"] :is(.hall-lead, .hall-crowd span)`);
+    if (line) line.textContent = hallLeadText(card, now, end, history.rows);
+  });
+}
+let hallDayTimer;
 function renderHall() {
   const body = document.getElementById('hallBody');
   if (!body) return;
@@ -17132,20 +17259,40 @@ function renderHall() {
 
   const lo = pb ? pb.lo : Date.parse(CREW_START_DAY + 'T00:00:00+09:00'), hi = Math.max(lo + 1, pb ? Math.min(nowMs, pb.hi) : nowMs);
   hallCards = categories.map((cat, i) => ({ cat, ranks: ranksByCat[i], lo, hi, months: periodMonths, label: hallPerLabel(period, pyear) }));
+  const active = !pb || (lo <= nowMs && nowMs < pb.hi);
+  clearTimeout(hallDayTimer);
+  if (active) {
+    const midnight = lo + (Math.floor((nowMs - lo) / 86400000) + 1) * 86400000;
+    hallDayTimer = setTimeout(() => { if (currentPage === 'hall') renderHall(); }, midnight - nowMs);
+  }
+  let history;
+  if (active && !chemFail && hallCards.some(c => c.cat.chat !== undefined && c.ranks.length)) {
+    const lastMonth = periodMonths[periodMonths.length - 1];
+    history = hallLeadChats.get(chem);
+    if (!history || history.month !== lastMonth) {
+      history = { month: lastMonth, pending: hallChatRows(periodMonths) };
+      hallLeadChats.set(chem, history);
+    }
+  }
+  const chatRows = history?.rows;
   const cards = categories.map((cat, i) => {
     const g = ranksByCat[i][0], title = `<span class="hall-cat">${cat.label}</span>`;
     // hallRetrySoon이 30초 뒤 다시 받는다(2026-11-04 점검 N15)
     if (cat.fail || !g) return `<div class="hall-card"><div class="hall-in">${title}${cat.fail ? `<div class="hall-empty">${retryMsg('채팅을 불러오지 못했습니다.')}</div>` : '<div class="hall-empty">아직 집계 전입니다.</div>'}</div></div>`;
     const ms = g.members, n = ms.length, crowd = n >= HALL_CROWD;
+    const lead = hallLeadText(hallCards[i], nowMs, pb?.hi, chatRows);
     const pics = crowd
-      ? `<span class="hall-crowd"><img src="Favicon.webp${SITE_IMG_V}" alt=""><span>경합중</span></span>`
+      ? `<span class="hall-crowd"><img src="Favicon.webp${SITE_IMG_V}" alt=""><span>${lead}</span></span>`
       : `<span class="hall-pics${n > 1 ? ' co' : ''}" data-n="${n}">${ms.map(m => `<span class="hall-p" data-id="${m.id}" style="${hallPicStyle(m)}"><img src="${m.img.replace('members/', 'members/0')}" alt="" decoding="sync" onerror="this.remove()"></span>`).join('')}</span>`;
     const names = ms.map((m, k) => `<span>${m.name}${crowd || k === n - 1 ? '' : '<i>·</i>'}</span>`).join(crowd ? ' ' : '');
-    return `<button class="hall-card" type="button" data-i="${i}">${pics}<span class="hall-band">${ms.map(m => `<i data-id="${m.id}" style="${hallPicStyle(m)}"></i>`).join('')}</span>
-        <span class="hall-in"><span>${title}<span class="hall-name${crowd ? ' crowd' : ''}" data-n="${n}">${names}</span></span><span><span class="hall-rec">${hallValue(cat.fmt(g.value))}</span><span class="hall-desc">${hallIcons(cat)}${cat.desc}</span></span></span></button>`;
+    return `<button class="hall-card" type="button" data-i="${i}">${pics}
+        <span class="hall-in"><span>${title}<span class="hall-name${crowd ? ' crowd' : ''}" data-n="${n}">${names}</span></span><span>${crowd || !active ? '' : `<span class="hall-lead">${lead}</span>`}<span class="hall-rec">${hallValue(cat.fmt(g.value))}</span><span class="hall-desc">${hallIcons(cat)}${cat.desc}</span></span></span></button>`;
   }).join('');
 
+  const restore = focusOnRedraw(body, 'button.hall-card', el => el.dataset.i);
   body.innerHTML = `<div class="hall-grid">${cards}</div>`;
+  restore?.();
+  if (history && !chatRows) fillHallChatLeads(body, hallCards, chem, history, nowMs, pb?.hi);
   lastStatsTabUpdate = new Date();
   updateHeaderCenter();
 }
@@ -17177,6 +17324,7 @@ function selectProfileTab(tabId, opts) {
 function renderProfileBody() {
   const body = document.getElementById('profileBody');
   if (!body) return;
+  const restore = focusOnRedraw(body, 'a, button, input, [data-mi]', sheetFocusKey);
   titleGridObserver?.disconnect();
   if (profileState.selectedTab === 'crew') {
     renderProfileCrew(body);
@@ -17185,6 +17333,7 @@ function renderProfileBody() {
     renderProfileMember(body, profileState.selectedTab);
   }
   dockSync();
+  restore?.();
 }
 
 // 크루탭 활동 리스트(시트 '크루활동' 탭 소스). 태그가 YYYY-MM-DD 날짜면 오늘(KST)까지 경과일을 (D+N일)로 동적 표기 — 결성 D+ 산식과 동일.
@@ -17342,7 +17491,7 @@ function peekRow(row) {
     btns.forEach(b => { b.style.transition = 'none'; });   // 여백이 서서히 바뀌는 동안 재면 틀린다
     if (getComputedStyle(row).flexDirection === 'row' && row.scrollWidth - row.clientWidth > 1) {
       row.classList.add('row-over');
-      const best = peekFit(btns.map(b => b.getBoundingClientRect().width), row.clientWidth, 16);
+      const best = peekFit(btns.map(b => b.getBoundingClientRect().width), row.clientWidth, parseFloat(getComputedStyle(row).paddingLeft));   // 왼쪽 여백은 잰다 — 얼굴과 이름이 붙은 줄은 4px이라, 16으로 셈하면 끝 단추가 12px 더 보인다
       row.style.setProperty('--kp', best.p + 'px'); row.style.setProperty('--kg', best.g + 'px');
     }
     row.offsetWidth; btns.forEach(b => { b.style.transition = ''; });

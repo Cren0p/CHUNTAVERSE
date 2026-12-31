@@ -4923,7 +4923,7 @@
 </div>
 
 <script>
-const BUILD = '2026-12-31c';
+const BUILD = '2027-01-01a';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -5108,7 +5108,7 @@ let logoOverrides = [];
 //   움짤도 표시 없이 한 줄(도는 때는 logoSeen 곁 주석 — 시트 title 행에 건 움짤과 같은 규칙). 새 그림은 레포에 올리고 여기에 한 줄.
 const AUTO_LOGOS = [
   { file: 'birthday/CHUNTAVERSE.webp', pair: true, days: [[11, 30]] },                          // 결성일(CREW_START_DAY) — 생일 틀 HAPPY CHUNTADAY
-  { file: 'logo/SEOLLAL.webp', pair: true, lunar: '1/1' },                                       // 설 연휴(섣달 그믐 ~ 1/2) — 해가 떠오르는 움짤(한 번 재생 1.24초)
+  { file: 'logo/SEOLLAL.webp', pair: true, lunar: '1/1', days: [[1, 1]] },                       // 설 연휴(섣달 그믐 ~ 1/2)와 신정 1/1(2027-01-01 Crenop '신정에도') — 해가 떠오르는 움짤(한 번 재생 1.24초)
   { file: 'logo/CHUSEOK.webp', pair: true, lunar: '8/15' },                                      // 추석 연휴(8/14 ~ 8/16)
   { file: 'logo/CHRISTMAS.webp', days: [[12, 24], [12, 25]] },                                   // 이브 ~ 당일(초록 한 색 — 모드와 무관)
   { file: 'logo/KOREA.webp', days: [[3, 1], [6, 6], [7, 17], [8, 15], [10, 3]] },                // 삼일절·현충일·제헌절·광복절·개천절(한글날은 제 로고)

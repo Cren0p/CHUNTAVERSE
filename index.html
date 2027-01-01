@@ -834,7 +834,8 @@
     font-size: 18px; line-height: 1; cursor: pointer;
   }
   :is(.lr-head, .ev-vods-head) > .lr-close { align-self: stretch; height: auto; }
-  :is(.card-view, .chem-open) .lr-close { border-bottom: 1px solid var(--border); }
+  .chem-open .lr-close { border-bottom: 1px solid var(--border); }
+  .card-view .lr-close { border: 1px solid var(--border); }
   .lr-close:hover:not(:disabled) { background: var(--cell-hover); }
   .lr-body { overflow-y: auto; }
   .lr-msg { padding: 28px 16px; text-align: center; color: var(--muted); font-size: 13px; }   /* 읽는 글 13(2026-09-23 하한 — 2026-10-28 점검: 안내·빈 문구가 12로 남아 있었다. .sch-end·.filter-summary·.hall-empty도) */
@@ -2156,6 +2157,8 @@
   .lr-overlay.pop .vod-pick-panel .lr-body { scrollbar-gutter: auto; }
   .lr-overlay.pop .vod-pick-panel .ds-vods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
   .lr-overlay.pop .vod-pick-panel :is(.ds-vod, .cal-vod) { width: auto; }
+  .lr-overlay.pop .link-pick .ds-vods { grid-template-columns: minmax(0, 1fr); }
+  .lr-overlay.pop .link-pick .lr-head .vod-pick-sec { color: var(--text); margin: 0; gap: 6px; }
   @media (max-width: 700px) { .lr-overlay.pop .vod-pick-panel .ds-vods { grid-template-columns: minmax(0, 1fr); } }
   .vod-pick-empty { font-size: 13px; color: var(--muted); padding: 8px 0; }
   .lr-msg a { color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }   /* 다시보기 창의 '다시보기가 없습니다. VOD 목록' — 창 전체를 대신하는 빈 문구라 .lr-msg(2026-12-10) */
@@ -2602,7 +2605,8 @@
   .links-table :is(.links-yt-first, .links-yt-last, .links-etc-first, .links-etc-last) .link-btn { min-height: 57.6px; }
   .links-table :is(.links-yt-first.links-yt-last, .links-etc-first.links-etc-last) .link-btn { min-height: 61.6px; }
   .links-table .ogq-btn { padding-block: 9px; }
-  .links-table .link-btn.sep::before, .links-cell .link-btn + .link-btn::before {
+  .links-table :is(.links-yt + .links-yt, .links-etc + .links-etc) td { position: relative; }
+  .links-table :is(.links-yt + .links-yt, .links-etc + .links-etc) td::before, .links-cell .link-btn + .link-btn::before {
     content: ''; position: absolute; inset: 0 0 auto; height: 1px;
     background: linear-gradient(90deg, transparent, var(--border) 12px, var(--border) calc(100% - 12px), transparent);
   }
@@ -2888,10 +2892,14 @@
   .cx-item > .cm-more .ds-vods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cm-more .ds-vods:not(:has(.card-name-row > *)) .card-name-row { display: none; }   /* 이름 있는 타일이 없는 줄은 이름 자리를 비워 두지 않는다 */
   @container chem-col (min-width: 811px) {
-    .chem-map:has(.cm-more) { align-items: start; }
-    .chem-map:has(.cm-more) .chem-orbit { position: sticky; top: calc(var(--head-h, 0px) + 20px); margin: 0 auto; }
+    .chem-map.cx-tall:has(.cm-more) { align-items: start; }
+    .chem-map.cx-tall:has(.cm-more) .chem-orbit { position: sticky; top: calc(var(--head-h, 0px) + 20px); margin: 0 auto; }
   }
-  @container chem-col (min-width: 1200px) { .cx-item > .cm-more .ds-vods { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @container chem-col (min-width: 1200px) {
+    .cx-item > .cm-more .ds-vods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    /* 마지막 한 장이 남으면 앞줄의 끝 장부터 새 줄로 옮긴다(4 → 2+2, 7 → 3+2+2). */
+    .cx-item > .cm-more .ds-vods:has(> :nth-child(3n+1):last-child) > :nth-last-child(2) { grid-column: 1; }
+  }
   .cx-name button[aria-expanded="true"] { min-width: 34px; justify-content: center; }
   .chem-filter-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex: 1; min-width: 0; }
   .chem-filter-types .filter-type .filter-icon { color: var(--text); }
@@ -3634,6 +3642,10 @@
   .media-strip .cc-view { display:flex; gap:0; margin:0; }
   .media-strip .cc-view:first-child { border-right:1px solid var(--border); }
   .media-strip .cc-view:last-child { border-left:1px solid var(--border); }
+  @container profile (width > 540px) {
+    .media-strip.cells { border-block:0; }
+    .media-strip .cc-view { border-block:1px solid var(--border); }
+  }
   @container profile (max-width:540px) {
     .media-strip { flex-direction:column; }
     .media-strip .cc-view:is(:first-child,:last-child) { border:0; }
@@ -3660,7 +3672,10 @@
   .media-tools { display:flex; min-width:0; margin:calc(-1 * var(--mp)) calc(-1 * var(--mp)) 12px; border-bottom:1px solid var(--border); background:var(--surface); }
   .media-tools .cc-view { flex:1 1 0; display:flex; min-width:0; gap:0; margin:0; overflow:auto; overscroll-behavior-x:contain; scrollbar-width:none; --fl:0px; --fr:0px; }
   .media-tools .cc-view::-webkit-scrollbar { display:none; }
-  .media-tools .cc-view .cell-btn { flex:1 0 auto; height:auto; padding:7px var(--kp, 12px); border-left:1px solid var(--border); line-height:1.35; white-space:nowrap; }
+  .media-tools .cc-view .cell-btn { flex:none; height:auto; padding:7px var(--kp, 12px); border-left:1px solid var(--border); line-height:1.35; white-space:nowrap; }
+  @container music (width < 836px) {
+    .media-tools .cc-view .cell-btn:last-child { border-right:1px solid var(--border); }
+  }
   /* 종류가 넘칠 때(peekRow가 row-over를 붙인다): 끝의 단추가 잘린 채 흐려져 옆에 더 있음을 알린다(2026-12-23g Crenop — '옆에 뭐가 있다는걸 자연스럽게 안내'). 스크롤 막대는 두지 않는다 */
   .media-tools .row-over { mask-image:linear-gradient(90deg, transparent, var(--bg) var(--fl), var(--bg) calc(100% - var(--fr)), transparent); }
   .media-tools .row-over.fade-l { --fl:24px; }
@@ -3777,9 +3792,35 @@
     .crew-key { gap:4px; font-size:13px; }
     .crew-key strong { font-size:16px; }
   }
+  .crew-event > .crew-act-link[aria-expanded="true"]::after { background:var(--row-hover); }
+  .crew-detail { margin:-2px 0 12px; border:1px solid var(--border); background:var(--cell); position:relative; z-index:1; }
+  .crew-detail .ev-vods-head { height:auto; min-height:44px; font-size:14px; color:var(--text); }
+  .crew-detail-in { display:grid; grid-template-columns:190px minmax(0,1fr); gap:16px; padding:12px; }
+  .crew-detail-in > div > img { width:100%; display:block; }
+  .crew-detail .content-card-members { justify-content:flex-start; margin:8px 0 0; }
+  .crew-detail .card-name-row { flex-wrap:wrap; row-gap:2px; }
+  .crew-detail .ds-vods { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:0; }
+  .crew-detail :is(.ds-vod,.cal-vod) { width:auto; }
+  @container profile (max-width:700px) {
+    .crew-detail-in { grid-template-columns:minmax(0,1fr); }
+    .crew-detail .ds-vods { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
   /* 컨텐츠 모아보기(본문을 갈아 끼운다) — 카드 280 이상 · 사이 16으로 들어가는 만큼(1280 네 칸 · 1920 여섯 칸 · 휴대폰 한 칸). 한 장이어도 첫 칸에 그대로 */
   .cc-collect-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; }
   .cc-collect-empty { color: var(--muted); font-size: 13px; text-align: center; padding: 28px 12px; }   /* 다른 창의 빈 문구(.lr-msg)와 같은 13px(2026-12-10 — 종전 14) */
+  .sw-view { display:flex; align-self:stretch; margin-left:auto; }
+  .sw-view .cell-btn { width:120px; height:auto; border-left:1px solid var(--border); }
+  .swap .lr-head:has(.sw-view) { height:auto; }
+  .swap .lr-head:has(.sw-view) > span { padding-right:12px; }
+  .swap .lr-body:has(.cc-deck) .cc-deck { height:max(360px, calc(100dvh - var(--dock-h, 0px) - var(--head-h, 90px) - 96px)); }
+  @media (max-width:540px) {
+    .swap .lr-head:has(.sw-view) { flex-wrap:wrap; }
+    .swap .lr-head:has(.sw-view) > span { min-height:44px; max-width:calc(100% - 44px); }
+    .sw-view { order:1; width:100%; border-top:1px solid var(--border); }
+    .sw-view .cell-btn { flex:1; height:42px; }
+    .sw-view .cell-btn:first-child { border-left:0; }
+    .swap .lr-body:has(.cc-deck) .cc-deck { height:max(360px, calc(100dvh - var(--dock-h, 0px) - var(--head-h, 90px) - 124px)); }
+  }
 
   .profile-member { display:grid; grid-template-columns:minmax(0,44fr) minmax(0,56fr); background:var(--surface); border:1px solid var(--border); }
   .profile-member-photo { position:relative; min-height:50cqw; background:var(--surface); border-bottom:8px solid var(--portrait); }
@@ -4006,7 +4047,8 @@
     .tab-aux { height: 34px; }
     /* 알림 = 탭 셋째 열과 같은 폭의 칸(왼쪽 선은 탭의 세로선이 이어진 것), 기념일 = 첫 열. 바탕은 바깥쪽 두 변이 흐려진다 — 두 방향이 겹치므로 여기만 가면(mask)을 쓴다 */
     .tab-aux .nav-notify-bell, .tab-aux .celebration-box { position: relative; isolation: isolate; height: 34px; background: none; }
-    .tab-aux .nav-notify-bell { flex: 1; }
+    .tab-aux[data-for="events"] .nav-notify-bell { flex: 1; background: none; }
+    .tab-aux .nav-notify-bell::before { margin-left: 1px; }   /* 탭에서 이어지는 왼쪽 선은 채우지 않는다 */
     .tab-aux .celebration-box { padding: 0 10px; }
     .tab-aux .nav-notify-bell::before, .tab-aux .celebration-box::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--fill);
       -webkit-mask: linear-gradient(transparent, var(--bg) 12px), linear-gradient(to left, transparent, var(--bg) 12px); mask: linear-gradient(transparent, var(--bg) 12px), linear-gradient(to left, transparent, var(--bg) 12px); -webkit-mask-composite: source-in; mask-composite: intersect; }
@@ -4159,6 +4201,7 @@
   .swap.graph-view { background: var(--surface); }
   .swap.graph-view > .lr-head { flex-wrap: wrap; justify-content: flex-start; height: auto; gap: 0; border-bottom: 1px solid var(--border); background: var(--band); }
   .swap.graph-view > .lr-head > span:first-child { flex: 1; padding: 0 14px; color: var(--text); font-size: 13px; font-weight: 700; line-height: 43px; }
+  .sg-period { margin-left: 9px; font-size: 13px; font-weight: 700; color: var(--text2); white-space: nowrap; }
   .vf-tabs { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; flex: none; width: 51%; border-left: 1px solid var(--border); }
   .vf-tabs .cell-btn { height: 43px; padding: 0 4px; }
   .vf-tabs .cell-btn:not(.active) { color: var(--muted); }   /* 목록 머리의 정렬 칸과 같은 글자색 */
@@ -4236,8 +4279,10 @@
     .vf-wrap .vf-cats { gap: 20px; padding: 24px 0 0; }
   }
   @media (max-width: 580px) { .swap.graph-view > .lr-body { padding: 18px 0 6px; } .graph-view .sg-rail { margin: 0 14px; height: 44px; } }
-  @media (max-width: 700px) {   /* 보기 고르기는 둘째 줄로. 높이 = 머리 줄이 상단바 바로 아래(y69)까지 올라올 만큼 */
+  @media (max-width: 700px) {   /* 머리 줄이 상단바 바로 아래(y69)까지 올라올 만큼 */
     .swap.graph-view { min-height: calc(100vh - 119px); }
+  }
+  @container stats (max-width: 684px) {   /* 서랍 때문에 제목과 기간이 꺾일 때도 보기 고르기는 둘째 줄로 */
     .swap.graph-view > .lr-head > span:first-child { line-height: 42px; }
     .graph-view > .lr-head > .lr-close { order: 1; }
     .vf-tabs, .vf-tabs[data-n="2"] { order: 2; width: 100%; border: 0; border-top: 1px solid var(--border); }
@@ -4615,9 +4660,8 @@
   .set-row, .set-back { display: flex; align-items: center; gap: 10px; width: 100%; height: 44px; padding: 0 16px; border: 0; background: none; color: var(--text); font: inherit; font-size: 13px; font-weight: 700; text-align: left; cursor: pointer; }
   .set-row + .set-row { border-top: 1px solid var(--border); }
   .set-row:hover, .set-back:hover { background: var(--hover-wash); }
-  .set-row > svg:first-child, .set-row > .theme-ico > svg { width: 16px; height: 16px; } .set-row .set-go { width: 12px; height: 12px; margin-left: auto; }
+  :is(.set-row, .set-back) > svg:first-child, .set-row > .theme-ico > svg { width: 16px; height: 16px; } :is(.set-row, .set-back) .set-go { width: 12px; height: 12px; margin-left: auto; }
   .set-row > .theme-ico { margin: 0; }   /* 화면 모드 줄의 그림도 다른 두 줄과 같은 16px 칸 — 단추용 값(14px · 좌우 당김)을 그대로 받아 그림이 작고 글자가 3.6px 왼쪽에 섰다(2027-01-01 Crenop '아이콘이랑 텍스트끼리 정렬이 안맞아') */
-  .set-back > svg { width: 12px; height: 12px; }
   .lr-head:has(> .set-back) { padding: 0; }
   .set-panel .fav-pick { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 26px 12px; }
   /* 화면 읽기 프로그램에만 읽히는 글(2026-11-04 점검 N27 — 안 읽은 줄의 '안 읽음'). 보이는 화면과 배치는 그대로 */
@@ -4966,7 +5010,7 @@
 </div>
 
 <script>
-const BUILD = '2027-01-01h';
+const BUILD = '2027-01-02b';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -6255,7 +6299,7 @@ function sheetTarget(cell) {
   if (!u || /^x$/i.test(u) || /^(?:[a-z][\w+.-]*:\S|\/\/)/i.test(u)) return { kind: '' };
   return { kind: 'key', value: u };
 }
-function openSheetKey(key) { openContentCollect(/^\d{6}-\d+$/.test(key) ? { photo:key } : key); }
+function openSheetKey(key, source) { openContentCollect(/^\d{6}-\d+$/.test(key) ? { photo:key } : key, source); }
 // 명패에 넣을 수 없는 글자가 있으면 해당 명패만 건너뛴다. 다른 칭호의 연결 순서는 유지한다.
 function canDrawTitle(t) { return [...t].every(ch => BADGE_GLYPHS.g[ch]); }
 function titleBadgeHtml(title, target) {
@@ -6581,6 +6625,8 @@ function renderChemMap(root, pairs, linkInfo, relRowHtml, pairBodyHtml) {
     <div class="chem-map-head"><strong></strong><button type="button" class="cx-clear">처음으로</button></div>
     <div class="cx-detail" aria-live="polite"></div></div></section>`;
   const q = sel => root.querySelector(sel);
+  chemMapRO.disconnect();
+  chemMapRO.observe(q('.cx-info'));
   const buttons = [...root.querySelectorAll('.chem-face')], detail = q('.cx-detail');
   function jump(name) {
     if (!groups.some(g => g.entries.some(e => e.name === name))) return;
@@ -6639,7 +6685,7 @@ function renderChemMap(root, pairs, linkInfo, relRowHtml, pairBodyHtml) {
       const put = i => fillChemMore(entries[i].name, links[i], relRowHtml, row => row.matches('.self') ? btns[i].click() : jump(row.dataset.rel));
       btns.forEach((b,i) => { if (b) b.onclick = () => {
         const opens = chemOpen?.name !== entries[i].name, map = q('.chem-map'), h = map.offsetHeight;
-        slideOpen(() => [...root.querySelectorAll('.chem-orbit, .chem-map-head, .cx-name, .cx-more, .cx-chat')], () => items[i], () => { drop(); if (opens) { put(i); hang(i); } }, opens, chemTop());
+        slideOpen(() => [...root.querySelectorAll('.chem-orbit, .chem-map-head, .cx-name, .cx-more, .cx-chat')], () => items[i], () => { drop(); if (opens) { put(i); hang(i); fitChemMap(); } }, opens, chemTop());
         if (!opens || !calRotMotion()) return;
         map.animate({ clipPath:[`inset(0 0 ${Math.max(0,map.offsetHeight - h)}px)`,'inset(0)'] }, SLIDE);
         chemOpen.more.animate({ opacity:[0,1] }, { duration:RISE_MS, delay:250, fill:'backwards', easing:RISE_EASE });
@@ -6676,14 +6722,15 @@ const LS_CC_FILTER = {
   banner: ['chuntaverse_banner_filter_members_off', 'chuntaverse_banner_filter_types_off', 'chuntaverse_banner_filter_hosts_off'],
 };
 const ccView = {};
-for (const tab of [...Object.keys(LS_CC_FILTER), 'profile', 'music']) {
+for (const tab of [...Object.keys(LS_CC_FILTER), 'profile', 'music', 'collect']) {
   const key = 'chuntaverse_' + tab + '_view_v1';
   ccView[tab] = { key, grid: lsGet(key, 'cover') === 'grid' };
 }
 document.addEventListener('keydown', e => {
-  const move = ccView[currentPage]?.move;
-  if (!move || !['ArrowLeft', 'ArrowRight'].includes(e.key) || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || ovLayers() || e.target.closest('input, select, textarea, [contenteditable]')) return;
-  if (currentPage === 'profile' || currentPage === 'music') {
+  const collect = ccView.collect.move;
+  const move = collect || ccView[currentPage]?.move;
+  if (!move || !['ArrowLeft', 'ArrowRight'].includes(e.key) || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || ovLayers() > (collect ? 1 : 0) || e.target.closest('input, select, textarea, [contenteditable]')) return;
+  if (!collect && (currentPage === 'profile' || currentPage === 'music')) {
     const bounds = document.querySelector('.page.active .media-show .cc-stage')?.getBoundingClientRect();
     if (!bounds || bounds.bottom <= readLine() || bounds.top >= innerHeight) return;
   }
@@ -8558,7 +8605,7 @@ function openSettings(from) {
 function openSetPart(key, row, title = row) {   // row = 톱니 판의 줄 이름, title = 단추 아래 판의 제목
   const inner = !document.getElementById(key + 'Btn').getClientRects().length;
   modalPanel(inner ? 'set-panel' : null);
-  document.getElementById('lrHead').innerHTML = inner ? `<button class="set-back" type="button" onclick="closeModal()" aria-label="${row} · 돌아가기">${SVG_ICONS.chevronLeft}<span>${row}</span></button>`
+  document.getElementById('lrHead').innerHTML = inner ? `<button class="set-back" type="button" onclick="closeModal()" aria-label="${row} · 돌아가기">${key === 'fav' ? SVG_ICONS.fan : SVG_ICONS.rotate}<span>${row}</span>${SVG_ICONS.chevronLeft.replace('<svg ', '<svg class="set-go" ')}</button>`
     : `<span${key === 'fav' ? ' style="color:var(--text)"' : ''}>${title}</span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;
   return onClose => { showModal(onClose, { at: popShown(key + 'Btn'), w: inner ? 280 : 400 }); if (inner) modalBack = () => openSettings(key); };
 }
@@ -8733,7 +8780,7 @@ try {
   for (const k of lsKeys()) if (k && /^chuntaverse_(content_cache|schedule_cache|memberinfo_cache|topbar_links|like_hide)(_v\d+)?$/.test(k) && !cur.has(k)) localStorage.removeItem(k);
 } catch (e) {}
 let contentData = [];
-let contentLoadState = '', bannerLoadState = '', contentCollectWait = null;   // 컨텐츠 시트 받기: '' 아직 · 'loading' · 'ok' · 'fail' — 모아보기 창의 빈 문구를 가른다(contentCollectWait = 받는 중 문구를 띄운 모아보기 검색어, 다 받으면 그 창을 다시 그린다 — 2026-10-28 점검)
+let contentLoadState = '', bannerLoadState = '', contentCollectWait = null;   // 컨텐츠 시트 받기: '' 아직 · 'loading' · 'ok' · 'fail' — 모아보기 창의 빈 문구를 가른다(contentCollectWait = 받는 중 문구를 띄운 모아보기의 검색어와 출발 단추, 다 받으면 그 창을 다시 그린다 — 2026-10-28 점검)
 
 function isCurrentMonth(yyyymm) {
   const now = kstNow();
@@ -9831,6 +9878,8 @@ function ytTileHtml(y, member) {
 // 칸을 누르면 본문이 그날 화면으로 바뀐다(2026-12-30 Crenop 달력 1 '1-A: 맞다 · 1-B: 맞다') — 클립은 제 화면(세 칸 전환 + 제목 찾기 — openClipWin), 나머지는 여기.
 //   머리 줄(dayHead)은 둘이 같이 쓴다. 화살표는 보고 있는 달에서 고른 종류의 기록이 있는 날로만 간다
 let dayShown = '';   // 지금 그날 화면의 날짜
+let dayContext = '';   // 그날 화면에 실제 그린 달 · 멤버 · 종류
+const dayContextKey = () => [calYm(), calState.member, calState.type].join();
 function dayHead(key) {
   dayShown = key;
   const nav = (step, name, icon) => `<button class="lr-close day-nav" type="button" onclick="dayGo(${step})" aria-label="${name}">${icon}</button>`;
@@ -9854,7 +9903,8 @@ function dayGo(step) {
 }
 // 화면에 선 뒤에 — 날짜 칸의 폭을 그달의 가장 넓은 날짜 글로 고정하고(종류를 바꿔 열어도 같은 자리), 갈 수 있는 화살표를 가른다
 function dayShow(key, onClose) {
-  showSwap(onClose, { at: () => calCellOf(`[data-caldate="${key}"]`) });
+  showSwap(() => { dayContext = ''; onClose?.(); }, { keep: true, at: () => calCellOf(`[data-caldate="${key}"]`) });
+  dayContext = dayContextKey();
   const span = document.querySelector('#swHead > span'), t = document.createElement('span'), ym = key.slice(0, 7);
   t.style.cssText = 'position:absolute;visibility:hidden';
   t.innerHTML = '<div>' + CAL_KINDS.filter(Boolean).map(k => Array.from({ length: 31 }, (_, i) => `<div>${k.label} — ${calDateHtml(ym + '-' + String(i + 1).padStart(2, '0'))}</div>`).join('')).join('') + '</div>';
@@ -9893,19 +9943,21 @@ function fitDaySets() {
 }
 function openDayPickModal(key, d) {
   if (calState.type === 'clip') { openClipWin(calClipCell(), key); return; }
+  const refresh = dayContext === dayContextKey() && key === dayShown;
+  d ||= {};
   const body = document.getElementById('swBody');
   const ym = calYm(), crew = calCrew(), type = calState.type;
-  const list = type === 'live' ? d.live : type === 'youtube' ? d.youtube : type === 'post' ? d.posts : d.cafes;
+  const list = (type === 'live' ? d.live : type === 'youtube' ? d.youtube : type === 'post' ? d.posts : d.cafes) || [];
   // 날짜 칸은 시간순 그대로. 그날 화면만 첫 기록 순서로 묶고, 개인 화면은 머리 줄을 반복하지 않는다.
   const groups = new Map();
   for (const item of list) {
     if (!groups.has(item.member)) groups.set(item.member, []);
     groups.get(item.member).push(item);
   }
-  const panel = swapPanel('day-view' + (crew && groups.size > 1 ? ' many' : ''));
+  const panel = refresh ? document.getElementById('swapView') : swapPanel('day-view' + (crew && groups.size > 1 ? ' many' : ''));
   modalTone(cssVar({ live: '--ev-start', youtube: '--ev-youtube', post: '--ev-post', cafe: '--ev-cafe' }[type]), undefined, panel);   // 달력 종류 색(기둥 종류 칸 그림과 같은 색)
-  dayHead(key);
-  body.innerHTML = Array.from(groups, ([m, items]) => {
+  if (!refresh) dayHead(key);
+  const html = Array.from(groups, ([m, items]) => {
     let rows;
     if (type === 'live') {
       rows = items.map(({ s, rowS, parts }) => {
@@ -9922,7 +9974,12 @@ function openDayPickModal(key, d) {
     const carry = items.find(item => item.span && item.span.i > 0);
     const dayLabel = carry ? `<span class="cd-day">${carry.span.i + 1}일째</span>` : '';
     return `<section class="cal-day-group" data-calmember="${m.id}"><h3 class="cal-day-head"><img src="${m.img}" alt=""><strong style="color: ${m.color}${memberGlow(m.color)}">${escapeHtml(m.name)}</strong>${dayLabel}<span>${items.length}개</span></h3>${block}</section>`;
-  }).join('');
+  }).join('') || (calMonthLoading() ? '<div class="lr-msg"><span class="spinner-s"></span>기록 불러오는 중...</div>'
+    : !calFuture(ym) && !statsState.data[ym] ? '<div class="lr-msg">기록을 불러오지 못했습니다.</div>'
+    : `<div class="lr-msg">${type === 'live' ? '방송' : CAL_KIND_BY_KEY[type].label} 기록이 없습니다.</div>`);
+  if (refresh && body._dayHtml === html) return;
+  panel.classList.toggle('many', crew && groups.size > 1);
+  body.innerHTML = body._dayHtml = html;
   if (type === 'live') {
     body.querySelectorAll('button.day-session[data-vodpick]').forEach(b => b.addEventListener('click', () => {
       const memberId = crew ? b.closest('[data-calmember]').dataset.calmember : list[0].member.id;
@@ -9930,7 +9987,7 @@ function openDayPickModal(key, d) {
       openVodPickModal(sess ? (sess.parts || []) : [], `https://www.sooplive.com/station/${memberId}/vod`, MEMBER_BY_ID[memberId], (sess && isoToKstDateKey(sess.s.start)) || key);
     }));
   }
-  dayShow(key);
+  if (!refresh) dayShow(key);
   fitDaySets();
 }
 const CAL_WD = ['일', '월', '화', '수', '목', '금', '토'];
@@ -10091,6 +10148,13 @@ function renderCalendarTab(settle) {   // settle = 요청이 실패로 끝난 �
   if (calSchFitRO && !body.dataset.schRo) { body.dataset.schRo = '1'; calSchFitRO.observe(body); }
   renderCalSide();
   calScrollToday();
+  if (dayContext) {
+    if (dayContext !== dayContextKey()) {
+      const key = dayInStatsMonth(dayShown, ym) ? dayShown : ym + '-01';
+      openDayPickModal(key, items[key]);
+      window.scrollTo(0, 0);
+    } else if (calState.type !== 'clip') openDayPickModal(dayShown, items[dayShown]);   // 바꾼 날의 기록 · 다시보기가 늦게 도착한 때
+  }
   dayNav();   // 열린 그날 화면의 화살표 — 늦게 온 자료로 갈 수 있는 날이 달라졌을 수 있다
   if (clipState.win && clipState.win.mi !== clipWinItems(clipState.win)) renderClipWin();   // 열린 클립 창 — 방송 기록이 늦게 와 날 · 방송 머리가 달라졌으면 같이
 }
@@ -10299,6 +10363,12 @@ function manualLinkSections(links) {   // 구획별 HTML(머리 포함, 비면 '
 // A를 눌렀을 때 B·C만 보이면 묶음이 아니라 목록으로 읽힌다(Crenop). 차례는 chemRelatedMap. 자기 줄은 누르면 접히기만, 다른 줄은 접고 그 카드로 간다
 let chemOpen = null;   // 벌어진 케미 { name, more: 벌어진 칸, paint, el: 커진 카드(격자만), card: 그 안의 카드 } — 다시 그려도 그대로 옮겨 붙인다. 한 번에 하나
 const chemTop = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) + 8;
+function fitChemMap() {
+  const info = document.querySelector('.chem-map .cx-info');
+  if (info) info.parentElement.classList.toggle('cx-tall', info.offsetHeight > innerHeight - chemTop() - 12);
+}
+const chemMapRO = new ResizeObserver(fitChemMap);
+window.addEventListener('resize', fitChemMap);
 function chemMoreHtml(name, { urls, refs }, relRowHtml, title) {
   const sec = manualLinkSections(urls), part = (cls, html) => html ? `<div class="cm-part ${cls}">${html}</div>` : '';
   const rel = part('cm-rel', refs.length ? (refs.groups || [{ names: refs, selfAt: refs.selfAt }]).map(g => {   // 묶음이 둘 이상이면 묶음마다 제목 + 자기 줄도 묶음마다(chemRelatedMap)
@@ -10380,12 +10450,12 @@ function closeChemCard() {
   moveChemCards(card, shrinkChemCard);
   chemNameIn(card, name)?.focus({ preventScroll: true });
 }
-// card = 컨텐츠 · 현수막 탭에서 누른 카드 — 창 대신 본문을 갈아 끼워 그 그림 곁에 자료를 놓는다
-function openLinkPickModal(links, title, pick, card) {
-  const head = document.getElementById(card ? 'swHead' : 'lrHead'), body = document.getElementById(card ? 'swBody' : 'lrBody');
+// 탭의 카드 여러 자료는 본문, 하나는 카드에 붙는 판. 모아보기는 창, 연혁은 그 줄 아래에서 같은 자료를 그린다.
+function openLinkPickModal(links, title, pick, card, anchor, inline) {
+  const head = document.getElementById(card ? 'swHead' : 'lrHead'), body = inline || document.getElementById(card ? 'swBody' : 'lrBody');
   if (!head || !body) return;
-  if (card) swapPanel('card-view'); else modalPanel('vod-pick-panel link-pick');   // link-pick: 링크 모달의 폭 규칙(CSS .vod-pick-panel.link-pick 곁 주석)
-  head.innerHTML = `<span>${escapeHtml(title || '자료')}</span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;   // 머리 = 컨텐츠 제목(2026-09-16 Crenop: '영상 선택'은 달력 모달에서 딸려 온 이름) — 제목 없는 행만 '자료'
+  if (!inline && card) swapPanel('card-view'); else if (!inline) modalPanel('vod-pick-panel link-pick');   // link-pick: 링크 모달의 폭 규칙(CSS .vod-pick-panel.link-pick 곁 주석)
+  if (!inline) head.innerHTML = `<span>${escapeHtml(title || '자료')}</span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;   // 머리 = 컨텐츠 제목(2026-09-16 Crenop: '영상 선택'은 달력 모달에서 딸려 온 이름) — 제목 없는 행만 '자료'
   if (card) {
     const src = card.querySelector('img[data-src]')?.dataset.src, close = head.lastElementChild, [date, faces] = ['date', 'members'].map(k => card.querySelector('.content-card-' + k).cloneNode(true));
     close.setAttribute('onclick', 'closeSwap()');
@@ -10396,15 +10466,40 @@ function openLinkPickModal(links, title, pick, card) {
   // 수동 링크 타일은 그릴 때마다 다시 만든다(2026-09-13): 유튜브 제목·멤버(/ytinfo)와 숲 번호 조회(/vodinfo)는 열고 난 뒤에 도착하는데,
   // 종전엔 열 때 한 번 만든 문자열을 재그리기가 그대로 다시 붙여 첫 클릭엔 '유튜브 N'(이름줄 없음)·'불러오는 중'으로 남았다 — 둘째 클릭부터 정상이었던 이유는
   // 조회 결과가 이미 있어서. 도착한 정보는 재조회하지 않으므로(ytInfoState·vodInfoState) 요청이 늘지 않는다. 실사고 2026-09-13(컨텐츠·현수막 탭).
-  const token = ++linkPickToken;
+  const token = inline ? null : ++linkPickToken;
   const tilesNow = () => manualLinkSectionsHtml(links);
-  const alive = () => token === linkPickToken && (card ? !!swapNow : !document.getElementById('lrOverlay').hidden);
+  const alive = () => inline ? inline.isConnected : token === linkPickToken && (card ? !!swapNow : !document.getElementById('lrOverlay').hidden);
   const linkPickCleanup = () => { linkPickToken++; };   // 닫힐 때(1단계 복귀 포함) 감시 루프·재그리기를 끊는다 — 가림막이 안 내려가는 복귀에선 이것만이 멈춤 신호(2026-09-14)
-  const show = () => card ? showSwap(linkPickCleanup, { at: () => cardAgain(card) }) : showModal(linkPickCleanup);
+  const show = () => {
+    if (inline) return;
+    if (card) return showSwap(linkPickCleanup, { at: () => cardAgain(card) });
+    if (!anchor) return showModal(linkPickCleanup);
+    const at = () => {
+      const c = cardAgain(anchor);
+      if (!c?.closest('.cc-deck')) return c?.querySelector('.content-card-info');
+      return c.classList.contains('cc-current') ? c.closest('.cc-deck').querySelector('.cc-caption .content-card-title') : c;
+    };
+    const target = at();
+    if (!target) return;
+    const r = target.getBoundingClientRect(), dock = document.getElementById('drawerDock');
+    if (r.top < readLine() || r.bottom > innerHeight - dock.offsetHeight) target.scrollIntoView({ block: 'center' });
+    const section = body.querySelector('.vod-pick-sec');
+    if (section) {
+      const name = head.firstElementChild;
+      name.className = section.className; name.dataset.kind = section.dataset.kind;
+      name.replaceChildren(...section.childNodes);
+      section.remove();
+    }
+    showModal(linkPickCleanup, { at, w: Math.max(innerWidth <= 700 ? 320 : 244, r.width) });
+  };
+  const watch = fn => {
+    if (inline) inline._repaint = fn;
+    else modalRepaint = fn;
+  };
   if (!pick) {
     const paintTiles = () => { body.innerHTML = tilesNow() || '<div class="lr-msg">링크가 없습니다.</div>'; };
     paintTiles();
-    modalRepaint = () => { if (alive()) paintTiles(); };   // 조회 도착 시 다시 그리기 — 종전엔 이 분기에 배선이 없었다
+    watch(() => { if (alive()) { paintTiles(); if (anchor) body.querySelector('.vod-pick-sec')?.remove(); } });   // 조회 도착 시 다시 그리기 — 종전엔 이 분기에 배선이 없었다
     show(); return;
   }
   // 수동 링크(유튜브 편집본 등) 위, 그날 다시보기 아래. 다시보기 재료는 지금 요청하고 도착하는 대로 그 칸만 다시 그린다(0.4초마다 최대 15초).
@@ -10418,9 +10513,10 @@ function openLinkPickModal(links, title, pick, card) {
     const vodSec = vodBody ? `<div class="vod-pick-sec" data-kind="vod">${SVG_ICONS.soop}<span>다시보기</span></div>` + vodBody : '';
     // 순서 = 사진 · 게시글 · 유튜브 · 클립 · 다시보기 · 링크(2026-09-16). 컨텐츠 카드는 숲 주소를 pick.include로 넘기므로 sec.clip·sec.vod는 비어 있고 자동 구획이 그 칸을 채운다
     body.innerHTML = (sec.photo + sec.post + sec.youtube + sec.clip + clipBody + sec.vod + vodSec + sec.link) || '<div class="lr-msg">링크가 없습니다.</div>';
+    if (anchor && head.querySelector('.vod-pick-sec')) body.querySelector('.vod-pick-sec')?.remove();
     return r.pending;
   };
-  modalRepaint = () => { if (alive()) paint(false); };   // 번호·유튜브 조회 도착 시 다시 그리기(2026-09-09 · 수동 타일 포함 2026-09-13)
+  watch(() => { if (alive()) paint(false); });   // 번호·유튜브 조회 도착 시 다시 그리기(2026-09-09 · 수동 타일 포함 2026-09-13)
   // 시트 포함 중 불러온 목록에 없는 번호가 있으면 참여자들의 전달 목록도 받는다(월경 밤 방송 — 컨텐츠 날짜와 방송 시작일의 달이 다르다)
   const unresolved = (pick.include || []).some(it => !findLoadedVod(it.no));
   const pym = pick.ym ? prevYmOf(pick.ym) : '';
@@ -10452,7 +10548,7 @@ function linkPickCount(links, pick) {
   const r = pick ? pickVodTiles(pick) : { hrefs: [] };
   return r.pending ? 2 : links.length + r.hrefs.length;
 }
-// 카드(data-links)를 누르면 고르기 — 컨텐츠 탭 · 현수막 탭은 자료가 둘 이상이면 본문에서, 모아보기 안의 카드는 창으로(닫으면 그 목록이 그대로 있다). 그린 뒤 한 번 부른다
+// 모아보기 안의 카드는 늘 창으로 열어 닫으면 목록이 남는다.
 function bindLinkPicks(root) {
   if (!root) return;
   root.querySelectorAll('[data-links]').forEach(el => el.addEventListener('click', () => {
@@ -10460,7 +10556,8 @@ function bindLinkPicks(root) {
     if (el.parentElement?.classList.contains('content-grid')) ccView[currentPage].src = el.querySelector('img[data-src]')?.dataset.src;
     let links = [], pick = null; try { links = JSON.parse(el.dataset.links); } catch (e) {}
     try { pick = el.dataset.pick ? JSON.parse(el.dataset.pick) : null; } catch (e) {}
-    openLinkPickModal(links, el.dataset.ltitle || '', pick, el.closest('#contentBody, #bannerBody') && linkPickCount(links, pick) > 1 ? el : null);
+    const tab = el.closest('#contentBody, #bannerBody'), n = tab && linkPickCount(links, pick);
+    openLinkPickModal(links, el.dataset.ltitle || '', pick, n > 1 ? el : null, n === 1 ? el : null);
   }));
 }
 
@@ -13535,7 +13632,11 @@ const vodInfoState = { data: {}, loading: new Set(), failAt: {} };   // no → {
 const INFO_RETRY_MS = 10 * 60 * 1000;
 function infoRetryDue(st, k) { if (st.data[k] === false && Date.now() - (st.failAt[k] || 0) > INFO_RETRY_MS) delete st.data[k]; }
 let modalRepaint = null;
-function repaintInfo() { if (modalRepaint) modalRepaint(); if (chemOpen) chemOpen.paint(); }
+function repaintInfo() {
+  if (modalRepaint) modalRepaint();
+  if (chemOpen) chemOpen.paint();
+  document.querySelectorAll('.crew-links').forEach(e => e._repaint?.());
+}
 function ensureVodInfo(no, isCatch) {
   no = String(no);
   infoRetryDue(vodInfoState, no);
@@ -14118,7 +14219,7 @@ function openStatGraphModal(memberId, metricKey, again) {
   const drawFn = metric && metric.kind ? drawTimeGraph : drawGraphChart;
   if (!m || !metric) return;
   const el = swapPanel('graph-view'), head = document.getElementById('swHead'), body = document.getElementById('swBody');
-  head.innerHTML = `<span>${metric.label}</span><button class="lr-close" type="button" onclick="closeSwap()" aria-label="닫기">✕</button>`;
+  head.innerHTML = `<span>${metric.label}<span class="sg-period">${statGraphRange()}</span></span><button class="lr-close" type="button" onclick="closeSwap()" aria-label="닫기">✕</button>`;
   body.innerHTML = `
     <div class="sg-chart" tabindex="-1"><div class="sg-plot"></div></div>
     <div class="cc-rail sg-rail"><input type="range" min="0" step="any" aria-label="보는 기간"></div>`;
@@ -14510,6 +14611,10 @@ function statDowGrid(id, w, h, year) {
   const yt = statYearTime(id, year), D = [1, 2, 3, 4, 5, 6, 0];   // 월요일부터
   return statGrid(w, h, 7, (b, c) => yt.dowAvg[b][D[c]], D.map(d => statGridLabel('일월화수목금토'[d], d === 0 ? 'var(--day-sun)' : d === 6 ? 'var(--day-sat)' : '')).join(''));
 }
+function statGraphRange() {
+  const n = kstNow();
+  return `${STATS_START_YEAR}년 ${STATS_START_MONTH}월 ~ ${n.getUTCFullYear()}년 ${n.getUTCMonth() + 1}월`;
+}
 // 보기 = { name, per(기간 글), get(자료 약속 — null이면 실패), html(칸 폭, 자료, 잡아 둔 높이) }. 추이뿐이면 null
 function statViews(id, key) {
   const m = MEMBER_BY_ID[id], { year, month } = statsState.viewMonth, n = kstNow();
@@ -14522,9 +14627,9 @@ function statViews(id, key) {
   };
   if (key === 'avgViewer') return [flow('방송 흐름', (w, d, h) => flowSvg(m, d, w, h)), flow('카테고리', (w, d) => d.cat.length ? viewerCatsHtml(m, d) : '')];
   if (key === 'tBands') return [
-    statsState.periodAll ? { name: '월별', get: months, html: (w, j, h) => statMonthGrid(id, w, h, year) } : { name: '날짜별', get: months, html: (w, j, h) => statDayGrid(id, w, h, year, month) },
+    statsState.periodAll ? { name: '월별', per: `${year}년`, get: months, html: (w, j, h) => statMonthGrid(id, w, h, year) } : { name: '날짜별', per: `${year}년 ${month}월`, get: months, html: (w, j, h) => statDayGrid(id, w, h, year, month) },
     flow('시청자', (w, d) => viewerTableHtml(d))];
-  if (key === 'tWdWe') return [{ name: '요일별', get: months, html: (w, j, h) => statDowGrid(id, w, h, year) }];
+  if (key === 'tWdWe') return [{ name: '요일별', per: `${year}년`, get: months, html: (w, j, h) => statDowGrid(id, w, h, year) }];
   return null;
 }
 function mountRun(chart, bar, box) {
@@ -14547,7 +14652,8 @@ function mountStatViews(id, key, head, body, back) {
   const chart = body.querySelector('.sg-chart'), rail = body.querySelector('.sg-rail');
   const bar = document.createElement('div'), pane = document.createElement('div');
   bar.className = 'vf-tabs'; bar.dataset.n = views.length + 1; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '보기');
-  bar.innerHTML = ['추이', ...views.map(v => v.name)].map((t, i) => `<button type="button" class="cell-btn${i ? '' : ' active'}" aria-pressed="${!i}">${t}</button>`).join('');
+  const first = statGraphView <= views.length ? statGraphView : 0;   // 보던 보기의 단추를 처음부터 고른 꼴로 — 추이로 그렸다가 옮기면 단추의 색 전환이 돌아 추이가 잠깐 켜져 보인다
+  bar.innerHTML = ['추이', ...views.map(v => v.name)].map((t, i) => `<button type="button" class="cell-btn${i === first ? ' active' : ''}" aria-pressed="${i === first}">${t}</button>`).join('');
   pane.className = 'vf-pane'; pane.hidden = true;
   head.lastElementChild.before(bar); body.append(pane);
   let cur = 0, high = 0, wide = 0;
@@ -14572,6 +14678,7 @@ function mountStatViews(id, key, head, body, back) {
   const show = i => {
     if (!chart.hidden) high = Math.max(high, chart.offsetHeight + rail.offsetHeight, graphHeight(chart.clientWidth));
     cur = statGraphView = i;
+    head.querySelector('.sg-period').textContent = views[i - 1]?.per || statGraphRange();
     [...bar.children].forEach((b, k) => { b.classList.toggle('active', k === i); b.setAttribute('aria-pressed', k === i); });
     chart.hidden = rail.hidden = !!i; pane.hidden = !i;
     if (i) { pane.style.minHeight = high + 'px'; fill(); } else back();
@@ -14586,7 +14693,7 @@ function mountStatViews(id, key, head, body, back) {
     });
     ro.observe(body);
   }
-  if (statGraphView && statGraphView < bar.children.length) show(statGraphView);
+  if (first) show(first);
 }
 
 // ── 통합 피드 폴러(2026-08-09): 생방송 스냅샷 + 이벤트를 /feed 한 요청으로 ──
@@ -15402,13 +15509,13 @@ function renderLinks() {
     music: SVG_ICONS.music, site: SVG_ICONS.externalLink,
     naverOgq: SVG_ICONS.naver, soopOgq: SVG_ICONS.soop,
   };
-  function iconLinkCell(kind, label, url, sep) {
+  function iconLinkCell(kind, label, url) {
     if (!url) return emptyCell;
     const icon = ICON_FOR[kind] || '';
     const color = COLORS[kind] || 'var(--text)';
     const bg = ICON_BG[kind];
     const iconStyle = bg ? `color: ${color}; background: ${bg}; padding: 2px;` : `color: ${color};`;
-    return `<td><a class="link-btn${sep ? ' sep' : ''}" href="${escapeHtml(url)}" target="_blank" rel="noopener"><span class="link-icon" style="${iconStyle}">${icon}</span><span class="link-label">${escapeHtml(label)}</span></a></td>`;
+    return `<td><a class="link-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener"><span class="link-icon" style="${iconStyle}">${icon}</span><span class="link-label">${escapeHtml(label)}</span></a></td>`;
   }
   function multiIconLinkCell(items, tdClass) {
     if (!items || items.length === 0) return emptyCell;
@@ -15476,7 +15583,7 @@ function renderLinks() {
       const cells = lists.map(list => {
         const it = list.find(item => item.slot === slot);
         if (!it) return emptyCell;
-        return iconLinkCell(key === 'youtube' ? 'youtube' : inferKindFromLabel(it.label), it.label, it.url, list.some(item => item.slot < slot));
+        return iconLinkCell(key === 'youtube' ? 'youtube' : inferKindFromLabel(it.label), it.label, it.url);
       }).join('');
       return `<tr class="${cls}${i === 0 ? ' ' + cls + '-first' : ''}${i === slots.length - 1 ? ' ' + cls + '-last' : ''}">${cells}</tr>`;
     }).join('');
@@ -16509,33 +16616,107 @@ function contentCollectKeys(key) { return String(key || '').split(/[\n|,]/).map(
 // 받는 중 문구를 띄운 모아보기가 아직 떠 있으면 다시 그린다(받기가 끝난 뒤 — 성공이면 카드, 실패면 실패 문구)
 function contentCollectRedo() {
   const k = contentCollectWait; contentCollectWait = null;
-  if (k !== null && swapNow && document.querySelector('#swBody .cc-collect-empty[data-wait]')) openContentCollect(k);
+  if (k !== null && swapNow && document.querySelector('#swBody .cc-collect-empty[data-wait]')) openContentCollect(k.key, k.source);
+  document.querySelectorAll('.crew-detail[data-wait]').forEach(el => el._load());
 }
-// 본문을 갈아 끼워 컨텐츠 카드 격자로 보인다. 과거순(1회→최신 — 컨텐츠 탭 최신순과 반대). '총 N회'는 항목 1건=1회 전제.
-function openContentCollect(key) {
-  const head = document.getElementById('swHead'), body = document.getElementById('swBody');
+// 크루 연혁은 줄 아래로, 정기 활동과 칭호는 모아보기로. 차례는 과거순(1회→최신).
+function crewDetail(btn) {
+  const row = btn.closest('.crew-event'), prev = row.nextElementSibling;
+  if (prev?.classList.contains('crew-detail')) {
+    prev.remove(); btn.setAttribute('aria-expanded', 'false'); return;
+  }
+  const detail = document.createElement('div');
+  detail.className = 'crew-detail';
+  btn.setAttribute('aria-expanded', 'true');
+  row.after(detail);
+  detail.onclick = e => {
+    if (e.target.closest('.lr-close')) { btn.click(); btn.focus(); }
+  };
+  return detail;
+}
+function fillCrewDetail(detail, items) {
+  detail.replaceChildren();
+  items.forEach(c => {
+    const part = document.createElement('div');
+    part.innerHTML = `<div class="ev-vods-head"><span>${escapeHtml(c.title)}</span><button class="lr-close" type="button" aria-label="닫기">✕</button></div>
+      <div class="crew-detail-in"><div></div><div class="crew-links"></div></div>`;
+    const tmp = document.createElement('template');
+    tmp.innerHTML = contentCardHtml(c, true);
+    const card = tmp.content.firstElementChild, img = card.querySelector('img[data-src]'), left = part.querySelector('.crew-detail-in > div');
+    if (img) { img.src = img.dataset.src; left.append(img); }
+    left.append(card.querySelector('.content-card-members'));
+    detail.append(part);
+    openLinkPickModal(JSON.parse(card.dataset.links || '[]'), c.title, JSON.parse(card.dataset.pick || 'null'), null, null, part.querySelector('.crew-links'));
+  });
+}
+function openContentCollect(key, source, detail) {
+  if (source?.closest('.crew-event') && !detail) {
+    detail = crewDetail(source);
+    if (!detail) return;
+  }
+  const head = document.getElementById('swHead'), body = detail || document.getElementById('swBody');
   // 컨텐츠에 없는 말이 있으면 현수막까지 받아 본 뒤에 보인다. 다 받으면(실패 포함) loadContent·loadBanners가 이 창을 다시 그린다
   const wait = contentData.length === 0 && contentLoadState !== 'fail' && contentLoadState !== 'ok';
   const inContent = k => contentAll().some(c => (c.title || '').includes(k));
   const waitBanner = !wait && !key?.photo && !/^(ok|fail)$/.test(bannerLoadState) && !inContent(String(key || '').trim()) && contentCollectKeys(key).some(k => !inContent(k));
   const items = wait || waitBanner ? [] : contentCollectMatches(key).slice().reverse();
-  swapPanel();
+  if (detail && items.length) {
+    delete detail.dataset.wait;
+    fillCrewDetail(detail, items);
+    return;
+  }
+  if (!detail) swapPanel();
   const label = key?.photo ? '컨텐츠' : String(key).split(/[\n|,]/)[0].trim();
-  // 한 건이면 머리글은 그 컨텐츠 제목만(2026-10-02 D36 Q1 '나' — 크루 연혁·대전 전적 줄처럼 한 건짜리 검색어: '… 모아보기 · 총 1회'는 맞지 않는다)
+  // 한 건을 가리키는 칭호도 이 머리글을 쓴다.
   const title = items.length === 1 ? (items[0].title || label) : `${label} 모아보기${items.length ? ` · 총 ${items.length}회` : ''}`;
-  head.innerHTML = `<span>${escapeHtml(title)}</span><button class="lr-close" type="button" onclick="closeSwap()" aria-label="닫기">✕</button>`;
+  if (!detail) head.innerHTML = `<span>${escapeHtml(title)}</span><button class="lr-close" type="button" onclick="closeSwap()" aria-label="닫기">✕</button>`;
   // 빈 문구는 코드가 실제로 한 일에 맞게(2026-10-28 점검 — 종전 '불러오는 중이거나 불러오지 못했습니다' 한 문장): 받는 중이면 진행 문구(다 받으면 이 창을 다시 그린다) · 실패 · 받았는데 0건.
   //   컨텐츠 시트를 아직 안 받은 화면(프로필에서 바로 연 때)이면 여기서 받기를 시작한다
-  if (wait) { contentCollectWait = key; ensureContentSheet(); }
-  else if (waitBanner) { contentCollectWait = key; ensureBannerSheet(); }
-  body.innerHTML = items.length
-    ? `<div class="cc-collect-grid">${items.map(c => contentCardHtml(c, true)).join('')}</div>`
-    : wait || waitBanner ? '<div class="cc-collect-empty" data-wait="1"><span class="spinner-s"></span>컨텐츠 불러오는 중...</div>'
+  if (wait || waitBanner) {
+    if (detail) {
+      detail.dataset.wait = '1';
+      detail._load = () => openContentCollect(key, source, detail);
+    } else contentCollectWait = { key, source };
+    if (wait) ensureContentSheet(); else ensureBannerSheet();
+  } else if (detail) delete detail.dataset.wait;
+  if (items.length && source?.closest('.crew-act-sec')?.querySelector('.crew-act-sub')?.textContent === '정기 활동') {
+    const state = ccView.collect;
+    state.src = null;
+    const views = document.createElement('div');
+    views.className = 'sw-view';
+    views.innerHTML = '<button type="button" class="cell-btn">격자 보기</button><button type="button" class="cell-btn">가로 보기</button>';
+    head.lastElementChild.before(views);
+    const draw = () => {
+      state.stop?.();
+      [...views.children].forEach((b, i) => {
+        const on = i === Number(!state.grid);
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      if (!state.grid) { renderCcDeck('collect', body, items); return; }
+      grid();
+    };
+    [...views.children].forEach((b, i) => b.onclick = () => {
+      if (state.grid === !i) return;
+      state.grid = !i;
+      lsSet(state.key, state.grid ? 'grid' : 'cover');
+      draw();
+    });
+    showSwap(() => state.stop?.());
+    draw();
+    return;
+  }
+  if (items.length) grid();
+  else
+    body.innerHTML = wait || waitBanner ? '<div class="cc-collect-empty" data-wait="1"><span class="spinner-s"></span>컨텐츠 불러오는 중...</div>'
     : (contentData.length === 0 && contentLoadState === 'fail') || (!key?.photo && bannerLoadState === 'fail') ? '<div class="cc-collect-empty">컨텐츠를 불러오지 못했습니다.</div>'
     : '<div class="cc-collect-empty">아직 모인 컨텐츠가 없습니다.</div>';
-  orderCardImages(body);
-  bindLinkPicks(body);   // 링크 둘 이상인 카드 → 고르기 모달(컨텐츠 탭과 같은 배선) — 목록 위에 떠서 닫으면 이 목록이 그대로 있다
-  showSwap();
+  if (!detail) showSwap();
+  function grid() {
+    body.innerHTML = `<div class="cc-collect-grid">${items.map(c => contentCardHtml(c, true)).join('')}</div>`;
+    orderCardImages(body);
+    bindLinkPicks(body);
+  }
 }
 
 // 컨텐츠 탭(2026-09-06 부활 — 2026-08-31~09-05엔 달력 탭이 이 자리를 대신했다): 현수막 탭과 같은 카드 격자, 최신순.
@@ -18438,7 +18619,7 @@ function renderProfileCrew(body) {
   linkCrewPhoto(body.querySelector('.crew-photo'));
   fitCrewDates();   // 날짜 줄 두 줄 전환(2026-09-24)
   mediaShelf(body, 'profile', crewStripItems(), 'Favicon.webp' + SITE_IMG_V, 'crew');
-  body.querySelectorAll('button.crew-act-link').forEach(btn => btn.addEventListener('click', () => btn.dataset.img ? openTitleImageModal(btn.dataset.name, btn.dataset.img) : openSheetKey(btn.dataset.key)));
+  body.querySelectorAll('button.crew-act-link').forEach(btn => btn.addEventListener('click', () => btn.dataset.img ? openTitleImageModal(btn.dataset.name, btn.dataset.img) : openSheetKey(btn.dataset.key, btn)));
 }
 
 // ── 프로필 항목 모아보기: 행(data-mi) 클릭 → 전 멤버의 해당 항목을 lrOverlay(좋아요·일정 공용)에 정렬 표시 ──

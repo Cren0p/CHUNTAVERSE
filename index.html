@@ -242,8 +242,10 @@
     --cell-line: rgba(166,166,166,.5);      /* 선 칸의 세로선 · 가로선 = 흐린 글자색 50%('선 칸' 곁 주석) */
     --cell-hover: #363636;                  /* 색이 없는 선 칸에 마우스를 올렸을 때 */
     --glass-bar: rgba(22,22,22,.62);        /* 상단바 · 보조바(1150 이하) */
-    --glass-top: rgba(34,34,34,.8);         /* PC의 상단바 — 보조바보다 진해 한 층 위로 보인다 */
-    --glass-sub: rgba(34,34,34,.58);        /* PC의 보조바 — 상단바와 같은 색을 더 비치게 깐다(밝은 화면과 같은 식). 바닥색을 깔면 바닥과 붙어 보인다(2026-12-29 Crenop) */
+    --glass-top: rgba(46,46,46,.84);        /* PC의 상단바 — 보조바보다 밝아 한 층 위로 보인다(2027-01-01 Crenop 위쪽 손질 2 'A: 라') */
+    --glass-sub: rgba(34,34,34,.58);        /* PC의 보조바. 바닥색을 깔면 바닥과 붙어 보인다(2026-12-29 Crenop) */
+    --sh-top: 0 6px 16px rgba(0,0,0,.6);    /* 상단바가 보조바에 드리우는 그늘 */
+    --sub-fill: #181818;                    /* 보조바 단추의 밑칠 — 그늘이 단추에 닿지 않게 막는다. 그늘 없는 보조바의 색과 같다 */
     --glass-head: rgba(22,22,22,.7);
     --glass-panel: rgba(22,22,22,.78);
     --glass-sat: 1.7;                       /* 유리 뒤 색을 살리는 정도 — 밝은 화면은 글자가 어두워 낮게 */
@@ -323,7 +325,9 @@
     --cell-hover: #E4E4E4;
     --glass-bar: rgba(255,255,255,.7);
     --glass-top: rgba(255,255,255,.86);
-    --glass-sub: rgba(255,255,255,.58);
+    --glass-sub: rgba(255,255,255,.38);
+    --sh-top: 0 5px 14px rgba(0,0,0,.2);
+    --sub-fill: #F2F2F2;
     --glass-head: rgba(255,255,255,0.76);
     --glass-panel: rgba(255,255,255,0.8);
     --glass-sat: 1.3;
@@ -627,7 +631,7 @@
     transition: transform 0.18s, left 0.18s, background 0.18s;
   }
 
-  .notify-switch.on::after { left: 23px; transform: translateY(-50%); background: var(--on-accent); }   /* 23 = 안쪽 41 − 여백 2 − 손잡이 16 */
+  .notify-switch.on::after { left: 23px; transform: translateY(-50%); background: var(--choice-ink); }   /* 23 = 안쪽 41 − 여백 2 − 손잡이 16 */
 
   .main {
     flex: 1; min-width: 0;
@@ -665,6 +669,7 @@
   .main-header > .subbar-mid { grid-row: 1; grid-column: 2; }
   .main-header > .subbar-right { grid-row: 1; grid-column: 2 / 4; margin-left: calc(3 * var(--tab-w) + 18px); position: relative; z-index: 1; }
   .tab-aux { display: flex; align-items: center; justify-content: center; min-width: 0; }
+  @media (min-width: 1151px) { .tab-aux[data-for="live"] { padding-bottom: 1px; } }   /* 줄 높이에 아래 선 1px이 들어 있어 생방송 수가 두 선 사이 가운데보다 1px 낮다 */
   #auxEvents { align-items: stretch; }   /* 알림 칸은 줄 높이를 다 쓴다 */
   .main-header {
     position: sticky; top: var(--topbar-h, 0px); z-index: 5;   /* 띠 아래에 붙는다 — 기둥·버튼바가 이 아래에서 멈춘다 */
@@ -814,18 +819,23 @@
   .lr-panel:focus-visible, .lr-body:focus-visible { outline: none; }   /* 열 때 본문 상자(2026-10-28 — 종전 패널)로 옮긴 포커스에 테두리가 뜨지 않게 — 표시는 Tab으로 들어간 조작부(✕ 등)가 맡는다 */
   .lr-head {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 16px;
+    min-height: 44px; padding-left: 16px;
     border-bottom: 1px solid var(--border);
     font-size: 13px; font-weight: 700; color: var(--rk-c, var(--accent));   /* 고유 색이 있으면 그 색, 없으면 강조색(2026-09-29 D25 Q1 — 종전 게시글 초록은 좋아요 요청 모달 틀에서 물려받은 것) */
   }
-  .lr-head > span:first-child { display: inline-flex; align-items: center; gap: 6px; text-wrap: balance; }   /* 창 제목이 넘치면 줄 길이를 고르게(2026-10-28 점검 — 360 현수막 카드 창 '…우승을 / 축하합니다!') */
+  .lr-head > span:first-child { display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; text-wrap: balance; }   /* 창 제목이 넘치면 줄 길이를 고르게(2026-10-28 점검 — 360 현수막 카드 창 '…우승을 / 축하합니다!') */
   .lr-head svg { width: 15px; height: 15px; display: block; }
+  /* 닫기는 머리 줄 오른쪽 끝을 채우는 선 칸 44(2027-01-01 Crenop 본문 손질 1 '15-2: 다'). 머리 줄이 없는 곳(커진 카드 · 그림 곁 제목)은 모서리의 44 × 44 */
   .lr-close {
-    background: none; border: none; color: var(--muted);
+    flex: none; display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px;
+    border: 0; border-left: 1px solid var(--border); background: none; color: var(--text);
     font-family: inherit;   /* ✕ 글리프도 사이트 폰트로 — 버튼은 UA 기본 폰트라 상속이 끊긴다(좋아요·일정·통계 그래프·모아보기 등 5개 모달 공용, 2026-08-10) */
-    font-size: 18px; line-height: 1; cursor: pointer; padding: 3px 6px;   /* 27×24(2026-09-29 Q3 — 종전 27×22) */
+    font-size: 18px; line-height: 1; cursor: pointer;
   }
-  .lr-close:hover { color: var(--text); }
+  :is(.lr-head, .ev-vods-head) > .lr-close { align-self: stretch; height: auto; }
+  :is(.card-view, .chem-open) .lr-close { border-bottom: 1px solid var(--border); }
+  .lr-close:hover:not(:disabled) { background: var(--cell-hover); }
   .lr-body { overflow-y: auto; }
   .lr-msg { padding: 28px 16px; text-align: center; color: var(--muted); font-size: 13px; }   /* 읽는 글 13(2026-09-23 하한 — 2026-10-28 점검: 안내·빈 문구가 12로 남아 있었다. .sch-end·.filter-summary·.hall-empty도) */
   /* 최애 고르기(세션 70): 프로필 기둥의 얼굴 칸(.profile-tab)을 그대로 7열로. 발 줄엔 해제 버튼 하나 */
@@ -1783,14 +1793,14 @@
     .event { --wa: 96px; }   /* 세 글자 방송명과 접힌 묶음의 얼굴 사이에도 틈을 남긴다. */
     .event:has(.ev-where2) :is(.event-detail, .chat-bundle-rows) { margin-bottom: 3px; }   /* 머리가 시간 두 줄의 가운데라 얼굴 위가 16.8 — 마지막 글자 아래도 같게 */
   }
-  /* 다시보기를 고르는 줄 — 창 대신 줄이 아래로 벌어진다(openVodRow). 사진은 내용 칸 아래에 200까지 두 칸, 좁으면 줄 폭을 둘로 */
+  /* 다시보기를 고르는 줄 — 창 대신 줄이 아래로 벌어진다(openVodRow). 생방송의 '다시보기 선택' 판과 같은 꼴의 상자다(2027-01-01 Crenop 본문 손질 3 '09: 나'). 사진은 200까지 두 칸, 좁으면 줄 폭을 둘로 */
   .event.ev-open { outline: 1px solid var(--accent); outline-offset: -1px; }
-  .ev-vods { grid-column: 5 / -1; grid-row: 3; min-width: 0; padding: 6px 0 2px; }
-  .ev-vods-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
-  .ev-vods .ds-vods { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: 12px; margin: 0; }
+  .ev-vods { grid-column: 5 / -1; grid-row: 3; min-width: 0; margin: 8px 0 4px; border: 1px solid var(--border); background: var(--cell); }
+  .ev-vods-head { display: flex; align-items: center; justify-content: space-between; height: 43px; padding-left: 14px; border-bottom: 1px solid var(--border); background: var(--band); color: var(--ev-start); font-size: 13px; font-weight: 700; }
+  .ev-vods .ds-vods { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: 12px; margin: 0; padding: 12px; }
   .ev-vods .ds-vod { width: auto; min-width: 0; }
-  .ev-vods .lr-msg { padding: 0 0 4px; text-align: left; }
-  @container timeline (width < 640px) { .ev-vods { grid-column: 1 / -1; grid-row: 4; padding-top: 4px; } }
+  .ev-vods .lr-msg { padding: 12px; text-align: left; }
+  @container timeline (width < 640px) { .ev-vods { grid-column: 1 / -1; grid-row: 4; } }
   /* 날짜는 목록 자리 1253px부터 왼쪽 바깥 열에 붙인다. */
   .tl-col { min-width: 0; container: tlcol / inline-size; }
   .tl-day { position: relative; }
@@ -2301,20 +2311,21 @@
   .clip-win .timeline-header::before { content: none; }   /* 위 틈 가림막 — 붙는 자리 위에 틈이 없다 */
   .clip-win-list { min-width: 0; padding-top: 8px; container: clipcol / inline-size; }
   .clip-win-list > .lr-msg { padding: 80px 20px; }   /* 본문에 서는 문구라 받는 중(.loading)과 같은 여백 — 바뀔 때 글이 튀지 않는다 */
-  /* 칸 선택 → 미확인만 → 제목 찾기 → 이날 확인. 한 줄이면 조작부 398, 좁으면 두 줄. 세 칸은 선으로만 나눈다(2026-12-30 Crenop 달력 1 '2: 나') — 고른 칸은 아래 민트 3 + 틈 1 */
+  /* 칸 선택 → 미확인만 → 제목 찾기 → 이날 확인. 한 줄이면 조작부 398, 좁으면 두 줄. 세 칸은 선으로만 나눈다(2026-12-30 Crenop 달력 1 '2: 나') */
   .clip-one-bar.timeline-header { display: grid; grid-template-columns: minmax(0, 1fr); z-index: 5; }
   .clip-controls { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr); }
   .clip-view-pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .clip-view-pair > .sort-toggle { min-width: 0; height: 40px; padding: 4px 8px; font-size: 13px; gap: 6px; justify-content: space-between; border: 0; border-image: none; box-shadow: none; background: none; }
+  .clip-view-pair > .sort-toggle { min-width: 0; height: 40px; padding: 4px 8px; font-size: 13px; gap: 6px; justify-content: space-between; border: 0; box-shadow: none; background: none; }
   .clip-view-pair > .sort-toggle + .sort-toggle { border-left: 1px solid var(--border); }
   .clip-view-pair > .sort-toggle:hover:not(.active) { background: var(--cell-hover); }
-  :root .clip-view-pair > .sort-toggle.active { border-image: none; box-shadow: none; background: var(--choice-x); }
+  :root .clip-view-pair > .sort-toggle.active { box-shadow: none; }
   .clip-view-label, .clip-view-n { position: relative; }
   .clip-view-label { font-weight: 700; }
   .clip-view-pair :is(.done, .empty):not(.active) :is(.clip-view-label, .clip-view-n) { color: var(--muted); }
   .clip-view-pair .done :is(.clip-view-label, .clip-view-n)::after { content: ''; position: absolute; height: 1px; inset: calc(50% - .5px) -2px auto; background: currentColor; }
   .clip-tools, .clip-finder { display: flex; align-items: center; min-width: 0; gap: 12px; }
-  .clip-tools { padding: 8px; border-top: 1px solid var(--border); }
+  /* '모두 확인'은 줄 끝을 채우는 선 칸(2027-01-01 Crenop 본문 손질 3 '11-가: 나' — 방송 머리의 단추 · 최근 활동도 같은 꼴) */
+  .clip-tools { align-items: stretch; min-height: 50px; padding: 0 0 0 8px; border-top: 1px solid var(--border); }
   .clip-unseen-bar { flex: none; gap: 7px; }
   .clip-finder { flex: 1; justify-content: center; gap: 6px; }
   .clip-find-open, .clip-find-close { display: none; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; padding: 0; color: var(--text); border: 1px solid var(--border); background: var(--cell); cursor: pointer; }
@@ -2324,7 +2335,7 @@
     .clip-controls { grid-template-columns: minmax(0, 1fr) 398px; gap: 16px; }
     .clip-view-pair { border-right: 1px solid var(--border); }
     .clip-view-pair > .sort-toggle { height: 50px; }
-    .clip-tools { padding: 0 8px 0 0; border-top: 0; }   /* 8 = 아래 방송 머리의 [확인]과 오른쪽 끝을 맞춘다 */
+    .clip-tools { border-top: 0; }
   }
   @container tlbar (max-width: 430.98px) {
     .clip-view-pair > .sort-toggle { justify-content: center; padding-inline: 2px; gap: 3px; }
@@ -2385,10 +2396,24 @@
   .clip-mt { position: relative; }
   .clip-mt > .clip-check { top: calc(56.25cqw + 3.5px); right: 8px; }
   .clip-mt .card-name-row { padding-right: 30px; }
+  /* 휴대폰의 같은 장면 · 다시보기 선택: 작은 그림 목록(2027-01-01 Crenop 본문 손질 1 '11: 다' · 본문 손질 3 '11-나: 나') — 왼쪽 112 그림, 오른쪽에 제목 · 이름, 확인 칸은 제목 옆. 마크업은 그대로라 확장이 읽는 자리도 그대로 */
+  @media (max-width: 700px) {
+    .lr-overlay.pop .vod-pick-panel .lr-body:has(> .ds-vods) { padding: 0; }
+    .lr-overlay.pop .vod-pick-panel .ds-vods { gap: 0; }
+    .lr-overlay.pop .vod-pick-panel .ds-vods > * { padding: 8px 10px; }
+    .lr-overlay.pop .vod-pick-panel .ds-vods > * + * { border-top: 1px solid var(--border); }
+    .lr-overlay.pop .vod-pick-panel .ds-vod { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 10px; align-items: start; }
+    .lr-overlay.pop .vod-pick-panel .card-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; padding: 0; }
+    .lr-overlay.pop .vod-pick-panel .card-title { order: -1; min-height: 0; color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.36;
+      white-space: normal; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .lr-overlay.pop .vod-pick-panel .card-name-row { min-height: 16px; margin: 0; }
+    .clip-vods .card-title { padding-right: 32px; }
+    .clip-vods > .clip-mt > .clip-check { top: 8px; right: 10px; }
+  }
   /* 방송 링크와 확인 단추는 나란한 요소로 둔다. 붙을 때 줄어드는 높이만큼 목록 위를 비워 읽던 자리를 지킨다. */
   .clip-bc { position: sticky; top: calc(var(--head-h, 0px) + var(--clip-bar-h, 0px)); z-index: 4; margin-bottom: 4px; }
   .clip-bc > .day-session { padding: 10px 158px 10px 12px; min-height: 54px; margin: 0; }
-  .clip-bc > .cu { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); }
+  .clip-bc > .cu { position: absolute; inset: 1px 1px 1px auto; }
   .clip-bc.fold > .day-session { min-height: 46px; padding-block: 5px; display: flex; align-items: center; }
   .clip-bc.fold .day-session-row-head { width: 100%; margin: 0; flex-wrap: nowrap; }
   .clip-bc.fold :is(.day-session-date, .day-session-time, .day-session-viewer, .day-session-title, .nav-live-badge, .clip-np),
@@ -2396,7 +2421,7 @@
   .clip-bc.fold + .clip-flow { padding-top: var(--clip-lost); }
   @container clipcol (max-width: 620px) {
     .clip-bc:not(.fold) > .day-session { padding: 8px 9px; }
-    .clip-bc:not(.fold) > .cu { top: 9px; transform: none; }
+    .clip-bc:not(.fold) > .cu { bottom: auto; height: 36px; border-bottom: 1px solid var(--border); }   /* 둘째 줄이 단추 밑까지 가는 배치라 모서리 칸으로 */
     .clip-bc:not(.fold) .day-session-row-head { gap: 4px 6px; min-height: 34px; }
     .clip-bc:not(.fold) .day-session-row-head > button { order: 2; }
     .clip-bc:not(.fold) .day-session-row-head::after { content: ''; flex-basis: 100%; order: 1; }
@@ -2409,7 +2434,7 @@
     .clip-bc.fold .clip-bc-ext { overflow-wrap: anywhere; }
   }
   .clip-bc:not(.fold) .day-session-row-head { margin-bottom: 2px; }
-  /* 넓은 배치의 한 줄 머리(제목 줄 없는 머리 — 외부인 방송 등)는 글 줄을 세로 가운데의 확인 단추(.cu)와 같은 높이에 — 최소 높이 54가 남긴 칸을 위아래로 나눈다(없으면 글이 위 여백에 붙어 단추보다 7px 위).
+  /* 넓은 배치의 한 줄 머리(제목 줄 없는 머리 — 외부인 방송 등)는 글 줄을 칸을 다 채우는 확인 단추(.cu)의 글과 같은 높이에 — 최소 높이 54가 남긴 칸을 위아래로 나눈다(없으면 글이 위 여백에 붙어 단추보다 7px 위).
      두 줄 머리는 내용이 최소 높이보다 커서 그대로. 좁은 칸(620 이하)은 단추가 위 끝에 서는 배치라 뺀다 — 620.01 = 위 좁은 칸 규칙의 바로 바깥(칸 폭은 소수일 수 있다) */
   @container clipcol (min-width: 620.01px) {
     .clip-bc:not(.fold) > .day-session { display: flex; flex-direction: column; justify-content: center; }
@@ -2463,9 +2488,9 @@
     }
   }
   /* 날짜·방송의 확인 단추는 같은 창 너비에서 글자·체크 간격과 좌우 여백이 함께 바뀐다. */
-  .clip-more-btn { display: inline-flex; align-items: center; height: 34px; padding: 5px 14px; line-height: 16px; flex: none; background: var(--cell); border: 1px solid var(--border); color: var(--text); cursor: pointer; font-size: 13px; font-weight: 700; font-family: inherit; white-space: nowrap; transition: border-color 0.15s; }
-  .clip-more-btn:hover { border-color: var(--accent); }
-  .clip-more-btn svg { width: 14px; height: 14px; display: block; flex-shrink: 0; color: var(--accent); }
+  .clip-more-btn { display: inline-flex; align-items: center; padding: 0 14px; line-height: 16px; flex: none; background: none; border: 0; border-left: 1px solid var(--border); color: var(--text); cursor: pointer; font-size: 13px; font-weight: 700; font-family: inherit; white-space: nowrap; }
+  .clip-more-btn:hover:not(:disabled) { background: var(--cell-hover); }
+  .clip-more-btn svg { width: 14px; height: 14px; display: block; flex-shrink: 0; }
   /* 확인함 단추의 두 얼굴(clipUndo 곁 주석 — 2026-10-31 Crenop '버튼 크기나 위치가 바뀌거나 하면 곤란해'): 한 칸에 겹쳐 두고 하나만 보인다 — 단추 폭·높이는 늘 큰 얼굴 */
   .clip-more-btn.cu { display: inline-grid; align-items: center; }
   .clip-more-btn.cu > span { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
@@ -2473,11 +2498,10 @@
   .clip-more-btn.cu.undo > .cu-b { visibility: visible; }
   .clip-more-btn.cu:not(:disabled) > .cu-status, .clip-more-btn.cu:disabled > .cu-a { visibility: hidden; }
   .clip-more-btn.cu > .cu-status { width: 0; min-width: 100%; }
-  .clip-more-btn.cu.undo { color: var(--accent); border-color: var(--accent); }
-  .clip-more-btn:disabled { color: var(--muted); cursor: default; border-color: var(--border); }
-  .clip-more-btn:disabled svg { color: inherit; }
+  .clip-more-btn.cu.undo { color: var(--accent); }
+  .clip-more-btn:disabled { color: var(--muted); cursor: default; }
   @container clipwin (max-width: 620px) {
-    .clip-more-btn.cu { padding-inline: 10px; }
+    .clip-more-btn.cu { padding-inline: 12px; }
   }
   /* 좁은 칸(160 타일 둘이 안 드는 폭 — 휴대폰·기둥 편 태블릿): 원본 방송 머리는 여백을 줄이고 제목 두 줄까지. 길이·개수는 빼지 않는다(2026-10-02s — 종전엔 이 폭에서 감췄다:
      Crenop '특정 화면 폭에서 정보를 제공하지 않는 건 일관성을 해치는 결정'. 머리 첫 줄이 넘치면 줄이 바뀐다) */
@@ -2650,6 +2674,13 @@
   .links-m-btns .link-label { white-space: nowrap; }   /* 라벨 1줄 고정 → 일반 버튼 높이 통일(OGQ는 별도 행) */
   .links-m-btns .link-btn:not(:nth-child(4n + 1)), .links-m-ogq .link-btn:nth-child(even) { box-shadow: inset 1px 0 var(--border); }
   .links-m-btns .link-btn:nth-child(n + 5), .links-m-ogq .link-btn { border-top: 1px solid var(--border); }
+  /* 마지막 줄의 빈 자리(::after): 누르는 칸과 맞닿은 변에만 긋는다 — 왼쪽은 마지막 칸의 변, 위는 윗줄 칸의 변. 빈 자리끼리 · 바깥 네 변에는 없다(2027-01-01 Crenop 위쪽 손질 1 '5: 나 … 클릭할게 없는데는 채우지 말고') */
+  .links-m-btns:not(:has(> :last-child:nth-child(4n)))::after, .links-m-ogq:has(> :last-child:nth-child(odd))::after { content: ''; grid-column: span var(--rest, 1);
+    background: linear-gradient(var(--border) 0 0) 0 0 / 1px 100% no-repeat, linear-gradient(var(--border) 0 0) 0 0 / var(--over, 0) 1px no-repeat; }
+  .links-m-btns:has(> :last-child:nth-child(4n + 1)) { --rest: 3; }
+  .links-m-btns:has(> :last-child:nth-child(4n + 2)) { --rest: 2; }
+  .links-m-btns:has(> :last-child:nth-child(4n + 3)) + .links-m-ogq { --over: 50%; }
+  .links-m-btns:has(> :nth-child(5)), .links-m-btns:has(> :last-child:nth-child(4n)) + .links-m-ogq, .links-m-ogq:has(> :nth-child(3)) { --over: 100%; }
   /* 1000(2026-09-24, 종전 800 = 표 최소 폭 780 + 여백): 최소 폭에선 칸이 약 60px라 버튼 글자('인스타그램'·긴 이모티콘 이름)가 테두리를 뚫었다 —
      900px 태블릿(기둥 접음) 23곳·1024px 4곳(전 탭 점검). 칸이 약 77px 이상일 때만 표로 */
   @container (max-width: 1000px) {
@@ -2675,15 +2706,16 @@
   .chem-content { container-type: inline-size; container-name: chem-col; min-width: 0; }   /* 카드 열 수를 뷰포트가 아닌 이 콘텐츠 칸 폭 기준으로 판단(컨테이너 쿼리). 이름(chem-col)은 1열 규칙용 — 아래 케미 1열 곁 주석 */
   /* 케미 필터: 이벤트 .filter-panel과 동일 — 우측 사이드 sticky. 스크롤이 길어(2인+그룹) 필터 상시 노출이 이득 */
   .chem-filter-panel { position: sticky; top: calc(var(--head-h, 0px) + 20px - var(--pil-pad, 0px)); }
-  .chem-map { display:grid; grid-template-columns:minmax(0,1fr) clamp(336px,40%,532px); gap:20px; align-items:center; background:var(--surface); border:1px solid var(--border); padding:18px; }
+  .chem-map { display:grid; grid-template-columns:minmax(0,1fr) minmax(clamp(336px,40%,532px),calc(100% - 700px)); gap:20px; align-items:center; background:var(--surface); border:1px solid var(--border); padding:18px; }
   .chem-orbit { position:relative; aspect-ratio:1; width:100%; max-width:clamp(300px,100vh - 185px,680px); margin:auto; container-type:inline-size; }
   .chem-orbit > svg { width:100%; height:100%; position:absolute; inset:0; }
   .chem-map button { cursor:pointer; background:var(--surface); color:var(--text); border:1px solid var(--border); padding:6px 10px; font:inherit; font-weight:700; }
   .chem-map button:enabled:hover { outline:2px solid var(--accent-solid); outline-offset:-2px; }
   .chem-map .chem-face { position:absolute; transform:translate(-50%,-50%); display:flex; align-items:center; flex-direction:column; justify-content:center; width:14%; height:15%; padding:0; gap:2px; font-size:clamp(13px,2.6cqw,16px); line-height:1.05; border-color:transparent; }
+  .chem-map .chem-face:enabled:hover { outline-color:var(--muted); }   /* 고른 얼굴이 흰 면이라 올린 얼굴은 회색(2027-01-01 Crenop 위쪽 손질 2 'B3: 나') */
   .chem-face img { max-height:calc(15cqw - 21px); aspect-ratio:1; object-fit:contain; }
-  .chem-map .chem-face.active { border-color:var(--accent-solid); background:var(--bg); box-shadow:0 0 0 1px var(--accent-solid); }
-  .chem-map .chem-face[aria-pressed=true] { background:var(--accent-solid); color:var(--on-accent); }
+  .chem-map .chem-face.active { border-color:var(--choice-bg); background:var(--bg); box-shadow:0 0 0 1px var(--choice-bg); }
+  .chem-map .chem-face[aria-pressed=true] { background:var(--choice-bg); color:var(--choice-ink); --focus-ring:var(--choice-ink); }
   .chem-map .chem-face:disabled { opacity:.29; cursor:default; }
   .chem-map-head { display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:36px; flex-wrap:wrap; }
   .chem-map-head strong { flex:1; text-wrap:balance; word-break:keep-all; line-height:1.45; overflow-wrap:anywhere; font-size:16px; }
@@ -2723,7 +2755,6 @@
     .chem-map-head { gap:4px; }
     .chem-map-head strong { font-size:14px; }
     .cx-name button { padding:5px 7px; }
-    .cx-item > .cm-more .ds-vods { grid-template-columns:repeat(2,minmax(0,1fr)); }
   }
   .chem-filter-members {
     display: grid;
@@ -2809,12 +2840,16 @@
      격자: 누른 카드를 .chem-open이 감싼다(카드는 그대로라 높이 재기 · 1열 규칙이 그대로 통한다). 왼쪽 = 카드 · 연관 케미 · 사진, 오른쪽 = 영상 · 글. 자리와 칸 수(--span)는 chemPlace가 준다.
      --c1 = 옆 카드 한 장의 폭 */
   .chem-group-grid:has(> .chem-open) { align-items: start; }
-  .chem-open { --c1: calc((100% + 14px) / var(--span) - 12px); position: relative; display: grid; grid-template-columns: var(--c1) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 16px; border: 1px solid var(--accent); background: var(--surface); }
+  .chem-open { align-self: stretch; --c1: calc((100% + 14px) / var(--span) - 12px); position: relative; display: grid; grid-template-columns: var(--c1) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 16px; border: 1px solid var(--accent); background: var(--surface); }
   .chem-open > .chem-card { grid-area: 1 / 1; align-self: start; margin: -1px 1px -1px -1px; border-color: transparent; background: none; box-shadow: none; }
-  .chem-open > .lr-close { position: absolute; grid-area: 1 / 2; right: 8px; top: 8px; z-index: 1; }
+  .chem-open > .lr-close { position: absolute; grid-area: 1 / 2; right: 0; top: 0; z-index: 1; }
   .chem-open > .cm-more { display: contents; }
   .chem-open .cm-side { grid-area: 2 / 1; padding: 0 0 14px 14px; }
-  .chem-open .cm-main { grid-area: 1 / 2 / 3; padding: 14px 14px 14px 0; }
+  .chem-open .cm-main { grid-area: 1 / 2 / 3; padding: 0 14px 14px 0; }
+  /* 닫기 칸(44)과 나란한 첫 제목은 같은 높이의 한 줄 — 그 아래 줄이 닫기 밑으로 들어가지 않는다 */
+  .chem-open .cm-name { display: flex; align-items: center; min-height: 44px; margin-bottom: -8px; }
+  .chem-open .cm-main > .cm-part:first-child { --sec-h: 44px; }
+  .chem-open .cm-part > .vod-pick-sec:first-child, .chem-open .cm-part > div:first-child > .vod-pick-sec:first-child { min-height: var(--sec-h, 0); }
   .cm-more :is(.cm-side, .cm-main) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; min-width: 0; }
   .cm-more .cm-main:empty, .cm-more .cm-side:empty { display: none; }
   .cm-name { font-size: 16px; font-weight: 700; line-height: 20px; padding-right: 30px; overflow-wrap: anywhere; }
@@ -2823,7 +2858,8 @@
   .cm-more .vod-pick-sec { margin: 0 0 6px; }
   .cm-more .ds-vods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
   .cm-side .ds-vods { grid-template-columns: minmax(0, 1fr); }
-  .chem-open[style*="--span: 2"] .cm-main .ds-vods { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .chem-open[style*="--span: 2"] .cm-main .ds-vods { grid-template-columns: minmax(0, 1fr); }
+  .chem-open[style*="--span: 2"] .cm-main .ds-vods:has(> :nth-child(3)) { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }   /* 두 열 격자에서만 — 셋 이상이면 넓은 격자는 세 칸이다 */
   .cm-more :is(.ds-vod, .cal-vod) { width: auto; min-width: 0; }
   .cr-list { display: grid; gap: 6px; }
   .cm-more .cr-row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 4px 8px; background: var(--cell); border: 1px solid var(--border); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; text-align: left; cursor: pointer; }
@@ -2836,19 +2872,26 @@
   @container chem-col (max-width:480px) {   /* 한 열: 아래로만. 사진 → 영상 → 연관 케미, ✕는 첫 구획 머리의 오른쪽 */
     .chem-open { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 14px; padding-bottom: 14px; }
     .chem-open > .chem-card { margin: -1px -1px -15px; }
-    .chem-open > .lr-close { grid-area: 2 / 1; top: -6px; }
+    .chem-open > .lr-close { grid-area: 2 / 1; }
     .chem-open :is(.cm-side, .cm-main) { display: contents; }
-    .chem-open :is(.cm-name, .cm-part) { margin: 0 14px; min-width: 0; }
+    .chem-open :is(.cm-name, .cm-part) { margin-inline: 14px; min-width: 0; }
     .chem-open .cm-name { order: 1; }
     .chem-open .cm-photo { order: 2; }
     .chem-open .cm-vids { order: 3; }
     .chem-open .cm-rel { order: 4; }
+    .chem-open .cm-main > .cm-part:first-child { --sec-h: 0px; }
+    .chem-open:not(:has(.cm-name)) .cm-part.cm-photo, .chem-open:not(:has(.cm-name, .cm-photo)) .cm-part.cm-vids, .chem-open:not(:has(.cm-name, .cm-photo, .cm-vids)) .cm-part.cm-rel { --sec-h: 44px; }
     .chem-open .cm-more .ds-vods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  /* 관계도: 이름 줄 아래로. 타일은 200, 좁으면 두 칸 */
+  /* 관계도: 이름 줄 아래로. 타일은 칸을 꽉 채워 두 칸, 넓으면 세 칸 · 얼굴 원은 위에 붙어 따라온다(2027-01-01 Crenop 본문 손질 3 '13-2: 다') */
   .cx-item > .cm-more { margin-top: 8px; border: 1px solid var(--border); padding: 12px; display: grid; gap: 14px; }
-  .cx-item .ds-vods { grid-template-columns: repeat(auto-fill, minmax(0, 200px)); }
-  .cx-item .ds-vods:has(> :nth-child(3)) { grid-template-columns: repeat(2, minmax(0, 200px)); }   /* 셋부터는 두 칸 — 한 줄로 쌓으면 관계도가 화면 밖으로 밀린다 */
+  .cx-item > .cm-more .ds-vods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cm-more .ds-vods:not(:has(.card-name-row > *)) .card-name-row { display: none; }   /* 이름 있는 타일이 없는 줄은 이름 자리를 비워 두지 않는다 */
+  @container chem-col (min-width: 811px) {
+    .chem-map:has(.cm-more) { align-items: start; }
+    .chem-map:has(.cm-more) .chem-orbit { position: sticky; top: calc(var(--head-h, 0px) + 20px); margin: 0 auto; }
+  }
+  @container chem-col (min-width: 1200px) { .cx-item > .cm-more .ds-vods { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .cx-name button[aria-expanded="true"] { min-width: 34px; justify-content: center; }
   .chem-filter-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex: 1; min-width: 0; }
   .chem-filter-types .filter-type .filter-icon { color: var(--text); }
@@ -3417,16 +3460,20 @@
     flex: 1; display: flex; align-items: center; justify-content: center;
     color: var(--muted); font-size: 13px; padding: 16px 0;
   }
-  /* 누른 카드는 창 대신 제자리에서 두 칸 × 두 줄로 커진다(2026-12-30 Crenop '한칸정도만 폭을 넓히면' · 명전 1 '1: 가' · '2: 가') — 왼쪽에 1위와 2 · 3위의 얼굴 띠, 오른쪽에 그 멤버들의 쌓인 기록(0부터, 왼쪽 눈금, 선 끝에 이름).
+  /* 누른 카드는 창 대신 제자리에서 두 칸 × 두 줄로 커진다(2026-12-30 Crenop '한칸정도만 폭을 넓히면' · 명전 1 '1: 가' · '2: 가') — 맨 위에 제목과 닫기의 머리 줄(2027-01-01 Crenop 본문 손질 3 '14: 나'), 왼쪽에 1위와 2 · 3위의 얼굴 띠, 오른쪽에 그 멤버들의 쌓인 기록(0부터, 왼쪽 눈금, 왼쪽 위에 이름).
      자리(gridArea)는 hallPlace가 준다. 한 열이면 아래로만 커진다. 316 = 카드 152 둘 + 틈 12 · 폭 50% - 7px = 옆 카드의 안쪽 폭과 같은 값 */
   .hall-open { height: 316px; border-color: var(--accent); }
   .hall-open > * { position: absolute; }
-  .hall-first { inset: 0 auto auto 0; width: calc(50% - 7px); height: 150px; overflow: hidden; }
-  .hall-rest { inset: 150px auto 0 0; width: calc(50% - 7px); display: grid; grid-auto-rows: minmax(0, 1fr); }
+  .hall-head { inset: 0 0 auto; display: flex; align-items: stretch; justify-content: space-between; height: 44px; box-sizing: border-box; border-bottom: 1px solid var(--border); }
+  .hall-head b { align-self: center; padding-left: 16px; font-size: 14px; font-weight: 700; }
+  .hall-head .lr-close { height: auto; }
+  .hall-open .hall-cat { display: none; }
+  .hall-first { inset: 44px auto auto 0; width: calc(50% - 7px); height: 128px; overflow: hidden; }
+  .hall-rest { inset: 172px auto 0 0; width: calc(50% - 7px); display: grid; grid-auto-rows: minmax(0, 1fr); }
   .hall-row { position: relative; overflow: hidden; border-top: 1px solid var(--border); }
   .hall-row .hall-pics { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
   .hall-row .hall-p + .hall-p { border-top: 0; border-left: 1px solid var(--border); }
-  .hg-rank { position: absolute; inset: 0 auto 0 16px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+  .hg-rank { position: absolute; inset: 0 auto 0 16px; display: flex; flex-direction: column; justify-content: center; }
   .hg-rank .hall-name { line-height: 26px; }
   .hg-rank .hall-name:is([data-n="3"], [data-n="4"]) { line-height: 18px; }
   .hg-rank .hall-name.crowd { max-width: none; margin: 0; padding-right: 12px; line-height: 18px; }
@@ -3434,17 +3481,17 @@
   .hg-val { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .hg-rank.m2 .hg-val { color: var(--medal-silver); }
   .hg-rank.m3 .hg-val { color: var(--medal-bronze); }
-  .hall-open .hg-chart { inset: 38px 4px auto calc(50% - 7px); height: 268px; }
-  .hall-open .lr-close { right: 8px; top: 8px; }
+  .hall-open .hg-chart { inset: 46px 4px auto calc(50% - 7px); height: 266px; }
   @container (max-width: 660px) {
     .hall-open { height: auto; }
-    .hall-open > :not(.lr-close) { position: relative; inset: auto; width: auto; }
+    .hall-open > :is(.hall-head, .hall-first, .hall-rest, .hg-chart) { position: relative; inset: auto; width: auto; }
+    .hg-rank { gap: 3px; }
     .hall-rest { grid-auto-rows: 82px; }
     .hall-open .hg-chart { height: 242px; margin: 4px 4px 6px; }
     .hall-open[data-ranks="1"] .hg-chart { height: 280px; }
   }
   .hg-tick { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-  .hg-name { font-size: 13px; font-weight: 700; }
+  .hg-name { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }   /* 테두리 = 선이 지나가도 이름이 읽히게 */
 
   /* === 구성원 탭 === */
   /* 좌=본문 / 우=고르는 기둥(2026-08-31). 이벤트·케미 필터와 같은 280px 규격을 쓴다 —
@@ -3579,10 +3626,11 @@
   .music-wrap { padding: 20px 24px; max-width: 1842px; width: 100%; margin: 0 auto; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; }
   @media (max-width: 1150px) { .music-wrap { grid-template-columns: 1fr; } }
   .media-shelf { margin-top: 16px; background: var(--surface); padding: clamp(12px,2cqw,30px); border: 1px solid var(--border); container: shelf / inline-size; }
-  /* 프로필의 종류 · 보기 단추는 상자 위의 띠(2026-12-30 Crenop 프로필 2 '3: 나') — 종류는 왼쪽 끝, 보기는 오른쪽 끝. 좁으면 두 줄 */
-  .media-strip { justify-content:space-between; margin:16px 0 8px; }
+  /* 프로필의 종류 · 보기 단추는 상자의 머리 줄(2026-12-30 Crenop 프로필 2 '3: 나' · 2027-01-01 본문 손질 3 '07: 나') — 종류는 왼쪽 끝, 보기는 오른쪽 끝. 좁으면 두 줄 */
+  .media-strip { justify-content:space-between; margin:16px 0 0; }
   .media-strip:empty { display:none; }
   .media-strip + .media-shelf { margin-top:0; }
+  .media-strip:not(:empty) + .media-shelf { border-top:0; }
   .media-strip .cc-view { display:flex; gap:0; margin:0; }
   .media-strip .cc-view:first-child { border-right:1px solid var(--border); }
   .media-strip .cc-view:last-child { border-left:1px solid var(--border); }
@@ -3846,19 +3894,20 @@
   .profile-member-photo:has(.mi-table) { display: grid; align-content: start; }
   .profile-member-photo:has(.mi-table) > img { visibility: hidden; }
   .mi-table { position: relative; min-width: 0; border-right: 1px solid var(--border); }
-  .mi-table > .lr-head { box-sizing: border-box; height: 44px; padding-block: 0; align-items: center; }
+  .mi-table > .lr-head { height: 44px; }
   .mi-collect-row { display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 36px; padding: 0 16px; border-bottom: 1px solid var(--border); }
   @container profile (max-width: 740px) { .mi-table { display: none; } .profile-member-photo:has(.mi-table) > img { visibility: visible; } }
-  .swap.mi-view > .lr-head { padding: 0 16px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+  .swap.mi-view > .lr-head { padding-left: 16px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
   .swap.mi-view > .lr-body { padding: 0; border: 1px solid var(--border); border-top: 0; background: var(--surface); box-shadow: var(--sh-box); }
   .mi-view .mi-collect-row { min-height: 41px; }
   .mi-view .mi-collect-row:last-child { border-bottom: 0; }
   @media (max-width: 700px) { .swap.mi-view { padding-top: 20px; } }   /* 프로필 카드가 서던 높이 그대로 */
-  .mi-pick { display: flex; gap: var(--kg, 6px); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 8px 0 12px 4px; border-bottom: 1px solid var(--border); --fl: 0px; --fr: 0px; -webkit-mask-image: linear-gradient(90deg, transparent, var(--bg) var(--fl), var(--bg) calc(100% - var(--fr)), transparent); mask-image: linear-gradient(90deg, transparent, var(--bg) var(--fl), var(--bg) calc(100% - var(--fr)), transparent); }
+  /* 항목은 음악 종류 줄과 같은 선 칸(.cell-btn, 2027-01-01 Crenop 본문 손질 1 '06: 나') */
+  .mi-pick { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: var(--surface); border-bottom: 1px solid var(--border); --fl: 0px; --fr: 0px; -webkit-mask-image: linear-gradient(90deg, transparent, var(--bg) var(--fl), var(--bg) calc(100% - var(--fr)), transparent); mask-image: linear-gradient(90deg, transparent, var(--bg) var(--fl), var(--bg) calc(100% - var(--fr)), transparent); }
   .mi-pick::-webkit-scrollbar { display: none; }
   .mi-pick.fade-l { --fl: 24px; }
   .mi-pick.fade-r { --fr: 24px; }
-  .mi-pick .stats-period-btn { flex: none; height: 36px; padding: 7px var(--kp, 12px); font-size: 13px; }
+  .mi-pick .cell-btn { flex: none; padding: 0 var(--kp, 12px); }
   .mi-collect-row img { width: 26px; height: 26px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
   .mi-collect-name { font-size: 13px; font-weight: 700; flex-shrink: 0; }
   .mi-collect-val { margin-left: auto; min-width: 0; font-size: 13px; line-height: 17px; font-weight: 700; color: var(--text); text-align: right; word-break: keep-all; }
@@ -3911,9 +3960,6 @@
       background-repeat: no-repeat; }
     .nav-item { border: 0; }
     .nav-item:hover { background: none; }
-    .nav-item.active { background: linear-gradient(to var(--to, right), transparent var(--f0, 0px), var(--accent-solid) calc(var(--f0, 0px) + 12px)) bottom / 100% 3px no-repeat, linear-gradient(to var(--to, right), transparent var(--f0, 0px), var(--choice-bg) calc(var(--f0, 0px) + 12px)) top / 100% calc(100% - 4px) no-repeat; }
-    .nav-item:is([data-page="live"], [data-page="stats"], [data-page="banner"], [data-page="like"]) { --f0: -12px; }   /* 가운데 열은 흐려지지 않고, 셋째 열은 오른쪽이 흐려진다 */
-    .nav-item:is([data-page="recent"], [data-page="chemistry"], [data-page="hall"], [data-page="links"]) { --to: left; }
     /* 2열: 좌 = 탭 목록 / 우 = 부속(보조바 가운데 묶음이 통째로 내려온 것).
        첫 줄 34가 부속, 그 아래 65씩 네 줄이 탭. */
     /* 탭 목록과 부속을 같은 칸에 겹친다(2026-09-02) — '사이드바 | 보조바' 두 칸의 경계를 없앤다.
@@ -4059,14 +4105,14 @@
   @media (min-width: 701px) and (max-width: 1150px) { body:not(.side-off) .content-grid, body.drawer-r .content-grid { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); } }   /* 조작부를 연 때(drawer-r — 기둥이 물러나 side-off가 붙지만 본문 폭은 기둥 편 때와 같다)도 — 2026-10-28 점검: 900에서 조작부를 열면 한 칸이 됐다 */
   /* 모바일: 같은 기둥이 화면 밖으로 나가 ☰로 여는 서랍이 된다 */
   @media (max-width: 700px) {
-    .topbar { grid-template: 48px / 40px minmax(0, 1fr) 40px; }
+    .topbar { grid-template: 48px / 48px minmax(0, 1fr) 48px; }   /* 좌우 단추 48 × 48(2027-01-01 Crenop 위쪽 손질 1 '4: 나') */
     .topbar-logo img { max-height: 28px; }
     #topSch { grid-area: 1 / 1; }
     #topSet { grid-area: 1 / 3; }
     #topSch .sch-line { flex-direction: column; gap: 2px; padding: 0; }
     #topSch .sch-line svg { margin: 0 !important; }   /* 가로 배치에서 그림의 빈 자리를 되감는 값(fitBtnIcons) — 세로로 쌓으면 가운데가 어긋난다 */
     #topSch :is(.sch-line-txt, .sch-line-shell, .sch-line-when) { display: none; }
-    #topSch .sch-line-mb { display: block; color: var(--text); line-height: 16px; }
+    #topSch .sch-line-mb { display: block; color: var(--text); font-variant-numeric: normal; line-height: 12px; }   /* 숫자를 같은 폭으로 두면 D-1이 왼쪽으로 쏠린다. 12: 그림과 D-day를 한 묶음으로 본 잉크의 위아래 여백이 같아지는 줄 높이 */
     #topSet .page-title-link:not(#setBtn) { display: none; }
     #setBtn { flex: 1; padding: 0; justify-content: center; cursor: pointer; font-family: inherit; --fill: var(--cell); --edge-a: var(--edge-y) left / 1px 100% no-repeat; }
     #setBtn:hover { --fill: var(--cell-hover); }
@@ -4113,7 +4159,6 @@
   .swap.graph-view { background: var(--surface); }
   .swap.graph-view > .lr-head { flex-wrap: wrap; justify-content: flex-start; height: auto; gap: 0; border-bottom: 1px solid var(--border); background: var(--band); }
   .swap.graph-view > .lr-head > span:first-child { flex: 1; padding: 0 14px; color: var(--text); font-size: 13px; font-weight: 700; line-height: 43px; }
-  .swap.graph-view > .lr-head > .lr-close { width: 44px; justify-content: center; border-left: 1px solid var(--border); }
   .vf-tabs { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; flex: none; width: 51%; border-left: 1px solid var(--border); }
   .vf-tabs .cell-btn { height: 43px; padding: 0 4px; }
   .vf-tabs .cell-btn:not(.active) { color: var(--muted); }   /* 목록 머리의 정렬 칸과 같은 글자색 */
@@ -4136,6 +4181,7 @@
   .vf-big, .vf-wrap { background: var(--surface); border: 1px solid var(--border); padding: 18px 16px; box-sizing: border-box; }
   .vf-big { display: flex; flex-direction: column; justify-content: center; gap: 10px; width: 100%; flex: 1; }
   .toh-part { display: flex; justify-content: center; }
+  @media (min-width: 581px) { .vf-big.dow:not(.run) { max-width: 620px; margin: 0 auto; } }   /* 요일 일곱 칸 — 옆 보기(.vf-wrap)와 같은 폭(2027-01-01 Crenop 본문 손질 4 '12-2: 나') */
   .vf-big.run { gap: 0; padding-bottom: 6px; }   /* 옆으로 미는 격자(statGrid) — 상자 오른쪽 끝까지 */
   .vf-big.run .toh-part { flex: 1; align-items: center; margin-right: -16px; }
   .vf-big.run .toh-yaxis { margin-bottom: 19px; }   /* 날짜 줄(6 + 13)만큼 */
@@ -4342,49 +4388,48 @@
     .stats-sessions .day-session, .links-section, .chem-card, .chem-open, .content-card, .hall-card,
     .profile-crew-intro, .profile-crew-activities, .crew-history, .chem-map, .profile-member, .like-main, .like-rank) { box-shadow: var(--sh-box); }
   :where(.timeline-scroll-btn, .sort-toggle, .filter-toggle-all, .cal-tab, .stats-period-btn, .stats-kind-btn, .filter-member, .filter-type,
-    .profile-tab, .clip-more-btn, .page-title-link, .links-th-avatar, .links-m-avatar) { box-shadow: var(--sh-ctl); }   /* 링크 표의 얼굴(.links-th-avatar · .links-m-avatar): 2026-12-10 Crenop '버튼처럼 초상화 사각형에도 그림자' → '가로 ㄱㄱ' — 테두리는 두고 단추와 같은 그림자. 링크(.link-btn)는 상자가 없어져 그림자도 없다(2026-12-30 Crenop 관련 링크 1 '1: 나') */
-  /* 하나 고르기(2026-12-21 Crenop ‘틈을주니 더 민트가 잘 읽히네’). 민트 선 3px은 칸 바깥에 1px 띄워 긋는다(2026-12-22 Crenop ‘1나’ — 안쪽에 두면 글 · 그림과 선 사이가 1~3px뿐이던 칸이 답답했다).
-     칸 사이가 6px이면 이웃까지 2px이 남는다. 넘치는 것을 자르는 칸 안에 두면 그쪽에 여백 4px이 필요하다(음악 종류 · 목록). */
-  :root :is(.cal-tab.active, .stats-period-btn.active, .stats-kind-btn.active, .sort-toggle.active, .profile-tab.active) {
-    border-image: linear-gradient(var(--accent-solid) 0 0) var(--choice-side, 0 0 0 1 / 0 0 0 3px / 0 0 0 4px);
-  }
+    .profile-tab, .page-title-link, .links-th-avatar, .links-m-avatar) { box-shadow: var(--sh-ctl); }   /* 링크 표의 얼굴(.links-th-avatar · .links-m-avatar): 2026-12-10 Crenop '버튼처럼 초상화 사각형에도 그림자' → '가로 ㄱㄱ' — 테두리는 두고 단추와 같은 그림자. 링크(.link-btn)는 상자가 없어져 그림자도 없다(2026-12-30 Crenop 관련 링크 1 '1: 나') */
+  /* 하나 고르기 — 고른 칸은 반대 면(--choice-bg)이 칸 끝까지 찬다. 민트 선은 두지 않는다(2027-01-01 Crenop '민트색 다빼고'). 단추 사이 6px은 그대로 둔다(자리가 바뀐다) */
   :root :is(.cal-tab.active, .stats-period-btn.active, .stats-kind-btn.active, .sort-toggle.active, .profile-tab.active) {
     background: var(--choice-bg) border-box;
     border-color: transparent; color: var(--choice-ink); box-shadow: var(--sh-sel); --focus-ring: var(--choice-ink);
   }
-  :root :is(.sort-toggle.active, .cc-view .stats-period-btn.active) { --choice-side: 0 0 1 0 / 0 0 3px 0 / 0 0 4px 0; }
   /* ── 선 칸(2026-12-30 Crenop 상단바 9 ~ 12) ── 상단바 · 보조바 · 서랍 · 하단 막대의 단추는 제 네모 상자 없이 선으로만 나뉜다.
      선 = 1px, 흐린 글자색 50%(--cell-line). 끝은 12px에 걸쳐 흐려지고, 다른 선과 만나는 끝만 곧게 닿는다. 붙은 단추 사이는 선 하나, 화면 끝에는 선이 없다.
      바탕(--fill)은 선과 선 사이 전체에 깔고 선이 흐려지는 쪽으로 같이 흐린다 — 바탕만 흐리고 글 · 그림 · 누르는 자리는 그대로.
-     고른 표시는 무채 선 · 민트 3 · 틈 1 · 흰 바탕의 차례. PC 탭과 큰 단추는 왼쪽에 세로로, 서랍 탭은 아래에 가로로(흐려지지 않는 변 — 2026-12-30 Crenop 'A: 가').
+     고른 칸은 반대 면이 선과 선 사이를 흐림 없이 다 채운다(2027-01-01 Crenop 위쪽 손질 1 '1: 다').
      선이 만나는 1px을 두 번 칠하면 진해진다 — 서랍 격자는 한 판(.sidebar::before)에 몰아 긋고 판째 50%로 한다 */
   :root {
     --edge-y: linear-gradient(transparent, var(--cell-line) 12px, var(--cell-line) calc(100% - 12px), transparent);
     --edge-x: linear-gradient(to right, transparent, var(--cell-line) 12px, var(--cell-line) calc(100% - 12px), transparent);
-    --choice-x: linear-gradient(to top, var(--accent-solid) 3px, transparent 3px 4px, var(--choice-bg) 4px);
-    --choice-y: linear-gradient(transparent, var(--accent-solid) 12px, var(--accent-solid) calc(100% - 12px), transparent) left / 3px 100% no-repeat, linear-gradient(transparent, var(--choice-bg) 12px, var(--choice-bg) calc(100% - 12px), transparent) right / calc(100% - 4px) 100% no-repeat;
   }
   :is(.topbar, .main-header, .sidebar, .drawer-dock) :is(.page-title-link, .celebration-box, .nav-notify-bell, .drawer-btn) {
     border: 0; box-shadow: none;
-    background: var(--edge-a, none), var(--edge-b, none), linear-gradient(transparent, var(--fill) 12px, var(--fill) calc(100% - 12px), transparent);
+    background: var(--edge-a, none), var(--edge-b, none), linear-gradient(transparent, var(--fill) 12px, var(--fill) calc(100% - 12px), transparent), var(--under, none);
   }
   .main-header :is(.page-title-link, .celebration-box) { padding: 0 14px; }
-  .subbar-lead :is(.page-title-link, .celebration-box), .main-header .nav-notify-bell { --edge-b: var(--edge-y) right / 1px 100% no-repeat; }
-  .main-header > .subbar-right .page-title-link, .main-header .nav-notify-bell { --edge-a: var(--edge-y) left / 1px 100% no-repeat; }
+  .subbar-lead :is(.page-title-link, .celebration-box) { --edge-b: var(--edge-y) right / 1px 100% no-repeat; }
+  .main-header > .subbar-right .page-title-link { --edge-a: var(--edge-y) left / 1px 100% no-repeat; }
   .main-header .subbar-lead .sch-line { padding: 0 11px 0 10px; }
-  .nav-item.active, .drawer-btn[aria-expanded="true"] { color: var(--choice-ink); --focus-ring: var(--choice-ink); }
-  :is(.topbar, .drawer-dock) .drawer-btn[aria-expanded="true"] { background: var(--choice-y), var(--edge-a, none), var(--edge-b, none); }
-  :is(.topbar, .drawer-dock) .drawer-btn[aria-expanded="true"]:focus-visible { outline-offset: -7px; }   /* 민트와 흐린 변 안쪽(.cell-btn.active와 같은 까닭) */
+  .nav-item.active, :is(.topbar, .drawer-dock) .drawer-btn[aria-expanded="true"] { background: var(--choice-bg); color: var(--choice-ink); --focus-ring: var(--choice-ink); }
+  :is(.topbar, .drawer-dock) .drawer-btn[aria-expanded="true"]:focus-visible { outline-offset: -7px; }
   @media (min-width: 1151px) {
     /* 탭 사이의 선 — 탭 칸(--tab-w)과 틈(2px)에 묶인다 */
     .nav-list { position: relative; }
-    .nav-list::before { content: ''; position: absolute; inset: 0 4px 0 5px; pointer-events: none;
+    .nav-list::before { content: ''; position: absolute; inset: 0 4px -1px 5px; pointer-events: none;
+      --m: linear-gradient(transparent, var(--bg) 12px);
+      --ms: var(--m) calc((var(--tab-w) + 2px) * 2) 0 / 1px 100% no-repeat, var(--m) calc((var(--tab-w) + 2px) * 3) 0 / 1px 100% no-repeat, linear-gradient(transparent, var(--bg) 12px, var(--bg) calc(100% - 13px), transparent calc(100% - 1px));
       background: repeating-linear-gradient(to right, var(--cell-line) 0 1px, transparent 1px calc(var(--tab-w) + 2px));
-      -webkit-mask-image: linear-gradient(transparent, var(--bg) 12px, var(--bg) calc(100% - 12px), transparent); mask-image: linear-gradient(transparent, var(--bg) 12px, var(--bg) calc(100% - 12px), transparent); }
+      -webkit-mask: var(--ms); mask: var(--ms); }
+    /* 알림 단추는 최근 활동 탭 바로 밑이라 그 탭의 두 선을 그대로 이어 받는다(2027-01-01 Crenop 위쪽 손질 1 '2: 나') — 두 줄이 만나는 쪽은 흐려지지 않는다 */
+    #auxEvents { margin: 0 -2px 0 -1px; }
+    .main-header { --under: linear-gradient(var(--sub-fill) 0 0) top / 100% calc(100% - 1px) no-repeat; }   /* 상단바의 그늘을 막는 단추의 밑칠 — 아래 1px 선은 남긴다 */
+    .main-header .nav-notify-bell { flex: 1; --e: linear-gradient(var(--cell-line) calc(100% - 12px), transparent);
+      background: var(--e) left / 1px 100% no-repeat, var(--e) right / 1px 100% no-repeat, linear-gradient(var(--fill) calc(100% - 12px), transparent), var(--under); }
     .nav-item:hover { background: linear-gradient(transparent, var(--cell-hover) 12px, var(--cell-hover) calc(100% - 12px), transparent) border-box; }
-    .nav-item.active { background: var(--choice-y); background-origin: border-box; background-clip: border-box; }
+    .nav-item.active { background: var(--choice-bg); }
   }
-  /* 2026-12-21 고른 칸의 선은 면 안에 그린다.
+  /* 2026-12-21 고른 칸의 초점 선은 면 안에 그린다.
      사진·종류는 그림을 자르는 경계 안에 선 네 변이 모두 들어와야 한다. */
   :is(.nav-item.active, .stats-period-btn.active, .stats-kind-btn.active, .sort-toggle.active):focus-visible { outline: none; }
   .nav-item.active:focus-visible::before,
@@ -4395,8 +4440,8 @@
   :is(.cal-tab, .profile-tab, .stats-kind-btn).active:focus-visible::after {
     inset: 0; outline-offset: -2px;
   }
-  .nav-item.active:focus-visible::before { inset: 6px 4px 3px 8px; outline-offset: 0; }
-  @media (max-width: 1150px) { .nav-item.active:focus-visible::before { inset: 4px 4px 8px; } }
+  .nav-item.active:focus-visible::before { inset: 6px 4px 3px; }
+  @media (max-width: 1150px) { .nav-item.active:focus-visible::before { inset: 4px; } }
   /* 기간·정렬은 단추를 띄우면 그림자가 이웃을 덮는다. 초점 선만 단추의 바깥 경계를 따라간다. */
   :is(.stats-period-btn, .sort-toggle).active:focus-visible { anchor-name: --choice-focus; }
   :is(.stats-period-btn, .sort-toggle).active:focus-visible::after {
@@ -4411,7 +4456,7 @@
   :root :is(.filter-member.on, .filter-type.on, .notify-switch.on) {
     background: var(--plate); border-color: var(--plate-edge); color: var(--plate-ink); box-shadow: var(--plate-shadow);
   }
-  :root .notify-switch.on { background:var(--accent-solid); border-color:var(--muted); }
+  :root .notify-switch.on { background: var(--choice-bg); border-color: var(--choice-bg); }   /* 켜짐 = 고른 칸과 같은 반대 면(2027-01-01 Crenop 위쪽 손질 2 'B2: 나') */
 
   :root[data-theme="light"] :is(.cal-tab, .filter-member, .filter-type, .profile-tab, .stats-period-btn, .stats-kind-btn, .sort-toggle:not(.sort-toggle-sync), .filter-toggle-all, .per-yr > .stats-month-btn):not(.active, .on):not(:disabled) {
     background: var(--off-fill); border-color: var(--line-off); box-shadow: none;
@@ -4423,7 +4468,10 @@
   }
   .calendar-day.cal-cell.today { box-shadow: inset 0 0 0 1.5px var(--cal-today), var(--sh-box); }   /* 오늘 칸의 노란 테두리(.calendar-day.today)가 그림자를 덮지 않게 */
   .main-header { box-shadow: var(--sh-bar); }
-  /* 상단바는 보조바에 그림자를 드리우지 않는다 — 단추가 어두워진다(2026-12-30 Crenop 'B: 라'). 두 줄은 1px 선이 가른다 */
+  /* 상단바의 그늘은 보조바의 면에만 진다(2027-01-01 Crenop 위쪽 손질 2 'A: 라') — 단추에 닿으면 어두워지므로(2026-12-30 'B: 라') 단추는 밑칠(--under, '선 칸')로 막는다 */
+  @media (min-width: 1151px) {
+    .main-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 40px; z-index: -1; box-shadow: var(--sh-top); pointer-events: none; }
+  }
   .timeline-header { box-shadow: var(--sh-head); }
   #timeline > .timeline-header { box-shadow: -1px 0 0 var(--border), calc(-1 * var(--tl-date-col, 15px) - 1px) 0 0 var(--bg), var(--sh-head); }
   /* 관련 링크 표의 얼굴 줄(붙는 머리 줄)도 같은 그림자 — 바탕은 단추와 같은 칸 색 그대로(2026-12-10 Crenop '최상단 얼굴쪽도 흰색배경 흰색채움 + 그림자로'). 칸(th)마다 그림자를 걸면 칸 사이에
@@ -4449,21 +4497,19 @@
     .clip-win .timeline-header { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
   :root[data-theme="light"] :is(.timeline > .timeline-header, .tl-date, .stats-sessions .timeline-header, .clip-win .timeline-header) { -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
-  /* 본문의 선 칸(2026-12-30 Crenop 프로필 2 '3: 나' 등) — 단추 묶음은 상자 하나이고 단추 사이는 세로선 하나. 고른 칸은 아래에 민트 3 · 틈 1 */
+  /* 본문의 선 칸(2026-12-30 Crenop 프로필 2 '3: 나' 등) — 단추 묶음은 상자 하나이고 단추 사이는 세로선 하나 */
   .cells { display: flex; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--sh-box); }
   .cell-btn { display: flex; align-items: center; justify-content: center; min-width: 0; height: 42px; padding: 0 12px; border: 0; background: none; color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: background 0.15s; }
   .cell-btn + .cell-btn { border-left: 1px solid var(--border); }
   .cell-btn:hover:not(.active) { background: var(--cell-hover); }
-  .cell-btn.active { background: var(--choice-x); color: var(--choice-ink); --focus-ring: var(--choice-ink); }
-  .cell-btn.active:focus-visible { outline-offset: -7px; }   /* 짙은 선이라 칸 가장자리에 두면 어두운 화면의 바탕에 묻히고 민트를 덮는다 — 민트 3 · 틈 1 · 흰 1 안쪽 */
+  .cell-btn.active { background: var(--choice-bg); color: var(--choice-ink); --focus-ring: var(--choice-ink); }
   /* 목록 머리 줄(최근 활동 · 통계 방송 목록)의 단추도 선 칸(2026-12-30 Crenop 최근 활동 1 '1: 나' · 통계 1 '1: 나') — 줄 양 끝에 붙고 줄 높이를 다 쓴다. 휴대폰 통계는 네 칸씩 두 줄 */
   .timeline-header:not(.clip-one-bar) { align-items: stretch; gap: 0; padding: 0; min-height: 44px; box-sizing: border-box; }
   .timeline-header:not(.clip-one-bar) :is(.timeline-bar-left, .timeline-bar-right, .tl-group, .tl-pair) { gap: 0; align-items: stretch; flex-wrap: nowrap; }
-  :root .timeline-header:not(.clip-one-bar) :is(.timeline-scroll-btn, .sort-toggle) { justify-content: center; padding: 0 var(--tl-pad, 14px); border: 0; border-left: 1px solid var(--border); border-image: none; background: none; box-shadow: none; }
-  :root .timeline-header .mark-read-btn.timeline-scroll-btn { padding: 0 14px; border-left: 0; border-right: 1px solid var(--border); }
+  :root .timeline-header:not(.clip-one-bar) :is(.timeline-scroll-btn, .sort-toggle) { justify-content: center; padding: 0 var(--tl-pad, 14px); border: 0; border-left: 1px solid var(--border); background: none; box-shadow: none; }
+  :root .timeline-header .mark-read-btn.timeline-scroll-btn { padding: 0 14px; color: var(--text); border-left: 0; border-right: 1px solid var(--border); }
   :root .timeline-header:not(.clip-one-bar) :is(.timeline-scroll-btn, .sort-toggle):hover { background: var(--cell-hover); }
-  :root .timeline-header:not(.clip-one-bar) .sort-toggle.active { background: var(--choice-x); }
-  .timeline-header .sort-toggle.active:focus-visible::after { margin: 5px; }   /* .cell-btn.active와 같은 자리 */
+  :root .timeline-header:not(.clip-one-bar) .sort-toggle.active { background: var(--choice-bg); }
   .timeline-header .stats-sess-head { padding-left: 11px; }
   @media (max-width: 700px) {
     .stats-sessions > .timeline-header { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 38px 39px; }
@@ -4496,7 +4542,6 @@
   .swap:focus-visible { outline: none; }
   .swap > .lr-head { height: 44px; padding: 0; box-sizing: border-box; }
   .swap > .lr-head > span:first-child { min-width: 0; }
-  .swap > .lr-head > .lr-close { flex: none; align-self: stretch; width: 44px; padding: 0; display: grid; align-items: center; justify-content: end; }
   .swap > .lr-body { overflow: visible; padding-top: 12px; }
   @media (max-width: 700px) { .swap { padding: 8px 8px 16px; } }
   /* 컨텐츠 · 현수막의 그림을 누르면 그 그림이 왼쪽(휴대폰은 위)에 남고 곁에 제목과 자료가 선다(2026-12-30 Crenop 컨텐츠와 현수막 1 '1: 나'). 그림은 폭 400 · 화면 높이의 60%까지 — 가로 보기에서 보던 크기쯤 */
@@ -4509,17 +4554,15 @@
   .cv-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
   .cv-meta .content-card-date { margin: 0; font-size: 13px; }
   .cv-meta .content-card-members { margin: 0; }
-  .card-view .lr-close { flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
   .swap.card-view > .lr-body { grid-column: 2; min-width: 0; padding: 16px 0 0; }
   .card-view .vod-pick-sec { margin: 18px 0 8px; }
   .card-view .vod-pick-sec:first-child { margin-top: 0; }
-  .card-view .ds-vods { --n: 1; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); justify-content: center; gap: 12px; margin: 0; }
-  .card-view > .lr-body:has(.ds-vods > :nth-child(2)) .ds-vods { --n: 2; }
-  .card-view > .lr-body:has(.ds-vods > :nth-child(3)) .ds-vods { --n: 3; }
-  .card-view > .lr-body .ds-vods:has(> :only-child) { grid-template-columns: minmax(0, 200px); }
+  /* 열 수는 화면 안 모든 묶음이 같다 — 한 편뿐인 묶음도 옆 묶음과 같은 크기로 왼쪽부터 선다(2027-01-01 Crenop 본문 손질 1 '15-1: 나') */
+  .card-view .ds-vods { --n: 3; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; margin: 0; }
+  .card-view > .lr-body:has(.ds-vods > :nth-child(2)):not(:has(.ds-vods > :nth-child(3))) .ds-vods { --n: 2; }
   .card-view :is(.cal-vod, .ds-vod) { width: 100%; min-width: 0; }
   .card-view .lp-rows { max-width: 620px; margin: auto; }
-  @media (max-width: 1150px) { .card-view > .lr-body:has(.ds-vods > :nth-child(3)) .ds-vods { --n: 2; } }
+  @media (max-width: 1150px) { .card-view > .lr-body .ds-vods { --n: 2; } }
   @media (max-width: 700px) {
     .swap.card-view { display: block; }
     .swap.card-view > .lr-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: auto; padding: 6px 0 14px; border-bottom: 1px solid var(--border); }
@@ -4529,15 +4572,13 @@
     .cv-title { font-size: 16px; }
     .cv-meta { gap: 6px; }
     .card-view .lr-close { align-self: flex-start; }
-    .card-view > .lr-body .ds-vods:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+    .card-view > .lr-body:not(:has(.ds-vods > :nth-child(2))) .ds-vods { --n: 1; }
   }
   /* 달력의 그날 화면(2026-12-30 Crenop 달력 1 · 2) — 머리 줄은 상자: 앞날 · 뒷날은 날짜 양옆, ✕는 오른쪽 끝, 모두 선으로 나눈 칸. 날짜 칸의 폭은 그달에서 가장 넓은 날짜(dayHeadFit)라 날을 넘겨도 화살표가 안 움직인다 */
   .day-view { overflow-anchor: none; }
   .day-view > .lr-head { justify-content: flex-start; align-items: stretch; gap: 0; border: 1px solid var(--border); background: var(--surface); }
   :root[data-theme="light"] .day-view > .lr-head { background: var(--band); }
   .day-view > .lr-head > span { display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; padding: 0 12px; white-space: pre; font-variant-numeric: tabular-nums; }
-  .day-view > .lr-head > .lr-close { justify-content: center; border-left: 1px solid var(--border); color: var(--text); }
-  .day-view > .lr-head > .lr-close:hover:not(:disabled) { background: var(--cell-hover); }
   .day-view > .lr-head > .lr-close:first-child { border-left: 0; border-right: 1px solid var(--border); }
   .day-view > .lr-head > .lr-close:nth-child(3) { margin-right: auto; border-right: 1px solid var(--border); }
   .day-view > .lr-head > .lr-close svg { width: 18px; height: 18px; }
@@ -4558,8 +4599,9 @@
   /* 덮어 보는 그림 · 동영상(2026-12-30 Crenop '칭호 그림: 맞다' · '상단바는 가리지 않기로') — 상단바 · 보조바(휴대폰은 하단 막대도)를 남기고 그 사이를 덮는다 */
   .lr-overlay.view { top: var(--head-h); background: var(--view-shade); padding: 24px 56px; }
   :root .lr-overlay.view .lr-panel { position: static; width: auto; max-width: 100%; border: 0; background: none; box-shadow: none; transform: none; }
-  .lr-overlay.view .lr-head { position: absolute; top: 12px; right: 12px; padding: 0; border: 0; }
-  .lr-overlay.view .lr-close { width: 36px; height: 36px; padding: 0; color: var(--view-ink); }
+  .lr-overlay.view .lr-head { position: absolute; top: 12px; right: 12px; min-height: 0; padding: 0; border: 0; }
+  .lr-overlay.view .lr-close { width: 36px; height: 36px; border: 0; color: var(--view-ink); }
+  .lr-overlay.view .lr-close:hover { background: none; }
   .lr-overlay.view .lr-body { overflow: visible; background: none; box-shadow: var(--sh-panel); }
   .lr-overlay.view .lr-body:focus-visible { outline: none; }
   .title-img-wrap :is(img, video) { display: block; max-width: 100%; max-height: calc(100vh - var(--head-h) - 48px); max-height: calc(100dvh - var(--head-h) - 48px); }
@@ -4923,7 +4965,7 @@
 </div>
 
 <script>
-const BUILD = '2027-01-01a';
+const BUILD = '2027-01-01e';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -10279,19 +10321,25 @@ function fillChemMore(name, info, relRowHtml, onRow, title) {
     more.innerHTML = html;
     if (chemOpen) chemOpen.html = html;
     was = html;
+    chemPlace();
     restore?.();
   };
   chemOpen = { ...(chemOpen?.name === name ? chemOpen : {}), name, more, paint, html: was };
   paint();
 }
-// 격자: 누른 카드가 그 줄에서 세 칸으로(두 열이면 두 칸, 한 열이면 아래로만). 끝 쪽 열의 카드는 왼쪽으로 넓어지고, 나머지는 제 차례대로 빈칸에 든다
+// 격자: 누른 카드가 그 줄에서 두 칸으로, 오른쪽에 놓을 것이 셋 이상이면 세 칸으로(두 열이면 두 칸, 한 열이면 아래로만. 2027-01-01 Crenop 본문 손질 4 '13-1: 나').
+//   끝 쪽 열의 카드는 왼쪽으로 넓어지고, 나머지는 제 차례대로 빈칸에 든다. 옆에 카드가 서는 열이 남으면 옆 카드 몇 줄의 높이만큼 줄을 차지해 그 옆이 비지 않는다(조금(20쯤) 넘칠 때는 줄을 더 잡지 않는다 — 더 잡으면 카드 아래가 한 줄만큼 빈다)
 function chemPlace() {
   const el = chemOpen && chemOpen.el;
   if (!el || !el.clientWidth) return;
   el.style.gridArea = '';   // 넓을 때 준 자리가 남으면 좁아진 격자에 여분 열이 생겨 열 수를 잘못 센다
-  const n = getComputedStyle(el.parentNode).gridTemplateColumns.split(' ').length, span = Math.min(3, n), i = [...el.parentNode.children].indexOf(el);
-  el.style.gridArea = n > 1 ? `${Math.floor(i / n) + 1} / ${Math.min(i % n, n - span) + 1} / span 1 / span ${span}` : '';
+  const n = getComputedStyle(el.parentNode).gridTemplateColumns.split(' ').length, cards = [...el.parentNode.children], i = cards.indexOf(el);
+  const span = Math.min(chemOpen.more.querySelectorAll('.cm-main .cal-vod').length < 3 ? 2 : 3, n);
   el.style.setProperty('--span', String(span));
+  if (n < 2) return;
+  const put = rows => { el.style.gridArea = `${Math.floor(i / n) + 1} / ${Math.min(i % n, n - span) + 1} / span ${rows} / span ${span}`; };
+  put(1);
+  if (span < n) put(Math.max(1, Math.ceil((el.offsetHeight - 20) / (Math.max(...cards.filter(c => c !== el).map(c => c.offsetHeight)) + 14))));
 }
 function growChemCard(card) {
   const el = document.createElement('div');
@@ -13741,6 +13789,7 @@ function applyVodLinks(tl) {
   });
 }
 // dateKey = 그 방송의 시작일(KST 'YYYY-MM-DD') — 머리에 달력 하루 모달과 같은 꼴 '다시보기 선택 — 9월 22일 (화)'(2026-09-24 Crenop). 모르면 날짜 없이
+function vodPickTitle(parts, dateKey) { return `${parts.length > 0 ? '다시보기 선택' : '다시보기'}${dateKey ? ` — ${calDateHtml(dateKey)}` : ''}`; }
 function vodPickBody(parts, listUrl, member) {
   return parts.length > 0
     ? `<div class="ds-vods">${parts.map(v => vodTileHtml(v, member)).join('')}</div>`
@@ -13752,7 +13801,7 @@ function openVodPickModal(parts, listUrl, member, dateKey, pop) {   // member = 
   if (!head || !body) return;
   modalPanel('vod-pick-panel');
   modalTone(cssVar('--ev-start'));   // 다시보기 = 숲 파랑(구획 그림 .vod-pick-sec[data-kind="vod"]과 같은 색)
-  head.innerHTML = `<span>${parts.length > 0 ? '다시보기 선택' : '다시보기'}${dateKey ? ` — ${calDateHtml(dateKey)}` : ''}</span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;
+  head.innerHTML = `<span>${vodPickTitle(parts, dateKey)}</span><button class="lr-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>`;
   body.innerHTML = vodPickBody(parts, listUrl, member);
   showModal(null, pop);
 }
@@ -13797,7 +13846,7 @@ function openVodRow(a, parts, listUrl, member, dateKey) {
   if (vodRow && vodRow.at === a) { closeVodRow(); return; }
   const row = a.closest('.event'), el = document.createElement('div');
   el.className = 'ev-vods';
-  el.innerHTML = `<div class="ev-vods-head"><span>${dateKey ? calDateHtml(dateKey) : ''}</span><button class="lr-close" type="button" aria-label="닫기">✕</button></div>${vodPickBody(parts, listUrl, member)}`;
+  el.innerHTML = `<div class="ev-vods-head"><span>${vodPickTitle(parts, dateKey)}</span><button class="lr-close" type="button" aria-label="닫기">✕</button></div>${vodPickBody(parts, listUrl, member)}`;
   el.querySelector('.lr-close').onclick = closeVodRow;
   moveVodRow(row, () => {
     dropVodRow();
@@ -13992,6 +14041,7 @@ function drawGraphChart(wrap, memberId, range, metric, view) {
   const xlab = xts.map((t, i) => `<text x="${xxs[i].toFixed(1)}" y="${H - padB + 22}" class="g-xlabel">${t}</text>`).join('');
 
   // 라인 + 각진 마커 + 값 텍스트(멤버색, 상시 표시). 좁은 폭에서는 '261시간 31분'을 두 줄로 — 한 번에 여섯 달이 들어간다(2026-12-23f Crenop '4개인데 너무 적게').
+  // 넓어도 달 간격이 84보다 좁으면 두 줄 — 한 줄이면 옆 달 값과 겹친다(2027-01-01 Crenop 본문 손질 4 '12-4: 나')
   // 값 자리(2026-09-24 전 탭 점검): 양옆보다 낮은 점(골짜기)은 점 아래에 — 위에 두면 양옆 선이 숫자를 뚫었다. 이웃 값과 글 상자가 겹치면 뒤 값을 반대편으로
   // 글 폭은 글자 크기로 어림(vfs)
   let d = '', started = false, marks = '';
@@ -14002,7 +14052,7 @@ function drawGraphChart(wrap, memberId, range, metric, view) {
     d += (started ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
     started = true;
     marks += `<rect x="${(x - 3).toFixed(1)}" y="${(y - 3).toFixed(1)}" width="6" height="6" fill="${color}"/>`;
-    const txt = showVal(v), rows = narrow ? txt.split(' ') : [txt];
+    const txt = showVal(v), rows = narrow || plotW / (range.length - 1) < 84 ? txt.split(' ') : [txt];
     const w = Math.max(...rows.map(t => [...t].reduce((a, ch) => a + vfs * (/[가-힣]/.test(ch) ? 0.95 : 0.6), 0)));   // 한글은 글자 크기만큼, 숫자·기호는 0.6
     const nb = [pts[i - 1], pts[i + 1]].filter(u => u != null).map(yOf);
     const below = nb.length > 0 && nb.every(ny => y > ny);   // 화면에서 양옆(있는 쪽)보다 아래 = 골짜기
@@ -14438,7 +14488,7 @@ function statGrid(w, h, cols, minutesOf, labels, at = 0) {
   let cells = '';
   for (let b = 0; b < 12; b++) for (let c = 0; c < cols; c++) cells += heatCell(Math.min(minutesOf(b, c) / 120, 1));
   const grid = `<div class="toh-grid" style="${col};grid-auto-rows:${rh}px">${cells}</div><div class="toh-xaxis" style="${col}">${labels}</div>`;
-  return `<div class="vf-big${run ? ' run' : ''}"><div class="toh-part"><div class="toh-yaxis" style="height:${rh * 12}px">${ys}</div>${run ? railRun(grid, cw * cols, cw, at * cw) : `<div class="toh-right">${grid}</div>`}</div>${run ? railBar : ''}</div>`;
+  return `<div class="vf-big${run ? ' run' : ''}${cols === 7 ? ' dow' : ''}"><div class="toh-part"><div class="toh-yaxis" style="height:${rh * 12}px">${ys}</div>${run ? railRun(grid, cw * cols, cw, at * cw) : `<div class="toh-right">${grid}</div>`}</div>${run ? railBar : ''}</div>`;
 }
 function statGridLabel(text, color) { return `<div class="toh-xlabel" style="color:${color || 'var(--muted)'}">${text}</div>`; }
 function statYearTime(id, year) { const n = kstNow(); return computeYearTime(id, year, year === n.getUTCFullYear() ? n.getUTCMonth() + 1 : 12); }
@@ -16014,6 +16064,24 @@ async function loadBanners() {
   }
 }
 
+// 격자로 바꾼 뒤 보던 카드를 붙든다 — 아직 안 온 그림의 칸은 높이가 없어, 그림이 오면 위 줄이 커지며 카드가 화면 밖으로 밀렸다. 직접 스크롤하거나 격자가 사라지면 놓는다.
+//   칸을 16:9로 미리 벌려 두는 길은 쓰지 않았다 — 세로로 긴 그림이 절반이라 그만큼 다시 밀린다
+function ccHold(card, line) {
+  const grid = card.parentElement, at = card.getBoundingClientRect().top;
+  let y = scrollY;
+  grid.style.overflowAnchor = 'none';   // 브라우저의 자리 붙들기와 두 번 옮기지 않게
+  const drop = () => { watch.disconnect(); removeEventListener('scroll', moved); grid.style.overflowAnchor = ''; };
+  const moved = () => { if (Math.abs(scrollY - y) > 1) drop(); };
+  const watch = new ResizeObserver(() => {
+    const r = card.getBoundingClientRect();
+    if (!r.height) return drop();
+    window.scrollBy(0, r.top - Math.max(line, Math.min(at, innerHeight - r.height)));
+    y = scrollY;
+  });
+  watch.observe(grid);
+  addEventListener('scroll', moved, { passive: true });
+}
+
 // 가로 보기에서도 격자와 같은 카드를 쓴다. 옆 카드를 눌러도 그 카드의 링크·다시보기를 열고, 이동은 손짓·막대·화살표 키·휠로 한다. 좌우 단추는 두지 않는다 — 옆 카드를 가렸다(2026-12-29 Crenop).
 function ccChangeView(tab, grid) {
   const state = ccView[tab];
@@ -16037,6 +16105,7 @@ function ccChangeView(tab, grid) {
       const card = img.closest('.content-card');
       const r = card.getBoundingClientRect(), top = readLine();
       if (r.top < top || r.bottom > innerHeight) window.scrollBy(0, r.top - top - 20);
+      ccHold(card, top);
     }
   } else window.scrollTo(0, 0);
   document.querySelector('#' + tab + 'Filter [data-cc-view].active')?.focus({ preventScroll: true });
@@ -17680,18 +17749,19 @@ function hallTicks(lo, hi, w) {
 function drawHallGraph(wrap, cat, lines, lo, hi, wait) {
   const W = wrap.clientWidth, H = wrap.clientHeight, per = cat.per || 1;
   const max = Math.max(...lines.map(l => l.end)) / per, step = Math.max(1, niceNum(max / 4)), top = Math.ceil(max / step) * step;
-  const padL = 16 + 7.5 * String(top).length, padR = 22 + 13 * Math.max(...lines.map(l => l.m.name.length)), padT = 10, padB = 28, xe = W - padR, plotH = H - padT - padB;
+  const padL = 16 + 7.5 * String(top).length, padR = 8, padT = 10, padB = 28, xe = W - padR, plotH = H - padT - padB;
   const x = t => padL + (xe - padL) * (t - lo) / (hi - lo), y = v => padT + plotH * (1 - v / per / top), f = n => n.toFixed(1);
   let grid = '';
   for (let v = 0; v <= top; v += step) grid += `<line x1="${f(padL)}" x2="${f(xe)}" y1="${f(y(v * per))}" y2="${f(y(v * per))}" class="g-grid"/><text x="${f(padL - 8)}" y="${f(y(v * per) + 4)}" text-anchor="end" class="hg-tick">${v}</text>`;
   const ticks = hallTicks(lo, hi, xe - padL).map(([t, s]) => `<text x="${f(x(t))}" y="${H - 6}" text-anchor="middle" class="hg-tick">${s}</text>`).join('');
   const one = l => `<path d="${l.pts.map(([t, v], i) => (i ? 'L' : 'M') + f(x(t)) + ' ' + f(y(v))).join('')}" fill="none" stroke="${l.m.color}" stroke-width="2.5" stroke-linejoin="round"/><rect x="${f(xe - 3)}" y="${f(y(l.end) - 3)}" width="6" height="6" fill="${l.m.color}"/>`;
   const paths = lines.slice().reverse().map(l => (l.m.chipEdge ? `<g class="g-edge">${one(l)}</g>` : '') + one(l)).join('');   // 1위를 맨 위에
-  // 선 끝의 이름 — 겹치면 아래로 벌리고, 바닥을 넘으면 거꾸로 올린다
-  const names = lines.map(l => ({ l, y0: y(l.end), y1: 0 })).sort((a, b) => a.y0 - b.y0), gap = Math.min(17, (plotH + 8) / names.length);
-  names.forEach((n, i) => { n.y1 = Math.max(n.y0, i ? names[i - 1].y1 + gap : 0); });
-  for (let i = names.length - 1, lim = padT + plotH + 4; i >= 0; i--) { names[i].y1 = Math.min(names[i].y1, lim); lim = names[i].y1 - gap; }
-  const labels = names.map(({ l, y0, y1 }) => (Math.abs(y1 - y0) > 3 ? `<path d="M${f(xe + 5)} ${f(y0)}L${f(xe + 12)} ${f(y1)}" class="g-grid" fill="none"/>` : '') + `<text x="${f(xe + 15)}" y="${f(y1 + 4.5)}" class="hg-name" fill="${l.m.color}">${l.m.name}</text>`).join('');
+  // 이름은 왼쪽 위에 모은다(2027-01-01 Crenop 본문 손질 1 '14: 다') — 0에서 오르는 선이라 늘 비는 자리다. 다섯 명까지 한 열, 넘으면 두 열
+  const col = lines.length > 5 ? Math.ceil(lines.length / 2) : lines.length;
+  const labels = lines.map(({ m }, i) => {
+    const X = padL + 10 + Math.floor(i / col) * 64, Y = padT + 16 + i % col * 18, box = `<rect x="${f(X)}" y="${Y - 9}" width="8" height="8" fill="${m.color}"/>`;
+    return `${m.chipEdge ? `<g class="g-edge">${box}</g>` : ''}${box}<text x="${f(X + 13)}" y="${Y}" class="hg-name" fill="${m.color}">${m.name}</text>`;
+  }).join('');
   wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="graph-svg" role="img" aria-label="${cat.desc} 추이 — ${lines.map(l => `${l.m.name} ${cat.fmt(l.end)}`).join(', ')}">${grid}${ticks}<g class="hg-lines">${paths}</g><g class="hg-labels">${labels}</g></svg>`;
   if (wait === undefined || !calRotMotion()) return;
   const cut = n => `inset(-20px ${f(W - n)}px -20px 0) view-box`;
@@ -17736,20 +17806,20 @@ function growHallCard(btn, i, wait) {
   const card = hallCards[i], el = document.createElement('div');
   el.className = 'hall-card hall-open'; el.dataset.i = i; el.dataset.ranks = card.ranks.length;
   // 공동 2 · 3위도 얼굴을 나란히. 여럿이면(HALL_CROWD) 1위처럼 얼굴 없이 이름만
-  el.innerHTML = `<div class="hall-first"></div><div class="hall-rest">${card.ranks.slice(1).map((g, k) => {
+  el.innerHTML = `<div class="hall-head"><b>${card.cat.label}</b><button class="lr-close" type="button" aria-label="닫기">✕</button></div><div class="hall-first"></div><div class="hall-rest">${card.ranks.slice(1).map((g, k) => {
     const ms = g.members, n = ms.length, crowd = n >= HALL_CROWD;
     return `<div class="hall-row">${crowd ? '' : `<span class="hall-pics co" data-n="${Math.max(2, n)}">${ms.map(m => `<span class="hall-p" style="${hallPicStyle(m)}"><img src="${m.img.replace('members/', 'members/0')}" alt="" onerror="this.remove()"></span>`).join('')}</span>`}<div class="hg-rank m${k + 2}"><span class="hg-no">${k + 2}위</span><span class="hall-name${crowd ? ' crowd' : ''}" data-n="${Math.max(2, n)}">${hallNames(ms)}</span><span class="hg-val">${card.cat.fmt(g.value)}</span></div></div>`;
-  }).join('')}</div><div class="hg-chart"></div><button class="lr-close" type="button" aria-label="닫기">✕</button>`;
-  el.firstElementChild.append(...btn.childNodes);
+  }).join('')}</div><div class="hg-chart"></div>`;
+  el.querySelector('.hall-first').append(...btn.childNodes);
   btn.replaceWith(el);
   hallOpen = { i, key: hallKey(card), el, btn };
   hallPlace();
-  el.lastElementChild.onclick = closeHallGraph;
+  el.querySelector('.lr-close').onclick = closeHallGraph;
   fillHallGraph(el.querySelector('.hg-chart'), card, wait);
 }
 function shrinkHallCard() {
   const { el, btn } = hallOpen;
-  btn.append(...el.firstElementChild.childNodes);
+  btn.append(...el.querySelector('.hall-first').childNodes);
   el.replaceWith(btn);
   hallOpen = null;
 }
@@ -17761,10 +17831,10 @@ function openHallGraph(i) {
   const btn = document.querySelector(`#hallBody button.hall-card[data-i="${i}"]`), from = btn.getBoundingClientRect();
   moveHallCards(i, () => { if (hallOpen && hallOpen.el.isConnected) shrinkHallCard(); growHallCard(btn, i, 250); }, true);
   const { el } = hallOpen;
-  el.lastElementChild.focus({ preventScroll: true });
+  el.querySelector('.lr-close').focus({ preventScroll: true });
   if (!calRotMotion()) return;
   el.animate({ clipPath: [`inset(0 ${el.offsetWidth - from.width}px ${el.offsetHeight - from.height}px 0)`, 'inset(0)'] }, SLIDE);
-  [...el.children].slice(1).forEach(x => x.animate({ opacity: [0, 1] }, { duration: RISE_MS, delay: 250, fill: 'backwards', easing: RISE_EASE }));
+  el.querySelectorAll(':scope > :not(.hall-first)').forEach(x => x.animate({ opacity: [0, 1] }, { duration: RISE_MS, delay: 250, fill: 'backwards', easing: RISE_EASE }));
 }
 function closeHallGraph() {
   const { i, btn } = hallOpen;
@@ -18024,10 +18094,10 @@ function renderHall() {
   body.innerHTML = `<div class="hall-grid">${cards}</div>`;
   const grown = was && body.querySelector(`button.hall-card[data-i="${was.i}"]`);
   if (grown && same) {   // 순위가 그대로면 커진 카드를 옮겨 붙인다 — 그래프를 다시 그리지 않는다
-    was.el.firstElementChild.replaceChildren(...grown.childNodes);
+    was.el.querySelector('.hall-first').replaceChildren(...grown.childNodes);
     was.btn = grown;
     grown.replaceWith(was.el);
-    if (onClose) was.el.lastElementChild.focus({ preventScroll: true });
+    if (onClose) was.el.querySelector('.lr-close').focus({ preventScroll: true });
   } else if (grown) growHallCard(grown, was.i, 0);
   restore?.();
   if (history && !chatRows) fillHallChatLeads(body, hallCards, chem, history, nowMs, pb?.hi);
@@ -18092,7 +18162,7 @@ function mediaShelf(root, tab, rows, fallback, owner) {
   state.stop?.();
   const host = root.querySelector('.media-shelf');
   const side = tab === 'music' ? document.getElementById('musicViewSide') : null;
-  const bar = side ? null : root.querySelector('.media-strip');   // 프로필은 단추가 상자 밖 띠에 선다
+  const bar = side ? null : root.querySelector('.media-strip');   // 프로필은 단추가 상자의 머리 줄에 선다
   if (side) side.hidden = !rows.length;
   if (!host || !rows.length) return;
   const groups = [];
@@ -18128,7 +18198,7 @@ function mediaShelf(root, tab, rows, fallback, owner) {
       if (r.right>p.right) rail.scrollLeft+=r.right-p.right+2;
       if (r.bottom>p.bottom) rail.scrollTop+=r.bottom-p.bottom+2;
     }
-    if (tab==='music') peekRow(host.querySelector('.media-tools .cc-view'), true);
+    if (tab==='music') peekRow(host.querySelector('.media-tools .cc-view'));
     if (state.grid) return;
     const selected = index => { state.links[state.section]=items[index].url; };
     const tile = v => `<a class="content-card" href="${escapeHtml(v.url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(v.title)}" draggable="false"><div class="content-card-img"><img data-src="${picture(v,'hq720')}" alt=""></div><div class="content-card-info"><div class="content-card-date">${side ? v.date : ''}</div><div class="content-card-title">${escapeHtml(v.title)}</div><div class="content-card-members"></div></div></a>`;
@@ -18219,36 +18289,35 @@ function peekEnd(box) {
   }
   peekEnds.get(box)();
 }
-// 가로로 넘치는 단추 줄(음악 종류) — 끝의 단추가 폭에 딱 맞거나 거의 다 보이면 더 있는 줄 모른다(2026-12-23g Crenop '딱 맞는경우가 생길수 있는데 그때도 읽히냐').
-// 그래서 단추 안 여백(기본 12)과 사이 틈(기본 6)을 조금씩 바꿔 끝 단추가 PEEK_MIN~PEEK_MAX만큼 보이는 값 가운데 기본에 가장 가까운 것을 쓴다. 폭이 바뀌면 다시 잰다
-// 선 칸으로 붙은 줄(cells — 음악 종류)은 틈도 끝 여백도 없어 안 여백만 바꾼다. 대신 폭을 8~22로 넓혀야 어느 폭에서나 걸친다
+// 가로로 넘치는 선 칸 줄(음악 종류 · 멤버 정보) — 끝의 단추가 폭에 딱 맞거나 거의 다 보이면 더 있는 줄 모른다(2026-12-23g Crenop '딱 맞는경우가 생길수 있는데 그때도 읽히냐').
+// 그래서 단추 안 여백(기본 12)을 조금씩 바꿔 끝 단추가 PEEK_MIN~PEEK_MAX만큼 보이는 값 가운데 기본에 가장 가까운 것을 쓴다. 폭이 바뀌면 다시 잰다
+// 틈도 끝 여백도 없는 줄이라 안 여백을 8~22로 넓혀야 어느 폭에서나 걸친다
 const PEEK_MIN = 0.38, PEEK_MAX = 0.68, PEEK_PX = 32;   // 짧은 단추는 비율만으로는 흐려지는 끝(24px)에 묻혀 32px은 보이게 한다
 const peekMiss = ([v, w]) => Math.max(0, Math.min(PEEK_MAX, Math.max(PEEK_MIN, PEEK_PX / w)) - v, v - PEEK_MAX);   // [보이는 비율, 단추 폭]
-function peekFit(ws, view, x0, cells) {   // ws = 여백 12일 때 단추 폭들
+function peekFit(ws, view, x0) {   // ws = 여백 12일 때 단추 폭들
   let best = null;
-  const tail = cells ? 0 : 14, [gLo, gMid, gHi] = cells ? [0, 0, 0] : [4, 6, 12], [pLo, pHi] = cells ? [8, 22] : [9, 17];
   const back = [...ws].reverse();
-  const total = (p, g) => ws.reduce((a, w) => a + w + (p - 12) * 2 + g, x0 - g);
-  for (let p = 12; p >= 9; p--) for (let g = gMid; g >= gLo; g--) if (total(p, g) + tail <= view) return { p, g, all: true };   // 조금 모자란 것은 좁혀서 다 넣는다
-  for (let p = pLo; p <= pHi; p++) for (let g = gLo; g <= gHi; g++) {
-    const end = (list, x) => { for (const w0 of list) { const w = w0 + (p - 12) * 2; if (x + w > view) return [(view - x) / w, w]; x += w + g; } return [1, 1e3]; };   // 끝에 걸린 단추가 보이는 비율. 1 = 다 보이는데 여백만 모자람(딱 맞는 경우)
-    const seen = end(ws, x0), last = end(back, tail);   // 처음 자리의 오른쪽 끝 · 끝까지 민 자리의 왼쪽 끝
-    const cost = peekMiss(seen) * 3000 + peekMiss(last) * 300 + Math.abs(p - 12) * 2 + Math.abs(g - gMid);
-    if (!best || cost < best.cost) best = { p, g, seen: seen[0], cost };
+  const total = p => ws.reduce((a, w) => a + w + (p - 12) * 2, x0);
+  for (let p = 12; p >= 9; p--) if (total(p) <= view) return { p, all: true };   // 조금 모자란 것은 좁혀서 다 넣는다
+  for (let p = 8; p <= 22; p++) {
+    const end = (list, x) => { for (const w0 of list) { const w = w0 + (p - 12) * 2; if (x + w > view) return [(view - x) / w, w]; x += w; } return [1, 1e3]; };   // 끝에 걸린 단추가 보이는 비율. 1 = 다 보이는데 여백만 모자람(딱 맞는 경우)
+    const seen = end(ws, x0), last = end(back, 0);   // 처음 자리의 오른쪽 끝 · 끝까지 민 자리의 왼쪽 끝
+    const cost = peekMiss(seen) * 3000 + peekMiss(last) * 300 + Math.abs(p - 12) * 2;
+    if (!best || cost < best.cost) best = { p, seen: seen[0], cost };
   }
   return best;
 }
-function peekRow(row, cells) {
+function peekRow(row) {
   const btns = [...row.children];
   let lastW = -1;
   const mark = () => { row.classList.toggle('fade-l', row.scrollLeft > 1); row.classList.toggle('fade-r', row.scrollLeft < row.scrollWidth - row.clientWidth - 1); };
   const fit = () => {
-    row.classList.remove('row-over'); row.style.removeProperty('--kp'); row.style.removeProperty('--kg');
+    row.classList.remove('row-over'); row.style.removeProperty('--kp');
     btns.forEach(b => { b.style.transition = 'none'; });   // 여백이 서서히 바뀌는 동안 재면 틀린다
     if (getComputedStyle(row).flexDirection === 'row' && row.scrollWidth - row.clientWidth > 1) {
       row.classList.add('row-over');
-      const best = peekFit(btns.map(b => b.getBoundingClientRect().width), row.clientWidth, parseFloat(getComputedStyle(row).paddingLeft), cells);   // 왼쪽 여백은 잰다 — 줄마다 다르다(음악 0 · 멤버 정보 4)
-      row.style.setProperty('--kp', best.p + 'px'); row.style.setProperty('--kg', best.g + 'px');
+      const best = peekFit(btns.map(b => b.getBoundingClientRect().width), row.clientWidth, parseFloat(getComputedStyle(row).paddingLeft));   // 왼쪽 여백은 숫자로 굳히지 않고 잰다
+      row.style.setProperty('--kp', best.p + 'px');
     }
     row.offsetWidth; btns.forEach(b => { b.style.transition = ''; });
     lastW = row.parentNode.clientWidth; mark();
@@ -18427,7 +18496,7 @@ function openMiCollect(fieldKey, currentId) {
   swapPanel('mi-view');
   document.getElementById('swHead').innerHTML = '<span>멤버 정보</span><button class="lr-close" type="button" onclick="closeSwap()" aria-label="닫기">✕</button>';
   const body = document.getElementById('swBody');
-  body.innerHTML = `<div class="mi-pick" role="group" aria-label="항목 선택">${Object.entries(MI_COLLECT_FIELDS).map(([k, f]) => `<button type="button" class="stats-period-btn" data-mipick="${k}">${escapeHtml(f.label)}</button>`).join('')}</div><div class="mi-rows"></div>`;
+  body.innerHTML = `<div class="mi-pick" role="group" aria-label="항목 선택">${Object.entries(MI_COLLECT_FIELDS).map(([k, f]) => `<button type="button" class="cell-btn" data-mipick="${k}">${escapeHtml(f.label)}</button>`).join('')}</div><div class="mi-rows"></div>`;
   const pick = body.firstElementChild, draw = () => {
     pick.querySelectorAll('button').forEach(b => { const on = b.dataset.mipick === key; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
     body.lastElementChild.innerHTML = miRowsHtml(key, currentId);

@@ -4615,7 +4615,8 @@
   .set-row, .set-back { display: flex; align-items: center; gap: 10px; width: 100%; height: 44px; padding: 0 16px; border: 0; background: none; color: var(--text); font: inherit; font-size: 13px; font-weight: 700; text-align: left; cursor: pointer; }
   .set-row + .set-row { border-top: 1px solid var(--border); }
   .set-row:hover, .set-back:hover { background: var(--hover-wash); }
-  .set-row > svg:first-child { width: 16px; height: 16px; } .set-row .set-go { width: 12px; height: 12px; margin-left: auto; }
+  .set-row > svg:first-child, .set-row > .theme-ico > svg { width: 16px; height: 16px; } .set-row .set-go { width: 12px; height: 12px; margin-left: auto; }
+  .set-row > .theme-ico { margin: 0; }   /* 화면 모드 줄의 그림도 다른 두 줄과 같은 16px 칸 — 단추용 값(14px · 좌우 당김)을 그대로 받아 그림이 작고 글자가 3.6px 왼쪽에 섰다(2027-01-01 Crenop '아이콘이랑 텍스트끼리 정렬이 안맞아') */
   .set-back > svg { width: 12px; height: 12px; }
   .lr-head:has(> .set-back) { padding: 0; }
   .set-panel .fav-pick { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 26px 12px; }
@@ -4965,7 +4966,7 @@
 </div>
 
 <script>
-const BUILD = '2027-01-01e';
+const BUILD = '2027-01-01h';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -6106,7 +6107,7 @@ function navBadgeSvg(n) {
   const inkAdj = first ? (first.x0 - (last.a - last.x1)) / 2 * s : 0;   // 잉크 수평 중앙(2026-08-24): 첫 글자 좌베어링·끝 글자 우베어링 차를 보정 — '1' 단독 −0.31px 치우침 실측 교정
   return `<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true"><rect width="${w}" height="${H}"/><svg y="${pad}" width="${w}" height="${CAP}" viewBox="0 ${pad} ${w} ${CAP}">${navDigitsGroup(str, s, (W - aw * s) / 2 - inkAdj, pad + CAP)}</svg></svg>`;
 }
-// 빨강 라이브 카운트(숫자만). SVG 박스 폭 = 잉크 폭, 높이 = 숫자 대문자 높이 10px = 점(10)과 같은 높이.
+// 빨강 라이브 카운트(숫자만). SVG 박스 폭 = 잉크 폭을 올린 정수(잉크는 가운데), 높이 = 숫자 대문자 높이 10px = 점(10)과 같은 높이.
 // 2026-08-24: 수평도 잉크 경계로 정정 — 종전엔 자간폭(사이드베어링 포함)이라 '1' 등에서 박스가 잉크보다 넓어 ±0.3px 치우침.
 // 2026-11-01 Crenop '잘린것처럼 보인다': 종전 높이(숫자 잉크 경계 9.45px)는 정수가 아니라 1배율에서 숫자 아랫줄이 진하기 25%의 옅은 띠로 남았다(캡처 실측).
 //   이제 평평한 윗변(1·4·5·7 = 1448)~바닥이 10px — 높이 28·26 칸에서 위아래 간격이 같고(9·8 — 2026-08-24 '전 배지 기하 중앙') 숫자 위아래가 점과 같은 줄, 끝이 픽셀 줄에 맞는다.
@@ -6118,8 +6119,9 @@ function liveCountSvg(n) {
   let aw = 0, first = null, last = null;
   for (const ch of str) { const g = BADGE_GLYPHS.g[ch]; aw += g.a; if (!first) first = g; last = g; }
   const inkW = first ? aw - first.x0 - (last.a - last.x1) : 0;
-  const w = (inkW * s).toFixed(2);
-  return `<svg width="${w}" height="10" viewBox="0 0 ${w} 10" aria-hidden="true">${navDigitsGroup(str, s, first ? -first.x0 * s : 0, 10)}</svg>`;
+  // 상자 폭은 잉크 폭을 올린 정수, 잉크는 그 가운데 — 소수 폭(14.65 등)이면 칸 가운데 맞춤으로 소수 자리에 설 때 브라우저가 상자를 정수 px로 맞추며 끝 글자의 오른쪽을 잘랐다(2027-01-01 Crenop '숫자가 잘리는데?' — '10'의 0)
+  const iw = inkW * s, w = Math.ceil(iw - 0.01);
+  return `<svg width="${w}" height="10" viewBox="0 0 ${w} 10" aria-hidden="true">${navDigitsGroup(str, s, (first ? -first.x0 * s : 0) + (w - iw) / 2, 10)}</svg>`;
 }
 // 라벨 배지 1개 전체(테두리 rect + 라벨 패스). 각 배지가 자기 라벨의 잉크 bbox를 박스 정중앙에(수직·수평 모두 기하 중앙 — 2026-08-24 전 배지 통일).
 // 크기 문법(3곳 공통 통일): 높이20(2026-11-01d — 종전 19) · min-width46 · 글자 11.25px 상당(종전 11) · 좌우패딩6 · 테두리1.5(stroke는 중앙정렬이라 rect를 0.75 인셋) · 자간0.3px(글자 사이만 — CSS와 달리 끝 자간 없음, 중앙정렬에 유리).
@@ -14105,7 +14107,7 @@ function bindRail(chart, bar, o) {
     glide(e.deltaMode ? e.deltaY / 3 * o.step() : e.deltaY);
   }, { passive: false });
 }
-let statGraph = null, statGraphKey = '';   // 지금 그래프가 나온 멤버 · 기간(statGraphAt) · 마지막으로 누른 수치
+let statGraph = null, statGraphKey = '', statGraphView = 0;   // 지금 그래프가 나온 멤버 · 기간(statGraphAt) · 마지막으로 누른 수치 · 그래프 머리에서 고른 보기(0 = 추이)
 const statGraphAt = () => [statsState.selectedTab, statsState.periodAll, statsState.viewMonth?.year, statsState.viewMonth?.month].join();
 const statKv = key => document.querySelector(`#statsTopBox .stats-kv:is([data-metric="${key}"], [data-tkey="${key}"])`);
 function markStatKv() { document.querySelectorAll('#statsTopBox .stats-kv').forEach(b => b.setAttribute('aria-expanded', String(!!statGraph && b === statKv(statGraphKey)))); }
@@ -14120,6 +14122,7 @@ function openStatGraphModal(memberId, metricKey, again) {
   body.innerHTML = `
     <div class="sg-chart" tabindex="-1"><div class="sg-plot"></div></div>
     <div class="cc-rail sg-rail"><input type="range" min="0" step="any" aria-label="보는 기간"></div>`;
+  if (!again) statGraphView = 0;   // 멤버 · 기간만 바뀐 때는 보던 보기를 지킨다(2027-01-01 Crenop '그래프 종류가 처음 선택값으로 바뀌는 문제')
   statGraphKey = metricKey;
   if (!statGraph) showSwap(() => { statGraph = null; markStatKv(); }, { keep: true, spot: document.getElementById('statsSessionsBox'), at: () => statKv(statGraphKey) });   // 폭을 재려면 먼저 보여야 한다(아래 chart.clientWidth)
   statGraph = statGraphAt();
@@ -14568,7 +14571,7 @@ function mountStatViews(id, key, head, body, back) {
   };
   const show = i => {
     if (!chart.hidden) high = Math.max(high, chart.offsetHeight + rail.offsetHeight, graphHeight(chart.clientWidth));
-    cur = i;
+    cur = statGraphView = i;
     [...bar.children].forEach((b, k) => { b.classList.toggle('active', k === i); b.setAttribute('aria-pressed', k === i); });
     chart.hidden = rail.hidden = !!i; pane.hidden = !i;
     if (i) { pane.style.minHeight = high + 'px'; fill(); } else back();
@@ -14583,6 +14586,7 @@ function mountStatViews(id, key, head, body, back) {
     });
     ro.observe(body);
   }
+  if (statGraphView && statGraphView < bar.children.length) show(statGraphView);
 }
 
 // ── 통합 피드 폴러(2026-08-09): 생방송 스냅샷 + 이벤트를 /feed 한 요청으로 ──
@@ -16143,7 +16147,7 @@ function renderCcDeck(tab, body, items, media = null) {
     const width = i => Math.min(maxW, maxH * ratio(i));
     const lo = Math.floor(pos), f = pos - lo;
     const center = width(lo) * (1 - f) + width(Math.ceil(pos)) * f;
-    gap = Math.min(w * (small ? .76 : .33), center * .74 + 44);
+    gap = center / 2 + (small ? center * .305 + w * .025 : w * .102);   // 한 장 넘어갈 때 가운데 카드가 옆으로 가는 거리(아래 first와 같은 식) — 끌 때 카드가 손가락과 같은 거리를 간다(2027-01-01 Crenop '움직인 길이에 비해 덜움직이는 느낌?' — 종전 값은 세로 그림에서 카드가 손가락의 0.89배만 갔다)
     const next = new Set();
     for (let i = Math.max(0, Math.floor(pos)-2); i <= Math.min(cards.length-1, Math.ceil(pos)+2); ++i) {
       const diff = i-pos, a = Math.abs(diff), sign = Math.sign(diff);
@@ -16222,15 +16226,16 @@ function renderCcDeck(tab, body, items, media = null) {
     const to = limit(turnFrom + Math.sign(turned)*Math.max(1, Math.round(Math.abs(turned))));
     if (to !== index) select(to);
   }, {passive:false});
-  let pointer = null, startX, startY, base, distance, dragging;
+  let pointer = null, startX, startY, base, distance, dragging, lastX, lastT, speed;   // speed = 끄는 빠르기(px/ms, 오른쪽이 +)
   stage.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.button || cards.length < 2) return;
-    pointer=e.pointerId; startX=e.clientX; startY=e.clientY; dragging=false;
+    pointer=e.pointerId; startX=lastX=e.clientX; startY=e.clientY; lastT=e.timeStamp; speed=0; dragging=false;
     base=pos; distance=gap;
   });
   stage.addEventListener('pointermove', e => {
     if (e.pointerId !== pointer) return;
-    const dx=e.clientX-startX, dy=e.clientY-startY;
+    const dx=e.clientX-startX, dy=e.clientY-startY, dt=e.timeStamp-lastT;
+    if (dt > 0) { speed = speed*.4 + (e.clientX-lastX)/dt*.6; lastX=e.clientX; lastT=e.timeStamp; }
     if (!dragging) {
       if (Math.max(Math.abs(dx),Math.abs(dy)) < 6) return;
       if (Math.abs(dx) < Math.abs(dy)) { pointer=null; return; }
@@ -16244,7 +16249,8 @@ function renderCcDeck(tab, body, items, media = null) {
     pointer=null;
     if (!dragging) return;
     stage.classList.remove('cc-drag');
-    const delta = pos-base;
+    // 빠르게 밀고 뗀 손가락은 그 빠르기로 0.4초 더 간 만큼 넘긴다(휠의 '빨리 굴린 만큼 넘어간다'와 같은 결 — 종전엔 튕겨도 한 장). 멈췄다 뗀 손가락(90ms 넘게 가만히)은 끈 만큼만. 0.4초는 어림(태블릿에서 1px/ms로 튕기면 한 장 더) — 써 보고 맞춘다
+    const delta = pos-base - (e.timeStamp-lastT > 90 ? 0 : speed*400/distance);
     const step = Math.abs(delta) > Math.min(.25, 42/distance) ? Math.sign(delta)*Math.max(1,Math.round(Math.abs(delta))) : 0;
     select(e.type === 'pointercancel' ? index : Math.round(base)+step);
   }

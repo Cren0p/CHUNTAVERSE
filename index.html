@@ -1961,29 +1961,25 @@
   .stats-pic { position: relative; overflow: hidden; min-height: 224px; box-sizing: border-box; border-right: 1px solid var(--border); border-bottom: 8px solid var(--mb); background: var(--floor, transparent); }
   .stats-pic::before { content: ''; position: absolute; inset: -14% -22%; background: radial-gradient(closest-side at 50% 54%, rgba(var(--mc-rgb), var(--lit, .55)), transparent); }
   .stats-pic img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 95%; width: auto; max-width: none; }
-  .stats-info { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 16px 10px 16px 26px; min-width: 0; }
-  .stats-who { display: flex; align-items: baseline; gap: 9px; white-space: nowrap; }
+  .stats-info { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+  .stats-who { display: flex; flex: auto; align-items: baseline; gap: 9px; padding: 14px 14px 13px; white-space: nowrap; }
   .stats-name { font-size: 24px; font-weight: 800; line-height: 1.2; }
   .stats-when { font-size: 14px; font-weight: 700; color: var(--text2); }
-  .stats-rest { display: flex; flex-wrap: wrap; align-items: center; gap: 9px min(20px, 5%); }
+  .stats-rest { display: flex; flex-wrap: wrap; margin-left: -1px; border-top: 1px solid var(--border); }   /* 각 줄 첫 칸의 왼쪽 선은 바깥 테두리 뒤로 뺀다 */
   .stats-rest .stats-kv-value { font-size: 16px; line-height: 1.3; }
-  .kv-brk { flex-basis: 100%; height: 0; }   /* 줄 끊는 자리 — 숫자 = 앞에 선 항목 수 */
-  .kv-go { display: inline-flex; line-height: 0; }   /* 누르면 안에서 창이 열린다는 표식(케미 · 크루 활동의 사슬과 같은 문법) */
-  .kv-go svg { width: 12px; height: 12px; }
-  .stats-kv:hover .kv-go { color: var(--accent); }
+  .kv-brk { flex-basis: 100%; height: 1px; background: var(--border); }   /* 줄 끊는 자리 — 숫자 = 앞에 선 항목 수 */
   @container stats (min-width: 1300px) {
     .stats-num-box { grid-template-columns: 200px minmax(0, 1fr); }
     .stats-pic { min-height: 200px; }
-    .stats-info { gap: 22px; }
-    .stats-rest { row-gap: 11px; }
+    .stats-rest .stats-kv { min-height: 71px; }
     .kv-brk:not(.kv-brk-7) { display: none; }
   }
   @container stats (min-width: 870px) and (max-width: 1299.9px) { .kv-brk:not(.kv-brk-5, .kv-brk-7) { display: none; } }
   @container stats (max-width: 869.9px) {
     .stats-num-box { grid-template-columns: minmax(0, 1fr) minmax(334px, 56%); }
     .stats-pic { min-height: 0; }
-    .stats-info { gap: 14px; padding: 14px 6px 14px 20px; }
-    .stats-rest { row-gap: 7px; }
+    .stats-who { padding-inline: 11px; }
+    .stats-rest .stats-kv { min-height: 44px; padding-inline: 11px; }
     .stats-rest .stats-kv-value { font-size: 13px; line-height: inherit; }
   }
   @container stats (max-width: 560px) {
@@ -1991,8 +1987,10 @@
     .stats-pic { height: 112px; border-right: 0; border-bottom-width: 6px; }
     .stats-pic::before { inset: -40% 40% -40% -20%; }
     .stats-pic img { left: 4px; translate: none; height: 96%; }
-    .stats-who { position: absolute; left: 126px; top: 0; height: 106px; align-items: center; }
-    .stats-info { padding: 14px 2px 14px 14px; }
+    .stats-who { position: absolute; left: 126px; top: 0; height: 106px; align-items: center; padding: 0; }
+    .stats-rest { border-top: 0; }
+    /* 이름 아래 가로선이 없는 첫 줄의 위쪽만 흐린다. */
+    .stats-kv:nth-child(2) { border-image: linear-gradient(transparent, var(--border) 12px) 1; }
   }
   /* 멤버를 하나 고르는 탭(통계 · 달력 · 음악)의 맨 뒤 바탕(2026-12-27 Crenop '나. 멤버 색이 번짐' · '배경색에 멤버/천타버스 색을 깔아주면'): 고른 멤버의 색이 번진다. 천타버스는 민트.
      밝은 화면의 체비 · 나나문은 회색 바탕에 묻혀 바닥을 격자 색으로, 빛은 제 색 그대로('나. 바닥은 격자 색, 빛은 멤버 색'). 색은 pageTone이 준다.
@@ -2004,10 +2002,12 @@
   .page-glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--tone-bg); }
   .page-glow.veil { z-index: 3; clip-path: inset(var(--head-h, 0px) 0 calc(100% - var(--head-h, 0px) - 20px) 0); }   /* 통계 — 붙은 목록 머리 줄 위 20px 틈: 지나가는 줄을 같은 그림으로 가린다. 위 상자(4)는 이 위로 지나가고, 머리 줄(3)은 문서에서 뒤라 이긴다 */
   #page-stats .timeline-header::before { content: none; }
-  /* 항목/값 부품(2026-09-18 4차): 항목 위·값 아래, 클릭 = 추이 모달, hover 강조 테두리 */
-  .stats-kv { display: flex; flex-direction: column; gap: 2px; min-width: 0; cursor: pointer; padding: 2px 6px; margin: -3px -7px; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s; }
-  .stats-kv:hover { background: var(--row-hover); border-color: var(--accent); }
-  .stats-kv[aria-expanded="true"] { background: var(--row-hover); }   /* 아래에 그래프가 나온 수치 */
+  /* 수치 칸 전체로 아래 그래프를 연다. 줄 사이 선은 .kv-brk가 맡는다. */
+  .stats-kv { display: flex; flex: 1 1 auto; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; min-height: 55px; padding: 0 14px; border-left: 1px solid var(--border); background-clip: padding-box; cursor: pointer; transition: background-color 0.15s; }
+  .stats-kv:hover { background-color: var(--cell-hover); }
+  .stats-kv[aria-expanded="true"] { background-color: var(--choice-bg); color: var(--choice-ink); --focus-ring: var(--choice-ink); }
+  .stats-kv[aria-expanded="true"] :is(.stats-kv-label, .stats-kv-value .hl, .stats-row-icon) { color: inherit; }
+  .stats-kv .stats-row-icon { color: var(--kv-icon); }
   .stats-kv-label { font-size: 12px; color: var(--muted); font-weight: 400; letter-spacing: 0; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
   .stats-kv-value { font-size: 13px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .stats-kv-value .hl { color: var(--kv-hl); }   /* 시간대·요일 분포에서 가장 큰 항목 */
@@ -2817,7 +2817,7 @@
      행높이·줄높이 19px 통일: 아이콘 유무로 줄간격이 흔들리지 않게. */
   .chem-grid.chem-show-desc .chem-nlist { display: inline-grid; grid-template-columns: auto auto auto; grid-auto-rows: 19px; gap: 3px 6px; align-items: center; }
   .chem-nlist .chem-name-part { justify-self: end; text-align: right; white-space: nowrap; line-height: 19px; }
-  /* 행 래퍼(display:contents): 상자를 안 만들어 3칸이 그대로 grid에 배치되면서, 클릭·:hover는 행 전체가 한 덩어리로
+  /* 기본 행 래퍼(display:contents, 커진 카드의 여러 줄은 subgrid): 상자를 안 만들어 3칸이 그대로 grid에 배치되면서, 클릭·:hover는 행 전체가 한 덩어리로
      먹는다(이름·아이콘·설명 어디에 올려도 반응). 상자가 없으니 cursor·opacity는 자식에 건다. */
   .chem-nrow { display: contents; }
   .chem-nrow.has-link > * { cursor: pointer; }
@@ -2840,30 +2840,39 @@
   .chem-card { transition: border-color 0.35s, box-shadow 0.35s; }
   .chem-card.chem-flash { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   /* 종류 필터(2026-08-08): 이벤트 탭 .filter-type 재사용. 3열에 2×2 + 우측 열 빈칸, 아이콘은 전부 흰색 */
-  /* 케미의 자료는 창 대신 그 자리에서 벌어진다(2026-12-30 Crenop 케미 1 '1: 나' · '2: 가') — 벌어진 칸(.cm-more)은 격자와 관계도가 같이 쓴다.
-     격자: 누른 카드를 .chem-open이 감싼다(카드는 그대로라 높이 재기 · 1열 규칙이 그대로 통한다). 왼쪽 = 카드 · 연관 케미 · 사진, 오른쪽 = 영상 · 글. 자리와 칸 수(--span)는 chemPlace가 준다.
-     --c1 = 옆 카드 한 장의 폭 */
+  /* 케미 자료는 격자와 관계도가 같이 쓴다. 격자에서는 얼굴 · 이름과 자료를 한 격자에 놓고, 관계도에서는 묶음끼리 쌓는다. */
   .chem-group-grid:has(> .chem-open) { align-items: start; }
-  .chem-open { align-self: stretch; --c1: calc((100% + 14px) / var(--span) - 12px); position: relative; display: grid; grid-template-columns: var(--c1) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 16px; border: 1px solid var(--accent); background: var(--surface); }
-  .chem-open > .chem-card { grid-area: 1 / 1; align-self: start; margin: -1px 1px -1px -1px; border-color: transparent; background: none; box-shadow: none; }
-  .chem-open > .lr-close { position: absolute; grid-area: 1 / 2; right: 0; top: 0; z-index: 1; }
-  .chem-open > .cm-more { display: contents; }
-  .chem-open .cm-side { grid-area: 2 / 1; padding: 0 0 14px 14px; }
-  .chem-open .cm-main { grid-area: 1 / 2 / 3; padding: 0 14px 14px 0; }
-  /* 닫기 칸(44)과 나란한 첫 제목은 같은 높이의 한 줄 — 그 아래 줄이 닫기 밑으로 들어가지 않는다 */
-  .chem-open .cm-name { display: flex; align-items: center; min-height: 44px; margin-bottom: -8px; }
-  .chem-open .cm-main > .cm-part:first-child { --sec-h: 44px; }
-  .chem-open .cm-part > .vod-pick-sec:first-child, .chem-open .cm-part > div:first-child > .vod-pick-sec:first-child { min-height: var(--sec-h, 0); }
+  .chem-open { position: relative; display: grid; align-self: stretch; align-content: start; min-width: 0; grid-auto-rows: 4px; column-gap: 12px; padding: 0 12px 12px; border: 1px solid var(--accent); background: var(--surface); }
+  .chem-open > .lr-close { position: absolute; right: 0; top: 0; z-index: 1; }
+  .chem-open > .cm-more, .chem-open .cm-more :is(.cm-side, .cm-main, .cm-part, .ds-vods, .cr-list), .chem-open :is(.cm-rel, .cm-vids) > div { display: contents; }
+  .chem-open .cm-more .vod-pick-sec { margin: 0; min-width: 0; line-height: 16px; overflow-wrap: anywhere; }
+  .chem-open .vod-pick-sec.cm-close-head { padding-right: 34px; }
+  .chem-open .cm-more .cr-row { min-width: 0; min-height: 32px; padding: 3px 7px; gap: 6px; }
+  .chem-open .cr-txt { text-wrap: pretty; }
+  .chem-open .cr-row i { margin-left: 5px; }
+  .chem-open .cr-row span:last-child { max-width: min(105px, 45%); }
+  .chem-open .cr-row.cm-wide span:last-child { max-width: 186px; }
+  .chem-open .cr-row:has(img:nth-child(5)) { padding-block: 4px; }
+  .chem-open .cr-row:has(img:nth-child(5)) span:last-child { max-width: 105px; }
+  .chem-open .cr-row:is(.cm-wide, :has(img:nth-child(5))) i { display: block; margin: 0; }
+  .chem-open .cm-more .card-text { margin-top: 4px; }
+  .chem-open .cm-more .card-name-row { min-width: 0; gap: 3px; margin-bottom: 0; }
+  .chem-open .cm-more .card-title { margin-top: 0; }
+  .chem-open .cm-more .card-name { font-size: 13px; }
+  .chem-open .cm-more .card-btime { font-size: 12px; }
+  .chem-open .lp-rows, .chem-open .lp-rows .day-item { min-width: 0; }
+  /* 닫힌 카드의 공통 높이를 잴 동안에는 원래 카드만 한 칸을 차지한다. */
+  .chem-sizing { display: contents; }
+  .chem-sizing > .chem-card { grid-area: auto !important; }
+  .chem-sizing > :is(.lr-close, .cm-more) { position: absolute; width: 0; height: 0; overflow: hidden; }
+
   .cm-more :is(.cm-side, .cm-main) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; min-width: 0; }
   .cm-more .cm-main:empty, .cm-more .cm-side:empty { display: none; }
-  .cm-name { font-size: 16px; font-weight: 700; line-height: 20px; padding-right: 30px; overflow-wrap: anywhere; }
   .cm-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .cm-photo { gap: 0; }
   .cm-more .vod-pick-sec { margin: 0 0 6px; }
   .cm-more .ds-vods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
   .cm-side .ds-vods { grid-template-columns: minmax(0, 1fr); }
-  .chem-open[style*="--span: 2"] .cm-main .ds-vods { grid-template-columns: minmax(0, 1fr); }
-  .chem-open[style*="--span: 2"] .cm-main .ds-vods:has(> :nth-child(3)) { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }   /* 두 열 격자에서만 — 셋 이상이면 넓은 격자는 세 칸이다 */
   .cm-more :is(.ds-vod, .cal-vod) { width: auto; min-width: 0; }
   .cr-list { display: grid; gap: 6px; }
   .cm-more .cr-row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 4px 8px; background: var(--cell); border: 1px solid var(--border); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; text-align: left; cursor: pointer; }
@@ -2873,20 +2882,6 @@
   .cr-row i { margin-left: 8px; font-style: normal; font-weight: 400; color: var(--muted); }
   .cr-row span:last-child { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; flex: none; max-width: 105px; margin-left: auto; }   /* 105 = 얼굴 넷(한 줄 최대 4명) */
   .cr-row img { width: 24px; height: 24px; object-fit: cover; border: 1px solid var(--border); }
-  @container chem-col (max-width:480px) {   /* 한 열: 아래로만. 사진 → 영상 → 연관 케미, ✕는 첫 구획 머리의 오른쪽 */
-    .chem-open { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 14px; padding-bottom: 14px; }
-    .chem-open > .chem-card { margin: -1px -1px -15px; }
-    .chem-open > .lr-close { grid-area: 2 / 1; }
-    .chem-open :is(.cm-side, .cm-main) { display: contents; }
-    .chem-open :is(.cm-name, .cm-part) { margin-inline: 14px; min-width: 0; }
-    .chem-open .cm-name { order: 1; }
-    .chem-open .cm-photo { order: 2; }
-    .chem-open .cm-vids { order: 3; }
-    .chem-open .cm-rel { order: 4; }
-    .chem-open .cm-main > .cm-part:first-child { --sec-h: 0px; }
-    .chem-open:not(:has(.cm-name)) .cm-part.cm-photo, .chem-open:not(:has(.cm-name, .cm-photo)) .cm-part.cm-vids, .chem-open:not(:has(.cm-name, .cm-photo, .cm-vids)) .cm-part.cm-rel { --sec-h: 44px; }
-    .chem-open .cm-more .ds-vods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
   /* 관계도: 이름 줄 아래로. 타일은 칸을 꽉 채워 두 칸, 넓으면 세 칸 · 얼굴 원은 위에 붙어 따라온다(2027-01-01 Crenop 본문 손질 3 '13-2: 다') */
   .cx-item > .cm-more { margin-top: 8px; border: 1px solid var(--border); padding: 12px; display: grid; gap: 14px; }
   .cx-item > .cm-more .ds-vods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3050,6 +3045,80 @@
     .chem-group-grid .chem-group-members.cols4:has(> :nth-child(5)) { grid-template-columns: repeat(8, 22px); }
     .chem-grid.chem-show-desc .chem-group-grid .chem-card:has(.chem-group-members > :nth-child(5)) .chem-ndesc { -webkit-line-clamp: 4; }
   }
+
+  /* 커진 카드 안에서는 한 열이어도 이름 아래에 얼굴을 둔다. 닫힌 카드의 실측 min-height는 접을 때 다시 쓴다. */
+  .chem-open > .chem-card { display: flex; flex-direction: column; align-items: stretch; min-width: 0; min-height: 0 !important; padding: 0; border: 0; background: none; box-shadow: none; }
+  .chem-open .chem-head { min-width: 0; align-items: center; justify-content: center; min-height: 32px; margin-bottom: 8px; }
+  .chem-open .chem-body { justify-content: center; padding-bottom: 4px; }
+  .chem-open .chem-group-members.cols4.n4 { grid-template-columns: repeat(8, 24px); }
+  .chem-open .chem-group-members.cols4.n4 .chem-member { width: 48px; }
+  .chem-open .chem-head:has(.chem-name-sep) { min-height: 36px; }
+  .chem-open .chem-name:has(.chem-name-sep) { position: relative; display: flex; flex-wrap: wrap; justify-content: center; min-width: 0; text-align: center; }
+  .chem-open .chem-name-sep { display: none; }
+  .chem-open .chem-name:has(.chem-name-sep) > .chem-name-part {
+    display: inline-flex; align-items: center; min-height: 36px; margin: 0; padding: 0 12px; max-width: 100%; word-break: keep-all;
+    /* 가로선 1px은 이름 줄이 맡는다. 세로선과 고른 면은 그 아래에서 시작한다. */
+    background: var(--cm-rule, none) left bottom / 1px calc(100% - var(--cm-y, 0px)) no-repeat,
+      linear-gradient(var(--cm-fill, transparent), var(--cm-fill, transparent)) right bottom / calc(100% - var(--cm-x, 0px)) calc(100% - var(--cm-y, 0px)) no-repeat;
+  }
+  .chem-open .chem-name-part.cm-divider { --cm-x: 1px; --cm-rule: var(--edge-y); }
+  .chem-open .chem-name-part.cm-above { --cm-y: 1px; }
+  .chem-open .chem-name-part.cm-divider.cm-below { --cm-rule: linear-gradient(transparent, var(--cell-line) 12px); }
+  .chem-open .chem-name-part.cm-divider.cm-above { --cm-rule: linear-gradient(var(--cell-line) calc(100% - 12px), transparent); }
+  .chem-open .chem-name-part.cm-divider.cm-above.cm-below { --cm-rule: linear-gradient(var(--cell-line), var(--cell-line)); }
+  .chem-open .chem-name:has(.chem-name-sep) .chem-name-part.dim { opacity: 1; }
+  .chem-open .chem-name:has(.chem-name-sep) .dim:not([aria-expanded]) .hv { opacity: 0.35; }
+  .chem-open .chem-name:has(.chem-name-sep) .has-link:hover { --cm-fill: var(--cell-hover); color: var(--text); }
+  .chem-open .chem-name:has(.chem-name-sep) .has-link:hover .chem-name-link { color: var(--muted); }
+  .chem-open .chem-head .chem-name:has(.chem-name-sep) .chem-name-part.has-link[aria-expanded="true"] { --cm-fill: var(--choice-bg); color: var(--choice-ink); --focus-ring: var(--choice-ink); }
+  .chem-open .chem-head .chem-name:has(.chem-name-sep) .chem-name-part.has-link[aria-expanded="true"] .chem-name-link { color: inherit; }
+  .chem-open .chem-name:has(.chem-name-sep) > .chem-name-part:focus-visible { outline-offset: -3px; }   /* 칸이라 안쪽 — 바깥에 그리면 연 칸의 선이 카드 바탕과 같은 색이 된다 */
+  :root[data-theme="light"] .chem-open .chem-name:has(.chem-name-sep) .chem-name-part.has-link:hover .hv { background: none; }
+  /* 마지막 낱말과 앞 글을 한 flex 항목에 두어 사이 공백을 지킨다. */
+  .chem-open .chem-name:has(.chem-name-sep) .hv { display: block; min-width: 0; overflow-wrap: anywhere; }
+  .chem-open .chem-nlist { min-width: 0; }
+  .chem-open .chem-nlist .chem-ndesc { text-wrap: balance; }
+  .chem-open .chem-ndesc .cm-arrow { display: inline-block; white-space: nowrap; }
+  /* 열은 목록에서 맞추고, 한 줄의 면과 구분선은 그 줄에 붙인다. 글 19px + 여백 8px + 선 1px. 잉크가 위로 치우쳐 위쪽을 더 띄운다. */
+  .chem-grid.chem-show-desc .chem-group-grid .chem-open .chem-card .chem-head .chem-nlist:has(> :nth-child(2)) {
+    grid-auto-rows: auto; row-gap: 1px; margin-block: -4px;
+  }
+  .chem-open .chem-nrow:not(:only-child) {
+    position: relative; display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center;
+    padding-block: 5px 3px; row-gap: 1px; pointer-events: none; isolation: isolate;
+  }
+  .chem-open .chem-nrow:not(:only-child) > * { pointer-events: auto; }
+  .chem-open .chem-nrow:not(:only-child) .chem-ndesc { line-height: 17px; margin-block: -1px 1px; }
+  .chem-open .chem-nrow + .chem-nrow::before {
+    content: ""; position: absolute; inset: -1px -8px auto; height: 1px; background: var(--edge-x);
+  }
+  .chem-grid.chem-show-desc .chem-open .chem-nlist .chem-nrow.has-link:not(:only-child)[aria-expanded] { --focus-ring: var(--choice-ink); }
+  .chem-grid.chem-show-desc .chem-open .chem-nlist .chem-nrow.has-link:not(:only-child)[aria-expanded] :is(.chem-name-part, .chem-nicon, .chem-ndesc, .chem-name-link) { color: var(--choice-ink); opacity: 1; transition: none; }
+  .chem-grid.chem-show-desc .chem-open .chem-nlist .chem-nrow.has-link:not(:only-child)[aria-expanded] .hv { background: none; }
+  /* 면은 그 줄의 글만큼 — 꺾인 설명은 상자가 글보다 넓어 양 끝(--cm-start · --cm-end)은 chemNameLines가 잰다. */
+  .chem-grid.chem-show-desc .chem-open .chem-nlist .chem-nrow.has-link:not(:only-child)[aria-expanded]::after {
+    content: ""; position: absolute; z-index: -1; inset-block: 0; background: var(--choice-bg);
+    left: calc(var(--cm-start, 0px) - 10px); right: calc(var(--cm-end, 0px) - 10px);
+  }
+  .chem-grid.chem-show-desc .chem-open .chem-head:has(.chem-nlist) { padding-top: 8px; }
+  @container chem-col (width > 480px) {
+    .chem-grid.chem-show-desc .chem-open .chem-nlist { grid-template-columns: auto auto minmax(0, auto); grid-auto-rows: minmax(19px, auto); }
+    .chem-open .chem-nlist .chem-ndesc { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }   /* 이름 칸이 반 장 단위로 좁아져 한 줄이면 잘린다 */
+    .chem-open .chem-nlist .chem-name-part { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+  }
+
+  @container chem-col (max-width: 480px) {
+    .chem-open .chem-body { padding-bottom: 0; }
+    .chem-open .chem-head { margin-bottom: 4px; min-height: 36px; padding-inline: 32px; }
+    .chem-grid.chem-show-desc .chem-open .chem-head:has(.chem-nrow + .chem-nrow) { padding-right: 42px; }
+    .chem-grid.chem-show-desc .chem-open .chem-nlist .chem-ndesc { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+    .chem-grid.chem-show-desc .chem-open .chem-card .chem-head .chem-nrow:not(:only-child) .chem-ndesc:not(:empty) { display: block; }
+    .chem-grid.chem-show-desc .chem-open .chem-card .chem-head .chem-nrow-below:not(:only-child) .chem-ndesc { margin: 0; }
+    .chem-grid.chem-show-desc .chem-open .chem-card:has(.chem-group-members > :nth-child(4)) .chem-nrow:not(:only-child) .chem-ndesc { margin: 0; }
+    /* 설명이 이름 아래에 서는 줄은 작은 글자가 바닥에 더 가까워 아래를 1px 더 띄운다. */
+    .chem-open .chem-nrow-below:not(:only-child), .chem-open .chem-card:has(.chem-group-members > :nth-child(4)) .chem-nrow:not(:only-child):has(.chem-ndesc:not(:empty)) { padding-bottom: 4px; }
+  }
+
 
   /* ── 썸네일 탭 (2026-08-31 달력 탭 신설 · 2026-09-02 썸네일 모아보기 이관 · 2026-09-06 썸네일만 남기고 압축) ──────
      좌 = 달력 / 우 = 기둥(멤버 스트립 13 · 종류 다시보기/유튜브 · 연/월). 시트 행(컨텐츠·일정)은 이 탭에 없다(컨텐츠 탭·보조바 일정 목록 몫).
@@ -3934,9 +4003,9 @@
   .profile-member-photo.no-pic:not(:has(.mi-table)) { display: none; }
   .profile-member-photo:has(.mi-table) { display: grid; align-content: start; }
   .profile-member-photo:has(.mi-table) > img { visibility: hidden; }
-  .mi-table { position: relative; min-width: 0; border-right: 1px solid var(--border); }
+  .mi-table { position: relative; min-width: 0; border-top: 1px solid var(--border); border-right: 1px solid var(--border); }
   .mi-table > .lr-head { height: 44px; }
-  .mi-collect-row { display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 36px; padding: 0 16px; border-bottom: 1px solid var(--border); }
+  .mi-collect-row { display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 37px; padding: 0 16px; border-bottom: 1px solid var(--border); }
   @container profile (max-width: 740px) { .mi-table { display: none; } .profile-member-photo:has(.mi-table) > img { visibility: visible; } }
   .swap.mi-view > .lr-head { padding-left: 16px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
   .swap.mi-view > .lr-body { padding: 0; border: 1px solid var(--border); border-top: 0; background: var(--surface); box-shadow: var(--sh-box); }
@@ -4378,9 +4447,9 @@
   }
   /* 누르는 칸은 생방송 카드처럼 2px 뜨고 사진은 제 틀 안에서 조금 커진다. 뜬 만큼 아래에 빈 판(::after)을 깔아 아래 끝에서 올라갔다 내려갔다 하지 않게 한다 */
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-    :is(.content-card:is(a, button):not(.cc-stage *), button.hall-card, :is(a, button).cal-cell, :is(a, button).day-session, .day-item:is(a, button), .stats-kv, .vs-tile, .ds-vod, .bv-tile) { transition: translate 0.16s var(--rise-ease), border-color 0.16s, box-shadow 0.16s, background-color 0.16s, color 0.16s; }
-    :is(.content-card:is(a, button):not(.cc-stage *), button.hall-card, :is(a, button).cal-cell, :is(a, button).day-session, .day-item:is(a, button), .stats-kv, .vs-tile, .ds-vod, .bv-tile):hover { translate: 0 -2px; }
-    :is(.content-card:is(a, button):not(.cc-stage *), button.hall-card, :is(a, button).cal-cell, :is(a, button).day-session, .day-item:is(a, button), .stats-kv, .vs-tile, .ds-vod, .bv-tile):hover::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 3.5px; z-index: -1; }
+    :is(.content-card:is(a, button):not(.cc-stage *), button.hall-card, :is(a, button).cal-cell, :is(a, button).day-session, .day-item:is(a, button), .vs-tile, .ds-vod, .bv-tile) { transition: translate 0.16s var(--rise-ease), border-color 0.16s, box-shadow 0.16s, background-color 0.16s, color 0.16s; }
+    :is(.content-card:is(a, button):not(.cc-stage *), button.hall-card, :is(a, button).cal-cell, :is(a, button).day-session, .day-item:is(a, button), .vs-tile, .ds-vod, .bv-tile):hover { translate: 0 -2px; }
+    :is(.content-card:is(a, button):not(.cc-stage *), button.hall-card, :is(a, button).cal-cell, :is(a, button).day-session, .day-item:is(a, button), .vs-tile, .ds-vod, .bv-tile):hover::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 3.5px; z-index: -1; }
     :is(.content-card:is(a, button):not(.cc-stage *), button.hall-card, :is(a, button).cal-cell):hover { overflow: clip; overflow-clip-margin: 3.5px; }   /* 칸 밖을 자르는 칸 — 빈 판이 나올 만큼만 연다 */
     :is(.content-card:is(a, button):not(.cc-stage *), button.hall-card, :is(a, button).cal-cell:not(.today), :is(a, button).day-session, .day-item:is(a, button)):hover { box-shadow: var(--sh-lift), var(--sh-ctl); }
     .content-card-img { overflow: hidden; }
@@ -5010,7 +5079,7 @@
 </div>
 
 <script>
-const BUILD = '2027-01-02b';
+const BUILD = '2027-01-02e';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -10369,7 +10438,7 @@ function fitChemMap() {
 }
 const chemMapRO = new ResizeObserver(fitChemMap);
 window.addEventListener('resize', fitChemMap);
-function chemMoreHtml(name, { urls, refs }, relRowHtml, title) {
+function chemMoreHtml(name, { urls, refs }, relRowHtml) {
   const sec = manualLinkSections(urls), part = (cls, html) => html ? `<div class="cm-part ${cls}">${html}</div>` : '';
   const rel = part('cm-rel', refs.length ? (refs.groups || [{ names: refs, selfAt: refs.selfAt }]).map(g => {   // 묶음이 둘 이상이면 묶음마다 제목 + 자기 줄도 묶음마다(chemRelatedMap)
     const rows = g.names.map(nm => relRowHtml(nm, false));
@@ -10377,17 +10446,17 @@ function chemMoreHtml(name, { urls, refs }, relRowHtml, title) {
     return `<div><div class="vod-pick-sec" data-kind="chem">${SVG_ICONS.chemistry}<span>연관 케미${g.label ? ' · ' + escapeHtml(g.label) : ''}</span></div><div class="cr-list">${rows.join('')}</div></div>`;
   }).join('') : '');
   const photo = part('cm-photo', sec.photo), vids = part('cm-vids', LINK_SEC_ORDER.filter(k => k !== 'photo' && sec[k]).map(k => `<div>${sec[k]}</div>`).join(''));
-  // 오른쪽이 비면 사진이, 사진도 없으면 연관 케미가 그 자리에 선다
+  // 관계도에서 영상·글이 없으면 사진이, 사진도 없으면 연관 케미가 주 묶음이다. 격자도 이 묶음의 그림 수로 바깥 칸 수를 정한다.
   const main = vids || photo || rel;
-  return `<div class="cm-side">${[rel, photo].filter(x => x !== main).join('')}</div><div class="cm-main">${title ? `<div class="cm-name">${escapeHtml(name)}</div>` : ''}${main}</div>`;
+  return `<div class="cm-side">${[rel, photo].filter(x => x !== main).join('')}</div><div class="cm-main">${main}</div>`;
 }
-function fillChemMore(name, info, relRowHtml, onRow, title) {
+function fillChemMore(name, info, relRowHtml, onRow) {
   const more = chemOpen?.name === name ? chemOpen.more : document.createElement('div');
   let was = chemOpen?.more === more ? chemOpen.html : '';
   more.className = 'cm-more';
   more.onclick = e => { const row = e.target.closest('.cr-row'); if (row) onRow(row); };
   const paint = () => {
-    const html = chemMoreHtml(name, info, relRowHtml, title);
+    const html = chemMoreHtml(name, info, relRowHtml);
     if (html === was) return;
     const restore = focusOnRedraw(more, 'button, a', el => el.dataset.rel || el.href);
     more.innerHTML = html;
@@ -10407,12 +10476,150 @@ function chemPlace() {
   el.style.gridArea = '';   // 넓을 때 준 자리가 남으면 좁아진 격자에 여분 열이 생겨 열 수를 잘못 센다
   const n = getComputedStyle(el.parentNode).gridTemplateColumns.split(' ').length, cards = [...el.parentNode.children], i = cards.indexOf(el);
   const span = Math.min(chemOpen.more.querySelectorAll('.cm-main .cal-vod').length < 3 ? 2 : 3, n);
-  el.style.setProperty('--span', String(span));
-  if (n < 2) return;
   const put = rows => { el.style.gridArea = `${Math.floor(i / n) + 1} / ${Math.min(i % n, n - span) + 1} / span ${rows} / span ${span}`; };
-  put(1);
+  if (n > 1) put(1);
+  layoutChemMore(chemOpen, span);
   if (span < n) put(Math.max(1, Math.ceil((el.offsetHeight - 20) / (Math.max(...cards.filter(c => c !== el).map(c => c.offsetHeight)) + 14))));
 }
+// 여러 이름의 구분선은 실제로 꺾인 곳에서 끊는다. 줄이 바뀌면 다음 줄 위에 가로선 하나.
+function chemNameLines(card) {
+  const line = card.querySelector('.chem-name'), parts = [...line.querySelectorAll('[data-cname]')];
+  if (parts.length < 2) return;
+  const row = card.querySelector('.chem-nrow[aria-expanded]');
+  if (row?.clientWidth) {   // 설명 보기 켬: 연 줄의 글과 그림이 실제로 끝나는 곳. 한 열의 그림은 폭 0이라 이름 칸의 상자(오른쪽 여백이 그림 자리)로 잰다.
+    const box = row.getBoundingClientRect();
+    const rects = [...row.querySelectorAll('.chem-name-part, .chem-nicon, .chem-ndesc > span')].map(e => e.getBoundingClientRect()).filter(r => r.width);
+    row.style.setProperty('--cm-start', Math.min(...rects.map(r => r.left)) - box.left + 'px');
+    row.style.setProperty('--cm-end', box.right - Math.max(...rects.map(r => r.right)) + 'px');
+  }
+  if (!line.clientWidth) return;
+  const ys = parts.map(p => p.offsetTop), lines = [];
+  parts.forEach((p, i) => {
+    const same = i > 0 && ys[i] === ys[i - 1];
+    p.classList.toggle('cm-divider', same);
+    p.classList.toggle('cm-above', ys[i] > ys[0]);
+    p.classList.toggle('cm-below', ys[i] < ys[ys.length - 1]);
+    if (i && !same) lines.push(`var(--edge-x) 0 ${ys[i]}px / 100% 1px no-repeat`);
+  });
+  line.style.background = lines.join(', ');
+}
+// 가로 한 칸은 그림 반 장(틈 12 포함), 세로 한 칸은 4px. 자료 종류는 합치지 않고 머리마다 새로 시작한다.
+function layoutChemMore({ el, card, more }, outer) {
+  const sections = [...more.querySelectorAll('.vod-pick-sec')].map(head => {
+    const list = head.nextElementSibling;
+    return { head, list, kind: head.dataset.kind, items: [...list.children] };
+  });
+  const related = sections.filter(s => s.kind === 'chem'), media = sections.filter(s => s.list.matches('.ds-vods')), links = sections.filter(s => s.list.matches('.lp-rows'));
+  const first = media[0], last = media.at(-1), many = last?.items.length || 0;
+  const count = media.reduce((n, s) => n + s.items.length, 0), phone = outer === 1, wide = outer === 3;
+  const avail = el.getBoundingClientRect().width - 14;   // 양쪽 테두리와 안 여백을 빼고 끝 틈 하나를 더한다
+  const column = !phone && related.some(s => s.items.length > 3 || s.items.some(e => e.querySelectorAll('img').length > 4));
+  const solo = count === 1 && !phone && !column && !links.length, lone = solo && !related.length && first.kind === 'photo';
+  const flank = wide && media.length === 2 && many === 6 && avail < 828;
+  const side = wide && media.length === 1 && (count === 3 || count === 6);
+  const topBoth = wide && !related.length && count <= 5;
+  const headPhoto = wide && !topBoth && media.length > 1 && first.kind === 'photo' && first.items.length === 1;
+  // 828부터는 여섯 장을 넣어도 한 장에 126px. 긴 연관 목록은 전용 열을 둔다.
+  let per = 2;
+  if (!phone) {
+    if (column) per = count === 2 && avail > 520 ? 3 : 2;
+    else if (lone) per = 3;
+    else if (side || flank) per = 5;
+    else if (wide) per = many === 6 && avail >= 828 ? 6 : Math.min(5, Math.max(3, headPhoto ? many : count));
+    else if (count === 4 && avail >= 540) per = 4;
+  }
+  const span = per * 2, unit = Math.floor(avail / span), thumb = (2 * unit - 12) * 9 / 16;
+  el.style.gridTemplateColumns = `repeat(${span}, ${unit - 12}px)`;
+  el.style.paddingLeft = 12 + Math.floor((avail - span * unit) / 2) + 'px';
+  const up = h => Math.ceil(h / 4) * 4;
+  const row = (e, y, h) => { e.style.gridRow = `${1 + y / 4} / span ${h / 4}`; };
+  const place = (e, x, y, w, h) => {
+    e.style.gridColumn = `${x + 1} / span ${w}`;
+    if (!h) {
+      e.style.gridRow = 'auto';
+      e.style.height = 'max-content';
+      h = up(e.getBoundingClientRect().height + (e === card ? (phone ? 4 : 12) : 0));
+      e.style.height = '';
+    }
+    row(e, y, h);
+    return y + h;
+  };
+  const heading = (s, x, y, w) => {
+    const beside = y === 0;
+    s.head.classList.toggle('cm-close-head', beside && x + w === span);
+    return place(s.head, x, y, w, beside ? 44 : 24);
+  };
+  const rel = (x, y, w) => {
+    for (const s of related) {
+      y = heading(s, x, y, w);
+      for (const e of s.items) {
+        e.classList.toggle('cm-wide', w * unit - 12 >= 430 && s.items.length >= 4);
+        y = place(e, x, y, w) + 4;
+      }
+      y += 8;
+    }
+    return y - 12;
+  };
+  const group = (s, x, y, n) => {
+    y = heading(s, x, y, n * 2);
+    const h = up(thumb + (s.kind === 'photo' ? 0 : 40)), stride = h + (phone ? 8 : 12);
+    s.items.forEach((e, i) => place(e, x + 2 * (i % n), y + stride * Math.floor(i / n), 2, h));
+    return y + stride * (Math.ceil(s.items.length / n) - 1) + h;
+  };
+  const texts = (x, y, w) => {
+    for (const s of links) y = place(s.list, x, heading(s, x, y, w), w) + 8;
+    return y - 8;
+  };
+  const mediaRows = (list, y) => {
+    let used = 0, end = y;
+    for (const s of list) {
+      const n = Math.min(per, s.items.length);
+      if (used + n > per) { used = 0; y = end + 12; }
+      end = Math.max(end, group(s, used * 2, y, n));
+      used += n;
+    }
+    return end;
+  };
+  let end;
+  if (column) {
+    end = place(card, 0, 0, 2);
+    const right = rel(2, 0, span - 2);
+    if (!count && !links.length) row(card, 0, Math.max(end, right));
+    if (links.length) end = texts(0, end + 8, 2);
+    for (const s of media) end = group(s, 0, end + 4, 1);
+  } else if (flank) {
+    end = place(card, 0, 0, 4);
+    group(last, 4, 0, 3);
+    if (related.length) end = rel(0, end + 4, 4);
+    if (links.length) end = texts(0, end + 8, 4);
+    group(first, 1, end + 4, 1);
+  } else if (solo || side) {
+    const w = solo && !lone ? 2 : 4;
+    end = place(card, 0, 0, w);
+    const right = group(first, w, 0, per - w / 2);
+    if (related.length) end = rel(0, end + 4, w);
+    if (links.length) texts(0, end + 8, w);
+    if (!related.length && !links.length) row(card, 0, Math.max(right, end));
+  } else if (!phone && links.length && count === 1) {
+    end = place(card, 0, 0, 2);
+    if (related.length) end = Math.max(end, rel(2, 0, 2));
+    row(card, 0, end);
+    texts(0, end + 4, 2);
+    group(first, 2, end + 4, 1);
+  } else {
+    const pair = !phone && related.length, extra = headPhoto ? 2 : 0;
+    const w = pair ? Math.floor((span - extra) / 2) : span - extra;
+    end = place(card, 0, 0, w);
+    if (pair) end = Math.max(end, rel(w, 0, span - w - extra));
+    if (headPhoto) end = Math.max(end, group(first, span - 2, 0, 1));
+    row(card, 0, end);
+    if (links.length) end = texts(0, end + 8, span);
+    if (count) end = mediaRows(media.slice(headPhoto ? 1 : 0), end + 4);
+    if (phone && related.length) rel(0, end + 4, span);
+  }
+  chemNameLines(card);
+}
+
 function growChemCard(card) {
   const el = document.createElement('div');
   el.className = 'chem-open';
@@ -10421,29 +10628,42 @@ function growChemCard(card) {
   el.prepend(card);
   el.append(chemOpen.more);
   el.children[1].onclick = closeChemCard;
+  for (const part of card.querySelectorAll('[data-cname]')) {
+    if (part.dataset.cname !== chemOpen.name) continue;
+    part.setAttribute('aria-expanded', 'true');
+    part.querySelector('[role="button"]')?.setAttribute('aria-expanded', 'true');
+  }
   Object.assign(chemOpen, { el, card });
   chemPlace();
 }
 function shrinkChemCard() {
-  chemOpen.el.replaceWith(chemOpen.card);
+  const { card, el } = chemOpen;
+  card.style.gridArea = '';
+  card.querySelector('.chem-name').style.background = '';
+  card.querySelectorAll('.chem-name > [data-cname]').forEach(e => e.classList.remove('cm-divider', 'cm-above', 'cm-below'));
+  card.querySelectorAll('[aria-expanded]').forEach(e => {
+    e.removeAttribute('aria-expanded');
+    e.style.removeProperty('--cm-start');
+    e.style.removeProperty('--cm-end');
+  });
+  el.replaceWith(card);
   chemOpen = null;
 }
 const moveChemCards = (card, change, opens) => slideOpen(() => [...document.querySelectorAll('#chemistryBody .chem-group-title, #chemistryBody .chem-group-grid > *')], () => card.closest('.chem-open') || card, change, opens, chemTop(), el => el.matches('.chem-open') ? el.firstElementChild : el);
-const chemMany = card => card.querySelectorAll('.chem-name > [data-cname]').length > 1;   // 이름이 둘 이상인 카드는 편 이름을 머리에 적는다
 const chemNameIn = (card, name) => [...card.querySelectorAll('[tabindex="0"]')].find(x => x.closest('[data-cname]').dataset.cname === name && x.getClientRects().length);
 function openChemCard(card, name, info, relRowHtml, onRow) {
   if (chemOpen?.name === name && chemOpen.card === card) { closeChemCard(); return; }
   const same = chemOpen?.card === card, from = card.getBoundingClientRect();
   moveChemCards(card, () => {
     if (chemOpen) shrinkChemCard();
-    fillChemMore(name, info, relRowHtml, onRow, chemMany(card));
+    fillChemMore(name, info, relRowHtml, onRow);
     growChemCard(card);
   }, true);
   const { el, more } = chemOpen;
   (same ? chemNameIn(card, name) : el.children[1])?.focus({ preventScroll: true });
   if (!calRotMotion()) return;
   if (!same) el.animate({ clipPath: [`inset(0 ${el.offsetWidth - from.width}px ${el.offsetHeight - from.height}px 0)`, 'inset(0)'] }, SLIDE);
-  [...more.children, ...(same ? [] : [el.children[1]])].forEach(x => x.animate({ opacity: [0, 1] }, { duration: RISE_MS, delay: 250, fill: 'backwards', easing: RISE_EASE }));
+  [...more.querySelectorAll('.vod-pick-sec, .cr-row, .cal-vod, .lp-rows'), ...(same ? [] : [el.children[1]])].forEach(x => x.animate({ opacity: [0, 1] }, { duration: RISE_MS, delay: 250, fill: 'backwards', easing: RISE_EASE }));
 }
 function closeChemCard() {
   const { card, name } = chemOpen;
@@ -13469,7 +13689,7 @@ function computeMonthSummary(memberStats, year, month1, nowMs = Date.now()) {
     if (s.end) {
       const endMs = new Date(s.end).getTime();
       if (!isNaN(endMs) && endMs > startMs) result.totalDurationMs += (endMs - startMs);
-    }
+    } else if (nowMs >= monthStart && nowMs < monthEnd && nowMs > startMs) result.totalDurationMs += nowMs - startMs;   // 진행 중인 방송은 이번 달에서만 지금까지 더한다(방송 일수 · 평균 시간 · 시간대 표와 같은 기준 — 지난달의 끝나지 않은 기록은 뺀다). 해 합계 computeAnnualSums · 명전 hallSumMonths와 같은 셈
     if (s.viewer_peak && s.viewer_peak > result.viewerPeak) result.viewerPeak = s.viewer_peak;
     if (s.viewer_sum) result.viewerSum += s.viewer_sum;
     if (s.viewer_count && s.viewer_sum > 0) result.viewerCount += s.viewer_count;   // 합 0인 방송(비번 등)은 분모에서 뺀다 — 행 표시·평균 시청자순과 같은 기준(2026-09-27 D11 Q5 '나')
@@ -13996,7 +14216,7 @@ function computeAnnualSums(year, nowMs = Date.now()) {
         if (s.end) {
           const e = new Date(s.end).getTime();
           if (!isNaN(e) && e > t) annualSums[m.id].totalDurationMs += (e - t);
-        }
+        } else if (nowMs >= monthStart && nowMs < monthEnd && nowMs > t) annualSums[m.id].totalDurationMs += nowMs - t;   // 진행 중인 방송(computeMonthSummary와 같은 셈)
         if (s.viewer_peak && s.viewer_peak > annualSums[m.id].viewerPeak) annualSums[m.id].viewerPeak = s.viewer_peak;
         if (s.viewer_sum) annualSums[m.id].viewerSum += s.viewer_sum;
         if (s.viewer_count && s.viewer_sum > 0) annualSums[m.id].viewerCount += s.viewer_count;   // 달 합계와 같이 합 0인 방송은 뺀다(D11 Q5)
@@ -14466,7 +14686,7 @@ function computeTimeOfDayMinutes(sessionsByDate, year, month1, isCurrentMonth, n
 // 시간 통계 다섯 값(2026-09-02 Crenop 지정). 그 달 회차 기준.
 // 평균 시각은 '시계 위 평균'(원형 평균): 시각을 시계판의 방향으로 보고 방향의 평균을 낸다 — 23시와 1시의 평균이 0시가 되고(단순 평균이면 12시),
 // 새벽 시작은 새벽 시작 그대로 계산된다. 방향이 서로 상쇄돼 평균을 정할 수 없으면(고르게 퍼진 경우) '—'.
-// 평균 시간 = 총 방송시간 ÷ 회차(명전 후보 '평균 방송 길이'와 같은 정의). 진행 중 방송은 이번 달에서만 지금까지로 세고 종료 평균에선 뺀다.
+// 평균 시간 = 총 방송시간 ÷ 회차(명전 후보 '평균 방송 길이'와 같은 정의). 진행 중 방송은 이번 달에서만 지금까지로 세고 종료 평균에선 뺀다(방송 시간 합계도 같은 기준 — computeMonthSummary).
 // 시간대 분포 = 방송한 분(分)을 STATS_BANDS 넷으로 · 요일 분포 = STATS_DAYS 넷의 하루 평균 비율(STATS_DAY_MS 곁 주석).
 // 백분율은 반올림 뒤 합이 100이 되게 나머지가 큰 순으로 1씩 보정.
 function circularMeanMinutes(list) {
@@ -16918,7 +17138,7 @@ function renderChemistry() {
   // 이름 영역(2026-08-09 개정): 설명은 상단 '설명 보기' 토글 소관 — OFF는 케미명 가로 나열·가운데 정렬(구분자 ·, 아이콘은 이름 뒤 인라인),
   // ON은 [이름(우측정렬)] [아이콘 칸] [설명(좌측정렬)] 3열 — 아이콘을 칸으로 빼 이름 끝선을 맞춘다. 행 전체(이름·아이콘·설명)가 클릭·오버 대상.
   // D열이 링크를 정한다 — http(s)면 외부 클립(externalLink)·묶음 낱말로 이어진 케미가 있으면 연관 케미(link), 묶일 상대가 없는 낱말·오타는 링크 강등.
-  // 2026-09-09: D열이 여러 항목(주소들 + 연관 케미명들)이 되고 누르면 언제나 모달 — 주소는 유튜브 타일·게시글/링크 행, 연관 케미는 이름 행(누르면 그 카드로 점프).
+  // D열은 여러 항목(주소들 + 연관 케미명들)을 받는다 — 주소는 유튜브 타일·게시글/링크 행, 연관 케미는 이름 행(누르면 그 카드로 점프).
   // isUrl은 그림 분기(주소가 하나라도 있으면 externalLink, 참조뿐이면 link). 연관 케미 이름들 = relatedOf(자기 자신·중복 없음, 시트 줄 차례)
   const linkInfo = (e) => {
     const urls = withTabVideos(withTabPhotos(e.links || [], 'chem', e.name), 'chem', e.name), refs = relatedOf.get(e) || [];   // 사진 탭의 그 케미 사진도(2026-10-30) · 유튜브 탭의 영상도(30f) — 사진·영상만 있는 케미도 링크가 생긴다
@@ -16998,15 +17218,16 @@ function renderChemistry() {
     const nameHtml = linkIco ? `${escapeHtml(head)}<span class="cn-tail">${escapeHtml(tail)}${linkIco}</span>` : escapeHtml(e.name);
     return { active, html: `<span class="chem-name-part${active ? '' : ' dim'}${link ? ' has-link' : ''}"${link ? ' role="button" tabindex="0"' : ''} data-cname="${escapeHtml(e.name)}" data-clip="${escapeHtml(link)}"><span class="hv">${nameHtml}</span></span>` };   // 이름 없는 행의 폴백 표기도 보통 이름과 같은 글자(2026-09-10 Crenop: 흐린 글자 철회)
   };
-  const rowHtml = (e) => {   // ON 3열용 행 — 래퍼(display:contents)가 데이터·클릭·오버를 행 단위로 담당
+  const rowHtml = (e) => {   // ON 3열용 행 — 래퍼가 데이터·클릭·오버를 행 단위로 담당
     const active = e.types.some(t => chemFilterTypes.has(t));
     const info = linkInfo(e); const { link } = info;
     const ico = link ? `<span class="chem-nicon">${linkIcons(info)}</span>` : '<span class="chem-nicon"></span>';
     // 그림을 이름 속에도 한 벌(.chem-nicon-in) — 1열은 이것을 이름 바로 뒤에 보이고 아이콘 칸을 숨긴다, 여러 열은 반대(케미 1열 곁 주석).
     //   이름 글자는 쪼개지 않는다 — partSpan처럼 마지막 낱말을 따로 감싸면 여러 열 켬 화면의 이름이 0.1px 움직여 글자 픽셀이 달라졌다(2026-09-24 전후 캡처 대조)
     const nm = link ? `${escapeHtml(e.name)}<span class="chem-name-link chem-nicon-in">${linkIcons(info)}</span>` : escapeHtml(e.name);
-    //   초점(role·tabindex)은 상자가 있는 이름 칸에 — 행 래퍼는 display:contents라 상자가 없어 Tab이 건너뛰었다(2026-11-14 검토 6번). 누름·Enter는 행 래퍼로 올라가 같다
-    return `<span class="chem-nrow${active ? '' : ' dim'}${link ? ' has-link' : ''}" data-cname="${escapeHtml(e.name)}" data-clip="${escapeHtml(link)}"><span class="chem-name-part"${link ? ' role="button" tabindex="0"' : ''}><span class="hv">${nm}</span></span>${ico}<span class="chem-ndesc">${escapeHtml(e.desc)}</span></span>`;
+    //   초점(role·tabindex)은 상자가 있는 이름 칸에 — 기본 행 래퍼는 display:contents라 상자가 없어 Tab이 건너뛰었다(2026-11-14 검토 6번). 누름·Enter는 행 래퍼로 올라가 같다
+    const desc = escapeHtml(e.desc).replace(/([^\s→]+\s*→)/g, '<span class="cm-arrow">$1</span>');
+    return `<span class="chem-nrow${active ? '' : ' dim'}${link ? ' has-link' : ''}" data-cname="${escapeHtml(e.name)}" data-clip="${escapeHtml(link)}"><span class="chem-name-part"${link ? ' role="button" tabindex="0"' : ''}><span class="hv">${nm}</span></span>${ico}<span class="chem-ndesc">${desc ? `<span>${desc}</span>` : ''}</span></span>`;
   };
   const nameRowHtml = (entries) => {
     if (!entries) return null;
@@ -17113,7 +17334,7 @@ function renderChemistry() {
   const onChemRow = row => { if (row.matches('.self')) closeChemCard(); else { shrinkChemCard(); jumpToChem(row.dataset.rel); } };   // 연관 케미의 줄
   if (chemOpen) {   // 다시 그려도 커진 카드는 그대로. 거르기로 숨었으면 접힌 것
     const card = [...body.querySelectorAll('.chem-name-part.has-link')].find(x => x.dataset.cname === chemOpen.name)?.closest('.chem-card');
-    if (card) { fillChemMore(chemOpen.name, linkInfo(entryByName(chemOpen.name)), relRowHtml, onChemRow, chemMany(card)); growChemCard(card); } else chemOpen = null;
+    if (card) { fillChemMore(chemOpen.name, linkInfo(entryByName(chemOpen.name)), relRowHtml, onChemRow); growChemCard(card); } else chemOpen = null;
   }
   restore?.();
 
@@ -17136,7 +17357,8 @@ function renderChemistry() {
   if (descToggle) descToggle.addEventListener('click', () => {
     chemShowDesc = !chemShowDesc;
     const g = body.querySelector('.chem-grid');
-    if (g) g.classList.toggle('chem-show-desc', chemShowDesc);   // 재렌더 없이 즉시 전환(높이는 아래 실측으로 이미 고정)
+    if (g) g.classList.toggle('chem-show-desc', chemShowDesc);
+    chemPlace();
     descToggle.classList.toggle('on', chemShowDesc);
     descToggle.setAttribute('aria-pressed', String(chemShowDesc));
   });
@@ -17226,6 +17448,9 @@ if (document.fonts && document.fonts.addEventListener) document.fonts.addEventLi
 function fitChemHeights(grid) {
   const cards = [...grid.querySelectorAll('.chem-card')];
   if (!cards.length || !grid.clientWidth) return;
+  // 열린 카드도 원래 폭과 이름 줄로 재야 그 카드의 36px 칸이 이웃 높이에 섞이지 않는다.
+  const open = grid.querySelector('.chem-open');
+  open?.classList.replace('chem-open', 'chem-sizing');
   cards.forEach(c => { c.style.minHeight = ''; });   // 다시 잴 때 옛 높이가 실측을 오염시키지 않게
   grid.querySelectorAll('.chem-nrow-below').forEach(r => r.classList.remove('chem-nrow-below'));   // 설명 자리·채팅 수 칸도 이 폭에서 새로 정한다
   grid.style.removeProperty('--chem-arrows-w');
@@ -17264,6 +17489,7 @@ function fitChemHeights(grid) {
     Object.keys(maxByKind).forEach(k => { maxByKind[k] += headMax; });
   }
   cards.forEach((c, i) => { c.style.minHeight = Math.ceil(maxByKind[keyOf(c, i)]) + 'px'; });
+  if (open) { open.classList.replace('chem-sizing', 'chem-open'); chemPlace(); }
 }
 // 1열 설명 자리(2026-09-24 Crenop): 이름 옆에서 잘릴 설명만 그 이름 아래로 — 카드 통째가 아니라 줄마다(설명 켬 상태에서 부른다).
 // 한 판에 카드마다 한 줄씩, 잘리는 줄 가운데 이름이 가장 넓은 것부터 내린다 — 그 이름이 옆 설명의 시작선을 정하고 있었다면
@@ -17452,6 +17678,7 @@ function hallSumMonths(monthList, nowMs = Date.now()) {
         const x = new Date(s.start).getTime();
         if (isNaN(x) || !sessionDateKeys(s, ym, nowMs).length) return;   // 세션 70: 같은 월 게이트(bdate 기록은 시작 시각이 다음 달이어도 제 달)
         if (s.end) { const e = new Date(s.end).getTime(); if (!isNaN(e) && e > x) { t.totalDurationMs += (e - x); t.at.durs.push([e, e - x]); } }
+        else if (nowMs >= monthStart && nowMs < monthEnd && nowMs > x) { t.totalDurationMs += nowMs - x; t.at.durs.push([nowMs, nowMs - x]); }   // 진행 중인 방송(computeMonthSummary와 같은 셈)
       });
       const times = list => (list || []).map(p => new Date(p.time).getTime()).filter(x => !isNaN(x) && x >= monthStart && x < monthEnd).map(x => [x, 1]);
       const posts = times(ms.posts), videos = times(ms.youtube), cafe = times(ms.cafe);
@@ -17557,7 +17784,7 @@ function selectStatsMember(id, opts) {
 }
 // 지표 8항목의 값 — mode 'month'|'year'. 메달은 13명 가운데 1~3위.
 function statsKvHtml(key, label, icon, color, value, attr) {
-  return `<div class="stats-kv" ${attr} role="button" tabindex="0"><span class="stats-kv-label"><span class="stats-row-icon" style="color:${color}">${icon}</span>${label}<span class="kv-go" aria-hidden="true">${SVG_ICONS.link}</span></span><span class="stats-kv-value">${value}</span></div>`;
+  return `<div class="stats-kv" ${attr} role="button" tabindex="0"><span class="stats-kv-label"><span class="stats-row-icon" style="--kv-icon:${color}">${icon}</span>${label}</span><span class="stats-kv-value">${value}</span></div>`;
 }
 function statsNumValues(memberId, sum, md, mode, year, month) {
   const mv = (k) => (md && md[k]) ? `<span style="margin-right:3px;line-height:1">${md[k]}</span>` : '';
@@ -17575,7 +17802,7 @@ function statsNumValues(memberId, sum, md, mode, year, month) {
   };
   return values;
 }
-// 항목의 차례(CSS .stats-num-box 곁 주석): 방송 5 | 분포 2 | 시청자 3 | 글 3. 수 = 그 항목 뒤의 줄 끊는 자리(.kv-brk-N). 글 · 아이콘 · 색은 창의 표(GRAPH_METRICS · TIME_GRAPHS)에서, 누르면 창
+// 항목의 차례(CSS .stats-num-box 곁 주석): 방송 5 | 분포 2 | 시청자 3 | 글 3. 수 = 그 항목 뒤의 줄 끊는 자리(.kv-brk-N). 글 · 아이콘 · 색은 GRAPH_METRICS · TIME_GRAPHS에서, 누르면 아래에 그래프
 const STATS_ROWS = ['broadcastDays', 'broadcastTime', 2, 'tAvg', 'tStart', 'tEnd', 5, 'tBands', 6, 'tWdWe', 7, 'fan', 'peakViewer', 'avgViewer', 10, 'post', 'cafe', 'youtube'];
 function statsBoxHtml(values, m, when) {
   const rows = STATS_ROWS.map(k => {
@@ -18322,6 +18549,7 @@ function renderProfileBody() {
   if (!body) return;
   const restore = focusOnRedraw(body, 'a, button, input, [data-mi]', sheetFocusKey);
   titleGridObserver?.disconnect();
+  miTableObserver?.disconnect();
   if (profileState.selectedTab === 'crew') {
     renderProfileCrew(body);
   } else {
@@ -18709,13 +18937,32 @@ function miRowsHtml(fieldKey, currentId) {
     </div>`;
   }).join('');
 }
+// 사진과 오른쪽 항목은 서로 다른 칸이다. 제목·칭호가 줄을 바꾸면 사진 높이가 같아도 항목 끝이 움직인다.
+let miTableObserver;
+function fitMiTable() {
+  const table = document.querySelector('.profile-member-photo .mi-table');
+  if (!table) return;
+  const frame = table.parentElement, grid = frame.parentElement.querySelector('.profile-info-grid');
+  const h = table.getBoundingClientRect().height, p = frame.getBoundingClientRect(), g = grid?.getBoundingClientRect();
+  if (!h || !p.height || !g?.height) { table.style.top = ''; return; }
+  const limit = p.height - parseFloat(getComputedStyle(frame).borderBottomWidth) - h;
+  table.style.top = Math.max(0, Math.min(limit, g.bottom - p.top - h)) + 'px';
+}
 // 사진 자리의 표(profileState.mi — 멤버를 바꾸면 닫힌다). 본문을 다시 그릴 때도 부른다
 function drawMiTable(currentId) {
   const key = profileState.mi, box = document.querySelector('.profile-member'), frame = box.firstElementChild;
+  miTableObserver?.disconnect();
   frame.querySelector('.mi-table')?.remove();
   box.querySelectorAll('[data-mi]').forEach(row => { row.classList.toggle('on', row.dataset.mi === key); row.setAttribute('aria-pressed', row.dataset.mi === key); });
   if (!key) return;
   frame.insertAdjacentHTML('beforeend', `<div class="mi-table"><div class="lr-head"><span>${escapeHtml(MI_COLLECT_FIELDS[key].label)}</span><button class="lr-close" type="button" aria-label="닫기">✕</button></div>${miRowsHtml(key, currentId)}</div>`);
+  fitMiTable();
+  if (window.ResizeObserver) {
+    miTableObserver ??= new ResizeObserver(fitMiTable);
+    miTableObserver.observe(frame);
+    miTableObserver.observe(frame.querySelector('.mi-table'));
+    box.querySelectorAll('.profile-member-main > *').forEach(el => miTableObserver.observe(el));
+  }
   frame.querySelector('.mi-table .lr-close').onclick = () => { profileState.mi = ''; drawMiTable(currentId); box.querySelector(`[data-mi="${key}"]`)?.focus({ preventScroll: true }); };
 }
 

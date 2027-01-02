@@ -1956,9 +1956,9 @@
   /* 통계 첫 화면(2026-12-27 Crenop '2안 프로필과 같은 판' · '기존 형식은 정렬 문제도 다 해결되어 있는데' · 왼쪽 맞춤): 왼쪽 증명사진, 오른쪽에 이름 · 기간 한 줄과 항목 열셋. 열셋은 크기가 모두 같다('데이터간에 차등을 주지 않았는데').
      네 묶음 — 방송 5 | 분포 2 | 시청자 3 | 글 3(차례는 STATS_ROWS)을 묶음 사이에서만 끊는다: 담는 칸 1300부터 7 / 6 · 870부터 5 / 2 / 6 · 그 아래 2 / 3 / 1 / 1 / 3 / 3. 560 이하는 사진 옆에 이름을 두고 항목은 아래로.
      잰 폭은 13명 × 달 · 해의 실제 값(2026-12-27, 26화면 × 아홉 폭)에서 항목이 제 줄에 다 드는 자리 — 여섯 항목 줄에 595가 든다. 모양은 멤버 · 기간과 상관없이 폭마다 하나다. 값의 자릿수가 늘거나 항목을 더하면 다시 잰다.
-     --mc-rgb(멤버 색) · --mb(사진 칸 아래 띠) · --floor(바닥)는 pageTone이 탭에 준다 */
+     --mc-rgb(멤버 색) · --floor(바닥)는 pageTone이 탭에 준다. 사진 아래 멤버 색 띠는 없고 이름을 멤버 색으로 쓴다(2027-01-02 Crenop) */
   .stats-num-box { position: relative; display: grid; grid-template-columns: 224px minmax(0, 1fr); background: var(--pane); border: 1px solid var(--border); min-width: 0; box-sizing: border-box; }
-  .stats-pic { position: relative; overflow: hidden; min-height: 224px; box-sizing: border-box; border-right: 1px solid var(--border); border-bottom: 8px solid var(--mb); background: var(--floor, transparent); }
+  .stats-pic { position: relative; overflow: hidden; min-height: 224px; box-sizing: border-box; border-right: 1px solid var(--border); background: var(--floor, transparent); }
   .stats-pic::before { content: ''; position: absolute; inset: -14% -22%; background: radial-gradient(closest-side at 50% 54%, rgba(var(--mc-rgb), var(--lit, .55)), transparent); }
   .stats-pic img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 95%; width: auto; max-width: none; }
   .stats-info { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
@@ -1984,10 +1984,10 @@
   }
   @container stats (max-width: 560px) {
     .stats-num-box { grid-template-columns: minmax(0, 1fr); }
-    .stats-pic { height: 112px; border-right: 0; border-bottom-width: 6px; }
+    .stats-pic { height: 112px; border-right: 0; }
     .stats-pic::before { inset: -40% 40% -40% -20%; }
     .stats-pic img { left: 4px; translate: none; height: 96%; }
-    .stats-who { position: absolute; left: 126px; top: 0; height: 106px; align-items: center; padding: 0; }
+    .stats-who { position: absolute; left: 126px; top: 0; height: 112px; align-items: center; padding: 0; }
     .stats-rest { border-top: 0; }
     /* 이름 아래 가로선이 없는 첫 줄의 위쪽만 흐린다. */
     .stats-kv:nth-child(2) { border-image: linear-gradient(transparent, var(--border) 12px) 1; }
@@ -2841,8 +2841,8 @@
   .chem-card.chem-flash { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   /* 종류 필터(2026-08-08): 이벤트 탭 .filter-type 재사용. 3열에 2×2 + 우측 열 빈칸, 아이콘은 전부 흰색 */
   /* 케미 자료는 격자와 관계도가 같이 쓴다. 격자에서는 얼굴 · 이름과 자료를 한 격자에 놓고, 관계도에서는 묶음끼리 쌓는다. */
-  .chem-group-grid:has(> .chem-open) { align-items: start; }
-  .chem-open { position: relative; display: grid; align-self: stretch; align-content: start; min-width: 0; grid-auto-rows: 4px; column-gap: 12px; padding: 0 12px 12px; border: 1px solid var(--accent); background: var(--surface); }
+  .chem-group-grid:has(> .chem-open.cm-short) > .chem-card { align-self: start; }
+  .chem-open { position: relative; display: grid; align-content: start; min-width: 0; grid-auto-rows: 4px; column-gap: 12px; padding: 0 12px 12px; border: 1px solid var(--accent); background: var(--surface); }
   .chem-open > .lr-close { position: absolute; right: 0; top: 0; z-index: 1; }
   .chem-open > .cm-more, .chem-open .cm-more :is(.cm-side, .cm-main, .cm-part, .ds-vods, .cr-list), .chem-open :is(.cm-rel, .cm-vids) > div { display: contents; }
   .chem-open .cm-more .vod-pick-sec { margin: 0; min-width: 0; line-height: 16px; overflow-wrap: anywhere; }
@@ -3103,13 +3103,14 @@
   .chem-grid.chem-show-desc .chem-open .chem-head:has(.chem-nlist) { padding-top: 8px; }
   @container chem-col (width > 480px) {
     .chem-grid.chem-show-desc .chem-open .chem-nlist { grid-template-columns: auto auto minmax(0, auto); grid-auto-rows: minmax(19px, auto); }
-    .chem-open .chem-nlist .chem-ndesc { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }   /* 이름 칸이 반 장 단위로 좁아져 한 줄이면 잘린다 */
+    .chem-open .chem-nlist .chem-ndesc { width: var(--cm-width, auto); white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }   /* 이름 칸이 반 장 단위로 좁아져 한 줄이면 잘린다 */
     .chem-open .chem-nlist .chem-name-part { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
   }
 
   @container chem-col (max-width: 480px) {
     .chem-open .chem-body { padding-bottom: 0; }
     .chem-open .chem-head { margin-bottom: 4px; min-height: 36px; padding-inline: 32px; }
+    .chem-grid:not(.chem-show-desc) .chem-open .chem-head { padding-inline: 40px; }
     .chem-grid.chem-show-desc .chem-open .chem-head:has(.chem-nrow + .chem-nrow) { padding-right: 42px; }
     .chem-grid.chem-show-desc .chem-open .chem-nlist .chem-ndesc { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
     .chem-grid.chem-show-desc .chem-open .chem-card .chem-head .chem-nrow:not(:only-child) .chem-ndesc:not(:empty) { display: block; }
@@ -3833,8 +3834,6 @@
   .crew-event .crew-act-link:focus-visible::after { outline:2px solid var(--focus-ring); outline-offset:-2px; }
   .crew-event .crew-act-link.celeb-flash { background:none; outline:none; }   /* 기념일 도착 강조도 같은 자리에 두른다 */
   .crew-event .crew-act-link.celeb-flash::after { background:var(--row-hover); outline:1.5px solid var(--fav-color, var(--accent)); outline-offset:-1.5px; }
-  .crew-act-link .lk-l { display:none; }
-  .crew-act-link .lk-l svg { margin:0 3px 0 0; }
   .crew-vs b { margin-right:4px; font-weight:700; }   /* b의 기본값(bolder)은 굵은 줄 안에서 900이 된다 */
   .crew-vs small { display:inline-block; font-size:14px; font-weight:400; color:var(--text2); }   /* 종목은 되도록 통째로 다음 줄로 */
   @container profile (min-width:621px) {
@@ -3847,8 +3846,6 @@
     .crew-event[data-kind=star] > :last-child { grid-area:1/1; justify-self:end; text-align:right; }
     .crew-event[data-kind=star] .d { grid-area:1/3; justify-self:start; text-align:left; }
     .crew-event[data-kind=star] .crew-act-link::after { left:0; right:var(--far); }
-    .crew-event[data-kind=star] .lk { display:none; }   /* 글이 선 왼쪽이면 링크 그림도 글 왼쪽(바깥쪽) — 크루대전과 좌우가 맞는다 */
-    .crew-event[data-kind=star] .lk-l { display:inline; }
   }
   @container profile (min-width:810px) {
     .crew-event { --far:-164px; gap:0 14px; min-height:52px; padding-bottom:12px; font-size:16px; }
@@ -3892,7 +3889,7 @@
   }
 
   .profile-member { display:grid; grid-template-columns:minmax(0,44fr) minmax(0,56fr); background:var(--surface); border:1px solid var(--border); }
-  .profile-member-photo { position:relative; min-height:50cqw; background:var(--surface); border-bottom:8px solid var(--portrait); }
+  .profile-member-photo { position:relative; min-height:50cqw; background:var(--surface); }
   .profile-member-photo > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 28%; }
   .profile-member-main { container:personal / inline-size; display:flex; flex-direction:column; justify-content:center; min-width:0; gap:18px; padding:clamp(18px,3cqw,46px); }
   .profile-member-header { display:flex; min-width:0; align-items:center; gap:12px; }
@@ -4348,9 +4345,6 @@
     .vf-wrap .vf-cats { gap: 20px; padding: 24px 0 0; }
   }
   @media (max-width: 580px) { .swap.graph-view > .lr-body { padding: 18px 0 6px; } .graph-view .sg-rail { margin: 0 14px; height: 44px; } }
-  @media (max-width: 700px) {   /* 머리 줄이 상단바 바로 아래(y69)까지 올라올 만큼 */
-    .swap.graph-view { min-height: calc(100vh - 119px); }
-  }
   @container stats (max-width: 684px) {   /* 서랍 때문에 제목과 기간이 꺾일 때도 보기 고르기는 둘째 줄로 */
     .swap.graph-view > .lr-head > span:first-child { line-height: 42px; }
     .graph-view > .lr-head > .lr-close { order: 1; }
@@ -4595,6 +4589,7 @@
   /* 통계 위 상자 묶음은 방송 목록 머리 줄(붙는 줄, z-index 3)보다 한 층 위 — 머리 줄 위 틈의 가림막(.timeline-header::before, 바탕색)이 쉬는 자리에서 위 상자의 그림자 끝을 잘랐다.
      가림막이 가리려던 것은 머리 줄 밑으로 지나간 목록 줄이라 그대로 가린다. 보조바(5)보다는 아래 */
   .stats-top { position: relative; z-index: 4; }
+  @media (max-width: 700px) { .stats-top { min-height: var(--hold, 0px); } }   /* 그래프를 연 채 다른 달을 기다리는 동안의 높이(renderStats) — 폭을 넓히면 저절로 풀린다 */
   .lr-panel { box-shadow: var(--sh-panel); }
   /* 유리 — 흐림이 되는 브라우저에서만(안 되면 지금처럼 막힌 면: 옅은 면만 깔면 뒤 글자가 비쳐 읽기 어렵다).
      상단바 · 보조바는 흐림을 자신이 아니라 뒤에 깐 ::before에 건다 — 상단바에 직접 걸면 그 안의 휴대폰 서랍(position: fixed)이 상단바 크기에 갇혀 접힌다 */
@@ -4671,9 +4666,8 @@
   .swap.card-view > .lr-body { grid-column: 2; min-width: 0; padding: 16px 0 0; }
   .card-view .vod-pick-sec { margin: 18px 0 8px; }
   .card-view .vod-pick-sec:first-child { margin-top: 0; }
-  /* 열 수는 화면 안 모든 묶음이 같다 — 한 편뿐인 묶음도 옆 묶음과 같은 크기로 왼쪽부터 선다(2027-01-01 Crenop 본문 손질 1 '15-1: 나') */
+  /* 열 수는 화면 안 모든 묶음이 같다 — 한 편뿐인 묶음도 옆 묶음과 같은 크기로 왼쪽부터 선다(2027-01-01 Crenop 본문 손질 1 '15-1: 나'). 편 수에 따라 열 수를 바꾸지 않는다 — 두 편일 때만(휴대폰은 한 편일 때만) 썸네일이 컸다(2027-01-02 Crenop) */
   .card-view .ds-vods { --n: 3; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; margin: 0; }
-  .card-view > .lr-body:has(.ds-vods > :nth-child(2)):not(:has(.ds-vods > :nth-child(3))) .ds-vods { --n: 2; }
   .card-view :is(.cal-vod, .ds-vod) { width: 100%; min-width: 0; }
   .card-view .lp-rows { max-width: 620px; margin: auto; }
   @media (max-width: 1150px) { .card-view > .lr-body .ds-vods { --n: 2; } }
@@ -4686,7 +4680,6 @@
     .cv-title { font-size: 16px; }
     .cv-meta { gap: 6px; }
     .card-view .lr-close { align-self: flex-start; }
-    .card-view > .lr-body:not(:has(.ds-vods > :nth-child(2))) .ds-vods { --n: 1; }
   }
   /* 달력의 그날 화면(2026-12-30 Crenop 달력 1 · 2) — 머리 줄은 상자: 앞날 · 뒷날은 날짜 양옆, ✕는 오른쪽 끝, 모두 선으로 나눈 칸. 날짜 칸의 폭은 그달에서 가장 넓은 날짜(dayHeadFit)라 날을 넘겨도 화살표가 안 움직인다 */
   .day-view { overflow-anchor: none; }
@@ -5079,7 +5072,7 @@
 </div>
 
 <script>
-const BUILD = '2027-01-02e';
+const BUILD = '2027-01-02h';
 console.log('[build] front ' + BUILD);
 const WORKER_URL = 'https://outage-nll.pages.dev';   // 2026-09-28j: 워커를 Cloudflare Pages 앞문으로 부른다(Pages 프로젝트의 _worker.js가 받은 요청을 서비스 바인딩 API로 기존 워커에 그대로 넘긴다 — 원본은 프로젝트 폴더 pages-front/_worker.js).
 //   까닭: 한국 KT 회선에서 workers.dev는 미국(DFW·LAX)으로 들어가 요청마다 약 0.5초가 붙었다(Cloudflare가 KT에 싼 요금제 주소 묶음을 서울에서 알리지 않음 — 구조적, 복구 기약 없음).
@@ -10469,17 +10462,40 @@ function fillChemMore(name, info, relRowHtml, onRow) {
   paint();
 }
 // 격자: 누른 카드가 그 줄에서 두 칸으로, 오른쪽에 놓을 것이 셋 이상이면 세 칸으로(두 열이면 두 칸, 한 열이면 아래로만. 2027-01-01 Crenop 본문 손질 4 '13-1: 나').
-//   끝 쪽 열의 카드는 왼쪽으로 넓어지고, 나머지는 제 차례대로 빈칸에 든다. 옆에 카드가 서는 열이 남으면 옆 카드 몇 줄의 높이만큼 줄을 차지해 그 옆이 비지 않는다(조금(20쯤) 넘칠 때는 줄을 더 잡지 않는다 — 더 잡으면 카드 아래가 한 줄만큼 빈다)
+//   끝 쪽 열의 카드는 왼쪽으로 넓어진다. 조금(20쯤) 넘치면 옆 카드가 같이 늘어나고, 안에 남는 높이는 구획마다 고르게 나눈다. 끝줄까지 옆 카드가 없으면 옆 카드는 원래 높이를 지킨다.
 function chemPlace() {
   const el = chemOpen && chemOpen.el;
   if (!el || !el.clientWidth) return;
   el.style.gridArea = '';   // 넓을 때 준 자리가 남으면 좁아진 격자에 여분 열이 생겨 열 수를 잘못 센다
+  el.style.gridTemplateRows = el.style.paddingBlock = '';
+  el.className = 'chem-open';
   const n = getComputedStyle(el.parentNode).gridTemplateColumns.split(' ').length, cards = [...el.parentNode.children], i = cards.indexOf(el);
   const span = Math.min(chemOpen.more.querySelectorAll('.cm-main .cal-vod').length < 3 ? 2 : 3, n);
   const put = rows => { el.style.gridArea = `${Math.floor(i / n) + 1} / ${Math.min(i % n, n - span) + 1} / span ${rows} / span ${span}`; };
   if (n > 1) put(1);
-  layoutChemMore(chemOpen, span);
-  if (span < n) put(Math.max(1, Math.ceil((el.offsetHeight - 20) / (Math.max(...cards.filter(c => c !== el).map(c => c.offsetHeight)) + 14))));
+  const slots = layoutChemMore(chemOpen, span);
+  if (span === n) return;
+  // 늘어난 줄 높이 대신 fitChemHeights가 맞춘 높이로 센다.
+  const available = Math.ceil((cards.length - 1 - Math.floor(i / n) * n) / (n - span));
+  const height = Math.max(...cards.filter(c => c !== el).map(c => parseFloat(getComputedStyle(c).minHeight) || c.offsetHeight));
+  const rows = Math.max(1, Math.ceil((el.offsetHeight - 20) / (height + 14)));
+  put(rows);
+  if (available < rows) { el.className += ' cm-short'; return; }
+
+  // 옆에 나란히 선 자료까지 한 구획. 구획 안의 4px 칸은 그대로 두고 구획 사이의 빈 칸만 늘이거나 줄인다.
+  const bands = [];
+  for (const [e, { y, h }] of [...slots].sort((a, b) => a[1].y - b[1].y)) {
+    const last = bands.at(-1);
+    if (!last || (y > last.end && e.classList.contains('vod-pick-sec'))) bands.push({ y, end: y + h });
+    else last.end = Math.max(last.end, y + h);
+  }
+  if (el.clientHeight <= bands.at(-1).end + 12) return;
+  const gap = (el.offsetHeight - bands.reduce((s, b) => s + b.end - b.y, 0)) / (bands.length + 1);
+  el.style.paddingBlock = gap - 1 + 'px 0';   // 위아래는 테두리 1px까지가 여백
+  el.style.gridTemplateRows = bands.slice(0, -1).map(({ y, end }, i) => {
+    const rows = (bands[i + 1].y - end) / 4;
+    return `repeat(${(end - y) / 4}, 4px) repeat(${rows}, ${gap / rows}px)`;
+  }).join(' ');
 }
 // 여러 이름의 구분선은 실제로 꺾인 곳에서 끊는다. 줄이 바뀌면 다음 줄 위에 가로선 하나.
 function chemNameLines(card) {
@@ -10532,9 +10548,18 @@ function layoutChemMore({ el, card, more }, outer) {
   el.style.gridTemplateColumns = `repeat(${span}, ${unit - 12}px)`;
   el.style.paddingLeft = 12 + Math.floor((avail - span * unit) / 2) + 'px';
   const up = h => Math.ceil(h / 4) * 4;
-  const row = (e, y, h) => { e.style.gridRow = `${1 + y / 4} / span ${h / 4}`; };
+  const slots = new Map();
+  const row = (e, y, h) => { slots.set(e, { y, h }); e.style.gridRow = `${1 + y / 4} / span ${h / 4}`; };
   const place = (e, x, y, w, h) => {
     e.style.gridColumn = `${x + 1} / span ${w}`;
+    if (e === card) {
+      // balance로 짧아진 두 줄 뒤의 빈 폭을 빼야 이름과 설명이 얼굴 가운데에 선다.
+      const texts = card.querySelector('.chem-nlist')?.querySelectorAll('.chem-ndesc > span') || [];
+      for (const t of texts) t.parentNode.style.removeProperty('--cm-width');
+      if (!phone) for (const t of texts) {
+        if (t.getClientRects().length > 1) t.parentNode.style.setProperty('--cm-width', Math.ceil(t.getBoundingClientRect().width) + 'px');
+      }
+    }
     if (!h) {
       e.style.gridRow = 'auto';
       e.style.height = 'max-content';
@@ -10618,6 +10643,7 @@ function layoutChemMore({ el, card, more }, outer) {
     if (phone && related.length) rel(0, end + 4, span);
   }
   chemNameLines(card);
+  return slots;
 }
 
 function growChemCard(card) {
@@ -10640,6 +10666,7 @@ function shrinkChemCard() {
   const { card, el } = chemOpen;
   card.style.gridArea = '';
   card.querySelector('.chem-name').style.background = '';
+  card.querySelectorAll('.chem-ndesc').forEach(e => e.style.removeProperty('--cm-width'));
   card.querySelectorAll('.chem-name > [data-cname]').forEach(e => e.classList.remove('cm-divider', 'cm-above', 'cm-below'));
   card.querySelectorAll('[aria-expanded]').forEach(e => {
     e.removeAttribute('aria-expanded');
@@ -14432,26 +14459,32 @@ let statGraph = null, statGraphKey = '', statGraphView = 0;   // 지금 그래�
 const statGraphAt = () => [statsState.selectedTab, statsState.periodAll, statsState.viewMonth?.year, statsState.viewMonth?.month].join();
 const statKv = key => document.querySelector(`#statsTopBox .stats-kv:is([data-metric="${key}"], [data-tkey="${key}"])`);
 function markStatKv() { document.querySelectorAll('#statsTopBox .stats-kv').forEach(b => b.setAttribute('aria-expanded', String(!!statGraph && b === statKv(statGraphKey)))); }
+// 추이를 감춘 동안에도 현재 폭의 그래프와 막대 높이로 자리를 잡는다.
+const statChartHeight = body => graphHeight(body.clientWidth) + parseFloat(getComputedStyle(body.querySelector('.sg-rail')).height);
 // again = 그래프를 둔 채 멤버 · 기간이 바뀌었다 — 초점과 스크롤은 그대로
 function openStatGraphModal(memberId, metricKey, again) {
   const m = MEMBER_BY_ID[memberId];
   const metric = GRAPH_METRICS.find(g => g.key === metricKey) || TIME_GRAPHS.find(g => g.key === metricKey);   // 시간대 다섯 값도 같은 틀(2026-09-07)
   const drawFn = metric && metric.kind ? drawTimeGraph : drawGraphChart;
   if (!m || !metric) return;
+  const returnY = window.scrollY;   // 목록이나 앞 그래프를 걷으면 스크롤이 먼저 잘릴 수 있다.
   const el = swapPanel('graph-view'), head = document.getElementById('swHead'), body = document.getElementById('swBody');
+  if (again && innerWidth <= 700) el.style.minHeight = el.offsetHeight + 'px';   // 멤버 · 기간을 바꾸는 동안 빈 판 때문에 읽던 자리가 밀리지 않게
   head.innerHTML = `<span>${metric.label}<span class="sg-period">${statGraphRange()}</span></span><button class="lr-close" type="button" onclick="closeSwap()" aria-label="닫기">✕</button>`;
   body.innerHTML = `
     <div class="sg-chart" tabindex="-1"><div class="sg-plot"></div></div>
     <div class="cc-rail sg-rail"><input type="range" min="0" step="any" aria-label="보는 기간"></div>`;
   if (!again) statGraphView = 0;   // 멤버 · 기간만 바뀐 때는 보던 보기를 지킨다(2027-01-01 Crenop '그래프 종류가 처음 선택값으로 바뀌는 문제')
   statGraphKey = metricKey;
-  if (!statGraph) showSwap(() => { statGraph = null; markStatKv(); }, { keep: true, spot: document.getElementById('statsSessionsBox'), at: () => statKv(statGraphKey) });   // 폭을 재려면 먼저 보여야 한다(아래 chart.clientWidth)
+  if (!statGraph) showSwap(() => {
+    statGraph = null; markStatKv();
+    document.getElementById('statsTopBox').style.removeProperty('--hold');
+  }, { keep: true, spot: document.getElementById('statsSessionsBox'), at: () => statKv(statGraphKey) });   // 폭을 재려면 먼저 보여야 한다(아래 chart.clientWidth)
   statGraph = statGraphAt();
   markStatKv();
   if (!again) {
-    swapNow.ret = null; swapNow.y = window.scrollY;
+    swapNow.ret = null; swapNow.y = returnY;
     el.focus({ preventScroll: true });
-    if (innerWidth <= 700) window.scrollTo({ top: window.scrollY + el.offsetParent.getBoundingClientRect().top + el.offsetTop - 69, behavior: smoothOrAuto() });
   }
   let stale = false;   // 다른 보기를 보는 동안 도착한 그림 — 추이로 돌아올 때 그린다
   const chart = body.querySelector('.sg-chart'), plot = chart.firstElementChild, bar = body.querySelector('.sg-rail input');
@@ -14507,6 +14540,10 @@ function openStatGraphModal(memberId, metricKey, again) {
     if (fresh) { fresh = false; graphDrawIn(chart); }
   };
   const message = html => { plot.style.width = ''; plot.innerHTML = `<div class="lr-msg">${html}</div>`; max = 0; body.classList.add('sg-all'); chart.classList.remove('fade-l', 'fade-r'); };
+  const ready = () => {
+    paint();
+    chart.style.minHeight = '';   // 그리기 전에 줄이면 읽던 자리가 잘린다. 실패 문구도 다시 받을 때까지 자리를 지킨다.
+  };
   let retried = false;
   const draw = () => {
     if (!stillOpen()) return;
@@ -14514,8 +14551,11 @@ function openStatGraphModal(memberId, metricKey, again) {
     const pending = metric.special
       ? (statsState.fancnt ? [] : [loadFancnt()])
       : months.filter(ym => !statsState.data[ym]).map(ym => loadStatsMonth(ym));   // 받는 중인 달도 기다린다(2026-09-27i)
-    if (!pending.length) { paint(); return; }
-    if (!plot.querySelector('.graph-svg')) message('<span class="spinner-s"></span>그래프 불러오는 중...');
+    if (!pending.length) { ready(); return; }
+    if (!plot.querySelector('.graph-svg')) {
+      if (innerWidth <= 700) chart.style.minHeight = statChartHeight(body) + 'px';
+      message('<span class="spinner-s"></span>그래프 불러오는 중...');
+    }
     Promise.all(pending).then(() => {
       if (!stillOpen() || !chart.isConnected) return;
       // 처음 보일 달을 못 받았으면 빈 그래프 대신 실패 문구(2026-10-28 점검 — 점 하나만 찍혀 '방송을 안 했다'로 읽혔다. 명전과 같은 처리: 30초 뒤 한 번 다시). 밀어야 보이는 달만 빠졌으면 그 달만 비워 그린다
@@ -14524,7 +14564,7 @@ function openStatGraphModal(memberId, metricKey, again) {
       if (failed) {
         const head = `${metric.special ? '애청자 수' : '통계'}를 불러오지 못했습니다.`;
         message(retried ? head : retryMsg(head));   // 다시 받기는 한 번뿐 — 그 한 번이 남았을 때만 꼬리(2026-11-04 점검 N15)
-      } else paint();
+      } else ready();
       if ((failed || miss.length) && !retried) { retried = true; setTimeout(() => { if (stillOpen() && chart.isConnected) draw(); }, 30500); }
     });
   };
@@ -14543,6 +14583,8 @@ function openStatGraphModal(memberId, metricKey, again) {
   bindRail(chart, bar, { max: () => max, step: () => step, sync, box: document.documentElement });
   draw();
   mountStatViews(memberId, metric.key, head, body, () => { if (stale) paint(); });
+  el.style.minHeight = '';
+  if (!again && innerWidth <= 700) window.scrollTo({ top: window.scrollY + el.offsetParent.getBoundingClientRect().top + el.offsetTop - 69, behavior: smoothOrAuto() });
 }
 
 // 시간대 통계 그래프 그리기 — 선 두 종(시각 축·시간)은 drawGraphChart에 값 함수만 바꿔 넘기고, 분포 두 종은 쌓은 막대를 직접 그린다.
@@ -14876,10 +14918,12 @@ function mountStatViews(id, key, head, body, back) {
   bar.innerHTML = ['추이', ...views.map(v => v.name)].map((t, i) => `<button type="button" class="cell-btn${i === first ? ' active' : ''}" aria-pressed="${i === first}">${t}</button>`).join('');
   pane.className = 'vf-pane'; pane.hidden = true;
   head.lastElementChild.before(bar); body.append(pane);
-  let cur = 0, high = 0, wide = 0;
+  let cur = 0, wide = 0;
   const msg = html => { pane.innerHTML = `<div class="lr-msg">${html}</div>`; };
   const fill = () => {
     const at = cur, v = views[at - 1];
+    const high = statChartHeight(body);
+    pane.style.minHeight = high + 'px';
     msg('<span class="spinner-s"></span>그래프 불러오는 중...');
     v.get().then(got => {
       if (cur !== at || !pane.isConnected) return;
@@ -14896,12 +14940,12 @@ function mountStatViews(id, key, head, body, back) {
     });
   };
   const show = i => {
-    if (!chart.hidden) high = Math.max(high, chart.offsetHeight + rail.offsetHeight, graphHeight(chart.clientWidth));
     cur = statGraphView = i;
     head.querySelector('.sg-period').textContent = views[i - 1]?.per || statGraphRange();
     [...bar.children].forEach((b, k) => { b.classList.toggle('active', k === i); b.setAttribute('aria-pressed', k === i); });
+    if (i) fill();   // 추이를 감추기 전에 새 칸의 높이부터 잡는다.
     chart.hidden = rail.hidden = !!i; pane.hidden = !i;
-    if (i) { pane.style.minHeight = high + 'px'; fill(); } else back();
+    if (!i) back();
   };
   [...bar.children].forEach((b, i) => b.addEventListener('click', () => { if (i !== cur) show(i); else if (i && pane.querySelector('.lr-msg')) fill(); }));   // 실패한 보기는 다시 눌러 다시 받는다
   if (window.ResizeObserver) {   // 폭이 바뀌면 보던 칸을 다시 그린다(추이는 openStatGraphModal의 감시가)
@@ -15393,6 +15437,7 @@ async function loadStats() {
       const hasOpen = Object.values(statsState.data[cur] || {}).some(ms => (ms.sessions || []).some(s => s.start && !s.end));
       // 오늘 날짜(KST)도 넣는다 — 전원 오프라인으로 자정을 넘기면 '이번 달 방송 일수'의 분모(오늘까지 — F81)가 어제에 머물렀다(애청자 재조회가 실패한 날 — 2026-11-27 검토)
       const sig = JSON.stringify(statsState.data[cur] || null) + '|' + fancntLoadedDate + '|' + now.getUTCDate() + (hasOpen ? '|' + Math.floor(Date.now() / 60000) : '');   // fancntLoadedDate: 자정 fancnt 재조회가 sig를 1회 바꿔 애청자 셀·그래프에 반영되게(월 데이터만 보면 fancnt 갱신이 화면에 안 실림)
+      if (document.getElementById('statsTopBox')?.firstElementChild?.classList.contains('loading')) lastStatsSig = null;   // 위 상자가 문구인 채면 지문을 버려 다시 그린다 — 못 받았던 달을 다른 곳(달력 · 명전)이 먼저 받아 두면 아래 두 조건이 모두 거짓이라 다음 조작까지 실패 문구에 머물렀다
       if (sig !== lastStatsSig || statsViewMissing()) renderStats();   // 보고 있는 기간에 못 받은 달이 있으면 다시 그려 그 달을 다시 받는다(statsViewMissing 곁 주석)
       lastStatsSig = sig;
     }
@@ -17810,7 +17855,7 @@ function statsBoxHtml(values, m, when) {
     const t = TIME_GRAPHS.find(g => g.key === k), g = t || GRAPH_METRICS.find(x => x.key === k);
     return statsKvHtml(k, g.label, k === 'fan' ? FAN_ICON : SVG_ICONS[g.ic], g.icColor, values[k], t ? `data-tkey="${k}"` : `data-metric="${k}"`);
   }).join('');
-  return `<div class="stats-num-box"><div class="stats-pic" data-id="${m.id}"><img src="${m.img.replace('members/', 'members/0')}" alt="" decoding="sync" onerror="this.remove()"></div><div class="stats-info"><div class="stats-who"><div class="stats-name">${m.name}</div><div class="stats-when">${when}</div></div><div class="stats-rest">${rows}</div></div></div>`;
+  return `<div class="stats-num-box"><div class="stats-pic" data-id="${m.id}"><img src="${m.img.replace('members/', 'members/0')}" alt="" decoding="sync" onerror="this.remove()"></div><div class="stats-info"><div class="stats-who"><div class="stats-name" style="color:${m.color}${memberGlow(m.color)}">${m.name}</div><div class="stats-when">${when}</div></div><div class="stats-rest">${rows}</div></div></div>`;
 }
 // 멤버를 하나 고르는 탭의 색(CSS .page-tone · .stats-num-box · .music-who). 밝은 화면에서 색기가 없는 멤버(체비 · 나나문)는 바탕에 묻혀 바닥과 띠를 통계 격자의 색(headTone)으로 — 색기 = 빨강 · 초록 · 파랑 가운데 큰 값과 작은 값의 차(두 사람 10 이하, 나머지 43 이상)
 function memberTone(hex) {
@@ -17906,6 +17951,8 @@ function renderStats() {
   const m = MEMBER_BY_ID[memberId];
   pageTone('stats', m.color);
   hcPick('stats', m && [m, `${String(year).slice(2)}년 ${statsState.periodAll ? '전체' : month + '월'}`]);   // 누구 · 언제 — 오른쪽 단추(1150 이하)
+  // 다른 달을 기다리는 동안 위쪽 수치가 문구로 바뀌어도 그 아래 그래프가 밀리지 않게.
+  if (statGraph && innerWidth <= 700 && statsViewMissing()) top.style.setProperty('--hold', top.offsetHeight + 'px');
   let values = null, sessions = [];   // sessions: [{ s, ym, dk }]
   if (statsState.periodAll) {
     const now = kstNow();
@@ -17967,6 +18014,7 @@ function renderStats() {
     el.id || el.dataset.metric || el.dataset.tkey || el.dataset.sort || el.dataset.clipn ||
     '방송|' + (el.closest('.ds-wrap')?.querySelector('.ds-clipn')?.dataset.clipn || el.href));
   top.innerHTML = statsBoxHtml(values, m, `${year}년${statsState.periodAll ? '' : ` ${month}월`}`);
+  top.style.removeProperty('--hold');
   if (pic && pic.dataset.id === memberId) top.querySelector('.stats-pic').replaceWith(pic);   // 1분마다 다시 그려도 같은 멤버의 사진은 그대로 둔다
   // 목록 상단바(2026-09-18 3차, 최근 활동 문법 그대로 — sticky): 왼쪽 '방송 N회', 오른쪽 정렬 5종 + 맨 위로·맨 아래로
   const sortBtns = STATS_SORTS.map(o => `<button class="sort-toggle${o.key === statsState.sortKey ? ' active' : ''}" data-sort="${o.key}" type="button" data-tip="${o.label}" aria-label="${o.label}">${SVG_ICONS[o.ic]}<span>${o.label}</span>${sortDirSvg(o.key === statsState.sortKey && statsState.sortAsc)}</button>`);   // 고르지 않은 버튼의 화살표는 기본 방향(↑, 흐리게) — 폭이 안 흔들린다
@@ -18773,10 +18821,10 @@ function crewHistoryHtml(events) {
     const t = vs ? a.text.replace(/^vs\.?\s+/i, '') : a.text;
     // 대전은 시트의 'vs 상대 결과 (종목)'을 셋으로 나눈다. 이 꼴이 아니면 글 그대로 보인다
     const m = vs && t.match(/^(.+?)\s+(승리|패배|우승|준우승|무승부|\d+위)(?:\s*\((.+)\))?$/);
-    const icon = crewActIcon(a), end = crewTagHtml(a.tag) + (icon ? `<span class="lk">&nbsp;${icon}</span>` : '');
+    const end = crewTagHtml(a.tag);   // 연혁 줄에는 고리 그림을 두지 않는다(2027-01-02 Crenop — 통계의 누르는 항목과 같게). 활동 줄의 표지는 그대로
     const label = m
       ? `<span class="crew-vs"><b>${escapeHtml(m[1])}</b> <b class="${{승리:'rk-in',우승:'rk-in',패배:'rk-out'}[m[2]] || ''}">${m[2]}</b> <small>${escapeHtml(m[3] || '')}${end}</small></span>`
-      : `<span>${icon && !vs ? `<span class="lk lk-l">${icon}&nbsp;</span>` : ''}${escapeHtml(t)}${end}</span>`;
+      : `<span>${escapeHtml(t)}${end}</span>`;
     const text = crewActLink(a, label);
     return `<div class="crew-event" data-kind="${vs ? 'vs' : 'star'}">
       <span role="img" aria-label="${vs ? '크루대전' : '주요 사건'}">${vs ? SVG_ICONS.crewVs : SVG_ICONS.crewStar}</span>
